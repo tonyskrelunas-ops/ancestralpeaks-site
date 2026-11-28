@@ -56,6 +56,12 @@ html.is-member .sbh-code,html.is-member .sbh-havecode{display:none}
 .sbc .btn{justify-self:start}
 .sbc-msg{margin:0;min-height:1.4em;color:rgba(255,255,255,.9);line-height:1.45}
 .sbc-msg.bad{color:#ffd9a8}
+.sbh-book{max-width:760px;margin:0 auto clamp(30px,6vh,60px);padding:clamp(20px,4vw,32px) var(--gutter);border:1px solid rgba(255,255,255,.16);border-left:3px solid var(--gold);border-radius:14px;background:rgba(255,255,255,.04)}
+.sbh-book h2{color:#fff;font-size:clamp(1.3rem,1.1rem + .8vw,1.8rem)}
+.sbh-book p{color:rgba(255,255,255,.85);line-height:1.5;max-width:40rem;margin:.5rem 0 0}
+.sbh-book p.sm{font-size:.92rem;color:rgba(255,255,255,.68)}
+.sbh-book .msg:empty{display:none}
+html:not(.is-member) .sbh-book{display:none}
 @media (min-width:820px){.sbh-hero{grid-template-columns:320px 1fr}.sbh-hero img{width:100%}}
 </style>
 </head>
@@ -71,6 +77,14 @@ html.is-member .sbh-code,html.is-member .sbh-havecode{display:none}
       <p class="sbh-who" id="who" hidden></p>
       <div class="sbh-acts"><a class="btn earth" id="go" href="day-01/">Begin Day 1</a><a class="btn ghost" href="#days">All twenty-two days</a><a class="btn ghost sbh-havecode" href="#code">I bought it</a></div>
     </div>
+  </section>
+
+  <section class="sbh-book" id="audiobook" aria-labelledby="h-book">
+    <h2 id="h-book">The audiobook, to keep</h2>
+    <p>All of Stone Breath read aloud, from the dedication to the author&rsquo;s closing note, with every chapter&rsquo;s tool: about eight and a half hours. Save it once and it is yours, on any phone, computer or player, with or without the internet.</p>
+    <div class="sbh-acts"><button class="btn earth" type="button" data-book="stone-breath-audiobook.m4b|Stone Breath - the audiobook.m4b">Save the audiobook</button><button class="btn ghost" type="button" data-book="stone-breath-audiobook-mp3.zip|Stone Breath - the audiobook - MP3 chapters.zip">Chapter by chapter (MP3)</button></div>
+    <p class="sm">The audiobook is one file (213 MB) with the chapters marked; it keeps your place in Apple Books and most audiobook apps. The MP3s come as one zip (257 MB), a file for each chapter, for any player. On a phone they save to Files or Downloads.</p>
+    <p class="msg" id="bookMsg" aria-live="polite"></p>
   </section>
 
   <section class="sbh-code" id="code" aria-labelledby="h-code">
@@ -113,7 +127,7 @@ html.is-member .sbh-code,html.is-member .sbh-havecode{display:none}
 
   <section class="sbh-door" aria-labelledby="h-door">
     <h2 id="h-door">Day 1 is open to everyone. The other twenty-one are in the edition.</h2>
-    <p>Stone Breath, the Immersive Edition, $29: all twenty-two days, the e-book to keep, and three months of Ancestral Peaks. Members of Ancestral Peaks walk it with their membership.</p>
+    <p>Stone Breath, the Immersive Edition, $29: all twenty-two days, the e-book and the audiobook to keep, and three months of Ancestral Peaks. Members of Ancestral Peaks walk it with their membership.</p>
     <div class="sbh-acts"><a class="btn earth" href="https://ancestralwatch.com/edition/stone-breath/">The edition, $29</a><a class="btn ghost" href="/member/">Members: sign in</a></div>
   </section>
 </main>
@@ -125,6 +139,18 @@ html.is-member .sbh-code,html.is-member .sbh-havecode{display:none}
 <script>
 AP.init();
 if (window.SBCode) SBCode.mount(document.getElementById('codeBox'));
+// 11/28: the audiobook to keep: a fresh signed link at the moment of the tap (members.ancestralpeaks.com /h/, ?dl= saves it)
+document.querySelectorAll('[data-book]').forEach(function(b){ b.addEventListener('click', function(){
+  var M = window.PeaksMembers, f = b.dataset.book.split('|'), msg = document.getElementById('bookMsg');
+  if (!M || !M.on) { location.hash = 'code'; return; }
+  var have = M.hls('sb22-book'); b.disabled = true; msg.textContent = 'Getting it ready…';
+  (have ? Promise.resolve(have) : M.refresh().then(function(){ return M.hls('sb22-book'); })).then(function(u){
+    b.disabled = false;
+    if (!u) { msg.textContent = 'That did not open. Sign in again with the link on your receipt, or write to far-messenger@ancestralpeaks.com.'; return; }
+    msg.textContent = 'Saving. It is a big file, so give it a few minutes on a phone.';
+    location.href = u.replace(/master\.m3u8(\?.*)?$/, '') + f[0] + '?dl=' + encodeURIComponent(f[1]);
+  }, function(){ b.disabled = false; msg.textContent = 'That did not go through. Check the connection and try once more.'; });
+}); });
 (function(){
   var M = window.PeaksMembers, st = {};
   try { st = JSON.parse(localStorage.getItem('ap.sb22') || '{}') || {}; } catch (e) {}
