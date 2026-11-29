@@ -281,16 +281,44 @@
   ],
   "pick": 2
  },
- "vilnius": {
-  "word": "Vilnius",
+ "tama": {
+  "word": "Tama River",
   "options": [
    {
-    "label": "VIL-nee-us",
-    "sounds": "vˈɪlniəs"
+    "label": "TAH-muh",
+    "sounds": "tˈɑmə ɹˈɪvəɹ"
    },
    {
-    "label": "VIL-nee-oos",
-    "sounds": "vˈɪlniʊs"
+    "label": "TAH-mah",
+    "sounds": "tˈɑmɑ ɹˈɪvəɹ"
+   }
+  ],
+  "pick": 2
+ },
+ "gion": {
+  "word": "Gion",
+  "options": [
+   {
+    "label": "GHEE-OHN, both halves pressed",
+    "sounds": "ɡˈiˈOn"
+   },
+   {
+    "label": "GHEE-ohn",
+    "sounds": "ɡˈiOn"
+   }
+  ],
+  "pick": 2
+ },
+ "hitotsubashi": {
+  "word": "Hitotsubashi",
+  "options": [
+   {
+    "label": "hit-uh-tsoo-BASH-ee",
+    "sounds": "hˌɪTətsubˈæʃi"
+   },
+   {
+    "label": "hee-toh-tsoo-BAH-shee",
+    "sounds": "hitOtsubˈɑʃi"
    }
   ],
   "pick": 2
@@ -326,6 +354,20 @@
    }
   ],
   "pick": 1
+ },
+ "vilnius": {
+  "word": "Vilnius",
+  "options": [
+   {
+    "label": "VIL-nee-us",
+    "sounds": "vˈɪlniəs"
+   },
+   {
+    "label": "VIL-nee-oos",
+    "sounds": "vˈɪlniʊs"
+   }
+  ],
+  "pick": 2
  },
  "antaliepte": {
   "word": "Antalieptė",
