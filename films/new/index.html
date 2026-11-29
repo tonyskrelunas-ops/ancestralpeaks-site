@@ -6,7 +6,9 @@
 <title>New films · for Tony</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#100B0D">
-<style>html{-webkit-text-size-adjust:100%}body{margin:0;background:#100B0D;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}</style>
+<style>html{-webkit-text-size-adjust:100%}body{margin:0;background:#100B0D;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}.newf .share{margin-top:10px;padding:10px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:none;color:#fff;font:600 .95rem -apple-system,BlinkMacSystemFont,sans-serif;cursor:pointer}
+.newf .share.done{border-color:#D1A63C;color:#D1A63C}
+</style>
 </head>
 <body>
 <!-- 11/29/2026. Tony: "just leave them on ancestralpeaks films yes" / "this isi my own private page". His own page of the newest
@@ -39,22 +41,35 @@
       <h3>The Push</h3>
       <p>For the last two miles, the follow-through. Fourteen and a half minutes: three pushes that grow, short recoveries that keep you moving, and the coaching on the beat.</p>
       <audio controls preload="none" src="/films/media/new/the-push-last-two-miles.m4a"></audio>
+      <button class="share" type="button" data-url="https://ancestralpeaks.com/the-push/">Share</button>
     </div>
     <div class="grid">
       <figure><video controls playsinline preload="none" src="/films/media/new/long-telling-v2.mp4" poster="/films/media/new/long-telling-v2.jpg"></video>
-        <figcaption><b>The team that learned to breathe</b><span>The long telling, 74 seconds. The day with tribal health leaders: the lights off, no talking, the count, the stone, the hour of sound, mushin.</span></figcaption></figure>
+        <figcaption><b>The team that learned to breathe</b><span>The long telling, 74 seconds. The day with tribal health leaders: the lights off, no talking, the count, the stone, the hour of sound, mushin.</span><button class="share" type="button" data-url="https://ancestralpeaks.com/share/the-team-that-learned-to-breathe/">Share</button></figcaption></figure>
       <figure><video controls playsinline preload="none" src="/films/media/new/chicago-en-v2.mp4" poster="/films/media/new/chicago-en-v2.jpg"></video>
-        <figcaption><b>Chicago</b><span>The ad, 34 seconds. Chicago, you know the story.</span></figcaption></figure>
+        <figcaption><b>Chicago</b><span>The ad, 34 seconds. Chicago, you know the story.</span><button class="share" type="button" data-url="https://ancestralpeaks.com/share/chicago/">Share</button></figcaption></figure>
       <figure><video controls playsinline preload="none" src="/films/media/new/chicago-lt-v2.mp4" poster="/films/media/new/chicago-lt-v2.jpg"></video>
-        <figcaption><b>Lietuva žino krepšinį</b><span>The Chicago film in Lithuanian, 34 seconds.</span></figcaption></figure>
+        <figcaption><b>Lietuva žino krepšinį</b><span>The Chicago film in Lithuanian, 34 seconds.</span><button class="share" type="button" data-url="https://ancestralpeaks.com/share/lietuva-zino-krepsini/">Share</button></figcaption></figure>
       <figure><video controls playsinline preload="none" src="/_review/chicago-ad/lt-tall.mp4" poster="/_review/chicago-ad/lt-tall.jpg"></video>
-        <figcaption><b>Peak State, in Lithuanian</b><span>30 seconds, spoken in Lithuanian.</span></figcaption></figure>
+        <figcaption><b>Peak State, in Lithuanian</b><span>30 seconds, spoken in Lithuanian.</span><button class="share" type="button" data-url="https://ancestralpeaks.com/share/peak-state-lietuviskai/">Share</button></figcaption></figure>
       <figure><video controls playsinline preload="none" src="/films/media/new/peak-state-v3.mp4" poster="/films/media/new/peak-state-v3.jpg"></video>
-        <figcaption><b>Peak State</b><span>30 seconds. The ad now running in Lithuania and London.</span></figcaption></figure>
+        <figcaption><b>Peak State</b><span>30 seconds. The ad now running in Lithuania and London.</span><button class="share" type="button" data-url="https://ancestralpeaks.com/share/peak-state/">Share</button></figcaption></figure>
       <figure><video controls playsinline preload="none" src="/_review/chicago-ad/ja-ad.mp4" poster="/_review/chicago-ad/ja-ad.jpg"></video>
-        <figcaption><b>ランプの灯りのもとで</b><span>Under the Lamplight, the Japanese ad, 38 seconds.</span></figcaption></figure>
+        <figcaption><b>ランプの灯りのもとで</b><span>Under the Lamplight, the Japanese ad, 38 seconds.</span><button class="share" type="button" data-url="https://ancestralpeaks.com/share/under-the-lamplight/">Share</button></figcaption></figure>
     </div>
   </div>
 </section>
+<script>
+// Share: the phone's own share sheet (Messages, WhatsApp, Mail...), or the link copied where there is none.
+document.querySelectorAll('.share').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var url = b.dataset.url;
+    if (navigator.share) { navigator.share({ url: url }).catch(function () {}); return; }
+    (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function () {
+      b.textContent = 'Link copied'; b.classList.add('done');
+    }).catch(function () { window.prompt('Copy this link', url); });
+  });
+});
+</script>
 </body>
 </html>
