@@ -213,6 +213,8 @@ document.querySelectorAll('[data-book]').forEach(function(b){ b.addEventListener
 // just go to chapter 1 or chapter 3"). It is the one file the Save button gives (the signed /h/ folder sb22-book), played
 // from the same signed link; the chapters are the file's own marks; each tool begins after its own two seconds of silence.
 // The place is kept on the device (localStorage ap.sbbook). A link lasts eight hours: it is renewed and the book carries on.
+// On Apple devices the player takes the streaming copy beside the file (master.m3u8 + book.m4s: the very same recording, cut
+// in ten-second pieces, so the voice starts at once and weak signal is ridden out); if that ever fails to open, the one file plays.
 (function(){
   var M = window.PeaksMembers, box = document.getElementById('sba'); if (!box) return;
   var $ = function(id){ return document.getElementById(id); }, a = $('sbaAudio');
@@ -230,7 +232,8 @@ document.querySelectorAll('[data-book]').forEach(function(b){ b.addEventListener
   function say(t){ msg.textContent = t || ''; }
   function take(){ var t = a.currentTime; if (!(t >= 0) || (t < 0.5 && pos > 5)) return false; pos = t; return true; }
   function keep(force){ var now = Date.now(); if (!force && now - lastSave < 5000) return; lastSave = now; try { localStorage.setItem(KEY, JSON.stringify({ t: Math.round(pos * 10) / 10, at: now })); } catch (e) {} }
-  function fileOf(u){ return u ? u.replace(/master\.m3u8(\?.*)?$/, '') + FILE : null; }
+  var stream = /Apple/.test(navigator.vendor || '') && !!a.canPlayType && a.canPlayType('application/vnd.apple.mpegurl') !== '', played = false;
+  function fileOf(u){ return !u ? null : stream ? u.replace(/\?.*$/, '') : u.replace(/master\.m3u8(\?.*)?$/, '') + FILE; }
   function expOf(u){ var m = /\/h\/(\d{13})\./.exec(u || ''); return m ? +m[1] : 0; }
   function linkNow(){ return M && M.on ? fileOf(M.hls(ID)) : null; }
   function getLink(minutes){            // a link with at least this many minutes left on it
@@ -297,8 +300,8 @@ document.querySelectorAll('[data-book]').forEach(function(b){ b.addEventListener
   }
   function again(play){                 // the signal dropped or the link ran out: the same place, a fresh link if it needs one
     clearTimeout(againT);
-    if (tries >= 8) { wantPlay = false; state(); say('The signal dropped. Tap play and it carries on from the same place.'); return; }
-    tries++; if (play) say('Finding the signal again…');
+    if (tries >= 90) { wantPlay = false; state(); say('The signal dropped. Tap play and it carries on from the same place.'); return; }
+    tries++; if (play) say(tries > 3 ? 'Waiting for the signal. It carries on by itself.' : 'Finding the signal again…');
     againT = setTimeout(function(){
       getLink(20).then(function(u){ if (play && !wantPlay) return; if (u) open(u, pos, play); else again(play); }, function(){ again(play); });
     }, Math.min(20000, 1200 * tries));
@@ -314,7 +317,8 @@ document.querySelectorAll('[data-book]').forEach(function(b){ b.addEventListener
   a.addEventListener('playing', function(){
     clearTimeout(slowT);
     if (target != null && Math.abs(a.currentTime - target) > 1.5 && nudge < 3) { nudge++; try { a.currentTime = target; } catch (e) {} return; }   // not at its place yet: once more
-    loaded = true; target = null; nudge = 0; tries = 0; say(''); state();
+    loaded = true; played = true; target = null; nudge = 0; tries = 0; say(''); state();
+    try { if (window.AP && AP.sound && AP.sound.on) AP.sound.stop(); } catch (e) {}   // the site's own background sound steps aside for the book
   });
   a.addEventListener('emptied', function(){ loaded = false; });
   a.addEventListener('timeupdate', function(){ if (!loaded || a.seeking || !take()) return; keep(false); paint(); look(); });
@@ -323,7 +327,12 @@ document.querySelectorAll('[data-book]').forEach(function(b){ b.addEventListener
   a.addEventListener('play', state);
   a.addEventListener('waiting', function(){ clearTimeout(slowT); slowT = setTimeout(function(){ if (wantPlay && loaded && !a.paused && a.readyState < 3) say('Waiting for the signal. It carries on by itself.'); }, 7000); });
   a.addEventListener('ended', function(){ wantPlay = false; loaded = false; pos = 0; keep(true); a.removeAttribute('src'); try { a.load(); } catch (e) {} srcExp = 0; paint(); state(); });
-  a.addEventListener('error', function(){ if (!a.getAttribute('src')) return; var play = wantPlay; loaded = false; state(); again(play); });
+  a.addEventListener('error', function(){
+    if (!a.getAttribute('src')) return;
+    var play = wantPlay; loaded = false;
+    if (stream && !played) { stream = false; tries = 0; }      // the streaming copy did not open here: the one file instead
+    state(); again(play);
+  });
   addEventListener('online', function(){ if (wantPlay && (a.error || !loaded)) { tries = 0; again(true); } });
   addEventListener('pagehide', function(){ if (loaded && take()) keep(true); });
   document.addEventListener('visibilitychange', function(){ if (loaded && !a.seeking && take()) keep(true); });
@@ -361,7 +370,12 @@ document.querySelectorAll('[data-book]').forEach(function(b){ b.addEventListener
   // have a full eight-hour link in hand before the first tap, so the tap itself starts the sound
   if (M && M.on) M.ready.then(function(){ var u = linkNow(); if (!u || expOf(u) - Date.now() < 7 * 3600000) M.refresh(); });
   // a link that ends in #audiobook lands on the player (the section is drawn only once the device is known to be signed in)
-  if (M && M.on && location.hash === '#audiobook') { var into = function(){ try { document.getElementById('audiobook').scrollIntoView(); } catch (e) {} }; into(); addEventListener('load', function(){ setTimeout(into, 60); }); }
+  // (asked again a few times while the page settles, and never once the listener has touched the page)
+  if (M && M.on && location.hash === '#audiobook') {
+    var touched = false, into = function(){ if (touched) return; try { document.getElementById('audiobook').scrollIntoView(); } catch (e) {} };
+    ['touchstart', 'wheel', 'keydown', 'mousedown'].forEach(function(k){ addEventListener(k, function(){ touched = true; }, { passive: true, once: true }); });
+    into(); setTimeout(into, 350); setTimeout(into, 1200); addEventListener('load', function(){ setTimeout(into, 60); });
+  }
 })();
 (function(){
   var M = window.PeaksMembers, st = {};
