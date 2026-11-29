@@ -61,7 +61,6 @@ html.is-member .sbh-code,html.is-member .sbh-havecode{display:none}
 .sbh-book p{color:rgba(255,255,255,.85);line-height:1.5;max-width:40rem;margin:.5rem 0 0}
 .sbh-book p.sm{font-size:.92rem;color:rgba(255,255,255,.68)}
 .sbh-book .msg:empty{display:none}
-html:not(.is-member) .sbh-book,html:not(.is-member) .sbh-listen{display:none}
 #audiobook{scroll-margin-top:calc(var(--bar-h) + 14px)}
 /* 11/28: the whole audiobook plays here (sba = Stone Breath audiobook): one button, the place kept, any chapter one tap away */
 .sba{margin-top:1.2rem}
@@ -99,6 +98,22 @@ html:not(.is-member) .sbh-book,html:not(.is-member) .sbh-listen{display:none}
 .sba-list button.on .n{background:var(--gold);border-color:var(--gold);color:#100B0D}
 .sba-list button.on .t,.sba-list button.tool.on .t{color:var(--gold)}
 .sba-keep{margin-top:1.6rem;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.14)}
+/* 11/28, Tony: the audiobook is the edition's perk; everyone else may "see it but unable to play", and is invited to the full experience */
+.sba-door{display:none;margin-top:1rem;padding:1.1rem 1.2rem 1.25rem;border:1.5px solid var(--gold);border-radius:16px;background:rgba(209,166,60,.09)}
+.sba.locked .sba-door{display:block}
+.sba-door>b{display:block;color:#fff;font-family:var(--display);font-size:clamp(1.2rem,1.05rem + .8vw,1.5rem);line-height:1.2}
+.sbh-book .sba-door p{margin:.5rem 0 0}
+.sba-door .sbh-acts{margin-top:1.1rem}
+.sba-door .sbc{margin-top:1.1rem}
+.sba-door.nudge{animation:sbaNudge .7s ease}
+@keyframes sbaNudge{0%,100%{transform:none}35%{transform:scale(1.02)}70%{transform:scale(.995)}}
+.sba.locked .sba-now,.sba.locked .sba-keys,.sba.locked .sba-msg,.sbh-book.locked .sba-keep{display:none}
+.sba.locked .sba-ico::before{width:28px;height:28px;border:0;margin:0;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D1A63C' stroke-width='2' stroke-linecap='round'%3E%3Crect x='5' y='10.5' width='14' height='10' rx='2'/%3E%3Cpath d='M8 10.5V8a4 4 0 0 1 8 0v2.5'/%3E%3C/svg%3E")}
+.sba.locked .sba-list button.on .n{background:transparent;border-color:rgba(255,255,255,.35);color:#fff}
+.sba.locked .sba-list button.on .n:empty{border-color:transparent}
+.sba.locked .sba-list button.on .t,.sba.locked .sba-list button.tool.on .t{color:rgba(255,255,255,.78)}
+.sba.locked .sba-list button:not(.tool).on .t{color:#fff}
+@media (prefers-reduced-motion:reduce){.sba-door.nudge{animation:none}}
 @media (min-width:820px){.sbh-hero{grid-template-columns:320px 1fr}.sbh-hero img{width:100%}}
 </style>
 </head>
@@ -121,6 +136,12 @@ html:not(.is-member) .sbh-book,html:not(.is-member) .sbh-listen{display:none}
     <p>All of Stone Breath read aloud, from the dedication to the author&rsquo;s closing note, with every chapter&rsquo;s tool: about eight and a half hours. Press play and it reads on. It keeps your place.</p>
     <div class="sba" id="sba">
       <button class="sba-play" id="sbaPlay" type="button"><span class="sba-ico" aria-hidden="true"></span><span class="sba-lbl"><b id="sbaVerb">Play the whole book</b><i id="sbaWhere">8 hours 29 minutes</i></span></button>
+      <div class="sba-door" id="sbaDoor">
+        <b>The audiobook comes with the full experience.</b>
+        <p>Stone Breath, the Immersive Edition, $29: all twenty-two days, the e-book and the audiobook to keep, and three months of Ancestral Peaks.</p>
+        <div class="sbh-acts"><a class="btn earth" href="https://ancestralwatch.com/edition/stone-breath/">The edition, $29</a><button class="btn ghost" type="button" id="sbaBought">I bought it</button></div>
+        <div id="sbaCode" hidden></div>
+      </div>
       <div class="sba-now">
         <p class="ch" id="sbaCh">Opening Credits</p>
         <input class="sba-bar" id="sbaBar" type="range" min="0" max="1000" step="1" value="0" aria-label="Place in this chapter">
@@ -200,7 +221,7 @@ if (window.SBCode) SBCode.mount(document.getElementById('codeBox'));
 // 11/28: the audiobook to keep: a fresh signed link at the moment of the tap (members.ancestralpeaks.com /h/, ?dl= saves it)
 document.querySelectorAll('[data-book]').forEach(function(b){ b.addEventListener('click', function(){
   var M = window.PeaksMembers, f = b.dataset.book.split('|'), msg = document.getElementById('bookMsg');
-  if (!M || !M.on) { location.hash = 'code'; return; }
+  if (!M || !M.on || document.getElementById('audiobook').classList.contains('locked')) { location.hash = 'audiobook'; return; }
   var have = M.hls('sb22-book'); b.disabled = true; msg.textContent = 'Getting it ready…';
   (have ? Promise.resolve(have) : M.refresh().then(function(){ return M.hls('sb22-book'); })).then(function(u){
     b.disabled = false;
@@ -236,6 +257,26 @@ document.querySelectorAll('[data-book]').forEach(function(b){ b.addEventListener
   function fileOf(u){ return !u ? null : stream ? u.replace(/\?.*$/, '') : u.replace(/master\.m3u8(\?.*)?$/, '') + FILE; }
   function expOf(u){ var m = /\/h\/(\d{13})\./.exec(u || ''); return m ? +m[1] : 0; }
   function linkNow(){ return M && M.on ? fileOf(M.hls(ID)) : null; }
+
+  // ---- who may play (Tony, 11/28: "for now immersive members ... its a good perk .. i want them to be able to see it but
+  // unable to play until they subscribe.. and encourage them to get the full experience"). The book plays for the edition's
+  // readers, for Tony's own links and for the friends-and-reviewers link; everyone else sees it with the door to the
+  // edition. The members service says who this device is (/api/me: the plan of its sign-in); the answer is kept for a day
+  // beside that sign-in. To open the book to every paying member, make ALLOW /./.
+  var ALLOW = /^(Stone Breath Edition|Owner|Guest)$/, sec = $('audiobook'), door = $('sbaDoor'), can = null, asking = null;
+  function sess(){ try { var m = JSON.parse(localStorage.getItem('ap.member') || 'null'); return (m && m.s) || ''; } catch (e) { return ''; } }
+  function lock(v){ can = v; var L = v === false; box.classList.toggle('locked', L); sec.classList.toggle('locked', L); $('h-chapters').textContent = L ? 'The chapters' : 'Go to any chapter'; state(); }
+  function ask(){                        // a promise of true or false; it never rejects
+    if (asking) return asking;
+    var s = sess(); if (!M || !M.on || !s) { lock(false); return Promise.resolve(false); }
+    asking = fetch(M.API + '/api/me', { headers: { Authorization: 'Bearer ' + s }, credentials: 'omit' }).then(function(r){ return r.json(); }).then(function(j){
+      asking = null; var ok = !!(j && j.member && ALLOW.test(j.plan || ''));
+      try { localStorage.setItem(KEY + '.who', JSON.stringify({ k: s.slice(-24), ok: ok, at: Date.now() })); } catch (e) {}
+      lock(ok); return ok;
+    }, function(){ asking = null; return can === true; });
+    return asking;
+  }
+  function invite(){ door.classList.remove('nudge'); void door.offsetWidth; door.classList.add('nudge'); try { door.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { door.scrollIntoView(); } }
   function getLink(minutes){            // a link with at least this many minutes left on it
     var u = linkNow(); if (u && expOf(u) - Date.now() > minutes * 60000) return Promise.resolve(u);
     return M.refresh().then(function(){ return linkNow(); });
@@ -245,6 +286,7 @@ document.querySelectorAll('[data-book]').forEach(function(b){ b.addEventListener
   function state(){
     var opening = wantPlay && !loaded, on = !!a.src && !a.paused && !a.ended && !opening, i = idx(pos);
     box.classList.toggle('opening', opening); box.classList.toggle('playing', on);
+    if (can === false) { verb.textContent = 'Play the whole book'; where.textContent = 'With the Immersive Edition'; $('sbaPlay').setAttribute('aria-label', 'The audiobook comes with the Immersive Edition'); return; }
     verb.textContent = opening ? 'Opening…' : on ? 'Pause' : pos > 1 ? 'Continue' : 'Play the whole book';
     where.textContent = opening || on || pos > 1 ? CH[i][1] : '8 hours 29 minutes';
     $('sbaPlay').setAttribute('aria-label', opening ? 'Opening the audiobook' : on ? 'Pause the audiobook' : pos > 1 ? 'Continue the audiobook' : 'Play the whole audiobook');
@@ -278,7 +320,12 @@ document.querySelectorAll('[data-book]').forEach(function(b){ b.addEventListener
     if (p && p.catch) p.catch(function(err){ if (err && err.name === 'NotAllowedError') { wantPlay = false; state(); say('Tap play once more.'); } });
   }
   function go(t){                       // the listener asked for sound: from t, or from the kept place
-    if (!M || !M.on) { location.hash = 'code'; return; }
+    if (can === false) { invite(); return; }
+    if (can === null) {                 // the service has not said yet who this device is: ask, then carry on
+      wantPlay = true; loaded = false; state();
+      ask().then(function(ok){ wantPlay = false; state(); if (ok) go(t); else if (can === false) invite(); else say('That did not go through. Check the connection and try once more.'); });
+      return;
+    }
     if (t == null) t = pos; else { pos = t; keep(true); paint(); }
     say(''); tries = 0; clearTimeout(againT);
     var live = !!a.src && !a.error && srcExp - Date.now() > 20 * 60000, u = live ? null : linkNow();
@@ -318,12 +365,12 @@ document.querySelectorAll('[data-book]').forEach(function(b){ b.addEventListener
     clearTimeout(slowT);
     if (target != null && Math.abs(a.currentTime - target) > 1.5 && nudge < 3) { nudge++; try { a.currentTime = target; } catch (e) {} return; }   // not at its place yet: once more
     loaded = true; played = true; target = null; nudge = 0; tries = 0; say(''); state();
-    try { if (window.AP && AP.sound && AP.sound.on) AP.sound.stop(); } catch (e) {}   // the site's own background sound steps aside for the book
+    try { if (window.AP && AP.sound) AP.sound.duck(true); } catch (e) {}   // the site's own background sound goes soft under the voice, as under its other recordings
   });
   a.addEventListener('emptied', function(){ loaded = false; });
   a.addEventListener('timeupdate', function(){ if (!loaded || a.seeking || !take()) return; keep(false); paint(); look(); });
   a.addEventListener('seeked', function(){ if (loaded && take()) { keep(true); paint(); } });
-  a.addEventListener('pause', function(){ if (loaded && !a.ended && !a.error && take()) keep(true); state(); });
+  a.addEventListener('pause', function(){ if (loaded && !a.ended && !a.error && take()) keep(true); try { if (window.AP && AP.sound) AP.sound.duck(false); } catch (e) {} state(); });
   a.addEventListener('play', state);
   a.addEventListener('waiting', function(){ clearTimeout(slowT); slowT = setTimeout(function(){ if (wantPlay && loaded && !a.paused && a.readyState < 3) say('Waiting for the signal. It carries on by itself.'); }, 7000); });
   a.addEventListener('ended', function(){ wantPlay = false; loaded = false; pos = 0; keep(true); a.removeAttribute('src'); try { a.load(); } catch (e) {} srcExp = 0; paint(); state(); });
@@ -345,6 +392,11 @@ document.querySelectorAll('[data-book]').forEach(function(b){ b.addEventListener
   $('sbaNext').addEventListener('click', function(){ var i = idx(pos); if (i + 1 < CH.length) seek(CH[i + 1][0]); });
   bar.addEventListener('input', function(){ dragging = true; var i = idx(pos), L = len(i); tEl.textContent = clock(bar.value / 1000 * L) + ' of ' + clock(L); });
   bar.addEventListener('change', function(){ var i = idx(pos), L = len(i); dragging = false; seek(CH[i][0] + Math.min(L - 2, bar.value / 1000 * L)); });
+  $('sbaBought').addEventListener('click', function(){
+    var c = $('sbaCode'); c.hidden = false;
+    if (window.SBCode) SBCode.mount(c, function(){ try { localStorage.removeItem(KEY + '.who'); } catch (e) {} location.href = '/stone-breath/?in=' + Date.now() + '#audiobook'; });
+    var i = c.querySelector('input'); if (i) { try { i.focus(); } catch (e) {} }
+  });
   list.addEventListener('click', function(e){
     var b = e.target.closest ? e.target.closest('button') : null; if (!b) return;
     go(b.dataset.tool ? Math.max(0, TOOL[b.dataset.tool][0] - 0.4) : CH[+b.dataset.i][0]);
@@ -367,11 +419,17 @@ document.querySelectorAll('[data-book]').forEach(function(b){ b.addEventListener
   list.innerHTML = html;
   try { var s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && typeof s.t === 'number' && s.t > 0 && s.t < END - 5) { pos = s.t; if (Date.now() - (s.at || 0) > 5 * 60000) pos = Math.max(CH[idx(pos)][0], pos - 10); } } catch (e) {}
   paint(); state();
+  (function(){
+    var s = sess(), w = null; try { w = JSON.parse(localStorage.getItem(KEY + '.who') || 'null'); } catch (e) {}
+    if (!M || !M.on || !s) { lock(false); return; }
+    if (w && w.k === s.slice(-24) && Date.now() - w.at < 86400000) lock(!!w.ok);
+    ask();
+  })();
   // have a full eight-hour link in hand before the first tap, so the tap itself starts the sound
   if (M && M.on) M.ready.then(function(){ var u = linkNow(); if (!u || expOf(u) - Date.now() < 7 * 3600000) M.refresh(); });
-  // a link that ends in #audiobook lands on the player (the section is drawn only once the device is known to be signed in)
+  // a link that ends in #audiobook lands on the player
   // (asked again a few times while the page settles, and never once the listener has touched the page)
-  if (M && M.on && location.hash === '#audiobook') {
+  if (location.hash === '#audiobook') {
     var touched = false, into = function(){ if (touched) return; try { document.getElementById('audiobook').scrollIntoView(); } catch (e) {} };
     ['touchstart', 'wheel', 'keydown', 'mousedown'].forEach(function(k){ addEventListener(k, function(){ touched = true; }, { passive: true, once: true }); });
     into(); setTimeout(into, 350); setTimeout(into, 1200); addEventListener('load', function(){ setTimeout(into, 60); });
