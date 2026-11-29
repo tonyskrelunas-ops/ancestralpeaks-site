@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Say it right · Stone Breath</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#100B0D">
+<!-- 11/28/2026. Tony, listening to the audiobook on the road: "we are a bit off on pronunciations such as towns in japan
+     Lithuania austeja mano kyoto". Each name as the audiobook says it now, beside the fix, for his ear. Not linked from
+     anywhere. The sounds behind every button are in sounds.json. -->
+<style>
+:root{--bg:#100B0D;--card:#1b1418;--line:rgba(255,255,255,.14);--fg:#f3ede2;--mute:rgba(243,237,226,.68);--gold:#D1A63C;--earth:#A4431F}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;padding:0 max(16px,env(safe-area-inset-right,0px)) 150px max(16px,env(safe-area-inset-left,0px))}
+main{max-width:40rem;margin:0 auto}
+header{padding:28px 0 6px}
+.k{margin:0;font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+h1{margin:.3rem 0 0;font-weight:800;font-size:clamp(2.1rem,8vw,3rem);line-height:1;letter-spacing:-.01em;color:#fff}
+.lede{margin:.9rem 0 0;color:var(--mute)}
+.lede b{color:var(--fg)}
+h2{margin:2.2rem 0 .7rem;font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.it{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 14px 8px;margin:0 0 12px}
+.it h3{margin:0;font-weight:800;font-size:1.55rem;line-height:1.1;color:#fff}
+.it .n{margin:.15rem 0 .6rem;font-size:.86rem;color:var(--mute)}
+.op{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;padding:7px 0;border-top:1px solid rgba(255,255,255,.08)}
+.pl{width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pl::before{content:"";border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent currentColor;margin-left:4px}
+.pl.on{background:var(--gold);color:#100B0D}
+.op .t{min-width:0}
+.op .t b{display:block;font-size:1.12rem;line-height:1.25;color:#fff;overflow-wrap:anywhere}
+.op .t small{display:block;font-size:.8rem;color:var(--mute)}
+.op.now .t b{color:var(--mute)}
+.use{min-width:84px;min-height:44px;padding:0 12px;border-radius:999px;border:1.5px solid rgba(255,255,255,.3);background:transparent;color:var(--fg);font-family:inherit;font-weight:700;font-size:.95rem;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.use[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#100B0D}
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(16,11,13,.96);border-top:1px solid var(--line);padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.bar .in{max-width:40rem;margin:0 auto;display:grid;gap:8px}
+.go{min-height:56px;border:0;border-radius:999px;background:var(--earth);color:#fff;font-family:inherit;font-weight:800;font-size:1.15rem;cursor:pointer}
+.bar p{margin:0;font-size:.85rem;color:var(--mute);text-align:center}
+#out{width:100%;min-height:92px;margin-top:10px;border-radius:12px;border:1px solid var(--line);background:#0c080a;color:var(--fg);font-family:inherit;font-size:15px;line-height:1.4;padding:10px}
+.foot{margin:1.6rem 0 0;color:var(--mute);font-size:.92rem}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <p class="k">Stone Breath · the audiobook</p>
+  <h1>Say it right</h1>
+  <p class="lede">Tap a round button to hear it. <b>The grey ones are the audiobook as it is now.</b> The one marked <b>Use</b> in gold is the fix I would make, from your own November recording where it was clear. Change any you like. Then press <b>Copy my picks</b> and paste it to me.</p>
+</header>
+<div id="list"></div>
+<p class="foot">Not on this page: about 150 smaller words that are heard once or twice. I will set those the Lithuanian and Japanese way and bring them to you on a second page.</p>
+<label class="foot" for="out" style="display:block">Your picks, as text:</label>
+<textarea id="out" readonly></textarea>
+</main>
+<div class="bar"><div class="in"><button class="go" id="copy" type="button">Copy my picks</button><p id="said">Nothing in the audiobook changes until you say so.</p></div></div>
+<audio id="a" preload="none"></audio>
+<script>
+(function(){
+  var D = [{"k":"tonas","w":"Tonas","n":499,"o":["TOH-nuz","TOO-nahs","TOH-nahs"],"p":2,"now":1,"g":"people"},{"k":"austeja","w":"Austėja","n":296,"o":["uh-STY-uh","ah-STAY-ya","ow-STAY-ya"],"p":2,"now":1,"g":"people"},{"k":"ona","w":"Ona","n":171,"o":["OH-nuh","OH-nah"],"p":2,"now":1,"g":"people"},{"k":"ugne","w":"Ugnė","n":132,"o":["UG-nee (92 times)","OOG-nay (40 times)","AHG-nay","oog-NAY"],"p":3,"now":2,"g":"people"},{"k":"ada","w":"Ada","n":120,"o":["AY-duh","AH-dah"],"p":2,"now":1,"g":"people"},{"k":"rytis","w":"Rytis","n":67,"o":["REE-dus","REE-tus","REE-tis"],"p":2,"now":1,"g":"people"},{"k":"vytautas","w":"Vytautas","n":38,"o":["VEE-dah-deez","vee-TAH-tis","vee-TOW-tahs"],"p":2,"now":1,"g":"people"},{"k":"jonas","w":"Jonas","n":27,"o":["JOE-nus (18 times)","YO-nus (9 times)","YO-nahs"],"p":3,"now":2,"g":"people"},{"k":"yazzie","w":"Yazzie","n":25,"o":["YAZ-ee","YAH-zee"],"p":2,"now":1,"g":"people"},{"k":"gintare","w":"Gintarė","n":17,"o":["YIN-tuh-ray","YIN-tah-ray","gin-TAH-ray"],"p":2,"now":1,"g":"people"},{"k":"lukas","w":"Lukas","n":14,"o":["LUUK-uz","LOO-kahs"],"p":2,"now":1,"g":"people"},{"k":"marija","w":"Marija","n":12,"o":["MARRY-yuh","mah-REE-yah","mah-REE-hah"],"p":2,"now":1,"g":"people"},{"k":"michiko","w":"Michiko","n":11,"o":["mih-CHIK-oh","MEE-chee-koh"],"p":2,"now":1,"g":"people"},{"k":"gintaras","w":"Gintaras","n":10,"o":["jin-TAR-uz","YIN-tah-rahs","GIN-tah-rahs"],"p":2,"now":1,"g":"people"},{"k":"jurgita","w":"Jurgita","n":9,"o":["yor-GHEE-duh","YOOR-gih-tah","yer-PEE-tah"],"p":2,"now":1,"g":"people"},{"k":"mano","w":"Mano","n":2,"o":["MAN-oh","MAH-no"],"p":2,"now":1,"g":"people"},{"k":"takeshi","w":"Takeshi","n":2,"o":["TAYK-shee","tah-KEH-shee"],"p":2,"now":1,"g":"people"},{"k":"vilnius","w":"Vilnius","n":24,"o":["VIL-nee-us","VIL-nee-oos"],"p":2,"now":1,"g":"places"},{"k":"kyoto","w":"Kyoto","n":19,"o":["kee-YO-doh","kee-OH-toh","KYOH-toh"],"p":2,"now":1,"g":"places"},{"k":"tokyo","w":"Tokyo","n":18,"o":["TOH-kee-oh","TOH-kyoh"],"p":1,"now":1,"g":"places"},{"k":"antaliepte","w":"Antalieptė","n":14,"o":["AHN-tuh-lih-ep-tay","ahn-tahl-YEP-tay"],"p":2,"now":1,"g":"places"},{"k":"kaunas","w":"Kaunas","n":3,"o":["KOW-nuz","KOW-nahs"],"p":2,"now":1,"g":"places"},{"k":"sventoji","w":"Šventoji","n":3,"o":["ess-aitch-VEN-toy-ee","shven-TOH-yee"],"p":2,"now":1,"g":"places"},{"k":"degucai","w":"Degučiai","n":3,"o":["dih-GOO-chay","deh-goo-CHAY"],"p":2,"now":1,"g":"places"},{"k":"utena","w":"Utena","n":2,"o":["oo-TEE-nuh","oo-teh-NAH"],"p":2,"now":1,"g":"places"},{"k":"zarasai","w":"Zarasai","n":2,"o":["ZARE-uh-sigh","zah-rah-SIGH"],"p":2,"now":1,"g":"places"},{"k":"ukmerge","w":"Ukmergė","n":1,"o":["OOK-mer-gay","ook-mer-GAY"],"p":2,"now":1,"g":"places"},{"k":"aukstaitija","w":"Aukštaitija","n":1,"o":["OHK-shtay-tih-yuh","owk-shty-TIH-yah"],"p":2,"now":1,"g":"places"},{"k":"talka","w":"talka","n":32,"o":["TAW-kuh","TAH-kah","TAHL-kah"],"p":2,"now":1,"g":"words"},{"k":"dine","w":"Diné","n":12,"o":["DIN-ay","dih-NAY","deh-NEH"],"p":2,"now":1,"g":"words"},{"k":"daina","w":"daina","n":13,"o":["DAY-nuh (7 times)","DEE-nuh (6 times)","DYE-nah"],"p":3,"now":2,"g":"words"},{"k":"ichigo","w":"ichigo ichie","n":16,"o":["IK-ih-go IK-ee (some chapters)","EE-chee-GO EE-chee-AY (other chapters)","ee-CHEE-go EE-chee-eh"],"p":3,"now":2,"g":"words"},{"k":"naikan","w":"Naikan","n":10,"o":["NAY-kun (4 times)","NYE-KAHN (6 times)","NYE-kahn"],"p":3,"now":2,"g":"words"},{"k":"sodyba","w":"sodyba","n":5,"o":["suh-DIB-uh","so-DEE-bah"],"p":2,"now":1,"g":"words"},{"k":"zmogus","w":"žmogus","n":2,"o":["zee-aitch-MOH-gus","zhmo-GOOS"],"p":2,"now":1,"g":"words"},{"k":"konnichiwa","w":"Konnichiwa","n":2,"o":["KAH-nih-shih-wuh","koh-NEE-chee-wah"],"p":2,"now":1,"g":"words"},{"k":"mokuso","w":"mokuso","n":2,"o":["moh-KYOO-so","MOH-koo-so"],"p":2,"now":1,"g":"words"},{"k":"hozho","w":"Hózhó","n":1,"o":["HAH-zho","HOH-zho"],"p":2,"now":1,"g":"words"}], G = { people: 'The people', places: 'The places', words: 'The words' }, KEY = 'ap.sayitright';
+  var a = document.getElementById('a'), list = document.getElementById('list'), out = document.getElementById('out'), said = document.getElementById('said');
+  var picks = {}; try { picks = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
+  var html = '', g = '';
+  D.forEach(function(it){
+    if (it.g !== g) { g = it.g; html += '<h2>' + G[g] + '</h2>'; }
+    html += '<section class="it" data-k="' + it.k + '"><h3>' + it.w + '</h3><p class="n">said ' + it.n + (it.n === 1 ? ' time' : ' times') + '</p>';
+    it.o.forEach(function(l, i){
+      var now = i < it.now;
+      html += '<div class="op' + (now ? ' now' : '') + '"><button class="pl" type="button" data-s="a/' + it.k + '.' + (i + 1) + '.m4a" aria-label="Hear number ' + (i + 1) + ' for ' + it.w + ': ' + l + '"></button>' +
+        '<span class="t"><b>' + (i + 1) + '. ' + l + '</b><small>' + (now ? 'the audiobook now' : (i + 1 === it.p ? 'the fix I would use' : 'another way')) + '</small></span>' +
+        '<button class="use" type="button" data-i="' + (i + 1) + '" aria-pressed="false">Use</button></div>';
+    });
+    html += '</section>';
+  });
+  list.innerHTML = html;
+  function chosen(it){ var v = picks[it.k]; return v >= 1 && v <= it.o.length ? v : it.p; }
+  function draw(){
+    var txt = [];
+    D.forEach(function(it){
+      var c = chosen(it), sec = list.querySelector('[data-k="' + it.k + '"]');
+      [].forEach.call(sec.querySelectorAll('.use'), function(b){ b.setAttribute('aria-pressed', String(+b.dataset.i === c)); });
+      txt.push(it.w + ' ' + c);
+    });
+    out.value = 'My picks: ' + txt.join(', ');
+  }
+  var cur = null;
+  list.addEventListener('click', function(e){
+    var p = e.target.closest ? e.target.closest('.pl') : null, u = e.target.closest ? e.target.closest('.use') : null;
+    if (p) {
+      if (cur) cur.classList.remove('on');
+      cur = p; p.classList.add('on'); a.src = p.dataset.s; var r = a.play(); if (r && r.catch) r.catch(function(){});
+    } else if (u) {
+      var k = u.closest('.it').dataset.k; picks[k] = +u.dataset.i; try { localStorage.setItem(KEY, JSON.stringify(picks)); } catch (e2) {}
+      draw();
+    }
+  });
+  a.addEventListener('ended', function(){ if (cur) cur.classList.remove('on'); });
+  document.getElementById('copy').addEventListener('click', function(){
+    var done = function(){ said.textContent = 'Copied. Paste it in our chat.'; }, hand = function(){ out.focus(); out.select(); said.textContent = 'Press and hold the text above, copy it, and paste it in our chat.'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(out.value).then(done, hand); else hand();
+  });
+  draw();
+})();
+</script>
+</body>
+</html>

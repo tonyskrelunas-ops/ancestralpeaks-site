@@ -1,0 +1,602 @@
+{
+ "tonas": {
+  "word": "Tonas",
+  "options": [
+   {
+    "label": "TOH-nuz",
+    "sounds": "tˈOnəz"
+   },
+   {
+    "label": "TOO-nahs",
+    "sounds": "tˈunɑs"
+   },
+   {
+    "label": "TOH-nahs",
+    "sounds": "tˈOnɑs"
+   }
+  ],
+  "pick": 2
+ },
+ "austeja": {
+  "word": "Austėja",
+  "options": [
+   {
+    "label": "uh-STY-uh",
+    "sounds": "əstˈIə"
+   },
+   {
+    "label": "ah-STAY-ya",
+    "sounds": "ɑstˈAjə"
+   },
+   {
+    "label": "ow-STAY-ya",
+    "sounds": "WstˈAjə"
+   }
+  ],
+  "pick": 2
+ },
+ "ona": {
+  "word": "Ona",
+  "options": [
+   {
+    "label": "OH-nuh",
+    "sounds": "ˈOnə"
+   },
+   {
+    "label": "OH-nah",
+    "sounds": "ˈOnɑ"
+   }
+  ],
+  "pick": 2
+ },
+ "ugne": {
+  "word": "Ugnė",
+  "options": [
+   {
+    "label": "UG-nee (92 times)",
+    "sounds": "ˈʌɡni"
+   },
+   {
+    "label": "OOG-nay (40 times)",
+    "sounds": "ˈuɡnA"
+   },
+   {
+    "label": "AHG-nay",
+    "sounds": "ˈɑɡnA"
+   },
+   {
+    "label": "oog-NAY",
+    "sounds": "ʊɡnˈA"
+   }
+  ],
+  "pick": 3
+ },
+ "ada": {
+  "word": "Ada",
+  "options": [
+   {
+    "label": "AY-duh",
+    "sounds": "ˈAdə"
+   },
+   {
+    "label": "AH-dah",
+    "sounds": "ˈɑdɑ"
+   }
+  ],
+  "pick": 2
+ },
+ "rytis": {
+  "word": "Rytis",
+  "options": [
+   {
+    "label": "REE-dus",
+    "sounds": "ɹˈiTəs"
+   },
+   {
+    "label": "REE-tus",
+    "sounds": "ɹˈitəs"
+   },
+   {
+    "label": "REE-tis",
+    "sounds": "ɹˈitɪs"
+   }
+  ],
+  "pick": 2
+ },
+ "vytautas": {
+  "word": "Vytautas",
+  "options": [
+   {
+    "label": "VEE-dah-deez",
+    "sounds": "vˈiTɑTiz"
+   },
+   {
+    "label": "vee-TAH-tis",
+    "sounds": "vitˈɑtɪs"
+   },
+   {
+    "label": "vee-TOW-tahs",
+    "sounds": "vitˈWtɑs"
+   }
+  ],
+  "pick": 2
+ },
+ "jonas": {
+  "word": "Jonas",
+  "options": [
+   {
+    "label": "JOE-nus (18 times)",
+    "sounds": "ʤˈOnəz"
+   },
+   {
+    "label": "YO-nus (9 times)",
+    "sounds": "jˈOnəz"
+   },
+   {
+    "label": "YO-nahs",
+    "sounds": "jˈOnɑs"
+   }
+  ],
+  "pick": 3
+ },
+ "yazzie": {
+  "word": "Yazzie",
+  "options": [
+   {
+    "label": "YAZ-ee",
+    "sounds": "jˈæzi"
+   },
+   {
+    "label": "YAH-zee",
+    "sounds": "jˈɑzi"
+   }
+  ],
+  "pick": 2
+ },
+ "gintare": {
+  "word": "Gintarė",
+  "options": [
+   {
+    "label": "YIN-tuh-ray",
+    "sounds": "jˈɪntəɹˌA"
+   },
+   {
+    "label": "YIN-tah-ray",
+    "sounds": "jˈɪntɑɹA"
+   },
+   {
+    "label": "gin-TAH-ray",
+    "sounds": "ɡɪntˈɑɹA"
+   }
+  ],
+  "pick": 2
+ },
+ "lukas": {
+  "word": "Lukas",
+  "options": [
+   {
+    "label": "LUUK-uz",
+    "sounds": "lˈʊkəz"
+   },
+   {
+    "label": "LOO-kahs",
+    "sounds": "lˈukɑs"
+   }
+  ],
+  "pick": 2
+ },
+ "marija": {
+  "word": "Marija",
+  "options": [
+   {
+    "label": "MARRY-yuh",
+    "sounds": "mˈæɹijə"
+   },
+   {
+    "label": "mah-REE-yah",
+    "sounds": "mɑɹˈijɑ"
+   },
+   {
+    "label": "mah-REE-hah",
+    "sounds": "mɑɹˈihɑ"
+   }
+  ],
+  "pick": 2
+ },
+ "michiko": {
+  "word": "Michiko",
+  "options": [
+   {
+    "label": "mih-CHIK-oh",
+    "sounds": "mɪʧˈɪkO"
+   },
+   {
+    "label": "MEE-chee-koh",
+    "sounds": "mˈiʧikO"
+   }
+  ],
+  "pick": 2
+ },
+ "gintaras": {
+  "word": "Gintaras",
+  "options": [
+   {
+    "label": "jin-TAR-uz",
+    "sounds": "ʤɪntˈɑɹɹəz"
+   },
+   {
+    "label": "YIN-tah-rahs",
+    "sounds": "jˈɪntɑɹɑs"
+   },
+   {
+    "label": "GIN-tah-rahs",
+    "sounds": "ɡˈɪntɑɹɑs"
+   }
+  ],
+  "pick": 2
+ },
+ "jurgita": {
+  "word": "Jurgita",
+  "options": [
+   {
+    "label": "yor-GHEE-duh",
+    "sounds": "jɔɹɡˈiTə"
+   },
+   {
+    "label": "YOOR-gih-tah",
+    "sounds": "jˈʊɹɡɪtɑ"
+   },
+   {
+    "label": "yer-PEE-tah",
+    "sounds": "jɜɹpˈitɑ"
+   }
+  ],
+  "pick": 2
+ },
+ "mano": {
+  "word": "Mano",
+  "options": [
+   {
+    "label": "MAN-oh",
+    "sounds": "mˈænO"
+   },
+   {
+    "label": "MAH-no",
+    "sounds": "mˈɑnO"
+   }
+  ],
+  "pick": 2
+ },
+ "takeshi": {
+  "word": "Takeshi",
+  "options": [
+   {
+    "label": "TAYK-shee",
+    "sounds": "tˈAkʃi"
+   },
+   {
+    "label": "tah-KEH-shee",
+    "sounds": "tɑkˈɛʃi"
+   }
+  ],
+  "pick": 2
+ },
+ "vilnius": {
+  "word": "Vilnius",
+  "options": [
+   {
+    "label": "VIL-nee-us",
+    "sounds": "vˈɪlniəs"
+   },
+   {
+    "label": "VIL-nee-oos",
+    "sounds": "vˈɪlniʊs"
+   }
+  ],
+  "pick": 2
+ },
+ "kyoto": {
+  "word": "Kyoto",
+  "options": [
+   {
+    "label": "kee-YO-doh",
+    "sounds": "kijˈOTO"
+   },
+   {
+    "label": "kee-OH-toh",
+    "sounds": "kiˈOtO"
+   },
+   {
+    "label": "KYOH-toh",
+    "sounds": "kjˈOtO"
+   }
+  ],
+  "pick": 2
+ },
+ "tokyo": {
+  "word": "Tokyo",
+  "options": [
+   {
+    "label": "TOH-kee-oh",
+    "sounds": "tˈOkiˌO"
+   },
+   {
+    "label": "TOH-kyoh",
+    "sounds": "tˈOkjO"
+   }
+  ],
+  "pick": 1
+ },
+ "antaliepte": {
+  "word": "Antalieptė",
+  "options": [
+   {
+    "label": "AHN-tuh-lih-ep-tay",
+    "sounds": "ˈɑntəlɪˌɛptA"
+   },
+   {
+    "label": "ahn-tahl-YEP-tay",
+    "sounds": "ˌɑntɑljˈɛptA"
+   }
+  ],
+  "pick": 2
+ },
+ "kaunas": {
+  "word": "Kaunas",
+  "options": [
+   {
+    "label": "KOW-nuz",
+    "sounds": "kˈWnəz"
+   },
+   {
+    "label": "KOW-nahs",
+    "sounds": "kˈWnɑs"
+   }
+  ],
+  "pick": 2
+ },
+ "sventoji": {
+  "word": "Šventoji",
+  "options": [
+   {
+    "label": "ess-aitch-VEN-toy-ee",
+    "sounds": "ˌɛsˈAʧvˈɛntYˌi"
+   },
+   {
+    "label": "shven-TOH-yee",
+    "sounds": "ʃvɛntˈOji"
+   }
+  ],
+  "pick": 2
+ },
+ "degucai": {
+  "word": "Degučiai",
+  "options": [
+   {
+    "label": "dih-GOO-chay",
+    "sounds": "dᵻɡˈuʧA"
+   },
+   {
+    "label": "deh-goo-CHAY",
+    "sounds": "dɛɡʊʧˈA"
+   }
+  ],
+  "pick": 2
+ },
+ "utena": {
+  "word": "Utena",
+  "options": [
+   {
+    "label": "oo-TEE-nuh",
+    "sounds": "utˈinə"
+   },
+   {
+    "label": "oo-teh-NAH",
+    "sounds": "ʊtɛnˈɑ"
+   }
+  ],
+  "pick": 2
+ },
+ "zarasai": {
+  "word": "Zarasai",
+  "options": [
+   {
+    "label": "ZARE-uh-sigh",
+    "sounds": "zˈæɹəsˌI"
+   },
+   {
+    "label": "zah-rah-SIGH",
+    "sounds": "zɑɹɑsˈI"
+   }
+  ],
+  "pick": 2
+ },
+ "ukmerge": {
+  "word": "Ukmergė",
+  "options": [
+   {
+    "label": "OOK-mer-gay",
+    "sounds": "ˈukməɹɡˌA"
+   },
+   {
+    "label": "ook-mer-GAY",
+    "sounds": "ʊkmɛɹɡˈA"
+   }
+  ],
+  "pick": 2
+ },
+ "aukstaitija": {
+  "word": "Aukštaitija",
+  "options": [
+   {
+    "label": "OHK-shtay-tih-yuh",
+    "sounds": "ˈOkʃtAtˌɪjə"
+   },
+   {
+    "label": "owk-shty-TIH-yah",
+    "sounds": "WkʃtItˈɪjɑ"
+   }
+  ],
+  "pick": 2
+ },
+ "talka": {
+  "word": "talka",
+  "options": [
+   {
+    "label": "TAW-kuh",
+    "sounds": "tˈɔkə"
+   },
+   {
+    "label": "TAH-kah",
+    "sounds": "tˈɑkɑ"
+   },
+   {
+    "label": "TAHL-kah",
+    "sounds": "tˈɑlkɑ"
+   }
+  ],
+  "pick": 2
+ },
+ "dine": {
+  "word": "Diné",
+  "options": [
+   {
+    "label": "DIN-ay",
+    "sounds": "dˈɪnA"
+   },
+   {
+    "label": "dih-NAY",
+    "sounds": "dɪnˈA"
+   },
+   {
+    "label": "deh-NEH",
+    "sounds": "dɛnˈɛ"
+   }
+  ],
+  "pick": 2
+ },
+ "daina": {
+  "word": "daina",
+  "options": [
+   {
+    "label": "DAY-nuh (7 times)",
+    "sounds": "dˈAnə"
+   },
+   {
+    "label": "DEE-nuh (6 times)",
+    "sounds": "dˈinə"
+   },
+   {
+    "label": "DYE-nah",
+    "sounds": "dˈInɑ"
+   }
+  ],
+  "pick": 3
+ },
+ "ichigo": {
+  "word": "ichigo ichie",
+  "options": [
+   {
+    "label": "IK-ih-go IK-ee (some chapters)",
+    "sounds": "ˈɪkɪɡˌO ˈɪki"
+   },
+   {
+    "label": "EE-chee-GO EE-chee-AY (other chapters)",
+    "sounds": "ˈiʧiɡˈO ˈiʧiˈA"
+   },
+   {
+    "label": "ee-CHEE-go EE-chee-eh",
+    "sounds": "iʧˈiɡO ˈiʧiɛ"
+   }
+  ],
+  "pick": 3
+ },
+ "naikan": {
+  "word": "Naikan",
+  "options": [
+   {
+    "label": "NAY-kun (4 times)",
+    "sounds": "nˈAkən"
+   },
+   {
+    "label": "NYE-KAHN (6 times)",
+    "sounds": "nˈIkˈɑn"
+   },
+   {
+    "label": "NYE-kahn",
+    "sounds": "nˈIkɑn"
+   }
+  ],
+  "pick": 3
+ },
+ "sodyba": {
+  "word": "sodyba",
+  "options": [
+   {
+    "label": "suh-DIB-uh",
+    "sounds": "sədˈɪbə"
+   },
+   {
+    "label": "so-DEE-bah",
+    "sounds": "sOdˈibɑ"
+   }
+  ],
+  "pick": 2
+ },
+ "zmogus": {
+  "word": "žmogus",
+  "options": [
+   {
+    "label": "zee-aitch-MOH-gus",
+    "sounds": "zˌiˈAʧmˈOɡəs"
+   },
+   {
+    "label": "zhmo-GOOS",
+    "sounds": "ʒmOɡˈʊs"
+   }
+  ],
+  "pick": 2
+ },
+ "konnichiwa": {
+  "word": "Konnichiwa",
+  "options": [
+   {
+    "label": "KAH-nih-shih-wuh",
+    "sounds": "kˈɑnɪʃˌɪwə"
+   },
+   {
+    "label": "koh-NEE-chee-wah",
+    "sounds": "kOnˈiʧiwɑ"
+   }
+  ],
+  "pick": 2
+ },
+ "mokuso": {
+  "word": "mokuso",
+  "options": [
+   {
+    "label": "moh-KYOO-so",
+    "sounds": "mOkjˈusO"
+   },
+   {
+    "label": "MOH-koo-so",
+    "sounds": "mˈOkusO"
+   }
+  ],
+  "pick": 2
+ },
+ "hozho": {
+  "word": "Hózhó",
+  "options": [
+   {
+    "label": "HAH-zho",
+    "sounds": "hˈɑʒO"
+   },
+   {
+    "label": "HOH-zho",
+    "sounds": "hˈOʒO"
+   }
+  ],
+  "pick": 2
+ }
+}
