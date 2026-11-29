@@ -17,7 +17,7 @@
   ],
   "pick": 2
  },
- "austeja": {
+ "austeja-j": {
   "word": "Austėja",
   "options": [
    {
@@ -25,12 +25,16 @@
     "sounds": "əstˈIə"
    },
    {
-    "label": "ah-STAY-ya",
-    "sounds": "ɑstˈAjə"
+    "label": "ah-STAY-jah",
+    "sounds": "ɑstˈAʤɑ"
    },
    {
-    "label": "ow-STAY-ya",
-    "sounds": "WstˈAjə"
+    "label": "ah-STAY-juh",
+    "sounds": "ɑstˈAʤə"
+   },
+   {
+    "label": "ow-STAY-jah",
+    "sounds": "WstˈAʤɑ"
    }
   ],
   "pick": 2
