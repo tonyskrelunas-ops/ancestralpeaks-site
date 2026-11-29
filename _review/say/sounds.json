@@ -139,9 +139,13 @@
    {
     "label": "YO-nahs",
     "sounds": "jˈOnɑs"
+   },
+   {
+    "label": "JOE-nahs",
+    "sounds": "ʤˈOnɑs"
    }
   ],
-  "pick": 3
+  "pick": 4
  },
  "yazzie": {
   "word": "Yazzie",
@@ -171,9 +175,13 @@
    {
     "label": "gin-TAH-ray",
     "sounds": "ɡɪntˈɑɹA"
+   },
+   {
+    "label": "JIN-tah-ray",
+    "sounds": "ʤˈɪntɑɹA"
    }
   ],
-  "pick": 2
+  "pick": 4
  },
  "lukas": {
   "word": "Lukas",
@@ -205,7 +213,7 @@
     "sounds": "mɑɹˈihɑ"
    }
   ],
-  "pick": 2
+  "pick": 3
  },
  "michiko": {
   "word": "Michiko",
@@ -235,9 +243,13 @@
    {
     "label": "GIN-tah-rahs",
     "sounds": "ɡˈɪntɑɹɑs"
+   },
+   {
+    "label": "JIN-tah-rahs",
+    "sounds": "ʤˈɪntɑɹɑs"
    }
   ],
-  "pick": 2
+  "pick": 4
  },
  "jurgita": {
   "word": "Jurgita",
@@ -253,9 +265,13 @@
    {
     "label": "yer-PEE-tah",
     "sounds": "jɜɹpˈitɑ"
+   },
+   {
+    "label": "jer-GHEE-tah",
+    "sounds": "ʤɜɹɡˈitɑ"
    }
   ],
-  "pick": 2
+  "pick": 4
  },
  "mano": {
   "word": "Mano",
@@ -411,6 +427,10 @@
    {
     "label": "shven-TOH-yee",
     "sounds": "ʃvɛntˈOji"
+   },
+   {
+    "label": "shven-TOH-jee",
+    "sounds": "ʃvɛntˈOʤi"
    }
   ],
   "pick": 2
@@ -481,9 +501,13 @@
    {
     "label": "owk-shty-TIH-yah",
     "sounds": "WkʃtItˈɪjɑ"
+   },
+   {
+    "label": "ahks-dye-TAY-jah",
+    "sounds": "ˌɑksdItˈAʤɑ"
    }
   ],
-  "pick": 2
+  "pick": 3
  },
  "talka": {
   "word": "talka",
