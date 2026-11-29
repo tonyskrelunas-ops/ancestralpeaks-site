@@ -233,7 +233,8 @@ document.querySelectorAll('[data-book]').forEach(function(b){ b.addEventListener
 // 11/28: the whole audiobook plays right here (Tony: "I just want to push a button and have the whole thing ... somebody can
 // just go to chapter 1 or chapter 3"). It is the one file the Save button gives (the signed /h/ folder sb22-book), played
 // from the same signed link; the chapters are the file's own marks; each tool begins after its own two seconds of silence.
-// The place is kept on the device (localStorage ap.sbbook). A link lasts eight hours: it is renewed and the book carries on.
+// The place is kept on the device (localStorage ap.sbbook). A link lasts eight hours: a whole fresh one is in hand before every
+// start (see freshen), so only a listening of more than seven hours without a single pause ever meets a change of link.
 // On Apple devices the player takes the streaming copy beside the file (master.m3u8 + book.m4s: the very same recording, cut
 // in ten-second pieces, so the voice starts at once and weak signal is ridden out); if that ever fails to open, the one file plays.
 (function(){
@@ -281,10 +282,29 @@ document.querySelectorAll('[data-book]').forEach(function(b){ b.addEventListener
     var u = linkNow(); if (u && expOf(u) - Date.now() > minutes * 60000) return Promise.resolve(u);
     return M.refresh().then(function(){ return linkNow(); });
   }
+  // 11/29: a listening that begins on a whole fresh link never has to change links in the middle of a drive (a change of
+  // link with the phone locked can stop the sound, and it did). A link lasts eight hours. So a link with nearly all of
+  // its eight hours is fetched BEFORE the listener asks for sound: when the page opens, when it comes back into view,
+  // after a pause, and every ten minutes while it waits. It is never changed while the book is playing.
+  var OKAY = 20 * 60000, GOOD = 6 * 3600000, FRESH = 7.5 * 3600000, freshening = null, getting = false;
+  function freshen(){
+    if (freshening || !M || !M.on || can === false) return;
+    if (a.src && !a.paused && !a.ended) return;                       // never while it plays
+    var u = linkNow(), left = u ? expOf(u) - Date.now() : 0;
+    if (left > FRESH && (!a.src || a.error || srcExp >= expOf(u) - 60000)) return;      // a whole link is already in hand, and in the player
+    freshening = (left > FRESH ? Promise.resolve(true) : M.refresh()).then(function(){
+      freshening = null; var v = linkNow();
+      if (!v || !a.src || a.error || wantPlay || !a.paused) return;
+      if (expOf(v) > srcExp + 60000 && document.visibilityState === 'visible') {      // the waiting player takes the new link now; the next tap only plays
+        if (loaded && take()) keep(true);
+        open(v, pos, false);
+      }
+    }, function(){ freshening = null; });
+  }
 
   // ---- what the listener sees
   function state(){
-    var opening = wantPlay && !loaded, on = !!a.src && !a.paused && !a.ended && !opening, i = idx(pos);
+    var opening = wantPlay && (!loaded || getting), on = !!a.src && !a.paused && !a.ended && !opening, i = idx(pos);
     box.classList.toggle('opening', opening); box.classList.toggle('playing', on);
     if (can === false) { verb.textContent = 'Play the whole book'; where.textContent = 'With the Immersive Edition'; $('sbaPlay').setAttribute('aria-label', 'The audiobook comes with the Immersive Edition'); return; }
     verb.textContent = opening ? 'Opening…' : on ? 'Pause' : pos > 1 ? 'Continue' : 'Play the whole book';
@@ -328,18 +348,35 @@ document.querySelectorAll('[data-book]').forEach(function(b){ b.addEventListener
     }
     if (t == null) t = pos; else { pos = t; keep(true); paint(); }
     say(''); tries = 0; clearTimeout(againT);
-    var live = !!a.src && !a.error && srcExp - Date.now() > 20 * 60000, u = live ? null : linkNow();
-    if (live && loaded) { if (Math.abs(a.currentTime - t) > 0.75) a.currentTime = t; kick(); return; }
-    if (live) { target = t; if (a.readyState >= 1) { try { a.currentTime = t; } catch (e) {} } kick(); return; }
-    if (u && expOf(u) - Date.now() > 20 * 60000) { open(u, t, true); return; }
-    wantPlay = true; loaded = false; state();
-    getLink(20).then(function(v){
-      if (!wantPlay) return;
-      if (!v) { wantPlay = false; state(); say('That did not open. Check the connection and try once more.'); return; }
-      open(v, pos, true);
-    }, function(){ wantPlay = false; state(); say('That did not go through. Check the connection and try once more.'); });
+    var now = Date.now(), cur = !!a.src && !a.error ? srcExp - now : 0, u = linkNow(), ul = u ? expOf(u) - now : 0;
+    var playCur = function(){
+      if (loaded) { if (Math.abs(a.currentTime - t) > 0.75) a.currentTime = t; } else { target = t; if (a.readyState >= 1) { try { a.currentTime = t; } catch (e) {} } }
+      kick();
+    };
+    if (ul > GOOD && ul > cur + 30 * 60000) { open(u, t, true); return; }     // a fresher link is in hand: begin on it
+    if (cur > GOOD) { playCur(); return; }                                    // the link in the player has most of its life left
+    if (ul > GOOD) { open(u, t, true); return; }
+    // neither link has most of its eight hours left: fetch a whole one first (a moment), so nothing has to change mid-drive.
+    // If the fetch is slow or fails, the sound starts on the link there is.
+    wantPlay = true; getting = true; state();
+    var settled = false, older = function(){
+      if (cur > OKAY) { playCur(); return true; }
+      if (ul > OKAY) { open(u, t, true); return true; }
+      return false;
+    };
+    var wait = setTimeout(function(){ if (settled || !wantPlay) return; settled = true; getting = false; if (!older()) { settled = false; getting = true; state(); } }, 2500);
+    M.refresh().then(function(){ return linkNow(); }).then(function(v){
+      if (settled || !wantPlay) { getting = false; return; }
+      settled = true; getting = false; clearTimeout(wait);
+      if (v && expOf(v) - Date.now() > OKAY) open(v, t, true);
+      else if (!older()) { wantPlay = false; state(); say('That did not open. Check the connection and try once more.'); }
+    }, function(){
+      if (settled || !wantPlay) { getting = false; return; }
+      settled = true; getting = false; clearTimeout(wait);
+      if (!older()) { wantPlay = false; state(); say('That did not go through. Check the connection and try once more.'); }
+    });
   }
-  function stop(){ wantPlay = false; clearTimeout(againT); clearTimeout(slowT); try { a.pause(); } catch (e) {} if (loaded && take()) keep(true); say(''); state(); }
+  function stop(){ wantPlay = false; getting = false; clearTimeout(againT); clearTimeout(slowT); try { a.pause(); } catch (e) {} if (loaded && take()) keep(true); say(''); state(); }
   function seek(t){
     t = Math.max(0, Math.min(END - 2, t)); pos = t; keep(true);
     if (a.src && !a.error && (loaded || a.readyState >= 1)) { try { a.currentTime = t; } catch (e) {} } else if (a.src) target = t;
@@ -370,7 +407,7 @@ document.querySelectorAll('[data-book]').forEach(function(b){ b.addEventListener
   a.addEventListener('emptied', function(){ loaded = false; });
   a.addEventListener('timeupdate', function(){ if (!loaded || a.seeking || !take()) return; keep(false); paint(); look(); });
   a.addEventListener('seeked', function(){ if (loaded && take()) { keep(true); paint(); } });
-  a.addEventListener('pause', function(){ if (loaded && !a.ended && !a.error && take()) keep(true); try { if (window.AP && AP.sound) AP.sound.duck(false); } catch (e) {} state(); });
+  a.addEventListener('pause', function(){ if (loaded && !a.ended && !a.error && take()) keep(true); try { if (window.AP && AP.sound) AP.sound.duck(false); } catch (e) {} state(); setTimeout(freshen, 1200); });
   a.addEventListener('play', state);
   a.addEventListener('waiting', function(){ clearTimeout(slowT); slowT = setTimeout(function(){ if (wantPlay && loaded && !a.paused && a.readyState < 3) say('Waiting for the signal. It carries on by itself.'); }, 7000); });
   a.addEventListener('ended', function(){ wantPlay = false; loaded = false; pos = 0; keep(true); a.removeAttribute('src'); try { a.load(); } catch (e) {} srcExp = 0; paint(); state(); });
@@ -382,10 +419,11 @@ document.querySelectorAll('[data-book]').forEach(function(b){ b.addEventListener
   });
   addEventListener('online', function(){ if (wantPlay && (a.error || !loaded)) { tries = 0; again(true); } });
   addEventListener('pagehide', function(){ if (loaded && take()) keep(true); });
-  document.addEventListener('visibilitychange', function(){ if (loaded && !a.seeking && take()) keep(true); });
+  document.addEventListener('visibilitychange', function(){ if (loaded && !a.seeking && take()) keep(true); if (document.visibilityState === 'visible') freshen(); });
+  addEventListener('pageshow', freshen); addEventListener('focus', freshen); setInterval(freshen, 10 * 60000);
 
   // ---- the buttons
-  $('sbaPlay').addEventListener('click', function(){ if (wantPlay && (!loaded || !a.paused)) stop(); else go(null); });
+  $('sbaPlay').addEventListener('click', function(){ if (wantPlay && (!loaded || !a.paused || getting)) stop(); else go(null); });
   $('sbaBack').addEventListener('click', function(){ seek(pos - 30); });
   $('sbaFwd').addEventListener('click', function(){ seek(pos + 30); });
   $('sbaPrev').addEventListener('click', function(){ var i = idx(pos); seek(pos - CH[i][0] > 5 || i === 0 ? CH[i][0] : CH[i - 1][0]); });
@@ -426,7 +464,7 @@ document.querySelectorAll('[data-book]').forEach(function(b){ b.addEventListener
     ask();
   })();
   // have a full eight-hour link in hand before the first tap, so the tap itself starts the sound
-  if (M && M.on) M.ready.then(function(){ var u = linkNow(); if (!u || expOf(u) - Date.now() < 7 * 3600000) M.refresh(); });
+  if (M && M.on) M.ready.then(freshen, freshen);
   // a link that ends in #audiobook lands on the player
   // (asked again a few times while the page settles, and never once the listener has touched the page)
   if (location.hash === '#audiobook') {
