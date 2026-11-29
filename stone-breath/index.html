@@ -61,7 +61,44 @@ html.is-member .sbh-code,html.is-member .sbh-havecode{display:none}
 .sbh-book p{color:rgba(255,255,255,.85);line-height:1.5;max-width:40rem;margin:.5rem 0 0}
 .sbh-book p.sm{font-size:.92rem;color:rgba(255,255,255,.68)}
 .sbh-book .msg:empty{display:none}
-html:not(.is-member) .sbh-book{display:none}
+html:not(.is-member) .sbh-book,html:not(.is-member) .sbh-listen{display:none}
+#audiobook{scroll-margin-top:calc(var(--bar-h) + 14px)}
+/* 11/28: the whole audiobook plays here (sba = Stone Breath audiobook): one button, the place kept, any chapter one tap away */
+.sba{margin-top:1.2rem}
+.sba-play{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:1rem;width:100%;min-height:92px;padding:1rem 1.2rem;border:0;border-radius:20px;background:var(--gold);color:#100B0D;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:0 18px 40px -18px rgba(209,166,60,.8)}
+.sba-play:active{transform:scale(.985)}
+.sba-ico{width:60px;height:60px;border-radius:50%;background:#100B0D;display:grid;place-items:center}
+.sba-ico::before{content:"";display:block;box-sizing:border-box;width:0;height:0;border-style:solid;border-width:12px 0 12px 20px;border-color:transparent transparent transparent var(--gold);margin-left:5px}
+.sba.playing .sba-ico::before{width:20px;height:22px;border:0;margin:0;background:linear-gradient(90deg,var(--gold) 0 7px,transparent 7px 13px,var(--gold) 13px 20px)}
+.sba.opening .sba-ico::before{width:26px;height:26px;margin:0;border:3px solid rgba(209,166,60,.3);border-top-color:var(--gold);border-radius:50%;animation:sbaSpin .9s linear infinite}
+@keyframes sbaSpin{to{transform:rotate(360deg)}}
+.sba-lbl{display:grid;gap:.2rem;min-width:0}
+.sba-lbl b{font-family:var(--display);font-size:clamp(1.35rem,1.15rem + 1.2vw,1.8rem);line-height:1.05}
+.sba-lbl i{font-style:normal;font-weight:600;font-size:.95rem;opacity:.82;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sba-now{margin-top:1.2rem}
+.sba-now .ch{margin:0;max-width:none;color:#fff;font-weight:700;font-size:1.05rem;line-height:1.3}
+.sba-bar{display:block;width:100%;height:34px;margin:.3rem 0 0;accent-color:var(--gold);cursor:pointer}
+.sba-times{display:flex;justify-content:space-between;gap:1rem;font-size:.88rem;color:rgba(255,255,255,.72);font-variant-numeric:tabular-nums}
+.sba-keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:.9rem}
+.sba-keys button{min-height:58px;padding:.3rem .2rem;border-radius:14px;border:1.5px solid rgba(255,255,255,.3);background:transparent;color:#fff;font:700 1rem var(--text);line-height:1.15;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sba-keys button:active{background:rgba(255,255,255,.14)}
+.sba-keys small{display:block;margin-top:.15rem;font-weight:500;font-size:.72rem;color:rgba(255,255,255,.66)}
+.sbh-book .sba-msg{min-height:1.4em;margin:.7rem 0 0;color:var(--gold);font-weight:600}
+.sba-h{margin:1.3rem 0 .5rem;font-size:.75rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.sba-list{list-style:none;margin:0;padding:0;max-height:min(62vh,27rem);overflow-y:auto;-webkit-overflow-scrolling:touch;border-top:1px solid rgba(255,255,255,.14);border-bottom:1px solid rgba(255,255,255,.14)}
+.sba-list .part{padding:1rem 0 .35rem;font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.sba-list button{display:grid;grid-template-columns:2.3rem 1fr auto;gap:.8rem;align-items:center;width:100%;min-height:54px;padding:.55rem .2rem;border:0;border-bottom:1px solid rgba(255,255,255,.08);background:transparent;color:#fff;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sba-list button:active{background:rgba(255,255,255,.08)}
+.sba-list .n{width:2.1rem;height:2.1rem;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);display:grid;place-items:center;font-weight:700;font-size:.9rem}
+.sba-list .n:empty{border-color:transparent}
+.sba-list .t{font-weight:600;line-height:1.3}
+.sba-list .d{font-size:.82rem;color:rgba(255,255,255,.6);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sba-list button.tool{min-height:44px;padding:.35rem .2rem}
+.sba-list button.tool .t{font-weight:500;font-size:.92rem;color:rgba(255,255,255,.78)}
+.sba-list button.tool .t b{color:var(--gold);font-weight:700}
+.sba-list button.on .n{background:var(--gold);border-color:var(--gold);color:#100B0D}
+.sba-list button.on .t,.sba-list button.tool.on .t{color:var(--gold)}
+.sba-keep{margin-top:1.6rem;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.14)}
 @media (min-width:820px){.sbh-hero{grid-template-columns:320px 1fr}.sbh-hero img{width:100%}}
 </style>
 </head>
@@ -75,16 +112,37 @@ html:not(.is-member) .sbh-book{display:none}
       <h1>Stone Breath <span>the Immersive Edition</span></h1>
       <p class="sbh-lede">The whole book, read to you, with the words lighting as they are read and the pictures moving with the story. Twenty-two days. One tool each day. A stone in your hand the whole way.</p>
       <p class="sbh-who" id="who" hidden></p>
-      <div class="sbh-acts"><a class="btn earth" id="go" href="day-01/">Begin Day 1</a><a class="btn ghost" href="#days">All twenty-two days</a><a class="btn ghost sbh-havecode" href="#code">I bought it</a></div>
+      <div class="sbh-acts"><a class="btn earth" id="go" href="day-01/">Begin Day 1</a><a class="btn ghost sbh-listen" href="#audiobook">The audiobook</a><a class="btn ghost" href="#days">All twenty-two days</a><a class="btn ghost sbh-havecode" href="#code">I bought it</a></div>
     </div>
   </section>
 
   <section class="sbh-book" id="audiobook" aria-labelledby="h-book">
-    <h2 id="h-book">The audiobook, to keep</h2>
-    <p>All of Stone Breath read aloud, from the dedication to the author&rsquo;s closing note, with every chapter&rsquo;s tool: about eight and a half hours. Save it once and it is yours, on any phone, computer or player, with or without the internet.</p>
-    <div class="sbh-acts"><button class="btn earth" type="button" data-book="stone-breath-audiobook.m4b|Stone Breath - the audiobook.m4b">Save the audiobook</button><button class="btn ghost" type="button" data-book="stone-breath-audiobook-mp3.zip|Stone Breath - the audiobook - MP3 chapters.zip">Chapter by chapter (MP3)</button></div>
-    <p class="sm">The audiobook is one file (213 MB) with the chapters marked; it keeps your place in Apple Books and most audiobook apps. The MP3s come as one zip (257 MB), a file for each chapter, for any player. On a phone they save to Files or Downloads.</p>
-    <p class="msg" id="bookMsg" aria-live="polite"></p>
+    <h2 id="h-book">The audiobook</h2>
+    <p>All of Stone Breath read aloud, from the dedication to the author&rsquo;s closing note, with every chapter&rsquo;s tool: about eight and a half hours. Press play and it reads on. It keeps your place.</p>
+    <div class="sba" id="sba">
+      <button class="sba-play" id="sbaPlay" type="button"><span class="sba-ico" aria-hidden="true"></span><span class="sba-lbl"><b id="sbaVerb">Play the whole book</b><i id="sbaWhere">8 hours 29 minutes</i></span></button>
+      <div class="sba-now">
+        <p class="ch" id="sbaCh">Opening Credits</p>
+        <input class="sba-bar" id="sbaBar" type="range" min="0" max="1000" step="1" value="0" aria-label="Place in this chapter">
+        <div class="sba-times"><span id="sbaT">0:00</span><span id="sbaLeft"></span></div>
+      </div>
+      <div class="sba-keys">
+        <button type="button" id="sbaPrev" aria-label="The chapter before">&#9664;&#9664;<small>Chapter</small></button>
+        <button type="button" id="sbaBack" aria-label="Back thirty seconds">&minus;30<small>seconds</small></button>
+        <button type="button" id="sbaFwd" aria-label="Ahead thirty seconds">+30<small>seconds</small></button>
+        <button type="button" id="sbaNext" aria-label="The next chapter">&#9654;&#9654;<small>Chapter</small></button>
+      </div>
+      <p class="sba-msg" id="sbaMsg" aria-live="polite"></p>
+      <p class="sba-h" id="h-chapters">Go to any chapter</p>
+      <ol class="sba-list" id="sbaList" aria-labelledby="h-chapters"></ol>
+      <audio id="sbaAudio" preload="none"></audio>
+    </div>
+    <div class="sba-keep">
+      <p>To keep it: save it once and it is yours, on any phone, computer or player, with or without the internet.</p>
+      <div class="sbh-acts"><button class="btn earth" type="button" data-book="stone-breath-audiobook.m4b|Stone Breath - the audiobook.m4b">Save the audiobook</button><button class="btn ghost" type="button" data-book="stone-breath-audiobook-mp3.zip|Stone Breath - the audiobook - MP3 chapters.zip">Chapter by chapter (MP3)</button></div>
+      <p class="sm">The audiobook is one file (213 MB) with the chapters marked; it keeps your place in Apple Books and most audiobook apps. The MP3s come as one zip (257 MB), a file for each chapter, for any player. On a phone they save to Files or Downloads.</p>
+      <p class="msg" id="bookMsg" aria-live="polite"></p>
+    </div>
   </section>
 
   <section class="sbh-code" id="code" aria-labelledby="h-code">
@@ -151,6 +209,160 @@ document.querySelectorAll('[data-book]').forEach(function(b){ b.addEventListener
     location.href = u.replace(/master\.m3u8(\?.*)?$/, '') + f[0] + '?dl=' + encodeURIComponent(f[1]);
   }, function(){ b.disabled = false; msg.textContent = 'That did not go through. Check the connection and try once more.'; });
 }); });
+// 11/28: the whole audiobook plays right here (Tony: "I just want to push a button and have the whole thing ... somebody can
+// just go to chapter 1 or chapter 3"). It is the one file the Save button gives (the signed /h/ folder sb22-book), played
+// from the same signed link; the chapters are the file's own marks; each tool begins after its own two seconds of silence.
+// The place is kept on the device (localStorage ap.sbbook). A link lasts eight hours: it is renewed and the book carries on.
+(function(){
+  var M = window.PeaksMembers, box = document.getElementById('sba'); if (!box) return;
+  var $ = function(id){ return document.getElementById(id); }, a = $('sbaAudio');
+  var ID = 'sb22-book', FILE = 'stone-breath-audiobook.m4b', KEY = 'ap.sbbook', END = 30563.08;
+  var CH = [[0.0,"Opening Credits"],[14.4,"Dedication"],[85.01,"Welcome"],[690.68,"Why I Wrote This Book"],[815.61,"How to Read This Book"],[920.53,"Before We Begin: Austėja"],[1148.27,"Chapter 1: The Canyon Within"],[2798.18,"Chapter 2: The Box He Carried"],[4498.87,"Chapter 3: Fifty Years of Weather"],[5488.3,"Chapter 4: That Is Not What I Asked"],[6104.59,"Chapter 5: An Oak Dies Standing"],[6994.12,"Chapter 6: Morning Has Gold in Its Mouth"],[8276.72,"Chapter 7: The Talka"],[9151.14,"Chapter 8: Two Weeks"],[11515.08,"Chapter 9: Face-First in the Ferns"],[12716.81,"Chapter 10: The Third Arrow"],[13888.33,"Chapter 11: A Meeting Without Food"],[14889.06,"Chapter 12: She Asked for the Stone"],[16218.84,"Chapter 13: The Broken Bowl"],[17906.81,"Chapter 14: The Wound and the Medicine"],[19032.12,"Chapter 15: Where Two Lands Meet"],[20388.7,"Chapter 16: The Four Days"],[21652.91,"Author’s Note: Why This Chapter Exists"],[22055.76,"Chapter 17: Not a Price, a Covenant"],[23616.29,"Chapter 18: Eleven Meters of Hallway"],[24227.95,"Chapter 19: The Stillness Before the Storm"],[25398.51,"Chapter 20: The Oak at Dusk"],[26231.04,"Chapter 21: The Headlamp in the Dark"],[30087.0,"What Austėja Knew"],[30342.92,"Author’s Note"],[30542.59,"Closing Credits"]];
+  var PART = {"6":"Part One · The Arrival","13":"Part Two · The Staying","26":"Part Three · The Building"};
+  var TOOL = {"7":[4170.9,"The Stone Breath — The Whole Practice"],"8":[5397.5,"The Three Questions"],"9":[5993.2,"The Daina Practice"],"11":[7994.2,"The Three-Breath Reset (Mokuso)"],"13":[11376.7,"The Ancestral Council"],"15":[13776.3,"The Envy Protocol"],"16":[14787.2,"The Community Kitchen Model"],"17":[16136.7,"The Honorable Harvest"],"18":[17822.6,"Ichigo Ichie"],"19":[18843.5,"The Centering"],"20":[20269.1,"The Land Covenant"],"23":[23414.0,"The Compatibility Lens"],"24":[24146.9,"The Mantra Anchor"],"25":[25205.7,"The Museum of Proof"],"26":[26114.8,"The Passing"],"27":[29937.0,"The Headlamp Circle"]};
+  var verb = $('sbaVerb'), where = $('sbaWhere'), chEl = $('sbaCh'), bar = $('sbaBar'), tEl = $('sbaT'), leftEl = $('sbaLeft'), msg = $('sbaMsg'), list = $('sbaList');
+  var pos = 0, loaded = false, target = null, wantPlay = false, srcExp = 0, tries = 0, lastSave = 0, curI = -1, curTool = null, dragging = false, renewing = false, slowT = 0, againT = 0, lastLook = 0, nudge = 0;
+
+  function idx(t){ var i = CH.length - 1; while (i > 0 && CH[i][0] > t + 0.05) i--; return i; }
+  function len(i){ return (i + 1 < CH.length ? CH[i + 1][0] : END) - CH[i][0]; }
+  function clock(s){ s = Math.max(0, Math.floor(s)); var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ':' + (m < 10 ? '0' : '') : '') + m + ':' + (x < 10 ? '0' : '') + x; }
+  function span(s){ var m = Math.max(1, Math.round(s / 60)), h = Math.floor(m / 60); m = m % 60; return h ? h + ' h' + (m ? ' ' + m + ' min' : '') : m + ' min'; }
+  function say(t){ msg.textContent = t || ''; }
+  function take(){ var t = a.currentTime; if (!(t >= 0) || (t < 0.5 && pos > 5)) return false; pos = t; return true; }
+  function keep(force){ var now = Date.now(); if (!force && now - lastSave < 5000) return; lastSave = now; try { localStorage.setItem(KEY, JSON.stringify({ t: Math.round(pos * 10) / 10, at: now })); } catch (e) {} }
+  function fileOf(u){ return u ? u.replace(/master\.m3u8(\?.*)?$/, '') + FILE : null; }
+  function expOf(u){ var m = /\/h\/(\d{13})\./.exec(u || ''); return m ? +m[1] : 0; }
+  function linkNow(){ return M && M.on ? fileOf(M.hls(ID)) : null; }
+  function getLink(minutes){            // a link with at least this many minutes left on it
+    var u = linkNow(); if (u && expOf(u) - Date.now() > minutes * 60000) return Promise.resolve(u);
+    return M.refresh().then(function(){ return linkNow(); });
+  }
+
+  // ---- what the listener sees
+  function state(){
+    var opening = wantPlay && !loaded, on = !!a.src && !a.paused && !a.ended && !opening, i = idx(pos);
+    box.classList.toggle('opening', opening); box.classList.toggle('playing', on);
+    verb.textContent = opening ? 'Opening…' : on ? 'Pause' : pos > 1 ? 'Continue' : 'Play the whole book';
+    where.textContent = opening || on || pos > 1 ? CH[i][1] : '8 hours 29 minutes';
+    $('sbaPlay').setAttribute('aria-label', opening ? 'Opening the audiobook' : on ? 'Pause the audiobook' : pos > 1 ? 'Continue the audiobook' : 'Play the whole audiobook');
+  }
+  function paint(){
+    var i = idx(pos), L = len(i), into = Math.max(0, pos - CH[i][0]), tl = null, k;
+    for (k in TOOL) if (pos >= TOOL[k][0] - 1 && +k === i) tl = k;
+    if (i !== curI || tl !== curTool) {
+      var first = curI < 0; curI = i; curTool = tl; chEl.textContent = CH[i][1] + (tl ? ' · The Tool' : '');
+      var b = list.querySelectorAll('button'), at = null;
+      for (k = 0; k < b.length; k++) { var hit = tl ? b[k].dataset.tool === tl : b[k].dataset.i === String(i); b[k].classList.toggle('on', hit); if (hit) { b[k].setAttribute('aria-current', 'true'); at = b[k]; } else b[k].removeAttribute('aria-current'); }
+      if (at) list.scrollTop = Math.max(0, at.offsetTop - list.offsetTop - (first ? 0 : 60));
+      meta(i); state();
+    }
+    if (!dragging) { bar.value = Math.round(into / L * 1000); tEl.textContent = clock(into) + ' of ' + clock(L); }
+    leftEl.textContent = span(END - pos) + ' left in the book';
+  }
+  function meta(i){
+    if (!('mediaSession' in navigator) || !window.MediaMetadata) return;
+    try { navigator.mediaSession.metadata = new MediaMetadata({ title: CH[i][1], artist: 'Tony Skrelūnas', album: 'Stone Breath', artwork: [{ src: new URL('cover.jpg', location.href).href, sizes: '700x1050', type: 'image/jpeg' }] }); } catch (e) {}
+  }
+
+  // ---- the file in the player
+  function open(u, t, play){
+    loaded = false; target = t; nudge = 0; srcExp = expOf(u); a.src = u + '#t=' + Math.max(0, t).toFixed(1);
+    if (play) kick(); else state();
+  }
+  function kick(){
+    wantPlay = true; state();
+    var p = a.play();
+    if (p && p.catch) p.catch(function(err){ if (err && err.name === 'NotAllowedError') { wantPlay = false; state(); say('Tap play once more.'); } });
+  }
+  function go(t){                       // the listener asked for sound: from t, or from the kept place
+    if (!M || !M.on) { location.hash = 'code'; return; }
+    if (t == null) t = pos; else { pos = t; keep(true); paint(); }
+    say(''); tries = 0; clearTimeout(againT);
+    var live = !!a.src && !a.error && srcExp - Date.now() > 20 * 60000, u = live ? null : linkNow();
+    if (live && loaded) { if (Math.abs(a.currentTime - t) > 0.75) a.currentTime = t; kick(); return; }
+    if (live) { target = t; if (a.readyState >= 1) { try { a.currentTime = t; } catch (e) {} } kick(); return; }
+    if (u && expOf(u) - Date.now() > 20 * 60000) { open(u, t, true); return; }
+    wantPlay = true; loaded = false; state();
+    getLink(20).then(function(v){
+      if (!wantPlay) return;
+      if (!v) { wantPlay = false; state(); say('That did not open. Check the connection and try once more.'); return; }
+      open(v, pos, true);
+    }, function(){ wantPlay = false; state(); say('That did not go through. Check the connection and try once more.'); });
+  }
+  function stop(){ wantPlay = false; clearTimeout(againT); clearTimeout(slowT); try { a.pause(); } catch (e) {} if (loaded && take()) keep(true); say(''); state(); }
+  function seek(t){
+    t = Math.max(0, Math.min(END - 2, t)); pos = t; keep(true);
+    if (a.src && !a.error && (loaded || a.readyState >= 1)) { try { a.currentTime = t; } catch (e) {} } else if (a.src) target = t;
+    paint(); state();
+  }
+  function again(play){                 // the signal dropped or the link ran out: the same place, a fresh link if it needs one
+    clearTimeout(againT);
+    if (tries >= 8) { wantPlay = false; state(); say('The signal dropped. Tap play and it carries on from the same place.'); return; }
+    tries++; if (play) say('Finding the signal again…');
+    againT = setTimeout(function(){
+      getLink(20).then(function(u){ if (play && !wantPlay) return; if (u) open(u, pos, play); else again(play); }, function(){ again(play); });
+    }, Math.min(20000, 1200 * tries));
+  }
+  function look(){                      // once a minute while it plays: a link close to its end is renewed before it runs out
+    var now = Date.now(); if (now - lastLook < 60000 || renewing || !srcExp) return; lastLook = now;
+    if (srcExp - now > 12 * 60000) return;
+    renewing = true;
+    getLink(60).then(function(u){ renewing = false; if (u && expOf(u) > srcExp && a.src && !a.error) open(u, pos, wantPlay); }, function(){ renewing = false; });
+  }
+
+  a.addEventListener('loadedmetadata', function(){ if (target != null && Math.abs(a.currentTime - target) > 1.5) { try { a.currentTime = target; } catch (e) {} } });
+  a.addEventListener('playing', function(){
+    clearTimeout(slowT);
+    if (target != null && Math.abs(a.currentTime - target) > 1.5 && nudge < 3) { nudge++; try { a.currentTime = target; } catch (e) {} return; }   // not at its place yet: once more
+    loaded = true; target = null; nudge = 0; tries = 0; say(''); state();
+  });
+  a.addEventListener('emptied', function(){ loaded = false; });
+  a.addEventListener('timeupdate', function(){ if (!loaded || a.seeking || !take()) return; keep(false); paint(); look(); });
+  a.addEventListener('seeked', function(){ if (loaded && take()) { keep(true); paint(); } });
+  a.addEventListener('pause', function(){ if (loaded && !a.ended && !a.error && take()) keep(true); state(); });
+  a.addEventListener('play', state);
+  a.addEventListener('waiting', function(){ clearTimeout(slowT); slowT = setTimeout(function(){ if (wantPlay && loaded && !a.paused && a.readyState < 3) say('Waiting for the signal. It carries on by itself.'); }, 7000); });
+  a.addEventListener('ended', function(){ wantPlay = false; loaded = false; pos = 0; keep(true); a.removeAttribute('src'); try { a.load(); } catch (e) {} srcExp = 0; paint(); state(); });
+  a.addEventListener('error', function(){ if (!a.getAttribute('src')) return; var play = wantPlay; loaded = false; state(); again(play); });
+  addEventListener('online', function(){ if (wantPlay && (a.error || !loaded)) { tries = 0; again(true); } });
+  addEventListener('pagehide', function(){ if (loaded && take()) keep(true); });
+  document.addEventListener('visibilitychange', function(){ if (loaded && !a.seeking && take()) keep(true); });
+
+  // ---- the buttons
+  $('sbaPlay').addEventListener('click', function(){ if (wantPlay && (!loaded || !a.paused)) stop(); else go(null); });
+  $('sbaBack').addEventListener('click', function(){ seek(pos - 30); });
+  $('sbaFwd').addEventListener('click', function(){ seek(pos + 30); });
+  $('sbaPrev').addEventListener('click', function(){ var i = idx(pos); seek(pos - CH[i][0] > 5 || i === 0 ? CH[i][0] : CH[i - 1][0]); });
+  $('sbaNext').addEventListener('click', function(){ var i = idx(pos); if (i + 1 < CH.length) seek(CH[i + 1][0]); });
+  bar.addEventListener('input', function(){ dragging = true; var i = idx(pos), L = len(i); tEl.textContent = clock(bar.value / 1000 * L) + ' of ' + clock(L); });
+  bar.addEventListener('change', function(){ var i = idx(pos), L = len(i); dragging = false; seek(CH[i][0] + Math.min(L - 2, bar.value / 1000 * L)); });
+  list.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('button') : null; if (!b) return;
+    go(b.dataset.tool ? Math.max(0, TOOL[b.dataset.tool][0] - 0.4) : CH[+b.dataset.i][0]);
+  });
+  if ('mediaSession' in navigator) {    // the lock screen, the car, the headphones: play, pause, thirty seconds either way
+    var ms = navigator.mediaSession, set = function(k, f){ try { ms.setActionHandler(k, f); } catch (e) {} };
+    set('play', function(){ go(null); }); set('pause', stop);
+    set('seekbackward', function(d){ seek(pos - ((d && d.seekOffset) || 30)); }); set('seekforward', function(d){ seek(pos + ((d && d.seekOffset) || 30)); });
+    set('previoustrack', function(){ seek(pos - 30); }); set('nexttrack', function(){ seek(pos + 30); });
+  }
+
+  // ---- the list, and the place kept from last time (ten seconds back after a break, so the thread is easy to pick up)
+  var html = '';
+  CH.forEach(function(c, i){
+    var m = /^Chapter (\d+): (.*)$/.exec(c[1]), end = TOOL[i] ? TOOL[i][0] : c[0] + len(i);
+    if (PART[i]) html += '<li class="part">' + PART[i] + '</li>';
+    html += '<li><button type="button" data-i="' + i + '"><span class="n">' + (m ? m[1] : '') + '</span><span class="t">' + (m ? m[2] : c[1]) + '</span><span class="d">' + span(end - c[0]) + '</span></button></li>';
+    if (TOOL[i]) html += '<li><button type="button" class="tool" data-tool="' + i + '"><span class="n"></span><span class="t"><b>The Tool:</b> ' + TOOL[i][1] + '</span><span class="d">' + span(c[0] + len(i) - TOOL[i][0]) + '</span></button></li>';
+  });
+  list.innerHTML = html;
+  try { var s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && typeof s.t === 'number' && s.t > 0 && s.t < END - 5) { pos = s.t; if (Date.now() - (s.at || 0) > 5 * 60000) pos = Math.max(CH[idx(pos)][0], pos - 10); } } catch (e) {}
+  paint(); state();
+  // have a full eight-hour link in hand before the first tap, so the tap itself starts the sound
+  if (M && M.on) M.ready.then(function(){ var u = linkNow(); if (!u || expOf(u) - Date.now() < 7 * 3600000) M.refresh(); });
+  // a link that ends in #audiobook lands on the player (the section is drawn only once the device is known to be signed in)
+  if (M && M.on && location.hash === '#audiobook') { var into = function(){ try { document.getElementById('audiobook').scrollIntoView(); } catch (e) {} }; into(); addEventListener('load', function(){ setTimeout(into, 60); }); }
+})();
 (function(){
   var M = window.PeaksMembers, st = {};
   try { st = JSON.parse(localStorage.getItem('ap.sb22') || '{}') || {}; } catch (e) {}
