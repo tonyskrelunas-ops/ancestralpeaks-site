@@ -75,6 +75,11 @@
 .ps-listen .t{margin:.8rem 0 0;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.85)}
 .ps-listen .back15{border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:600 .9rem var(--text);padding:.5rem .95rem;border-radius:999px;cursor:pointer;min-height:40px;margin-top:.8rem}
 .ps-listen .back15[hidden]{display:none}
+.ps .go2{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 12px;margin-top:1.1rem}
+.ps-gift{margin:2.2rem auto 0;max-width:34rem;padding:1.2rem 1.2rem 1.3rem;border:1px solid rgba(0,0,0,.14);border-radius:14px;text-align:center}
+.ps-gift .k2{margin:0;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--earth,#8a5a2b)}
+.ps-gift p{margin:.5rem auto 0}
+.ps-gift .btn{margin-top:.9rem}
 @media (prefers-reduced-motion:reduce){.ps .bg video{display:none}}
 </style>
 </head>
@@ -104,6 +109,10 @@
         <button type="button" data-voice="m" aria-pressed="true">Masculine</button>
         <button type="button" data-voice="f" aria-pressed="false">Feminine</button>
       </div>
+    </div>
+    <div class="go2">
+      <a class="btn earth" href="../begin/?for=morning">Begin free</a>
+      <a class="btn ghost" href="https://payhip.com/order?link=6bM8i&amp;pricing_plan=QyBbmZq5zD">A full year, $29</a>
     </div>
     <p class="safe">Stand when the film asks you to. It is not for the road.</p>
   </div>
@@ -142,6 +151,12 @@
     <div class="acts">
       <a class="btn earth" href="../begin/?for=morning">Begin free</a>
       <a class="btn ghost dark" href="https://payhip.com/order?link=6bM8i&amp;pricing_plan=QyBbmZq5zD">A full year, $29</a>
+    </div>
+    <div class="ps-gift">
+      <p class="k2">For the holidays</p>
+      <h3>Stone Breath, the Immersive Edition</h3>
+      <p>The book this dawn comes from, to keep or to give: the e-book, the whole audiobook, all twenty-two days read to you with the pictures moving, and three months of Ancestral Peaks. $29, once.</p>
+      <a class="btn earth" href="https://ancestralwatch.com/edition/stone-breath/">See the edition</a>
     </div>
     <p class="more"><a href="../heal-the-healer/">Heal the Healer: six guides for one day</a></p>
   </div>
@@ -214,6 +229,7 @@ AP.init();
     } else film.play().catch(function(){});
   }
   go.addEventListener('click', startFilm);
+  film.addEventListener('ended', function(){ after.classList.add('done'); after.scrollIntoView({ behavior: 'smooth' }); });   // 11/28: when the film ends, the door is right there
   film.addEventListener('play', function(){ if (!au.paused) au.pause(); if (loop) loop.pause(); });
   au.addEventListener('play', function(){ if (!film.paused) film.pause(); });
   document.querySelectorAll('.seg button').forEach(function(b){
