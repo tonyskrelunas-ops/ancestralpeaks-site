@@ -25,7 +25,7 @@ button{font:inherit;font-size:15px;color:var(--ink);background:transparent;borde
 button:active{background:#221d16}
 button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .row button{flex:1 1 auto}
-#cont{width:100%;margin:0 0 14px;border-color:var(--gold);color:var(--gold);text-align:left}
+.big{width:100%;margin:0 0 12px;border-color:var(--gold);color:var(--gold);text-align:left;font-size:17px;padding:13px 14px}
 .note{color:var(--quiet);font-size:14px;margin:8px 0 0;min-height:1.2em}
 h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--quiet);font-weight:normal;margin:22px 0 6px}
 ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
@@ -45,8 +45,11 @@ li.wait .t,li.wait .d{color:var(--dim)}
 <div><h1>The Far Messengers</h1><p class="sub" id="sub">The whole book, read by the cast</p></div>
 </header>
 
+<button id="cont" class="big" type="button" hidden>Continue</button>
+<button id="start" class="big" type="button">Play the whole book from the beginning</button>
+
 <div class="player">
-<p class="now" id="now">Press a part of the book to begin</p>
+<p class="now" id="now">One audiobook, start to finish</p>
 <p class="title" id="title"></p>
 <audio id="a" controls preload="metadata" playsinline></audio>
 <div class="row">
@@ -58,8 +61,6 @@ li.wait .t,li.wait .d{color:var(--dim)}
 <p class="note" id="note"></p>
 </div>
 
-<button id="cont" type="button" hidden>Continue</button>
-
 <h2>The book, in order</h2>
 <ol id="list"></ol>
 </div>
@@ -69,7 +70,7 @@ li.wait .t,li.wait .d{color:var(--dim)}
   var MAN = 'chapters-a1.json', KEY = 'fm-book-a1';
   var a = document.getElementById('a'), list = document.getElementById('list'), now = document.getElementById('now'),
       title = document.getElementById('title'), note = document.getElementById('note'), cont = document.getElementById('cont'),
-      sub = document.getElementById('sub'), spd = document.getElementById('spd');
+      sub = document.getElementById('sub'), spd = document.getElementById('spd'), start = document.getElementById('start');
   var ch = [], cur = -1, rate = 1, seekTo = null, lastSave = 0, rates = [1, 1.15, 1.25, 1.5, 0.9];
 
   function fmt(s) { s = Math.max(0, Math.round(s)); var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
@@ -97,6 +98,8 @@ li.wait .t,li.wait .d{color:var(--dim)}
     sub.textContent = 'The whole book, read by the cast · ' + long(tot) + (rdy < ch.length ? ' · ' + rdy + ' of ' + ch.length + ' parts here so far' : '');
     var s = saved(), si = s ? idx(s.id) : -1;
     if (cur < 0 && si >= 0) { cont.hidden = false; cont.textContent = 'Continue: ' + ch[si].title + ', at ' + fmt(s.t); } else { cont.hidden = true; }
+    start.hidden = cur >= 0;
+    start.textContent = (cur < 0 && si >= 0) ? 'Start again from the beginning' : 'Play the whole book from the beginning';
   }
 
   function getManifest() {
@@ -143,6 +146,7 @@ li.wait .t,li.wait .d{color:var(--dim)}
   spd.addEventListener('click', function () { rate = rates[(rates.indexOf(rate) + 1) % rates.length]; a.playbackRate = rate; spd.textContent = 'Speed ' + rate + '×'; });
   document.getElementById('nxt').addEventListener('click', function () { if (cur < 0) play(0, 0); else if (cur + 1 < ch.length) play(cur + 1, 0); });
   cont.addEventListener('click', function () { var s = saved(); if (!s) return; var i = idx(s.id); if (i >= 0) play(i, Math.max(0, s.t - 3)); });
+  start.addEventListener('click', function () { play(0, 0); });
 
   if ('mediaSession' in navigator) {
     try {
