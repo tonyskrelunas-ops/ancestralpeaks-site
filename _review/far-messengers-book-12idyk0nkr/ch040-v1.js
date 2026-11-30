@@ -1,0 +1,1 @@
+window.FM_CH={"parts":[{"title":"DAY SEVEN","piece":"185-ch040","t":0.0}],"cast":[{"who":"RECORD","name":"The record","t":0.03}],"paras":[{"piece":"185-ch040","h":1,"lines":[{"who":"RECORD","w":["Day","Seven"],"s":[0.03,0.28]}]}],"v":"1","ch":"ch040","title":"DAY SEVEN","audio":"ch040-v1.m4a","dur":2.037,"pieces":[{"id":"185-ch040","t":0.0}]};
