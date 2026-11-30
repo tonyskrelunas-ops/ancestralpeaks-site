@@ -240,10 +240,17 @@ document.querySelectorAll('[data-book]').forEach(function(b){ b.addEventListener
 (function(){
   var M = window.PeaksMembers, box = document.getElementById('sba'); if (!box) return;
   var $ = function(id){ return document.getElementById(id); }, a = $('sbaAudio');
-  var ID = 'sb22-book', FILE = 'stone-breath-audiobook.m4b', KEY = 'ap.sbbook', END = 30563.08;
-  var CH = [[0.0,"Opening Credits"],[14.4,"Dedication"],[85.01,"Welcome"],[690.68,"Why I Wrote This Book"],[815.61,"How to Read This Book"],[920.53,"Before We Begin: Austėja"],[1148.27,"Chapter 1: The Canyon Within"],[2798.18,"Chapter 2: The Box He Carried"],[4498.87,"Chapter 3: Fifty Years of Weather"],[5488.3,"Chapter 4: That Is Not What I Asked"],[6104.59,"Chapter 5: An Oak Dies Standing"],[6994.12,"Chapter 6: Morning Has Gold in Its Mouth"],[8276.72,"Chapter 7: The Talka"],[9151.14,"Chapter 8: Two Weeks"],[11515.08,"Chapter 9: Face-First in the Ferns"],[12716.81,"Chapter 10: The Third Arrow"],[13888.33,"Chapter 11: A Meeting Without Food"],[14889.06,"Chapter 12: She Asked for the Stone"],[16218.84,"Chapter 13: The Broken Bowl"],[17906.81,"Chapter 14: The Wound and the Medicine"],[19032.12,"Chapter 15: Where Two Lands Meet"],[20388.7,"Chapter 16: The Four Days"],[21652.91,"Author’s Note: Why This Chapter Exists"],[22055.76,"Chapter 17: Not a Price, a Covenant"],[23616.29,"Chapter 18: Eleven Meters of Hallway"],[24227.95,"Chapter 19: The Stillness Before the Storm"],[25398.51,"Chapter 20: The Oak at Dusk"],[26231.04,"Chapter 21: The Headlamp in the Dark"],[30087.0,"What Austėja Knew"],[30342.92,"Author’s Note"],[30542.59,"Closing Credits"]];
+  // 11/29: the second reading (the whole book voiced again with the pronunciation dictionary). Its files sit beside the first
+  // reading's in the same signed folder (master-2.m3u8 + book-2.m4s; stone-breath-audiobook-2.m4b). Until its one file is up
+  // (ONE2), only the streaming copy (Apple devices) plays it; a place kept in one reading is carried to the same spot in the other.
+  var ONE2 = false;
+  var V = (ONE2 || (/Apple/.test(navigator.vendor || '') && !!a.canPlayType && a.canPlayType('application/vnd.apple.mpegurl') !== '')) ? '2' : '1';
+  var ID = 'sb22-book', FILE = ONE2 ? 'stone-breath-audiobook-2.m4b' : 'stone-breath-audiobook.m4b', KEY = 'ap.sbbook', END1 = 30563.08, END2 = 30966.17, END = V === '2' ? END2 : END1;
+  var WAS = [0.0,14.4,85.01,690.68,815.61,920.53,1148.27,2798.18,4170.9,4498.87,5397.5,5488.3,5993.2,6104.59,6994.12,7994.2,8276.72,9151.14,11376.7,11515.08,12716.81,13776.3,13888.33,14787.2,14889.06,16136.7,16218.84,17822.6,17906.81,18843.5,19032.12,20269.1,20388.7,21652.91,22055.76,23414.0,23616.29,24146.9,24227.95,25205.7,25398.51,26114.8,26231.04,29937.0,30087.0,30342.92,30542.59,30563.08], NOW = [0.0,14.5,85.69,699.59,825.68,931.68,1162.41,2823.86,4213.58,4545.2,5457.97,5550.87,6062.97,6175.47,7078.71,8094.73,8381.22,9268.09,11523.36,11663.27,12881.09,13957.12,14070.66,14983.45,15087.11,16352.33,16436.3,18058.76,18144.47,19093.67,19284.45,20537.78,20658.77,21938.41,22346.26,23723.06,23926.9,24467.88,24549.96,25536.78,25732.22,26459.03,26577.34,30333.1,30485.23,30744.5,30945.49,30966.17];
+  function remap(t, A, B){ var k = A.length - 2; while (k > 0 && A[k] > t) k--; return B[k] + Math.min(1, Math.max(0, (t - A[k]) / (A[k + 1] - A[k]))) * (B[k + 1] - B[k]); }
+  var CH1 = [[0.0,"Opening Credits"],[14.4,"Dedication"],[85.01,"Welcome"],[690.68,"Why I Wrote This Book"],[815.61,"How to Read This Book"],[920.53,"Before We Begin: Austėja"],[1148.27,"Chapter 1: The Canyon Within"],[2798.18,"Chapter 2: The Box He Carried"],[4498.87,"Chapter 3: Fifty Years of Weather"],[5488.3,"Chapter 4: That Is Not What I Asked"],[6104.59,"Chapter 5: An Oak Dies Standing"],[6994.12,"Chapter 6: Morning Has Gold in Its Mouth"],[8276.72,"Chapter 7: The Talka"],[9151.14,"Chapter 8: Two Weeks"],[11515.08,"Chapter 9: Face-First in the Ferns"],[12716.81,"Chapter 10: The Third Arrow"],[13888.33,"Chapter 11: A Meeting Without Food"],[14889.06,"Chapter 12: She Asked for the Stone"],[16218.84,"Chapter 13: The Broken Bowl"],[17906.81,"Chapter 14: The Wound and the Medicine"],[19032.12,"Chapter 15: Where Two Lands Meet"],[20388.7,"Chapter 16: The Four Days"],[21652.91,"Author’s Note: Why This Chapter Exists"],[22055.76,"Chapter 17: Not a Price, a Covenant"],[23616.29,"Chapter 18: Eleven Meters of Hallway"],[24227.95,"Chapter 19: The Stillness Before the Storm"],[25398.51,"Chapter 20: The Oak at Dusk"],[26231.04,"Chapter 21: The Headlamp in the Dark"],[30087.0,"What Austėja Knew"],[30342.92,"Author’s Note"],[30542.59,"Closing Credits"]], CH2 = [[0.0,"Opening Credits"],[14.5,"Dedication"],[85.69,"Welcome"],[699.59,"Why I Wrote This Book"],[825.68,"How to Read This Book"],[931.68,"Before We Begin: Austėja"],[1162.41,"Chapter 1: The Canyon Within"],[2823.86,"Chapter 2: The Box He Carried"],[4545.2,"Chapter 3: Fifty Years of Weather"],[5550.87,"Chapter 4: That Is Not What I Asked"],[6175.47,"Chapter 5: An Oak Dies Standing"],[7078.71,"Chapter 6: Morning Has Gold in Its Mouth"],[8381.22,"Chapter 7: The Talka"],[9268.09,"Chapter 8: Two Weeks"],[11663.27,"Chapter 9: Face-First in the Ferns"],[12881.09,"Chapter 10: The Third Arrow"],[14070.66,"Chapter 11: A Meeting Without Food"],[15087.11,"Chapter 12: She Asked for the Stone"],[16436.3,"Chapter 13: The Broken Bowl"],[18144.47,"Chapter 14: The Wound and the Medicine"],[19284.45,"Chapter 15: Where Two Lands Meet"],[20658.77,"Chapter 16: The Four Days"],[21938.41,"Author’s Note: Why This Chapter Exists"],[22346.26,"Chapter 17: Not a Price, a Covenant"],[23926.9,"Chapter 18: Eleven Meters of Hallway"],[24549.96,"Chapter 19: The Stillness Before the Storm"],[25732.22,"Chapter 20: The Oak at Dusk"],[26577.34,"Chapter 21: The Headlamp in the Dark"],[30485.23,"What Austėja Knew"],[30744.5,"Author’s Note"],[30945.49,"Closing Credits"]], CH = V === '2' ? CH2 : CH1;
   var PART = {"6":"Part One · The Arrival","13":"Part Two · The Staying","26":"Part Three · The Building"};
-  var TOOL = {"7":[4170.9,"The Stone Breath — The Whole Practice"],"8":[5397.5,"The Three Questions"],"9":[5993.2,"The Daina Practice"],"11":[7994.2,"The Three-Breath Reset (Mokuso)"],"13":[11376.7,"The Ancestral Council"],"15":[13776.3,"The Envy Protocol"],"16":[14787.2,"The Community Kitchen Model"],"17":[16136.7,"The Honorable Harvest"],"18":[17822.6,"Ichigo Ichie"],"19":[18843.5,"The Centering"],"20":[20269.1,"The Land Covenant"],"23":[23414.0,"The Compatibility Lens"],"24":[24146.9,"The Mantra Anchor"],"25":[25205.7,"The Museum of Proof"],"26":[26114.8,"The Passing"],"27":[29937.0,"The Headlamp Circle"]};
+  var TOOL1 = {"7":[4170.9,"The Stone Breath — The Whole Practice"],"8":[5397.5,"The Three Questions"],"9":[5993.2,"The Daina Practice"],"11":[7994.2,"The Three-Breath Reset (Mokuso)"],"13":[11376.7,"The Ancestral Council"],"15":[13776.3,"The Envy Protocol"],"16":[14787.2,"The Community Kitchen Model"],"17":[16136.7,"The Honorable Harvest"],"18":[17822.6,"Ichigo Ichie"],"19":[18843.5,"The Centering"],"20":[20269.1,"The Land Covenant"],"23":[23414.0,"The Compatibility Lens"],"24":[24146.9,"The Mantra Anchor"],"25":[25205.7,"The Museum of Proof"],"26":[26114.8,"The Passing"],"27":[29937.0,"The Headlamp Circle"]}, TOOL2 = {"7":[4213.58,"The Stone Breath — The Whole Practice"],"8":[5457.97,"The Three Questions"],"9":[6062.97,"The Daina Practice"],"11":[8094.73,"The Three-Breath Reset (Mokuso)"],"13":[11523.36,"The Ancestral Council"],"15":[13957.12,"The Envy Protocol"],"16":[14983.45,"The Community Kitchen Model"],"17":[16352.33,"The Honorable Harvest"],"18":[18058.76,"Ichigo Ichie"],"19":[19093.67,"The Centering"],"20":[20537.78,"The Land Covenant"],"23":[23723.06,"The Compatibility Lens"],"24":[24467.88,"The Mantra Anchor"],"25":[25536.78,"The Museum of Proof"],"26":[26459.03,"The Passing"],"27":[30333.1,"The Headlamp Circle"]}, TOOL = V === '2' ? TOOL2 : TOOL1;
   var verb = $('sbaVerb'), where = $('sbaWhere'), chEl = $('sbaCh'), bar = $('sbaBar'), tEl = $('sbaT'), leftEl = $('sbaLeft'), msg = $('sbaMsg'), list = $('sbaList');
   var pos = 0, loaded = false, target = null, wantPlay = false, srcExp = 0, tries = 0, lastSave = 0, curI = -1, curTool = null, dragging = false, renewing = false, slowT = 0, againT = 0, lastLook = 0, nudge = 0;
 
@@ -253,9 +260,9 @@ document.querySelectorAll('[data-book]').forEach(function(b){ b.addEventListener
   function span(s){ var m = Math.max(1, Math.round(s / 60)), h = Math.floor(m / 60); m = m % 60; return h ? h + ' h' + (m ? ' ' + m + ' min' : '') : m + ' min'; }
   function say(t){ msg.textContent = t || ''; }
   function take(){ var t = a.currentTime; if (!(t >= 0) || (t < 0.5 && pos > 5)) return false; pos = t; return true; }
-  function keep(force){ var now = Date.now(); if (!force && now - lastSave < 5000) return; lastSave = now; try { localStorage.setItem(KEY, JSON.stringify({ t: Math.round(pos * 10) / 10, at: now })); } catch (e) {} }
+  function keep(force){ var now = Date.now(); if (!force && now - lastSave < 5000) return; lastSave = now; try { localStorage.setItem(KEY, JSON.stringify({ t: Math.round(pos * 10) / 10, at: now, v: V })); } catch (e) {} }
   var stream = /Apple/.test(navigator.vendor || '') && !!a.canPlayType && a.canPlayType('application/vnd.apple.mpegurl') !== '', played = false;
-  function fileOf(u){ return !u ? null : stream ? u.replace(/\?.*$/, '') : u.replace(/master\.m3u8(\?.*)?$/, '') + FILE; }
+  function fileOf(u){ return !u ? null : stream ? u.replace(/\?.*$/, '').replace(/master\.m3u8$/, 'master-' + V + '.m3u8') : u.replace(/master\.m3u8(\?.*)?$/, '') + FILE; }
   function expOf(u){ var m = /\/h\/(\d{13})\./.exec(u || ''); return m ? +m[1] : 0; }
   function linkNow(){ return M && M.on ? fileOf(M.hls(ID)) : null; }
 
@@ -308,7 +315,7 @@ document.querySelectorAll('[data-book]').forEach(function(b){ b.addEventListener
     box.classList.toggle('opening', opening); box.classList.toggle('playing', on);
     if (can === false) { verb.textContent = 'Play the whole book'; where.textContent = 'With the Immersive Edition'; $('sbaPlay').setAttribute('aria-label', 'The audiobook comes with the Immersive Edition'); return; }
     verb.textContent = opening ? 'Opening…' : on ? 'Pause' : pos > 1 ? 'Continue' : 'Play the whole book';
-    where.textContent = opening || on || pos > 1 ? CH[i][1] : '8 hours 29 minutes';
+    where.textContent = opening || on || pos > 1 ? CH[i][1] : (function(m){ return Math.floor(m / 60) + ' hours ' + (m % 60) + ' minutes'; })(Math.round(END / 60));
     $('sbaPlay').setAttribute('aria-label', opening ? 'Opening the audiobook' : on ? 'Pause the audiobook' : pos > 1 ? 'Continue the audiobook' : 'Play the whole audiobook');
   }
   function paint(){
@@ -414,7 +421,9 @@ document.querySelectorAll('[data-book]').forEach(function(b){ b.addEventListener
   a.addEventListener('error', function(){
     if (!a.getAttribute('src')) return;
     var play = wantPlay; loaded = false;
-    if (stream && !played) { stream = false; tries = 0; }      // the streaming copy did not open here: the one file instead
+    if (stream && !played) { stream = false; tries = 0;
+      if (V === '2' && !ONE2) { pos = remap(pos, NOW, WAS); if (target != null) target = remap(target, NOW, WAS); V = '1'; CH = CH1; TOOL = TOOL1; END = END1; curI = -1; }
+    }      // the streaming copy did not open here: the one file instead
     state(); again(play);
   });
   addEventListener('online', function(){ if (wantPlay && (a.error || !loaded)) { tries = 0; again(true); } });
@@ -455,7 +464,14 @@ document.querySelectorAll('[data-book]').forEach(function(b){ b.addEventListener
     if (TOOL[i]) html += '<li><button type="button" class="tool" data-tool="' + i + '"><span class="n"></span><span class="t"><b>The Tool:</b> ' + TOOL[i][1] + '</span><span class="d">' + span(c[0] + len(i) - TOOL[i][0]) + '</span></button></li>';
   });
   list.innerHTML = html;
-  try { var s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && typeof s.t === 'number' && s.t > 0 && s.t < END - 5) { pos = s.t; if (Date.now() - (s.at || 0) > 5 * 60000) pos = Math.max(CH[idx(pos)][0], pos - 10); } } catch (e) {}
+  try {
+    var s = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (s && typeof s.t === 'number' && s.t > 0) {
+      var t0 = s.t, sv = s.v || '1';
+      if (sv !== V) t0 = V === '2' ? remap(t0, WAS, NOW) : remap(t0, NOW, WAS);       // kept in the other reading: the same spot here
+      if (t0 < END - 5) { pos = t0; if (sv !== V || Date.now() - (s.at || 0) > 5 * 60000) pos = Math.max(CH[idx(pos)][0], pos - 10); }
+    }
+  } catch (e) {}
   paint(); state();
   (function(){
     var s = sess(), w = null; try { w = JSON.parse(localStorage.getItem(KEY + '.who') || 'null'); } catch (e) {}
