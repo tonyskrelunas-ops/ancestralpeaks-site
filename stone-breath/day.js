@@ -73,7 +73,7 @@ function moveClip(){ const d = made[scene]; const v = d && $('video', d); if (!v
 if (SC.length && pics) showScene(0);
 
 /* ---------- the reading ---------- */
-const audio = new Audio(); audio.preload = 'none'; if (CH) audio.src = (window.SB_BASE || 'media/') + 'chapter.m4a';
+const audio = new Audio(); audio.preload = 'none'; if (CH) audio.src = (window.SB_BASE || 'media/') + (CH.audio || 'chapter.m4a');   // 11/29: the day's data names its own recording (the second reading is chapter-2b.m4a)
 const playing = () => !audio.paused && !audio.ended;
 const ctl = $('#ctl'), begin = $('#begin'), pp = $('#pp'), fill = $('#fill'), time = $('#time'), track = $('#track'), followBtn = $('#follow');
 let cur = -1, curBlock = -1, follow = true, started = false, raf = 0, lastSave = 0, pendingSeek = null;

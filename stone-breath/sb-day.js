@@ -27,7 +27,7 @@
   }
   function go(base) {
     window.SB_BASE = base; fill(base); whole();
-    var s = document.createElement('script'); s.src = '../day.js?v=1127a'; document.body.appendChild(s);
+    var s = document.createElement('script'); s.src = '../day.js?v=1129a'; document.body.appendChild(s);
   }
   function door() {
     document.body.classList.add('sb-locked');
