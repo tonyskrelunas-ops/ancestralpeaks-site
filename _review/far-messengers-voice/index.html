@@ -38,9 +38,14 @@ h2{margin:2.2rem 0 .7rem;font-size:.8rem;font-weight:700;letter-spacing:.16em;te
 <header>
   <p class="k">The Far Messengers · audio edition</p>
   <h1>The Far Messengers: choose her voice</h1>
-  <p class="lede">Freya, on the radio from London. Each one reads the same moment from Day Four. Tap one to hear it, tap again to stop. The first three are the best.</p>
 </header>
 
+<h2>A whole session, with every voice</h2>
+<p class="lede" style="margin-top:0">Freya asks the questions. Rasa is the lower woman’s voice, Nalu the man’s. The first words are the broadcast record.</p>
+<div id="session"></div>
+
+<h2>Choose Freya’s voice</h2>
+<p class="lede" style="margin-top:0">Freya, on the radio from London. Each one reads the same moment from Day Four. Tap one to hear it, tap again to stop. The first three are the best.</p>
 <div id="list"></div>
 
 <h2>What she reads · Day Four, The Circle</h2>
@@ -66,7 +71,7 @@ var O=[
 ];
 var list=document.getElementById('list'),cur=null;
 var PL='<svg class="pl" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="pa" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
-O.forEach(function(o){
+[["0-session-raising-one.m4a","Raising One","Session 223 · both guests · day six · 4½ minutes","session"]].concat(O).forEach(function(o){
   var b=document.createElement('button');b.className='opt';b.type='button';
   b.innerHTML='<span class="pb">'+PL+'</span><span><span class="t"></span><span class="s"></span><span class="bar"><i></i></span></span>';
   b.querySelector('.t').textContent=o[1];b.querySelector('.s').textContent=o[2];
@@ -79,7 +84,7 @@ O.forEach(function(o){
     if(cur&&cur!==a){cur.pause()}
     cur=a; if(a.paused){a.play()}else{a.pause()}
   });
-  list.appendChild(b);
+  (o[3]?document.getElementById(o[3]):list).appendChild(b);
 });
 </script>
 </body>
