@@ -74,13 +74,13 @@ li.wait .t,li.wait .d{color:var(--dim)}
   var a = document.getElementById('a'), list = document.getElementById('list'), now = document.getElementById('now'),
       title = document.getElementById('title'), note = document.getElementById('note'), cont = document.getElementById('cont'),
       sub = document.getElementById('sub'), spd = document.getElementById('spd'), start = document.getElementById('start');
-  var ch = [], cur = -1, rate = 1, seekTo = null, lastSave = 0, rates = [1, 1.15, 1.25, 1.5, 0.9];
+  var ch = [], cur = -1, rate = 1, seekTo = null, lastSave = 0, rates = [1, 1.15, 1.25, 1.5, 0.9], started = false;
 
   function fmt(s) { s = Math.max(0, Math.round(s)); var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
     return (h ? h + ':' + (m < 10 ? '0' : '') : '') + m + ':' + (x < 10 ? '0' : '') + x; }
   function long(s) { var h = Math.floor(s / 3600), m = Math.round(s % 3600 / 60); return (h ? h + ' h ' : '') + m + ' min'; }
   function saved() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
-  function save() { if (cur < 0) return; try { localStorage.setItem(KEY, JSON.stringify({ id: ch[cur].id, t: Math.floor(a.currentTime || 0) })); } catch (e) {} }
+  function save() { if (cur < 0 || !started) return; try { localStorage.setItem(KEY, JSON.stringify({ id: ch[cur].id, t: Math.floor(a.currentTime || 0) })); } catch (e) {} }
   function idx(id) { for (var i = 0; i < ch.length; i++) if (ch[i].id === id) return i; return -1; }
 
   function draw() {
@@ -100,14 +100,27 @@ li.wait .t,li.wait .d{color:var(--dim)}
     });
     sub.textContent = 'The whole book, read by the cast · ' + long(tot) + (rdy < ch.length ? ' · ' + rdy + ' of ' + ch.length + ' parts here so far' : '');
     var s = saved(), si = s ? idx(s.id) : -1;
-    if (cur < 0 && si >= 0) { cont.hidden = false; cont.textContent = 'Continue: ' + ch[si].title + ', at ' + fmt(s.t); } else { cont.hidden = true; }
-    start.hidden = cur >= 0;
-    start.textContent = (cur < 0 && si >= 0) ? 'Start again from the beginning' : 'Play the whole book from the beginning';
+    if (!started && si >= 0) { cont.hidden = false; cont.textContent = 'Continue: ' + ch[si].title + ', at ' + fmt(s.t); } else { cont.hidden = true; }
+    start.hidden = started;
+    start.textContent = (!started && si >= 0) ? 'Start again from the beginning' : 'Play the whole book from the beginning';
+  }
+
+  // Put the first part (or the place he left) in the player as soon as the list is here,
+  // so the player's own play button starts the book without choosing a part first.
+  function prime() {
+    if (cur >= 0 || !ch.length) return;
+    var s = saved(), i = s ? idx(s.id) : -1, at = 0;
+    if (i >= 0 && ch[i].ready) { at = Math.max(0, s.t - 3); } else { i = 0; }
+    if (!ch[i] || !ch[i].ready) return;
+    cur = i; seekTo = at > 0 ? at : null;
+    a.src = ch[i].file;
+    now.textContent = (i + 1) + ' of ' + ch.length; title.textContent = ch[i].title;
+    meta(); draw();
   }
 
   function getManifest() {
     return fetch(MAN + '?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (m) {
-      if (m && m.chapters && m.chapters.length) { var id = cur >= 0 && ch[cur] ? ch[cur].id : null; ch = m.chapters; if (id) cur = idx(id); draw(); }
+      if (m && m.chapters && m.chapters.length) { var id = cur >= 0 && ch[cur] ? ch[cur].id : null; ch = m.chapters; if (id) cur = idx(id); draw(); prime(); }
     }).catch(function () {});
   }
 
@@ -131,7 +144,7 @@ li.wait .t,li.wait .d{color:var(--dim)}
   }
 
   a.addEventListener('loadedmetadata', function () { if (seekTo != null) { try { a.currentTime = seekTo; } catch (e) {} seekTo = null; } a.playbackRate = rate; });
-  a.addEventListener('play', function () { a.playbackRate = rate; note.textContent = ''; });
+  a.addEventListener('play', function () { a.playbackRate = rate; note.textContent = ''; if (!started) { started = true; draw(); } });
   a.addEventListener('timeupdate', function () { var t = Date.now(); if (t - lastSave > 4000) { lastSave = t; save(); } });
   a.addEventListener('pause', save);
   a.addEventListener('error', function () { if (cur >= 0) note.textContent = 'The sound did not load. Check the connection and press that part again.'; });
