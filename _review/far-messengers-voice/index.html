@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Far Messengers: choose her voice</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#100B0D">
+<!-- 11/29/2026. Voices for Freya Okonkwo-Hale, host of "Saving Humanity and Mother Earth", for the audio edition of
+     The Far Messengers. Every option reads the same passage from Day Four, The Circle. Not linked from anywhere. -->
+<style>
+:root{--bg:#100B0D;--card:#1b1418;--line:rgba(255,255,255,.14);--fg:#f3ede2;--mute:rgba(243,237,226,.7);--gold:#D1A63C}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:19px/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;padding:0 16px 80px}
+main{max-width:32rem;margin:0 auto}
+header{padding:26px 0 6px}
+.k{margin:0;font-size:.8rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+h1{margin:.35rem 0 0;font-weight:800;font-size:2.3rem;line-height:1.08;color:#fff}
+.lede{margin:.8rem 0 1.4rem;color:var(--mute)}
+.opt{display:flex;align-items:center;gap:16px;width:100%;margin:0 0 14px;padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--fg);font:inherit;text-align:left;cursor:pointer}
+.opt.on{border-color:var(--gold)}
+.pb{flex:0 0 68px;height:68px;border-radius:50%;background:var(--gold);display:grid;place-items:center}
+.pb svg{width:28px;height:28px;fill:#100B0D}
+.pb .pa{display:none}.opt.on .pb .pl{display:none}.opt.on .pb .pa{display:block}
+.t{display:block;font-size:1.25rem;font-weight:700;line-height:1.25;color:#fff}
+.s{display:block;margin-top:.2rem;font-size:.95rem;color:var(--mute)}
+.bar{display:block;height:4px;margin-top:.6rem;border-radius:2px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+h2{margin:2.2rem 0 .7rem;font-size:.8rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.passage p{margin:0 0 1rem}
+.passage .pause{color:var(--mute);font-style:italic}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <p class="k">The Far Messengers · audio edition</p>
+  <h1>The Far Messengers: choose her voice</h1>
+  <p class="lede">Freya, on the radio from London. Each one reads the same moment from Day Four. Tap one to hear it, tap again to stop. The first three are the best.</p>
+</header>
+
+<div id="list"></div>
+
+<h2>What she reads · Day Four, The Circle</h2>
+<div class="passage">
+<p>I want to note what’s happened here because I don’t think anyone inside it has noticed yet.</p>
+<p>This started as a session about loss. It is now — I’ve been listening for five hours — it is now a group of people teaching each other things.</p>
+<p>The seed keeper has spent twenty minutes explaining a storage method to a woman from Bangladesh. The midwife and a nurse from Manila have their heads together over something. Nalu has drawn the same diagram on the back of four separate programs, because people keep arriving late and asking.</p>
+<p>Nobody convened this. Nobody is chairing it.</p>
+<p class="pause">(pause)</p>
+<p>And I want to say the thing I keep not saying on this recording. There are two hundred and forty people at this Congress and about ninety of them are in this room, and I would put money on the ninety mattering more in thirty years than the rest of it combined.</p>
+<p>Not because the plenary work isn’t real. Because <em>this</em> is how it actually moves. Hand to hand. On the back of a program. Four times, because people kept arriving.</p>
+</div>
+</main>
+<script>
+var O=[
+ ["1-london-spark.m4a","1. London, bright with a spark","Young, quick, smiling through it"],
+ ["2-london-radio.m4a","2. London radio, quick and lively","A host who loves what she is seeing"],
+ ["3-london-warm.m4a","3. London, warm","Gentle and close, a touch quicker"],
+ ["4-between-london-and-new-york.m4a","4. Between London and New York","Bright, open, smiling"],
+ ["5-london-young.m4a","5. London, young and bright","Light and youthful"],
+ ["6-american-warm.m4a","6. American, bright and warm","Lively, friendly"],
+ ["7-american-excited.m4a","7. American, excited and quick","The most energy of all"]
+];
+var list=document.getElementById('list'),cur=null;
+var PL='<svg class="pl" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="pa" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
+O.forEach(function(o){
+  var b=document.createElement('button');b.className='opt';b.type='button';
+  b.innerHTML='<span class="pb">'+PL+'</span><span><span class="t"></span><span class="s"></span><span class="bar"><i></i></span></span>';
+  b.querySelector('.t').textContent=o[1];b.querySelector('.s').textContent=o[2];
+  var a=new Audio();a.preload='none';a.src=o[0];var bar=b.querySelector('.bar i');
+  a.addEventListener('timeupdate',function(){if(a.duration)bar.style.width=(100*a.currentTime/a.duration)+'%'});
+  a.addEventListener('ended',function(){b.classList.remove('on');bar.style.width='0'});
+  a.addEventListener('pause',function(){b.classList.remove('on')});
+  a.addEventListener('play',function(){b.classList.add('on')});
+  b.addEventListener('click',function(){
+    if(cur&&cur!==a){cur.pause()}
+    cur=a; if(a.paused){a.play()}else{a.pause()}
+  });
+  list.appendChild(b);
+});
+</script>
+</body>
+</html>
