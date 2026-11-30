@@ -160,8 +160,8 @@ html.is-member .sbh-code,html.is-member .sbh-havecode{display:none}
     </div>
     <div class="sba-keep">
       <p>To keep it: save it once and it is yours, on any phone, computer or player, with or without the internet.</p>
-      <div class="sbh-acts"><button class="btn earth" type="button" data-book="stone-breath-audiobook.m4b|Stone Breath - the audiobook.m4b">Save the audiobook</button><button class="btn ghost" type="button" data-book="stone-breath-audiobook-mp3.zip|Stone Breath - the audiobook - MP3 chapters.zip">Chapter by chapter (MP3)</button></div>
-      <p class="sm">The audiobook is one file (213 MB) with the chapters marked; it keeps your place in Apple Books and most audiobook apps. The MP3s come as one zip (257 MB), a file for each chapter, for any player. On a phone they save to Files or Downloads.</p>
+      <div class="sbh-acts"><button class="btn earth" type="button" data-book="stone-breath-audiobook-2.m4b|Stone Breath - the audiobook.m4b">Save the audiobook</button><button class="btn ghost" type="button" data-book="stone-breath-audiobook-mp3-2.zip|Stone Breath - the audiobook - MP3 chapters.zip">Chapter by chapter (MP3)</button></div>
+      <p class="sm">The audiobook is one file (215 MB) with the chapters marked; it keeps your place in Apple Books and most audiobook apps. The MP3s come as one zip (261 MB), a file for each chapter, for any player. On a phone they save to Files or Downloads.</p>
       <p class="msg" id="bookMsg" aria-live="polite"></p>
     </div>
   </section>
@@ -243,7 +243,7 @@ document.querySelectorAll('[data-book]').forEach(function(b){ b.addEventListener
   // 11/29: the second reading (the whole book voiced again with the pronunciation dictionary). Its files sit beside the first
   // reading's in the same signed folder (master-2.m3u8 + book-2.m4s; stone-breath-audiobook-2.m4b). Until its one file is up
   // (ONE2), only the streaming copy (Apple devices) plays it; a place kept in one reading is carried to the same spot in the other.
-  var ONE2 = false;
+  var ONE2 = true;
   var V = (ONE2 || (/Apple/.test(navigator.vendor || '') && !!a.canPlayType && a.canPlayType('application/vnd.apple.mpegurl') !== '')) ? '2' : '1';
   var ID = 'sb22-book', FILE = ONE2 ? 'stone-breath-audiobook-2.m4b' : 'stone-breath-audiobook.m4b', KEY = 'ap.sbbook', END1 = 30563.08, END2 = 30966.17, END = V === '2' ? END2 : END1;
   var WAS = [0.0,14.4,85.01,690.68,815.61,920.53,1148.27,2798.18,4170.9,4498.87,5397.5,5488.3,5993.2,6104.59,6994.12,7994.2,8276.72,9151.14,11376.7,11515.08,12716.81,13776.3,13888.33,14787.2,14889.06,16136.7,16218.84,17822.6,17906.81,18843.5,19032.12,20269.1,20388.7,21652.91,22055.76,23414.0,23616.29,24146.9,24227.95,25205.7,25398.51,26114.8,26231.04,29937.0,30087.0,30342.92,30542.59,30563.08], NOW = [0.0,14.5,85.69,699.59,825.68,931.68,1162.41,2823.86,4213.58,4545.2,5457.97,5550.87,6062.97,6175.47,7078.71,8094.73,8381.22,9268.09,11523.36,11663.27,12881.09,13957.12,14070.66,14983.45,15087.11,16352.33,16436.3,18058.76,18144.47,19093.67,19284.45,20537.78,20658.77,21938.41,22346.26,23723.06,23926.9,24467.88,24549.96,25536.78,25732.22,26459.03,26577.34,30333.1,30485.23,30744.5,30945.49,30966.17];
