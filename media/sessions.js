@@ -151,6 +151,7 @@ window.PEAKS_SESSIONS = {
     { "id": "rest-awake-in-the-night", "kind": "New guide", "title": "Awake in the Night", "blurb": "For three in the morning. No clock, the weight of the blanket, a long quiet breath out, and the thoughts going by like cloud over the peak.", "mins": "2 min", "dur": 144, "bed": "hearth", "img": "fire-moon-800" },
     { "id": "workout-out-the-door", "kind": "Workout", "title": "Out the Door", "blurb": "The starter, for the days when starting is the whole task. The door words and three breaths, a walk, then an easy run or a strong walk, and one short lift if you want it.", "mins": "10 min", "dur": 600, "bed": "dawn", "img": "dunes-footprints-800", "free": true, "full": "guides/workout-out-the-door.m4a" },
     { "id": "workout-the-push", "kind": "Workout", "title": "The Push", "blurb": "For when five minutes is what you have. One easy minute, a build with a countdown, ninety seconds strong, and a long breath to come down.", "mins": "5 min", "dur": 278, "bed": "dawn", "img": "dune-slope-800" },
+    { "id": "workout-the-push-last-two-miles", "kind": "Workout", "title": "The Push, the last two miles", "blurb": "For the second half of a run, the follow-through. Three pushes that grow, short recoveries that keep your feet moving, and the coaching on the beat all the way through the finish.", "mins": "15 min", "dur": 869, "bed": "dawn", "img": "dune-slope-800" },
     { "id": "workout-the-night-run", "kind": "Workout", "title": "The Night Run", "blurb": "Thirty minutes. A walk and the stone breath, counted on the drum, before the work begins. Then the beat sets your stride, the coach says less as you work harder, and the music carries the push.", "mins": "30 min", "dur": 1799, "bed": "dawn", "img": "fire-moon-800" },
     { "id": "workout-the-long-carry", "kind": "Workout", "title": "The Long Carry", "blurb": "Forty-five steady minutes with few words. The gratitude footfall, the Headlamp Circle, two short surges, and long stretches where the music runs alone.", "mins": "45 min", "dur": 2700, "bed": "dawn", "img": "sand-road-800" },
     { "id": "workout-strength-and-intervals", "kind": "Workout", "title": "Strength and Intervals", "blurb": "For the gym or the garage. A warm-up, six rounds of two minutes of work and one of rest, a short finisher, and a long breath out. The coaching comes in the rests.", "mins": "35 min", "dur": 2101, "bed": "dawn", "img": "peaks-snow-800" }
@@ -161,7 +162,7 @@ window.PEAKS_SESSIONS = {
       { "h": "Before you start", "ids": ["move-before-the-first-step", "note-11-go-running-early"] },
       { "h": "While you move", "ids": ["move-the-steady-middle", "four-movements", "note-35-the-races-were-spiritual", "note-18-you-have-to-be-in-state"] },
       { "h": "When you finish", "ids": ["move-coming-down", "the-journey-of-the-stone"] },
-      { "h": "Whole workouts, with music", "ids": ["workout-out-the-door", "workout-the-push", "workout-the-night-run", "workout-the-long-carry", "workout-strength-and-intervals"] }
+      { "h": "Whole workouts, with music", "ids": ["workout-out-the-door", "workout-the-push", "workout-the-push-last-two-miles", "workout-the-night-run", "workout-the-long-carry", "workout-strength-and-intervals"] }
     ],
     "drive": [
       { "h": "Before you pull out", "ids": ["drive-before-you-pull-out", "note-23-under-sixty-beats"] },
