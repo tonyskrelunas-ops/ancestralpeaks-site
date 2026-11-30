@@ -1,0 +1,7 @@
+opening-v2.m4a: the pieces in it, in order (joined as they are, nothing added between them)
+AAC 128 kbps, mono, 48000 Hz. Total 834.996 s = the sum of the pieces.
+
+piece        starts at (s)   length (s)    samples     md5 of the FLAC
+034-ch008           0.000        6.692      321218   bf3030d692742079284da29ee19c658a
+035-ch008           6.692      687.574    33003560   59e8e260ebcc0adc702fffe2ed722142
+036-ch008         694.266      140.730     6755020   58244ab03997534bdbebd6b3d3754219

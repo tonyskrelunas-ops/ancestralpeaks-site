@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Far Messengers · Hold Your Line · Ancestral Peaks</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/shared/site.css?v=1126o">
+<meta name="theme-color" content="#100B0D">
+<link rel="apple-touch-icon" href="/app/apple-touch-icon.png">
+<!-- The Far Messengers, the cast reading: a listening sample (11/29/2026). One recording of the opening interview chapter,
+     its printed words lit as they are read, who is speaking shown as it plays. The words and their times are in
+     opening-vN.js, made with the recording by build_opening.py; the player is the one of the Stone Breath day pages. -->
+<style>
+body.fml{background:var(--night);color:#F4EFE7}
+.fml a{color:#F1CF8A}
+.fml-top{max-width:44rem;margin:0 auto;padding:28px var(--gutter) 18px}
+.fml-k{margin:0;font-weight:700;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+.fml-top h1{margin:.45rem 0 0;font-size:clamp(2.3rem,1.6rem + 5vw,4.4rem);color:#fff}
+/* the player: it stays at the top while the words move under it */
+.fml-play{position:sticky;top:0;z-index:5;background:var(--night);box-shadow:0 14px 24px -14px #000;border-bottom:1px solid rgba(255,255,255,.1)}
+.fml-play .in{max-width:44rem;margin:0 auto;padding:12px var(--gutter) 10px}
+.spk{display:flex;align-items:center;gap:.7rem;min-height:2.6rem}
+.spk .dot{flex:none;width:14px;height:14px;border-radius:50%;background:var(--c,#D1A63C);box-shadow:0 0 0 4px color-mix(in srgb,var(--c,#D1A63C) 25%,transparent);transition:background .3s}
+.spk b{font-family:var(--display);font-weight:800;font-size:clamp(1.45rem,1.25rem + 1vw,1.9rem);line-height:1.05;color:#fff;letter-spacing:-.02em}
+.spk i{display:block;font-style:normal;font-size:.8rem;color:rgba(255,255,255,.68);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spk .who{min-width:0;flex:1}
+.ctl{display:flex;align-items:center;gap:8px;margin-top:8px}
+.ctl button{background:rgba(255,255,255,.1);border:0;color:#fff;border-radius:999px;height:42px;min-width:42px;padding:0 .7em;font:700 .82rem var(--text);font-variant-numeric:tabular-nums;cursor:pointer;-webkit-tap-highlight-color:transparent;flex:none}
+.ctl button:active{background:rgba(255,255,255,.2)}
+.ctl .pp{width:52px;height:52px;background:var(--amber);color:#1b1206;display:grid;place-items:center;padding:0}
+.ctl .pp svg{width:24px;height:24px;fill:currentColor}
+.ctl .pp .ic-pause,.playing .ctl .pp .ic-play{display:none}
+.playing .ctl .pp .ic-pause{display:block}
+.track{position:relative;flex:1;min-width:0;height:34px;cursor:pointer;touch-action:none}
+.track::before{content:"";position:absolute;left:0;right:0;top:15px;height:4px;border-radius:2px;background:rgba(255,255,255,.2)}
+.track i{position:absolute;left:0;top:15px;height:4px;border-radius:2px;background:var(--amber);width:0}
+.track .ticks span{position:absolute;top:12px;width:2px;height:10px;background:rgba(255,255,255,.5);border-radius:1px}
+.times{display:flex;justify-content:space-between;font:600 .8rem var(--text);font-variant-numeric:tabular-nums;color:rgba(255,255,255,.72);margin-top:2px}
+.follow{position:absolute;left:50%;top:100%;transform:translate(-50%,10px);background:var(--amber);color:#1b1206;border:0;border-radius:999px;padding:.5em 1em;font:700 .85rem var(--text);box-shadow:0 8px 20px -6px #000;white-space:nowrap;cursor:pointer}
+.follow[hidden]{display:none}
+/* the voices and the parts */
+.fml-nav{max-width:44rem;margin:0 auto;padding:18px var(--gutter) 0}
+.fml-h{margin:1rem 0 .5rem;font-size:.75rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.voices{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.14)}
+.voices button{display:flex;align-items:baseline;gap:.7rem;width:100%;min-height:52px;padding:.6rem .2rem;border:0;border-bottom:1px solid rgba(255,255,255,.1);background:transparent;color:#fff;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.voices .nmf{font:400 1.12rem/1.25 Georgia,"Iowan Old Style","Times New Roman",serif}
+.voices .dots{flex:1;min-width:1rem;border-bottom:1.5px dotted rgba(255,255,255,.3);transform:translateY(-.3em)}
+.voices .lb{font:700 .78rem var(--text);letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
+.voices button::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--c);transform:translateY(-.05em)}
+.voices button.on .nmf{color:var(--c)}
+.parts{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.14)}
+.parts button{display:grid;grid-template-columns:1fr auto;gap:.8rem;align-items:center;width:100%;min-height:52px;padding:.55rem .2rem;border:0;border-bottom:1px solid rgba(255,255,255,.1);background:transparent;color:#fff;font:600 .98rem/1.3 var(--text);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.parts button .d{font-size:.82rem;font-weight:500;color:rgba(255,255,255,.6);font-variant-numeric:tabular-nums;white-space:nowrap}
+.parts button.on{color:var(--gold)}
+/* the words */
+.book{max-width:44rem;margin:0 auto;padding:22px var(--gutter) 46px;font-family:Georgia,"Iowan Old Style","Times New Roman",serif;font-size:clamp(1.12rem,1.05rem + .35vw,1.28rem);line-height:1.72;color:#F4EFE7;overflow-wrap:break-word}
+.book p{margin:0 0 1.05em;cursor:pointer;border-radius:6px;transition:background .3s}
+.book p.h{font:800 clamp(1.35rem,1.2rem + 1vw,1.8rem)/1.15 var(--display);letter-spacing:-.02em;margin:2em 0 .8em;color:#fff}
+.book p.h:first-child{margin-top:.4em}
+.book .nm{font:700 .8em var(--text);letter-spacing:.1em;color:var(--c)}
+.reading .book .w{color:rgba(244,239,231,.6);transition:color .35s}
+.reading .book .w.r{color:#FBF6EC}
+.reading .book .w.c{color:#FFD98A;text-shadow:0 0 14px rgba(255,200,110,.55)}
+.reading .book .now{background:rgba(217,168,76,.07);box-shadow:-10px 0 0 rgba(217,168,76,.07),10px 0 0 rgba(217,168,76,.07)}
+.reading .book p.h .w{color:rgba(255,255,255,.75)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (prefers-reduced-motion:reduce){.reading .book .w,.spk .dot{transition:none}}
+</style>
+</head>
+<body class="fml on-dark">
+<main>
+  <header class="fml-top">
+    <h1>The Far Messengers</h1>
+  </header>
+
+  <section class="fml-play" id="player" aria-label="Player">
+    <div class="in">
+      <div class="spk" aria-live="polite"><span class="dot" id="dot" aria-hidden="true"></span><span class="who"><b id="who"></b><i id="part"></i></span></div>
+      <div class="ctl">
+        <button type="button" class="pp" id="pp" aria-label="Play"><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+        <button type="button" id="back15" aria-label="Back 15 seconds">&minus;15</button>
+        <div class="track" id="track" role="slider" tabindex="0" aria-label="Place in the recording" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="fill"></i><div class="ticks" id="ticks"></div></div>
+        <button type="button" id="fwd15" aria-label="Forward 15 seconds">+15</button>
+        <button type="button" id="rate" aria-label="Speed">1&times;</button>
+      </div>
+      <div class="times"><span id="tNow">0:00</span><span id="tAll"></span></div>
+    </div>
+    <button class="follow" id="follow" type="button" hidden>Back to the reading &darr;</button>
+  </section>
+
+  <nav class="fml-nav" aria-label="The voices and the parts">
+    <p class="fml-h" id="h-voices">The voices</p>
+    <ol class="voices" id="voices" aria-labelledby="h-voices"></ol>
+    <p class="fml-h" id="h-parts">The parts</p>
+    <ol class="parts" id="parts" aria-labelledby="h-parts"></ol>
+  </nav>
+
+  <article class="book" id="book" lang="en"></article>
+  <audio id="audio" preload="none"></audio>
+</main>
+<script src="opening-v2.js"></script>
+<script>
+(function(){
+  'use strict';
+  var D = window.FM_LISTEN; if (!D) return;
+  var $ = function(id){ return document.getElementById(id); };
+  var KEY = 'ap.fmlisten', COLOR = { RECORD: '#D1A63C', FREYA: '#F2A7C3', RASA: '#E9B07E', NALU: '#8EC9D6' };
+  var NAME = {}; D.cast.forEach(function(c){ NAME[c.who] = c.name; });
+  var color = function(w){ return COLOR[w] || '#C9C1B0'; };
+  var a = $('audio'), book = $('book'), body = document.body, DUR = D.dur;
+
+  // ---- the words, as printed, one span each; every word knows its time and who says it
+  var W = [], T = [], WHO = [], PARA = [], MARK = [], paraEl = [], paraStart = [];
+  var frag = document.createDocumentFragment();
+  D.paras.forEach(function(p, pi){
+    var el = document.createElement('p'); if (p.h) el.className = 'h'; el.dataset.p = pi; paraStart[pi] = W.length;
+    p.lines.forEach(function(l, li){
+      if (li) el.appendChild(document.createTextNode(' '));
+      if (l.label) { var nm = document.createElement('b'); nm.className = 'nm'; nm.textContent = l.label; nm.style.setProperty('--c', color(l.who)); el.appendChild(nm); el.appendChild(document.createTextNode(' ')); }   // the speaker's name, set ahead of the lines as the book prints it
+      l.w.forEach(function(w, wi){
+        var s = document.createElement('span'); s.className = 'w'; s.textContent = w; el.appendChild(s);
+        if (wi < l.w.length - 1) el.appendChild(document.createTextNode(' '));
+        W.push(s); T.push(l.s[wi]); WHO.push(l.who); PARA.push(pi); MARK.push(!/[\p{L}\p{N}]/u.test(w));
+      });
+    });
+    paraEl[pi] = el; frag.appendChild(el);
+  });
+  book.appendChild(frag);
+
+  // ---- the voices and the parts
+  var vb = $('voices'); D.cast.forEach(function(c){   // set like a playbill: the name, and the label the book prints ahead of their lines
+    var li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.dataset.who = c.who; b.style.setProperty('--c', color(c.who));
+    var n = document.createElement('span'); n.className = 'nmf'; n.textContent = c.full || c.name; b.appendChild(n);
+    if (c.label) { var d = document.createElement('span'); d.className = 'dots'; d.setAttribute('aria-hidden', 'true'); var l = document.createElement('span'); l.className = 'lb'; l.textContent = c.label.replace(/:$/, ''); b.appendChild(d); b.appendChild(l); }
+    li.appendChild(b); vb.appendChild(li);
+  });
+  var pl = $('parts'), ticks = $('ticks');
+  D.parts.forEach(function(p, i){
+    var end = i + 1 < D.parts.length ? D.parts[i + 1].t : DUR;
+    var li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.dataset.i = i;
+    var t = document.createElement('span'); t.textContent = p.title; var d = document.createElement('span'); d.className = 'd'; d.textContent = clock(end - p.t);
+    b.appendChild(t); b.appendChild(d); li.appendChild(b); pl.appendChild(li);
+    if (i) { var k = document.createElement('span'); k.style.left = (100 * p.t / DUR) + '%'; ticks.appendChild(k); }
+  });
+
+  function clock(s){ s = Math.max(0, Math.floor(s)); var m = Math.floor(s / 60), x = s % 60; return m + ':' + (x < 10 ? '0' : '') + x; }
+  function wordAt(t){ var lo = 0, hi = T.length - 1, r = -1; while (lo <= hi) { var m = (lo + hi) >> 1; if (T[m] <= t) { r = m; lo = m + 1; } else hi = m - 1; }
+    while (r > 0 && MARK[r] && T[r - 1] === T[r]) r--;   // a mark (· or —) is read with the word before it
+    return r; }
+  function partOf(t){ var i = 0; for (var k = 0; k < D.parts.length; k++) if (D.parts[k].t <= t + 0.05) i = k; return i; }
+  function pieceOf(t){ var i = 0; for (var k = 0; k < D.pieces.length; k++) if (D.pieces[k].t <= t) i = k; return i; }
+
+  // ---- what plays now
+  var cur = -1, curPara = -1, curWho = null, curPart = -1, follow = true, started = false, raf = 0, lastSave = 0, pending = null, pos = 0;
+  var playing = function(){ return !a.paused && !a.ended; };
+  function lightTo(i){
+    if (i !== cur) {
+      if (i < cur) { for (var k = Math.max(0, i); k <= cur && k < W.length; k++) W[k].className = 'w'; }
+      else for (var k2 = Math.max(0, cur); k2 < i; k2++) W[k2].className = 'w r';
+      if (i >= 0 && W[i]) W[i].className = 'w r c';
+      cur = i;
+      var pi = i >= 0 ? PARA[i] : 0;
+      if (pi !== curPara) {
+        if (paraEl[curPara]) paraEl[curPara].classList.remove('now');
+        curPara = pi; if (paraEl[pi]) paraEl[pi].classList.add('now');
+        if (follow && started) bring(paraEl[pi]);
+      }
+    }
+    var who = WHO[Math.max(0, i)];
+    if (who !== curWho) {
+      curWho = who; $('who').textContent = NAME[who] || who; $('dot').style.setProperty('--c', color(who));
+      vb.querySelectorAll('button').forEach(function(b){ b.classList.toggle('on', b.dataset.who === who); });
+    }
+  }
+  function showPart(t){
+    var i = partOf(t); if (i === curPart) return; curPart = i;
+    $('part').textContent = D.parts[i].title;
+    pl.querySelectorAll('button').forEach(function(b){ var on = +b.dataset.i === i; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    meta(i);
+  }
+  function readLine(){ return $('player').offsetHeight + 24; }
+  function bring(el){ if (!el) return; var y = el.getBoundingClientRect().top + scrollY - readLine(); scrollTo({ top: Math.max(0, y), behavior: Math.abs(y - scrollY) > innerHeight * 1.5 ? 'auto' : 'smooth' }); }
+  function show(t){
+    lightTo(wordAt(t + 0.06)); showPart(t);
+    $('fill').style.width = (100 * t / DUR) + '%'; $('tNow').textContent = clock(t);
+    var tr = $('track'); tr.setAttribute('aria-valuenow', Math.round(100 * t / DUR)); tr.setAttribute('aria-valuetext', clock(t) + ' of ' + clock(DUR));
+  }
+  function keep(force){
+    var now = Date.now(); if (!force && now - lastSave < 4000) return; lastSave = now;
+    var k = pieceOf(pos);
+    try { localStorage.setItem(KEY, JSON.stringify({ v: D.v, t: Math.round(pos * 10) / 10, piece: D.pieces[k].id, into: Math.round((pos - D.pieces[k].t) * 10) / 10, rate: a.playbackRate, at: now })); } catch (e) {}
+  }
+  function paint(){ var t = a.currentTime || 0; if (!(t >= 0)) return; pos = t; show(t); keep(false); }
+  function loop(){ paint(); if (playing()) raf = requestAnimationFrame(loop); }
+  function load(){ if (!a.getAttribute('src')) { a.src = D.audio; a.preload = 'auto'; } }
+  function begin(){ started = true; body.classList.add('reading'); }
+  function seek(t){
+    t = Math.max(0, Math.min(DUR - 0.2, t)); pos = t; begin();
+    if (a.readyState >= 1) { try { a.currentTime = t; } catch (e) { pending = t; } } else { pending = t; load(); }
+    show(t); keep(true);
+  }
+  function play(from){
+    begin(); load();
+    if (typeof from === 'number') { follow = true; $('follow').hidden = true; seek(from); }
+    else if (a.readyState < 1) pending = pos;
+    var p = a.play(); if (p && p.catch) p.catch(function(){});
+  }
+  function pause(){ a.pause(); }
+  a.addEventListener('loadedmetadata', function(){ if (pending != null) { try { a.currentTime = pending; } catch (e) {} pending = null; } });
+  a.addEventListener('play', function(){ body.classList.add('playing'); $('pp').setAttribute('aria-label', 'Pause'); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop); });
+  a.addEventListener('pause', function(){ body.classList.remove('playing'); $('pp').setAttribute('aria-label', 'Play'); if (a.readyState >= 1 && pending == null) paint(); keep(true); });
+  a.addEventListener('seeked', function(){ if (pending == null) paint(); });
+  a.addEventListener('timeupdate', function(){ if (document.hidden && pending == null) paint(); });   // the screen is off: still keep the place
+  a.addEventListener('ended', function(){ body.classList.remove('playing'); pos = 0; keep(true); });
+  addEventListener('pagehide', function(){ keep(true); });
+  document.addEventListener('visibilitychange', function(){ if (document.hidden) keep(true); else if (started) show(pos); });
+
+  // ---- the buttons
+  $('pp').addEventListener('click', function(){ if (playing()) pause(); else play(pos >= DUR - 0.5 ? 0 : null); });
+  $('back15').addEventListener('click', function(){ seek(pos - 15); });
+  $('fwd15').addEventListener('click', function(){ seek(pos + 15); });
+  var RATES = [1, 1.15, 1.3, 0.9], ri = 0;
+  function setRate(r){ ri = Math.max(0, RATES.indexOf(r)); a.playbackRate = a.defaultPlaybackRate = RATES[ri]; $('rate').textContent = RATES[ri] + '×'; }
+  $('rate').addEventListener('click', function(){ setRate(RATES[(ri + 1) % RATES.length]); keep(true); });
+  var track = $('track'), drag = false;
+  var at = function(e){ var r = track.getBoundingClientRect(); return DUR * Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); };
+  track.addEventListener('pointerdown', function(e){ drag = true; try { track.setPointerCapture(e.pointerId); } catch (x) {} follow = true; $('follow').hidden = true; seek(at(e)); });
+  track.addEventListener('pointermove', function(e){ if (drag) seek(at(e)); });
+  track.addEventListener('pointerup', function(){ drag = false; }); track.addEventListener('pointercancel', function(){ drag = false; });
+  track.addEventListener('keydown', function(e){ if (e.key === 'ArrowRight') seek(pos + 15); if (e.key === 'ArrowLeft') seek(pos - 15); });
+  // tap a line to hear it from there; tap a name or a part to go to its first words
+  book.addEventListener('click', function(e){
+    if (String(getSelection()).length) return;
+    var el = e.target.closest ? e.target.closest('[data-p]') : null; if (!el) return;
+    play(Math.max(0, T[paraStart[+el.dataset.p]] - 0.05));
+  });
+  vb.addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; for (var k = 0; k < D.cast.length; k++) if (D.cast[k].who === b.dataset.who) play(Math.max(0, D.cast[k].t - 0.05)); });
+  pl.addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; play(D.parts[+b.dataset.i].t); });
+  // the reader's own scrolling wins: stop following until they ask to come back
+  var letGo = function(){ if (started && playing() && follow) { follow = false; $('follow').hidden = false; } };
+  addEventListener('wheel', letGo, { passive: true }); addEventListener('touchmove', letGo, { passive: true });
+  $('follow').addEventListener('click', function(){ follow = true; $('follow').hidden = true; bring(paraEl[curPara]); });
+
+  // ---- the lock screen, the car, the headphones
+  function meta(i){
+    if (!('mediaSession' in navigator) || !window.MediaMetadata) return;
+    try { navigator.mediaSession.metadata = new MediaMetadata({ title: D.parts[i].title, album: 'The Far Messengers', artist: 'The Far Messengers', artwork: [{ src: new URL('/app/apple-touch-icon.png', location.href).href, sizes: '180x180', type: 'image/png' }] }); } catch (e) {}
+  }
+  if ('mediaSession' in navigator) {
+    var ms = navigator.mediaSession, set = function(k, f){ try { ms.setActionHandler(k, f); } catch (e) {} };
+    set('play', function(){ play(null); }); set('pause', pause);
+    set('seekbackward', function(d){ seek(pos - ((d && d.seekOffset) || 15)); }); set('seekforward', function(d){ seek(pos + ((d && d.seekOffset) || 15)); });
+    set('seekto', function(d){ if (d && typeof d.seekTime === 'number') seek(d.seekTime); });
+  }
+
+  // ---- the place kept from last time (a newer recording: the same spot in the same piece)
+  $('tAll').textContent = clock(DUR);
+  try {
+    var s = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (s && typeof s.t === 'number') {
+      var t0 = s.t;
+      if (s.v !== D.v) { t0 = 0; for (var k = 0; k < D.pieces.length; k++) if (D.pieces[k].id === s.piece) t0 = D.pieces[k].t + (s.into || 0); }
+      if (s.rate) setRate(s.rate);
+      if (t0 > 0.5 && t0 < DUR - 2) { pos = t0; body.classList.add('reading'); }
+    }
+  } catch (e) {}
+  show(pos);
+  if (pos > 0.5) addEventListener('load', function(){ setTimeout(function(){ bring(paraEl[curPara]); }, 60); });
+  // checking aid: #at=300 shows the page as it is 300 seconds in (no sound is started)
+  var m = /^#at=([\d.]+)/.exec(location.hash); if (m) { pos = +m[1]; begin(); show(pos); setTimeout(function(){ bring(paraEl[curPara]); }, 60); }
+})();
+</script>
+</body>
+</html>
