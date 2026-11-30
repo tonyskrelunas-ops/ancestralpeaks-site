@@ -20,6 +20,8 @@ h1{margin:.35rem 0 0;font-weight:800;font-size:2.3rem;line-height:1.08;color:#ff
 .lede{margin:.8rem 0 1.4rem;color:var(--mute)}
 .opt{display:flex;align-items:center;gap:16px;width:100%;margin:0 0 14px;padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--fg);font:inherit;text-align:left;cursor:pointer}
 .opt.on{border-color:var(--gold)}
+.opt.chosen{border:2px solid var(--gold)}
+.opt.chosen .s{color:var(--gold);font-weight:700}
 .pb{flex:0 0 68px;height:68px;border-radius:50%;background:var(--gold);display:grid;place-items:center}
 .pb svg{width:28px;height:28px;fill:#100B0D}
 .pb .pa{display:none}.opt.on .pb .pl{display:none}.opt.on .pb .pa{display:block}
@@ -45,7 +47,7 @@ h2{margin:2.2rem 0 .7rem;font-size:.8rem;font-weight:700;letter-spacing:.16em;te
 <div id="session"></div>
 
 <h2>Choose Freya’s voice</h2>
-<p class="lede" style="margin-top:0">Freya, on the radio from London. Each one reads the same moment from Day Four. Tap one to hear it, tap again to stop. The first three are the best.</p>
+<p class="lede" style="margin-top:0">Freya, on the radio from London. Each one reads the same moment from Day Four. Tap one to hear it, tap again to stop. You chose number 2: it is now Freya’s voice.</p>
 <div id="list"></div>
 
 <h2>What she reads · Day Four, The Circle</h2>
@@ -61,8 +63,8 @@ h2{margin:2.2rem 0 .7rem;font-size:.8rem;font-weight:700;letter-spacing:.16em;te
 </main>
 <script>
 var O=[
+ ["2-london-radio.m4a","2. London radio, quick and lively","Your choice · Freya’s voice for the book","","chosen"],
  ["1-london-spark.m4a","1. London, bright with a spark","Young, quick, smiling through it"],
- ["2-london-radio.m4a","2. London radio, quick and lively","A host who loves what she is seeing"],
  ["3-london-warm.m4a","3. London, warm","Gentle and close, a touch quicker"],
  ["4-between-london-and-new-york.m4a","4. Between London and New York","Bright, open, smiling"],
  ["5-london-young.m4a","5. London, young and bright","Light and youthful"],
@@ -71,7 +73,7 @@ var O=[
 ];
 var list=document.getElementById('list'),cur=null;
 var PL='<svg class="pl" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="pa" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
-[["0-session-raising-one.m4a","Raising One","Session 223 · both guests · day six · 4½ minutes","session"]].concat(O).forEach(function(o){
+[["0-session-raising-one-freya2.m4a","Raising One","Session 223 · both guests · day six · 4½ minutes","session"]].concat(O).forEach(function(o){
   var b=document.createElement('button');b.className='opt';b.type='button';
   b.innerHTML='<span class="pb">'+PL+'</span><span><span class="t"></span><span class="s"></span><span class="bar"><i></i></span></span>';
   b.querySelector('.t').textContent=o[1];b.querySelector('.s').textContent=o[2];
@@ -84,6 +86,7 @@ var PL='<svg class="pl" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg><
     if(cur&&cur!==a){cur.pause()}
     cur=a; if(a.paused){a.play()}else{a.pause()}
   });
+  if(o[4])b.classList.add('chosen');
   (o[3]?document.getElementById(o[3]):list).appendChild(b);
 });
 </script>
