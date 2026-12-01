@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>The Council Fire</title>
+<style>
+:root{--bg:#100e0c;--panel:#17140f;--ink:#f3ede2;--quiet:#a69d8f;--dim:#6f685d;--gold:#d9b56c;--line:#2b2620}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;font-size:17px;line-height:1.45;-webkit-text-size-adjust:100%}
+.wrap{max-width:640px;margin:0 auto;padding-top:calc(20px + env(safe-area-inset-top,0px));padding-bottom:calc(48px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{display:flex;gap:16px;align-items:center;margin-bottom:18px}
+header img{width:92px;height:auto;border:1px solid var(--line);flex:none}
+header div{min-width:0}
+h1{font-size:26px;line-height:1.15;margin:0 0 6px;font-weight:normal;color:var(--gold)}
+.sub{color:var(--quiet);font-size:15px;margin:0}
+.player{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 12px 10px;margin:0 0 16px}
+audio{width:100%;display:block}
+button{font:inherit;font-size:15px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:8px;padding:9px 12px;min-height:44px;cursor:pointer}
+button:active{background:#221d16}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.big{width:100%;margin:0 0 12px;border-color:var(--gold);color:var(--gold);text-align:left;font-size:17px;padding:13px 14px}
+.note{color:var(--quiet);font-size:14px;margin:8px 0 0;min-height:1.2em}
+h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--quiet);font-weight:normal;margin:22px 0 6px}
+ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+li{border-bottom:1px solid var(--line);padding:11px 4px}
+li .t{color:var(--gold)}
+li .w{color:var(--quiet);font-size:15px;display:block;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img src="cover.jpg" alt="The cover of The Council Fire" width="92" height="138">
+<div><h1>The Council Fire</h1><p class="sub">Chapter Nine: The Running People, from “What Was in the Morning” to the end of the chapter</p></div>
+</header>
+
+<button id="go" class="big" type="button">Play the scene · 8 min</button>
+
+<div class="player">
+<audio id="a" controls preload="metadata" playsinline src="council-fire-running-people-v3.m4a"></audio>
+<p class="note" id="note"></p>
+</div>
+
+<h2>Who speaks, at the fire</h2>
+<ol>
+<li><span class="t">Kiprono</span><span class="w">Kalenjin · Kenya. The cattle, the running, the talking pace.</span></li>
+<li><span class="t">Aoi</span><span class="w">Japan. The machines — she built them, then walked away.</span></li>
+<li><span class="t">Vahan</span><span class="w">Armenian Highlands. The old books, and the signs written in their margins.</span></li>
+<li><span class="t">Illary</span><span class="w">The Andes. The seeds, carried up the mountain ahead of the heat.</span></li>
+<li><span class="t">Lobsang</span><span class="w">Tibet. The snowline, and the long view.</span></li>
+<li><span class="t">Hamish</span><span class="w">Scottish Highlands. The clan stone, and the return.</span></li>
+<li><span class="t">Käthe</span><span class="w">Ruhr · Germany. The eternity debt — water that must be pumped forever.</span></li>
+<li><span class="t">Te Rangi</span><span class="w">Aotearoa · Māori. Wayfinding — the stars, the swell, the road home.</span></li>
+<li><span class="t">Warrun</span><span class="w">Aboriginal Australia. The songlines — the map that is sung.</span></li>
+<li><span class="t">Chariya</span><span class="w">Thailand. The rice, the terraces, the water arriving in order.</span></li>
+<li><span class="t">Ugnė</span><span class="w">Lithuania. The songs; joy as survival.</span></li>
+<li><span class="t">Nizhoní</span><span class="w">Diné · Navajo Nation. The land, the sun, and what her generation lost.</span></li>
+</ol>
+</div>
+
+<script>
+(function () {
+  var a = document.getElementById('a'), go = document.getElementById('go'), note = document.getElementById('note');
+  function label() { go.textContent = a.paused ? (a.currentTime > 1 && !a.ended ? 'Go on playing' : 'Play the scene · 8 min') : 'Pause'; }
+  go.addEventListener('click', function () {
+    if (a.paused) { var p = a.play(); if (p && p.catch) p.catch(function () { note.textContent = 'Press play on the player to begin.'; }); }
+    else a.pause();
+  });
+  ['play', 'pause', 'ended'].forEach(function (e) { a.addEventListener(e, function () { note.textContent = ''; label(); }); });
+  a.addEventListener('error', function () { note.textContent = 'The sound did not load. Check the connection and press play again.'; });
+  if ('mediaSession' in navigator) {
+    try { navigator.mediaSession.metadata = new MediaMetadata({ title: 'Chapter Nine: The Running People', artist: 'The Council Fire', album: 'The Council Fire',
+      artwork: [{ src: new URL('cover.jpg', location.href).href, sizes: '800x1200', type: 'image/jpeg' }] }); } catch (e) {}
+  }
+})();
+</script>
+</body>
+</html>
