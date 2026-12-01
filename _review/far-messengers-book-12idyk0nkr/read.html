@@ -117,7 +117,7 @@ details.toc[open] summary .tg::after{content:" \25B4"}details.toc:not([open]) su
   <article class="book" id="book" lang="en"></article>
   <audio id="audio" preload="none"></audio>
 </main>
-<script src="book-v3.js"></script>
+<script src="book-v4.js"></script>
 <script>
 (function(){
   'use strict';
@@ -254,7 +254,7 @@ details.toc[open] summary .tg::after{content:" \25B4"}details.toc:not([open]) su
     var same = i === ci && a.getAttribute('src');
     ci = i; DUR = C[i].dur; pos = t; $('tAll').textContent = clock(DUR);
     if (!same) {
-      a.src = MEDIA + C[i].audio; a.preload = go ? 'auto' : 'metadata'; pending = t > 0 ? t : null;
+      a.src = (/^https?:\/\//.test(C[i].audio) ? '' : MEDIA) + C[i].audio; a.preload = go ? 'auto' : 'metadata'; pending = t > 0 ? t : null;
       var g = ++gen; render(null); curPart = -1; markToc(); meta();
       getData(i, function(d){ if (g !== gen) return; render(d); curPart = -1; show(pos); if (follow && started) setTimeout(function(){ bring(paraEl[curPara] || book); }, 30); });
     } else if (a.readyState >= 1) { try { a.currentTime = t; } catch (e) { pending = t; } } else pending = t;
