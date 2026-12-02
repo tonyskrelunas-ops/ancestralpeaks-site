@@ -108,6 +108,9 @@ html.is-member .sbh-code,html.is-member .sbh-havecode{display:none}
 .sba-door.nudge{animation:sbaNudge .7s ease}
 @keyframes sbaNudge{0%,100%{transform:none}35%{transform:scale(1.02)}70%{transform:scale(.995)}}
 .sba.locked .sba-now,.sba.locked .sba-keys,.sba.locked .sba-msg,.sbh-book.locked .sba-keep{display:none}
+/* 12/1, Tony: "I wud rather they experience the book here and [not] have a download option? For now". THE SWITCH for saving the
+   recording as a file is data-save on <section id="audiobook">: "off" hides the Save buttons and stops them; "on" brings them back. */
+.sbh-book:not([data-save="on"]) .sba-keep{display:none}
 .sba.locked .sba-ico::before{width:28px;height:28px;border:0;margin:0;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D1A63C' stroke-width='2' stroke-linecap='round'%3E%3Crect x='5' y='10.5' width='14' height='10' rx='2'/%3E%3Cpath d='M8 10.5V8a4 4 0 0 1 8 0v2.5'/%3E%3C/svg%3E")}
 .sba.locked .sba-list button.on .n{background:transparent;border-color:rgba(255,255,255,.35);color:#fff}
 .sba.locked .sba-list button.on .n:empty{border-color:transparent}
@@ -156,12 +159,12 @@ html.is-member .sbh-code,html.is-member .sbh-havecode{display:none}
       <h1>Stone Breath <span>the Immersive Edition</span></h1>
       <p class="sbh-lede">The whole book, read to you, with the words lighting as they are read and the pictures moving with the story. Twenty-two days. One tool each day. A stone in your hand the whole way.</p>
       <p class="sbh-who" id="who" hidden></p>
-      <div class="sbh-acts"><a class="btn earth" id="go" href="day-01/">Begin Day 1</a><a class="btn ghost sbh-listen" href="#audiobook">The audiobook</a><a class="btn ghost" href="#days">All twenty-two days</a><a class="btn ghost sbh-havecode" href="#code">I bought it</a></div>
+      <div class="sbh-acts"><a class="btn earth" id="go" href="day-01/">Begin Day 1</a><a class="btn ghost sbh-listen" href="#audiobook">Hear the whole book</a><a class="btn ghost" href="#days">All twenty-two days</a><a class="btn ghost sbh-havecode" href="#code">I bought it</a></div>
     </div>
   </section>
 
-  <section class="sbh-book" id="audiobook" aria-labelledby="h-book">
-    <h2 id="h-book">The audiobook</h2>
+  <section class="sbh-book" id="audiobook" data-save="off" aria-labelledby="h-book">
+    <h2 id="h-book">The whole book</h2>
     <p>All of Stone Breath read aloud, from the dedication to the author&rsquo;s closing note, with every chapter&rsquo;s tool: about eight and a half hours. Press play and it reads on. It keeps your place.</p>
     <div class="sba" id="sba">
       <button class="sba-play" id="sbaPlay" type="button"><span class="sba-ico" aria-hidden="true"></span><span class="sba-lbl"><b id="sbaVerb">Play the whole book</b><i id="sbaWhere">8 hours 29 minutes</i></span></button>
@@ -171,8 +174,8 @@ html.is-member .sbh-code,html.is-member .sbh-havecode{display:none}
         <div class="sba-times"><span id="sbaWT">0:00</span><span id="sbaWAll"></span></div>
       </div>
       <div class="sba-door" id="sbaDoor">
-        <b>The audiobook comes with the full experience.</b>
-        <p>Stone Breath, the Immersive Edition, $29: all twenty-two days, the e-book and the audiobook to keep, and three months of Ancestral Peaks.</p>
+        <b>The whole book comes with the full experience.</b>
+        <p>Stone Breath, the Immersive Edition, $29: all twenty-two days, the e-book to keep and the whole book read aloud, and three months of Ancestral Peaks.</p>
         <div class="sbh-acts"><a class="btn earth" href="https://ancestralwatch.com/edition/stone-breath/">The edition, $29</a><button class="btn ghost" type="button" id="sbaBought">I bought it</button></div>
         <div id="sbaCode" hidden></div>
       </div>
@@ -200,8 +203,8 @@ html.is-member .sbh-code,html.is-member .sbh-havecode{display:none}
     </div>
     <div class="sba-keep">
       <p>To keep it: save it once and it is yours, on any phone, computer or player, with or without the internet.</p>
-      <div class="sbh-acts"><button class="btn earth" type="button" data-book="stone-breath-audiobook-2.m4b|Stone Breath - the audiobook.m4b">Save the audiobook</button><button class="btn ghost" type="button" data-book="stone-breath-audiobook-mp3-2.zip|Stone Breath - the audiobook - MP3 chapters.zip">Chapter by chapter (MP3)</button></div>
-      <p class="sm">The audiobook is one file (215 MB) with the chapters marked; it keeps your place in Apple Books and most audiobook apps. The MP3s come as one zip (261 MB), a file for each chapter, for any player. On a phone they save to Files or Downloads.</p>
+      <div class="sbh-acts"><button class="btn earth" type="button" data-book="stone-breath-audiobook-2.m4b|Stone Breath - the whole book.m4b">Save the whole book</button><button class="btn ghost" type="button" data-book="stone-breath-audiobook-mp3-2.zip|Stone Breath - the whole book - MP3 chapters.zip">Chapter by chapter (MP3)</button></div>
+      <p class="sm">The whole book is one file (215 MB) with the chapters marked; it keeps your place in Apple Books. The MP3s come as one zip (261 MB), a file for each chapter, for any player. On a phone they save to Files or Downloads.</p>
       <p class="msg" id="bookMsg" aria-live="polite"></p>
     </div>
   </section>
@@ -246,7 +249,7 @@ html.is-member .sbh-code,html.is-member .sbh-havecode{display:none}
 
   <section class="sbh-door" aria-labelledby="h-door">
     <h2 id="h-door">Day 1 is open to everyone. The other twenty-one are in the edition.</h2>
-    <p>Stone Breath, the Immersive Edition, $29: all twenty-two days, the e-book and the audiobook to keep, and three months of Ancestral Peaks. Members of Ancestral Peaks walk it with their membership.</p>
+    <p>Stone Breath, the Immersive Edition, $29: all twenty-two days, the e-book to keep and the whole book read aloud, and three months of Ancestral Peaks. Members of Ancestral Peaks walk it with their membership.</p>
     <div class="sbh-acts"><a class="btn earth" href="https://ancestralwatch.com/edition/stone-breath/">The edition, $29</a><a class="btn ghost" href="/member/">Members: sign in</a></div>
   </section>
 </main>
@@ -261,6 +264,7 @@ if (window.SBCode) SBCode.mount(document.getElementById('codeBox'));
 // 11/28: the audiobook to keep: a fresh signed link at the moment of the tap (members.ancestralpeaks.com /h/, ?dl= saves it)
 document.querySelectorAll('[data-book]').forEach(function(b){ b.addEventListener('click', function(){
   var M = window.PeaksMembers, f = b.dataset.book.split('|'), msg = document.getElementById('bookMsg');
+  if (document.getElementById('audiobook').getAttribute('data-save') !== 'on') return;   // 12/1: saving is off (the switch: data-save on #audiobook)
   if (!M || !M.on || document.getElementById('audiobook').classList.contains('locked')) { location.hash = 'audiobook'; return; }
   var have = M.hls('sb22-book'); b.disabled = true; msg.textContent = 'Getting it ready…';
   (have ? Promise.resolve(have) : M.refresh().then(function(){ return M.hls('sb22-book'); })).then(function(u){
@@ -382,10 +386,10 @@ document.querySelectorAll('[data-book]').forEach(function(b){ b.addEventListener
   function state(){
     var opening = wantPlay && (!loaded || getting), on = !!a.src && !a.paused && !a.ended && !opening, i = idx(pos);
     box.classList.toggle('opening', opening); box.classList.toggle('playing', on);
-    if (can === false) { verb.textContent = 'Play the whole book'; where.textContent = 'With the Immersive Edition'; $('sbaPlay').setAttribute('aria-label', 'The audiobook comes with the Immersive Edition'); return; }
+    if (can === false) { verb.textContent = 'Play the whole book'; where.textContent = 'With the Immersive Edition'; $('sbaPlay').setAttribute('aria-label', 'The whole book comes with the Immersive Edition'); return; }
     verb.textContent = opening ? 'Opening…' : on ? 'Pause' : pos > 1 ? 'Continue' : 'Play the whole book';
     where.textContent = opening || on || pos > 1 ? CH[i][1] : (function(m){ return Math.floor(m / 60) + ' hours ' + (m % 60) + ' minutes'; })(Math.round(END / 60));
-    $('sbaPlay').setAttribute('aria-label', opening ? 'Opening the audiobook' : on ? 'Pause the audiobook' : pos > 1 ? 'Continue the audiobook' : 'Play the whole audiobook');
+    $('sbaPlay').setAttribute('aria-label', opening ? 'Opening the whole book' : on ? 'Pause the whole book' : pos > 1 ? 'Continue the whole book' : 'Play the whole book');
   }
   function paint(){
     var i = idx(pos), L = len(i), into = Math.max(0, pos - CH[i][0]), tl = null, k;
