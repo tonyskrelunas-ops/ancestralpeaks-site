@@ -25,6 +25,7 @@
 .newf .push h3{margin:0 0 4px;font:700 1.5rem/1.15 Georgia,"Times New Roman",serif;color:#fff}
 .newf .push p{margin:0 0 10px;color:rgba(243,237,226,.75)}
 .newf .push audio{width:100%;display:block;margin-top:8px}
+.newf .keeper-note{margin:8px 0 0;color:#D1A63C;font-size:.95rem}
 .newf .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
 .newf figure{margin:0}
 .newf video{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;border-radius:14px;background:#000}
@@ -40,7 +41,7 @@
     <div class="push" id="far-messenger">
       <h3>The Far Messenger</h3>
       <p>Listening music, 31 minutes, for you. Six pushes on the beats of The Push, with encouragement all the way through. Your own spoken word drifts in far back in the recoveries, your Skip Dance song comes in at the middle, and your moccasin song carries you out.</p>
-      <audio controls preload="none" src="/films/media/new/the-far-messenger-listening-31min.m4a"></audio>
+      <audio controls preload="none" data-keeper="keeper-far-messenger-listening" data-file="far-messenger-listening-31min.m4a"></audio><p class="keeper-note" hidden></p>
     </div>
     <div class="push" id="push6">
       <h3>The Push, six minutes, to share</h3>
@@ -51,7 +52,7 @@
     <div class="push" id="push">
       <h3>The Push, yours</h3>
       <p>For the last two miles, the follow-through. Fourteen and a half minutes: three pushes that grow, short recoveries that keep you moving, and the coaching on the beat.</p>
-      <audio controls preload="none" src="/films/media/new/the-push-last-two-miles.m4a"></audio>
+      <audio controls preload="none" data-keeper="keeper-the-push-yours" data-file="the-push-last-two-miles.m4a"></audio><p class="keeper-note" hidden></p>
     </div>
     <div class="grid">
       <figure><video controls playsinline preload="none" src="/films/media/new/italy-ad-v1.mp4" poster="/films/media/new/italy-ad-v1.jpg"></video>
@@ -73,6 +74,25 @@
     </div>
   </div>
 </section>
+<!-- 12/1/2026. Tony: "the site back up ancestral peaks is supposed to be only for me" / "Yes, move them". His two personal
+     recordings (the Far Messenger music with his own voice and songs, and The Push with his name) no longer sit in the website
+     files: they play from his own shelf on the members' server, and only his own sign-in (the Desk's New films button) opens them. -->
+<script src="/js/peaks-members.js?v=1126s"></script>
+<script>
+(function () {
+  var els = [].slice.call(document.querySelectorAll('audio[data-keeper]'));
+  function note(a, t) { var n = a.nextElementSibling; if (n && n.classList.contains('keeper-note')) { n.textContent = t; n.hidden = false; } }
+  var PM = window.PeaksMembers;
+  if (!PM || !PM.on) { els.forEach(function (a) { note(a, 'Open this page from the New films button on your Desk, and it plays here.'); }); return; }
+  PM.refresh().then(function () {
+    els.forEach(function (a) {
+      var u = PM.hls(a.dataset.keeper);
+      if (u) a.src = u.replace(/master\.m3u8$/, a.dataset.file);
+      else note(a, 'This one plays only on your own sign-in. Open this page from the New films button on your Desk.');
+    });
+  });
+})();
+</script>
 <script>
 // Share: the phone's own share sheet (Messages, WhatsApp, Mail...), or the link copied where there is none.
 document.querySelectorAll('.share').forEach(function (b) {
