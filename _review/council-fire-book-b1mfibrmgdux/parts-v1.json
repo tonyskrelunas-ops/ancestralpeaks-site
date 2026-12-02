@@ -1,0 +1,1247 @@
+[
+ {
+  "part": 1,
+  "title": "The Council Fire",
+  "dur": 306.368,
+  "audio": "cf01-v1.m4a",
+  "words": "cf01-v1.js",
+  "pieces": [
+   [
+    "ch001-01",
+    0,
+    null
+   ],
+   [
+    "ch001-02",
+    0,
+    null
+   ],
+   [
+    "ch003-01",
+    0,
+    null
+   ],
+   [
+    "ch004-01",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "part": 2,
+  "title": "Where This Came From",
+  "dur": 129.771,
+  "audio": "cf02-v1.m4a",
+  "words": "cf02-v1.js",
+  "pieces": [
+   [
+    "ch005-01",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "part": 3,
+  "title": "Epigraphs",
+  "dur": 329.365,
+  "audio": "cf03-v1.m4a",
+  "words": "cf03-v1.js",
+  "pieces": [
+   [
+    "ch006-01",
+    0,
+    null
+   ],
+   [
+    "ch007-01",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "part": 4,
+  "title": "first voice",
+  "dur": 179.733,
+  "audio": "cf04-v1.m4a",
+  "words": "cf04-v1.js",
+  "pieces": [
+   [
+    "ch008-01",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "part": 5,
+  "title": "PROLOGUE I — THE RUNNERS",
+  "dur": 968.832,
+  "audio": "cf05-v1.m4a",
+  "words": "cf05-v1.js",
+  "pieces": [
+   [
+    "ch009-01",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "part": 6,
+  "title": "PROLOGUE II — THE BOWL",
+  "dur": 266.133,
+  "audio": "cf06-v1.m4a",
+  "words": "cf06-v1.js",
+  "pieces": [
+   [
+    "ch010-01",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "part": 7,
+  "title": "PART ONE — WHAT BROKE",
+  "dur": 365.099,
+  "audio": "cf07-v1.m4a",
+  "words": "cf07-v1.js",
+  "pieces": [
+   [
+    "ch011-01",
+    0,
+    null
+   ],
+   [
+    "ch012-01",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "part": 8,
+  "title": "Chapter Two: The Trance",
+  "dur": 826.752,
+  "audio": "cf08-v1.m4a",
+  "words": "cf08-v1.js",
+  "pieces": [
+   [
+    "ch013-01",
+    0,
+    null
+   ],
+   [
+    "ch013-02",
+    0,
+    null
+   ],
+   [
+    "ch013-03",
+    0,
+    null
+   ],
+   [
+    "ch013-04",
+    0,
+    null
+   ],
+   [
+    "ch013-05",
+    0,
+    null
+   ],
+   [
+    "ch013-06",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "part": 9,
+  "title": "Chapter Three: The Lit Window",
+  "dur": 428.331,
+  "audio": "cf09-v1.m4a",
+  "words": "cf09-v1.js",
+  "pieces": [
+   [
+    "ch014-01",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "part": 10,
+  "title": "interlude — what we felt first",
+  "dur": 589.803,
+  "audio": "cf10-v1.m4a",
+  "words": "cf10-v1.js",
+  "pieces": [
+   [
+    "ch015-01",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "part": 11,
+  "title": "Chapter Four: The Far Messengers",
+  "dur": 2790.763,
+  "audio": "cf11-v1.m4a",
+  "words": "cf11-v1.js",
+  "pieces": [
+   [
+    "ch016-01",
+    0,
+    null
+   ],
+   [
+    "ch016-02",
+    0,
+    null
+   ],
+   [
+    "ch016-03",
+    0,
+    null
+   ],
+   [
+    "ch016-04",
+    0,
+    null
+   ],
+   [
+    "ch016-05",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "part": 12,
+  "title": "Chapter Five: The Runners of the Long Roads",
+  "dur": 468.629,
+  "audio": "cf12-v1.m4a",
+  "words": "cf12-v1.js",
+  "pieces": [
+   [
+    "ch017-01",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "part": 13,
+  "title": "Chapter Six: The Readers of the Ice",
+  "dur": 364.907,
+  "audio": "cf13-v1.m4a",
+  "words": "cf13-v1.js",
+  "pieces": [
+   [
+    "ch018-01",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "part": 14,
+  "title": "Chapter Seven: The Ones Who Crossed Time",
+  "dur": 561.067,
+  "audio": "cf14-v1.m4a",
+  "words": "cf14-v1.js",
+  "pieces": [
+   [
+    "ch019-01",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "part": 15,
+  "title": "Chapter Eight: The Way They Trained It",
+  "dur": 781.483,
+  "audio": "cf15-v1.m4a",
+  "words": "cf15-v1.js",
+  "pieces": [
+   [
+    "ch020-01",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "part": 16,
+  "title": "Chapter Nine: The Running People",
+  "dur": 717.376,
+  "audio": "cf16-v1.m4a",
+  "words": "cf16-v1.js",
+  "pieces": [
+   [
+    "ch021-01",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "part": 17,
+  "title": "PART TWO — THE KEEPERS",
+  "dur": 284.779,
+  "audio": "cf17-v1.m4a",
+  "words": "cf17-v1.js",
+  "pieces": [
+   [
+    "ch022-01",
+    0,
+    null
+   ],
+   [
+    "ch023-01",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "part": 18,
+  "title": "Chapter Ten: The Twelve Fires",
+  "dur": 1750.997,
+  "audio": "cf18-v1.m4a",
+  "words": "cf18-v1.js",
+  "pieces": [
+   [
+    "ch024-01",
+    0,
+    null
+   ],
+   [
+    "ch024-02",
+    0,
+    null
+   ],
+   [
+    "ch024-03",
+    0,
+    null
+   ],
+   [
+    "ch024-04",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "part": 19,
+  "title": "Nizhoní · The Sun Is Still Here",
+  "dur": 1942.123,
+  "audio": "cf19-v1.m4a",
+  "words": "cf19-v1.js",
+  "pieces": [
+   [
+    "ch024-05",
+    0,
+    null
+   ],
+   [
+    "ch024-06",
+    0,
+    null
+   ],
+   [
+    "ch024-07",
+    0,
+    null
+   ],
+   [
+    "ch024-08",
+    0,
+    null
+   ],
+   [
+    "ch024-09",
+    0,
+    null
+   ],
+   [
+    "ch024-10",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "part": 20,
+  "title": "Kiprono · Forty-One Names",
+  "dur": 831.275,
+  "audio": "cf20-v1.m4a",
+  "words": "cf20-v1.js",
+  "pieces": [
+   [
+    "ch024-11",
+    0,
+    null
+   ],
+   [
+    "ch024-12",
+    0,
+    null
+   ],
+   [
+    "ch024-13",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "part": 21,
+  "title": "second voice",
+  "dur": 62.315,
+  "audio": "cf21-v1.m4a",
+  "words": "cf21-v1.js",
+  "pieces": [
+   [
+    "ch025-01",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "part": 22,
+  "title": "PART THREE — WHAT THEY BUILT",
+  "dur": 1629.355,
+  "audio": "cf22-v1.m4a",
+  "words": "cf22-v1.js",
+  "pieces": [
+   [
+    "ch026-01",
+    0,
+    null
+   ],
+   [
+    "ch027-01",
+    0,
+    null
+   ],
+   [
+    "ch027-02",
+    0,
+    null
+   ],
+   [
+    "ch027-03",
+    0,
+    null
+   ],
+   [
+    "ch027-04",
+    0,
+    null
+   ],
+   [
+    "ch027-05",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "part": 23,
+  "title": "The Middle Nights",
+  "dur": 1885.717,
+  "audio": "cf23-v1.m4a",
+  "words": "cf23-v1.js",
+  "pieces": [
+   [
+    "ch027-06",
+    0,
+    null
+   ],
+   [
+    "ch027-07",
+    0,
+    null
+   ],
+   [
+    "ch027-08",
+    0,
+    null
+   ],
+   [
+    "ch027-09",
+    0,
+    null
+   ],
+   [
+    "ch027-10",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "part": 24,
+  "title": "Chapter Twelve: How They Sat",
+  "dur": 1543.275,
+  "audio": "cf24-v1.m4a",
+  "words": "cf24-v1.js",
+  "pieces": [
+   [
+    "ch028-01",
+    0,
+    null
+   ],
+   [
+    "ch028-02",
+    0,
+    null
+   ],
+   [
+    "ch028-03",
+    0,
+    null
+   ],
+   [
+    "ch028-04",
+    0,
+    null
+   ],
+   [
+    "ch028-05",
+    0,
+    null
+   ],
+   [
+    "ch028-06",
+    0,
+    null
+   ],
+   [
+    "ch028-07",
+    0,
+    null
+   ],
+   [
+    "ch028-08",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "part": 25,
+  "title": "Chapter Thirteen: The Three They Had to Grow Back",
+  "dur": 1038.416,
+  "audio": "cf25-v1.m4a",
+  "words": "cf25-v1.js",
+  "pieces": [
+   [
+    "ch029-01",
+    0,
+    161
+   ]
+  ]
+ },
+ {
+  "part": 26,
+  "title": "The Engine",
+  "dur": 1075.016,
+  "audio": "cf26-v1.m4a",
+  "words": "cf26-v1.js",
+  "pieces": [
+   [
+    "ch029-01",
+    161,
+    308
+   ]
+  ]
+ },
+ {
+  "part": 27,
+  "title": "The Edge on the Mercy",
+  "dur": 1933.608,
+  "audio": "cf27-v1.m4a",
+  "words": "cf27-v1.js",
+  "pieces": [
+   [
+    "ch029-01",
+    308,
+    438
+   ],
+   [
+    "ch029-01",
+    438,
+    null
+   ],
+   [
+    "ch029-02",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "part": 28,
+  "title": "Chapter Fourteen: The Ones Who Did Not Ask",
+  "dur": 1480.192,
+  "audio": "cf28-v1.m4a",
+  "words": "cf28-v1.js",
+  "pieces": [
+   [
+    "ch030-01",
+    0,
+    null
+   ],
+   [
+    "ch030-02",
+    0,
+    null
+   ],
+   [
+    "ch030-03",
+    0,
+    null
+   ],
+   [
+    "ch030-04",
+    0,
+    null
+   ],
+   [
+    "ch030-05",
+    0,
+    null
+   ],
+   [
+    "ch030-06",
+    0,
+    null
+   ],
+   [
+    "ch030-07",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "part": 29,
+  "title": "Chapter Fifteen: How They Kept Each Other",
+  "dur": 1922.667,
+  "audio": "cf29-v1.m4a",
+  "words": "cf29-v1.js",
+  "pieces": [
+   [
+    "ch031-01",
+    0,
+    null
+   ],
+   [
+    "ch031-02",
+    0,
+    null
+   ],
+   [
+    "ch031-03",
+    0,
+    null
+   ],
+   [
+    "ch031-04",
+    0,
+    null
+   ],
+   [
+    "ch031-05",
+    0,
+    null
+   ],
+   [
+    "ch031-06",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "part": 30,
+  "title": "Make the Land a Destination",
+  "dur": 1271.936,
+  "audio": "cf30-v1.m4a",
+  "words": "cf30-v1.js",
+  "pieces": [
+   [
+    "ch031-07",
+    0,
+    null
+   ],
+   [
+    "ch031-08",
+    0,
+    null
+   ],
+   [
+    "ch031-09",
+    0,
+    null
+   ],
+   [
+    "ch031-10",
+    0,
+    null
+   ],
+   [
+    "ch031-11",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "part": 31,
+  "title": "Chapter Sixteen: Honor Attracts Honor",
+  "dur": 1321.301,
+  "audio": "cf31-v1.m4a",
+  "words": "cf31-v1.js",
+  "pieces": [
+   [
+    "ch032-01",
+    0,
+    null
+   ],
+   [
+    "ch032-02",
+    0,
+    null
+   ],
+   [
+    "ch032-03",
+    0,
+    null
+   ],
+   [
+    "ch032-04",
+    0,
+    null
+   ],
+   [
+    "ch032-05",
+    0,
+    null
+   ],
+   [
+    "ch032-06",
+    0,
+    null
+   ],
+   [
+    "ch032-07",
+    0,
+    null
+   ],
+   [
+    "ch032-08",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "part": 32,
+  "title": "Chapter Seventeen: The Most Precious Resource",
+  "dur": 565.333,
+  "audio": "cf32-v1.m4a",
+  "words": "cf32-v1.js",
+  "pieces": [
+   [
+    "ch033-01",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "part": 33,
+  "title": "Chapter Eighteen: The Great-Grandchildren Company",
+  "dur": 1264.405,
+  "audio": "cf33-v1.m4a",
+  "words": "cf33-v1.js",
+  "pieces": [
+   [
+    "ch034-01",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "part": 34,
+  "title": "Chapter Nineteen: The Grandparents’ Thread",
+  "dur": 158.101,
+  "audio": "cf34-v1.m4a",
+  "words": "cf34-v1.js",
+  "pieces": [
+   [
+    "ch035-01",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "part": 35,
+  "title": "third voice",
+  "dur": 176.917,
+  "audio": "cf35-v1.m4a",
+  "words": "cf35-v1.js",
+  "pieces": [
+   [
+    "ch036-01",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "part": 36,
+  "title": "PART FOUR — WHAT COMES AFTER",
+  "dur": 1517.44,
+  "audio": "cf36-v1.m4a",
+  "words": "cf36-v1.js",
+  "pieces": [
+   [
+    "ch037-01",
+    0,
+    null
+   ],
+   [
+    "ch038-01",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "part": 37,
+  "title": "interlude — the margin",
+  "dur": 724.693,
+  "audio": "cf37-v1.m4a",
+  "words": "cf37-v1.js",
+  "pieces": [
+   [
+    "ch039-01",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "part": 38,
+  "title": "Chapter Twenty: The Pact",
+  "dur": 826.112,
+  "audio": "cf38-v1.m4a",
+  "words": "cf38-v1.js",
+  "pieces": [
+   [
+    "ch040-01",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "part": 39,
+  "title": "PART FIVE — THE WELL WORLD",
+  "dur": 438.144,
+  "audio": "cf39-v1.m4a",
+  "words": "cf39-v1.js",
+  "pieces": [
+   [
+    "ch041-01",
+    0,
+    null
+   ],
+   [
+    "ch042-01",
+    0,
+    null
+   ],
+   [
+    "ch042-02",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "part": 40,
+  "title": "Chapter Twenty-Two: The Tools, One Hundred Years Later",
+  "dur": 690.112,
+  "audio": "cf40-v1.m4a",
+  "words": "cf40-v1.js",
+  "pieces": [
+   [
+    "ch043-01",
+    0,
+    null
+   ],
+   [
+    "ch043-02",
+    0,
+    null
+   ],
+   [
+    "ch043-03",
+    0,
+    null
+   ],
+   [
+    "ch043-04",
+    0,
+    null
+   ],
+   [
+    "ch043-05",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "part": 41,
+  "title": "Chapter Twenty-Three: The Old Promises — What Every People Planted Ahead",
+  "dur": 508.565,
+  "audio": "cf41-v1.m4a",
+  "words": "cf41-v1.js",
+  "pieces": [
+   [
+    "ch044-01",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "part": 42,
+  "title": "Chapter Twenty-Four: How Do I Do This at Home?",
+  "dur": 1215.168,
+  "audio": "cf42-v1.m4a",
+  "words": "cf42-v1.js",
+  "pieces": [
+   [
+    "ch045-01",
+    0,
+    null
+   ],
+   [
+    "ch045-02",
+    0,
+    null
+   ],
+   [
+    "ch045-03",
+    0,
+    null
+   ],
+   [
+    "ch045-04",
+    0,
+    null
+   ],
+   [
+    "ch045-05",
+    0,
+    null
+   ],
+   [
+    "ch045-06",
+    0,
+    null
+   ],
+   [
+    "ch045-07",
+    0,
+    null
+   ],
+   [
+    "ch045-08",
+    0,
+    null
+   ],
+   [
+    "ch045-09",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "part": 43,
+  "title": "last voice",
+  "dur": 409.323,
+  "audio": "cf43-v1.m4a",
+  "words": "cf43-v1.js",
+  "pieces": [
+   [
+    "ch046-01",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "part": 44,
+  "title": "A FINAL WORD",
+  "dur": 178.453,
+  "audio": "cf44-v1.m4a",
+  "words": "cf44-v1.js",
+  "pieces": [
+   [
+    "ch047-01",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "part": 45,
+  "title": "The Stone Breath",
+  "dur": 361.771,
+  "audio": "cf45-v1.m4a",
+  "words": "cf45-v1.js",
+  "pieces": [
+   [
+    "ch048-01",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "part": 46,
+  "title": "Homework",
+  "dur": 296.085,
+  "audio": "cf46-v1.m4a",
+  "words": "cf46-v1.js",
+  "pieces": [
+   [
+    "ch049-01",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "part": 47,
+  "title": "The Twelve Teachings",
+  "dur": 108.565,
+  "audio": "cf47-v1.m4a",
+  "words": "cf47-v1.js",
+  "pieces": [
+   [
+    "ch050-01",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "part": 48,
+  "title": "How This Record Is Told",
+  "dur": 270.955,
+  "audio": "cf48-v1.m4a",
+  "words": "cf48-v1.js",
+  "pieces": [
+   [
+    "ch051-01",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "part": 49,
+  "title": "The Evenings",
+  "dur": 653.653,
+  "audio": "cf49-v1.m4a",
+  "words": "cf49-v1.js",
+  "pieces": [
+   [
+    "ch052-01",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "part": 50,
+  "title": "The Year of the Fire",
+  "dur": 128.533,
+  "audio": "cf50-v1.m4a",
+  "words": "cf50-v1.js",
+  "pieces": [
+   [
+    "ch053-01",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "part": 51,
+  "title": "For Circles and Reading Groups",
+  "dur": 468.053,
+  "audio": "cf51-v1.m4a",
+  "words": "cf51-v1.js",
+  "pieces": [
+   [
+    "ch054-01",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "part": 52,
+  "title": "Words Said Together",
+  "dur": 193.365,
+  "audio": "cf52-v1.m4a",
+  "words": "cf52-v1.js",
+  "pieces": [
+   [
+    "ch055-01",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "part": 53,
+  "title": "A Crossing to Play",
+  "dur": 465.6,
+  "audio": "cf53-v1.m4a",
+  "words": "cf53-v1.js",
+  "pieces": [
+   [
+    "ch056-01",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "part": 54,
+  "title": "APPENDIX I — THE ORIGINAL INSTRUCTIONS: A QUICK REFERENCE",
+  "dur": 145.216,
+  "audio": "cf54-v1.m4a",
+  "words": "cf54-v1.js",
+  "pieces": [
+   [
+    "ch057-01",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "part": 55,
+  "title": "APPENDIX II — THE TWELVE KEEPERS, THEIR TOKENS, AND WHAT THEY CARRIED",
+  "dur": 193.259,
+  "audio": "cf55-v1.m4a",
+  "words": "cf55-v1.js",
+  "pieces": [
+   [
+    "ch058-01",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "part": 56,
+  "title": "APPENDIX III — THE OLD WORDS: A GLOSSARY",
+  "dur": 664.064,
+  "audio": "cf56-v1.m4a",
+  "words": "cf56-v1.js",
+  "pieces": [
+   [
+    "ch059-01",
+    0,
+    null
+   ],
+   [
+    "ch059-02",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "part": 57,
+  "title": "APPENDIX IV — THE SAYINGS",
+  "dur": 1087.637,
+  "audio": "cf57-v1.m4a",
+  "words": "cf57-v1.js",
+  "pieces": [
+   [
+    "ch060-01",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "part": 58,
+  "title": "What You Think Is Coming",
+  "dur": 361.216,
+  "audio": "cf58-v1.m4a",
+  "words": "cf58-v1.js",
+  "pieces": [
+   [
+    "ch062-01",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "part": 59,
+  "title": "A Note on What Is Real",
+  "dur": 153.707,
+  "audio": "cf59-v1.m4a",
+  "words": "cf59-v1.js",
+  "pieces": [
+   [
+    "ch063-01",
+    0,
+    null
+   ]
+  ]
+ },
+ {
+  "part": 60,
+  "title": "About the Author",
+  "dur": 83.477,
+  "audio": "cf60-v1.m4a",
+  "words": "cf60-v1.js",
+  "pieces": [
+   [
+    "ch064-01",
+    0,
+    null
+   ]
+  ]
+ }
+]

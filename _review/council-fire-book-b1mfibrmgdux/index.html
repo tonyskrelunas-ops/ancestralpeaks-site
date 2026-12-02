@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>The Council Fire</title>
+<meta name="theme-color" content="#efe5d0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120d09" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="/media/img/cover-council-fire-900.jpg">
+<!-- The Council Fire, the whole book performed by the cast: one page (Tony, 12/1: "And all this has to be on one major
+     immersive page for each book"). Unlisted, linked from nowhere.
+     parts-vN.json = the contents (part, title, dur, audio, words). cfNN-vN.js = one part's printed words with their times
+     and speakers (window.FM_CH or window.CF_PART), loaded when that part is opened, from this folder. The sound files live
+     on the media host: MEDIA below is the ONE place that says where. A changed file gets a new name in a new folder;
+     this page's address stays, and the playing file's address never changes under the listener.
+     The place on this phone: localStorage cf-book-1 {part, title, t}; speed cf-book-1-rate; the reader's own marks
+     cf-book-1-marks [{T, at}]. Checking aid: #part=3&at=120 opens part 3 at 2:00 (does not play). -->
+<style>
+:root{
+  --page:#efe5d0;--paper:#f6eedc;--ink:#21180f;--quiet:#6b5a45;--faint:rgba(33,24,15,.5);--line:rgba(60,40,20,.15);
+  --ember:#ad4a22;--gold:#b98536;--glow:#e9b062;--mark:rgba(233,176,98,.34);--now:rgba(233,176,98,.12);
+  --hearth:#1b130d;--hink:#f6ead4;--hquiet:rgba(246,234,212,.7);
+  --serif:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,"Times New Roman",serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --page:#120d09;--paper:#1a130d;--ink:#efe3cc;--quiet:#a8977e;--faint:rgba(239,227,204,.48);--line:rgba(239,227,204,.13);
+  --ember:#f09a62;--gold:#d9ac62;--mark:rgba(233,150,80,.22);--now:rgba(233,176,98,.07);color-scheme:dark}}
+:root[data-theme="dark"]{--page:#120d09;--paper:#1a130d;--ink:#efe3cc;--quiet:#a8977e;--faint:rgba(239,227,204,.48);--line:rgba(239,227,204,.13);
+  --ember:#f09a62;--gold:#d9ac62;--mark:rgba(233,150,80,.22);--now:rgba(233,176,98,.07);color-scheme:dark}
+*{box-sizing:border-box}
+html{background:var(--page);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.5;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:680px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* the opening: the cover and the book's name, big */
+.top{padding-top:calc(26px + env(safe-area-inset-top,0px));padding-bottom:6px}
+.top-in{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:end}
+.cover{display:block;width:112px;height:168px;object-fit:cover;border-radius:4px;box-shadow:0 22px 34px -18px rgba(40,20,5,.75),0 0 0 1px rgba(60,40,20,.12)}
+.kick{margin:0 0 8px;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--quiet)}
+h1{margin:0;font-size:clamp(38px,9.6vw,60px);line-height:.95;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+.tag{margin:12px 0 0;font-style:italic;font-size:17px;line-height:1.3;color:var(--quiet)}
+.len{margin:20px 0 0;font-size:16px;color:var(--quiet);font-variant-numeric:tabular-nums}
+.len b{color:var(--ink);font-weight:700}
+.cta{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:58px;margin:16px 0 0;padding:12px 20px;border:0;border-radius:999px;font-size:18px;font-weight:700;text-align:left;line-height:1.2}
+.cta.gold{background:radial-gradient(circle at 20% 0%,#f2d394 0%,#dcae5f 55%,#bf8a3c 100%);color:#1c1208;box-shadow:0 14px 28px -14px rgba(160,100,30,.8),inset 0 1px 0 rgba(255,255,255,.45)}
+.cta.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--gold)}
+.cta small{font-size:15px;font-weight:400;color:inherit;opacity:.78;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cta svg{flex:none;width:22px;height:22px;fill:currentColor}
+.cta[hidden]{display:none}
+.cta:active{transform:scale(.985)}
+
+/* THE HEARTH: the player, firelit, the whole book on one line */
+.hearth{position:relative;isolation:isolate;overflow:hidden;margin:22px 0 0;padding:16px 16px 18px;border-radius:26px;background:var(--hearth);color:var(--hink);box-shadow:0 30px 50px -30px rgba(40,18,4,.9)}
+.amb{position:absolute;inset:-70px -70px 30% -70px;z-index:-2;background:url(/media/img/cover-council-fire-900.jpg) center 28%/cover no-repeat;filter:blur(38px) saturate(1.5);opacity:.9;pointer-events:none}
+.hearth::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(27,19,13,.18) 0%,rgba(27,19,13,.6) 40%,rgba(27,19,13,.92) 66%,var(--hearth) 78%)}
+.plate{position:relative;margin:0 0 16px;aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:#2a1b10;box-shadow:0 18px 30px -18px #000,0 0 0 1px rgba(255,230,190,.08)}
+.plate img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.1s ease}
+.plate img.on{opacity:1}
+.plate .c{object-position:50% 43%}
+.plate figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 11px;background:linear-gradient(180deg,transparent,rgba(15,9,4,.82));font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,240,215,.9);opacity:0;transition:opacity .9s}
+.plate figcaption.on{opacity:1}
+@media (min-width:620px){.plate{aspect-ratio:auto;height:300px}}
+.eyebrow{display:flex;justify-content:space-between;gap:12px;margin:0 0 6px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--hquiet);font-variant-numeric:tabular-nums}
+.eq{display:flex;gap:3px;align-items:flex-end;height:13px;opacity:0;transition:opacity .4s}
+.eq i{width:3px;height:100%;border-radius:2px;background:var(--glow);transform-origin:bottom;transform:scaleY(.35)}
+.playing .eq{opacity:1}
+.playing .eq i{animation:eq 1.1s ease-in-out infinite}.playing .eq i:nth-child(2){animation-delay:-.4s}.playing .eq i:nth-child(3){animation-delay:-.75s}
+@keyframes eq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+.ptitle{margin:0;font-size:clamp(27px,7.4vw,36px);line-height:1.08;font-weight:700;color:#fff;overflow-wrap:anywhere;min-height:1.08em}
+.who{display:flex;align-items:center;gap:10px;margin:12px 0 0;min-height:30px;font-size:19px;color:var(--hink)}
+.who .dot{flex:none;width:11px;height:11px;border-radius:50%;background:var(--c,#e9b062);box-shadow:0 0 0 4px rgba(255,230,190,.08),0 0 14px 2px var(--c,#e9b062);transition:background .4s,box-shadow .4s}
+.who b{font-weight:700}
+.who span{color:var(--hquiet);font-size:15px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}
+.track{position:relative;height:46px;margin:14px 0 0;touch-action:none;cursor:pointer;-webkit-user-select:none;user-select:none}
+.track::before{content:"";position:absolute;left:0;right:0;top:20px;height:6px;border-radius:3px;background:rgba(246,234,212,.17)}
+.fill{position:absolute;left:0;top:20px;height:6px;border-radius:3px;background:linear-gradient(90deg,#b8742f,#f0c77d);width:0}
+.ticks span{position:absolute;top:18px;width:2px;height:10px;margin-left:-1px;border-radius:1px;background:rgba(246,234,212,.38)}
+.thumb{position:absolute;top:14px;left:0;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#fbe6b8;box-shadow:0 0 0 5px rgba(240,199,125,.2),0 0 18px 3px rgba(240,170,90,.55);transition:width .15s,height .15s,top .15s,margin .15s}
+.track.drag .thumb{width:26px;height:26px;top:10px;margin-left:-13px}
+.playing .thumb{animation:ember 2.6s ease-in-out infinite}
+@keyframes ember{0%,100%{box-shadow:0 0 0 5px rgba(240,199,125,.2),0 0 14px 2px rgba(240,170,90,.4)}50%{box-shadow:0 0 0 9px rgba(240,199,125,.1),0 0 26px 6px rgba(240,150,70,.6)}}
+.tip{position:absolute;bottom:40px;transform:translateX(-50%);padding:6px 11px;border-radius:10px;background:#fbe6b8;color:#1c1208;font-size:14px;font-weight:700;white-space:nowrap;pointer-events:none;max-width:72vw;overflow:hidden;text-overflow:ellipsis}
+.tip[hidden]{display:none}
+.times{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;margin-top:-6px;font-size:14px;color:var(--hquiet);font-variant-numeric:tabular-nums}
+.times span:nth-child(2){font-size:13px;opacity:.85;text-align:center}
+.times span:last-child{text-align:right}
+.keys{display:flex;justify-content:center;align-items:center;gap:30px;margin-top:14px}
+.sk{width:60px;height:60px;padding:0;border-radius:50%;border:1px solid rgba(246,234,212,.2);background:rgba(246,234,212,.06);color:var(--hink);display:grid;place-items:center}
+.sk svg{width:32px;height:32px;display:block}
+.sk:active{background:rgba(246,234,212,.14);transform:scale(.94)}
+.pp{width:88px;height:88px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;color:#1c1208;background:radial-gradient(circle at 32% 26%,#f9e1a8 0%,#e3b466 45%,#b9782f 100%);box-shadow:0 0 0 8px rgba(233,176,98,.14),0 16px 32px -8px rgba(230,140,50,.6),inset 0 1px 0 rgba(255,255,255,.5)}
+.pp:active{transform:scale(.95)}
+.pp svg{width:36px;height:36px;fill:currentColor}
+.pp .i-play{margin-left:5px}
+.i-pause,.playing .i-play{display:none}
+.playing .i-pause{display:block}
+.row2{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;padding-top:16px;border-top:1px solid rgba(246,234,212,.1)}
+.speed{flex:1 1 220px;display:flex;align-items:center;gap:10px;height:48px;padding:0 16px;border-radius:999px;background:rgba(246,234,212,.07);border:1px solid rgba(246,234,212,.12);color:var(--hquiet);font-size:16px}
+.speed output{min-width:2.9em;text-align:right;color:var(--hink);font-weight:700;font-variant-numeric:tabular-nums}
+.speed input{flex:1;min-width:60px}
+input[type=range]{-webkit-appearance:none;appearance:none;height:48px;margin:0;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:rgba(246,234,212,.22)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-9px;border-radius:50%;background:#f3d79c;border:0;box-shadow:0 0 0 4px rgba(233,176,98,.2)}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:rgba(246,234,212,.22)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#f3d79c;border:0}
+.markb{flex:0 1 auto;display:inline-flex;align-items:center;gap:9px;height:48px;padding:0 20px;border-radius:999px;border:1px solid rgba(233,176,98,.55);background:rgba(233,176,98,.1);color:#f3d79c;font-size:16px;font-weight:700;white-space:nowrap}
+.markb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.markb:active{background:rgba(233,176,98,.24)}
+.note{margin:12px 0 0;text-align:center;font-size:15px;color:var(--hquiet)}
+.note:empty{display:none}
+
+/* the ways around the book: in order, the key places, the reader's own marks */
+.ways{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:2px}
+.ways button{flex:none;min-height:46px;padding:0 17px;border:0;border-radius:999px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);font-size:16px;font-weight:700;color:var(--ink)}
+.ways button[aria-expanded=true]{background:var(--ink);color:var(--page);box-shadow:none}
+.ways button small{font-weight:400;opacity:.7;margin-left:4px}
+.panel{margin:10px 0 0;background:var(--paper);border-radius:20px;box-shadow:inset 0 0 0 1px var(--line);padding:6px 6px}
+.panel[hidden]{display:none}
+.panel ol{list-style:none;margin:0;padding:0}
+.panel li{border-bottom:1px solid var(--line)}
+.panel li:last-child{border-bottom:0}
+.panel li>button,.panel .go{display:flex;align-items:baseline;gap:12px;width:100%;min-height:54px;padding:12px 12px;border:0;background:transparent;text-align:left;font-size:17px;line-height:1.3;color:var(--ink)}
+.panel .n{flex:none;width:1.8em;color:var(--quiet);font-size:15px;font-variant-numeric:tabular-nums}
+.panel .t{flex:1;min-width:0;overflow-wrap:anywhere}
+.panel .d{flex:none;color:var(--quiet);font-size:15px;font-variant-numeric:tabular-nums}
+.panel li.on .t{color:var(--ember);font-weight:700}
+.panel .empty{margin:0;padding:14px 12px;color:var(--quiet);font-size:16px;font-style:italic}
+.marks li{display:flex;align-items:center}
+.marks .go{flex:1;min-width:0}
+.marks .rm{flex:none;width:48px;height:48px;border:0;border-radius:50%;background:transparent;color:var(--quiet);font-size:22px;line-height:1}
+
+/* the words, lit as they are heard */
+.words{margin:26px 0 0;padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
+.wh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 6px;padding:0 0 10px;border-bottom:2px solid var(--ink)}
+.wh h2{margin:0;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--quiet);font-weight:400}
+.wh span{font-size:14px;color:var(--quiet)}
+.book{font-size:clamp(20px,5.3vw,23px);line-height:1.72;overflow-wrap:break-word;hyphens:manual}
+.book p{margin:0 0 1.05em;padding:2px 8px;margin-left:-8px;margin-right:-8px;border-radius:10px;cursor:pointer;transition:background .4s}
+.book p.h{margin-top:1.6em;font-size:1.32em;line-height:1.2;font-weight:700;letter-spacing:-.005em}
+.book p.h:first-child{margin-top:.6em}
+.book .sect{margin:2.2em 0 .7em;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--quiet);cursor:default}
+.book .nm{font-size:.74em;font-weight:700;letter-spacing:.1em;color:var(--c,var(--ember))}
+.live .book .w{color:var(--faint);transition:color .35s}
+.live .book .w.r{color:var(--ink)}
+.live .book .w.c{color:var(--ember);background:var(--mark);border-radius:4px;box-shadow:0 0 0 2px var(--mark)}
+.live .book p.now{background:var(--now)}
+.book .wait{color:var(--quiet);font-style:italic;cursor:default}
+.nextp{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:58px;margin:1.6em 0 0;padding:12px 20px;border:0;border-radius:999px;background:transparent;box-shadow:inset 0 0 0 1.5px var(--gold);font-size:17px;font-weight:700;text-align:left;color:var(--ink)}
+
+/* the small bar that stays when the hearth is out of view */
+.mini{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px max(14px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));background:var(--hearth);color:var(--hink);box-shadow:0 -14px 30px -14px rgba(20,10,2,.7);transform:translateY(110%);transition:transform .35s ease}
+.mini.show{transform:none}
+.mini-in{max-width:680px;margin:0 auto;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
+.mini .pp{width:52px;height:52px;box-shadow:0 0 0 4px rgba(233,176,98,.14)}
+.mini .pp svg{width:24px;height:24px}
+.mini .pp .i-play{margin-left:3px}
+.mini-t{min-width:0;border:0;background:transparent;text-align:left;padding:4px 0;color:var(--hink)}
+.mini-t b{display:block;font-size:17px;line-height:1.2;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.mini-t span{display:block;font-size:13.5px;color:var(--hquiet);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.follow{min-height:44px;padding:0 14px;border:1px solid rgba(233,176,98,.55);border-radius:999px;background:rgba(233,176,98,.1);color:#f3d79c;font-size:15px;font-weight:700;white-space:nowrap}
+.follow[hidden]{display:none}
+.mini-line{position:absolute;left:0;top:0;height:3px;width:0;background:linear-gradient(90deg,#b8742f,#f0c77d)}
+@media (prefers-reduced-motion:reduce){.playing .eq i,.playing .thumb{animation:none}.plate img,.plate figcaption,.mini,.live .book .w{transition:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <div class="top-in">
+      <img class="cover" src="/media/img/cover-council-fire-900.jpg" alt="The cover of The Council Fire" width="112" height="168">
+      <div>
+        <p class="kick">The Ancestral Watch · Book Three</p>
+        <h1>The Council Fire</h1>
+      </div>
+    </div>
+    <p class="tag">The Original Instructions for the World We Rebuild</p>
+    <p class="len" id="len">The whole book, performed by a cast</p>
+    <button class="cta gold" id="cont" type="button" hidden><span id="contT">Continue</span><small id="contAt"></small></button>
+    <button class="cta gold" id="start" type="button"><span>Play the whole book from the beginning</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+  </header>
+
+  <section class="hearth" id="hearth" aria-label="The whole book">
+    <div class="amb" aria-hidden="true"></div>
+    <figure class="plate" aria-hidden="true">
+      <img class="c on" id="plC" src="/media/img/cover-council-fire-900.jpg" alt="">
+      <img id="plA" alt=""><img id="plB" alt="">
+      <figcaption id="plCap"></figcaption>
+    </figure>
+    <p class="eyebrow"><span id="where">The whole book</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></p>
+    <h2 class="ptitle" id="ptitle">The Council Fire</h2>
+    <p class="who" aria-live="polite"><span class="dot" id="dot" aria-hidden="true"></span><b id="whoN"></b><span id="whoS"></span></p>
+    <div class="track" id="track" role="slider" tabindex="0" aria-label="Place in the whole book" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="ticks" id="ticks"></div><i class="fill" id="fill"></i><b class="thumb" id="thumb"></b><span class="tip" id="tip" hidden></span>
+    </div>
+    <div class="times"><span id="tNow">0:00</span><span id="tLeft"></span><span id="tAll"></span></div>
+    <div class="keys">
+      <button class="sk" id="b15" type="button" aria-label="Back 15 seconds"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 11.5A10 10 0 1 1 6 16"/><path d="M7.5 5.5v6h6"/><text x="16" y="20" text-anchor="middle" font-size="9" font-family="Georgia,serif" font-weight="700" fill="currentColor" stroke="none">15</text></svg></button>
+      <button class="pp" id="pp" type="button" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg></button>
+      <button class="sk" id="f15" type="button" aria-label="Forward 15 seconds"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24.5 11.5A10 10 0 1 0 26 16"/><path d="M24.5 5.5v6h-6"/><text x="16" y="20" text-anchor="middle" font-size="9" font-family="Georgia,serif" font-weight="700" fill="currentColor" stroke="none">15</text></svg></button>
+    </div>
+    <div class="row2">
+      <label class="speed"><span>Speed</span><input type="range" id="rate" min="0.8" max="1.6" step="0.05" value="1" aria-label="Speed"><output id="rateO">1×</output></label>
+      <button class="markb" id="markb" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/></svg>Mark this place</button>
+    </div>
+    <p class="note" id="note" role="status"></p>
+  </section>
+
+  <nav class="ways" aria-label="Ways around the book">
+    <button type="button" id="wOrder" aria-expanded="false" aria-controls="pOrder">The book, in order</button>
+    <button type="button" id="wKeys" aria-expanded="false" aria-controls="pKeys">Key places</button>
+    <button type="button" id="wMarks" aria-expanded="false" aria-controls="pMarks">Your marks<small id="markN"></small></button>
+  </nav>
+  <div class="panel" id="pOrder" hidden><ol id="list"></ol></div>
+  <div class="panel" id="pKeys" hidden><ol id="keys"></ol></div>
+  <div class="panel marks" id="pMarks" hidden><ol id="marks"></ol></div>
+
+  <section class="words" id="words" aria-label="The words">
+    <div class="wh"><h2>The words, as they are heard</h2><span id="whPart"></span></div>
+    <article class="book" id="book" lang="en"></article>
+  </section>
+</main>
+
+<div class="mini" id="mini" aria-label="Now playing">
+  <i class="mini-line" id="miniLine"></i>
+  <div class="mini-in">
+    <button class="pp" id="mpp" type="button" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg></button>
+    <button class="mini-t" id="miniT" type="button"><b id="miniW">The Council Fire</b><span id="miniS"></span></button>
+    <button class="follow" id="follow" type="button" hidden>Follow the words</button>
+  </div>
+</div>
+
+<audio id="audio" preload="metadata" playsinline></audio>
+
+<script>
+(function () {
+  'use strict';
+  // ======== THE ONE PLACE THAT SAYS WHERE THE SOUND LIVES ========
+  // The folder on the media host holding cfNN-vN.m4a, ending in '/', e.g.
+  // 'https://members.ancestralpeaks.com/p/books/cf-book-v1-xxxxxxxxxxxx/'. '' = beside this page.
+  var MEDIA = 'https://members.ancestralpeaks.com/p/books/cf-book-v1-4133792d9b50/';
+  var LIST = 'parts-v1.json';          // the contents, in this folder (the word files cfNN-vN.js sit beside it)
+  // ================================================================
+  var KEY = 'cf-book-1', RKEY = KEY + '-rate', MKEY = KEY + '-marks';
+  var COVER = new URL('/media/img/cover-council-fire-900.jpg', location.href).href;
+  // the twelve keepers: their names and lands as the book's page on this site gives them (/books/the-council-fire/)
+  var KEEPERS = {
+    kiprono: ['Kiprono', 'Kalenjin · Kenya'], aoi: ['Aoi', 'Japan'], vahan: ['Vahan', 'Armenian Highlands'],
+    illary: ['Illary', 'The Andes'], lobsang: ['Lobsang', 'Tibet'], hamish: ['Hamish', 'Scottish Highlands'],
+    kathe: ['Käthe', 'Ruhr · Germany'], terangi: ['Te Rangi', 'Aotearoa · Māori'], warrun: ['Warrun', 'Aboriginal Australia'],
+    chariya: ['Chariya', 'Thailand'], ugne: ['Ugnė', 'Lithuania'], nizhoni: ['Nizhoní', 'Diné · Navajo Nation']
+  };
+  var LANDS = '/books/the-council-fire/img/';
+  // optional: his own picture for a part, by part number: { 4: '/far/path/plate.jpg' } (shown in the plate while it plays)
+  var PLATES = {};
+  var EMBERS = ['#f0b35e', '#e9875a', '#f2cf86', '#d9a0c0', '#9fc7c9', '#c8b37a', '#e6a07a', '#b7c98f', '#f0a38f', '#a9b8e0', '#e3c0a0', '#d8946a'];
+
+  var $ = function (id) { return document.getElementById(id); };
+  var a = $('audio'), body = document.body, book = $('book');
+  var P = [], off = [], TOTAL = 0, ci = -1, pos = 0, pending = null, started = false, gen = 0, lastSave = 0, raf = 0;
+  var D = null, W = [], T = [], WHO = [], PARA = [], MARK = [], paraEl = [], paraStart = [], NAME = {}, cache = {};
+  var cur = -1, curPara = -1, curWho = undefined, follow = true, hearthSeen = true, drag = false, dragT = 0;
+
+  function clock(s) { s = Math.max(0, Math.floor(s)); var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
+    return (h ? h + ':' + (m < 10 ? '0' : '') : '') + m + ':' + (x < 10 ? '0' : '') + x; }
+  function long(s) { var h = Math.floor(s / 3600), m = Math.round(s % 3600 / 60); if (m === 60) { h++; m = 0; } return (h ? h + ' h ' : '') + m + ' min'; }
+  function clean(t) { return String(t || '').replace(/\s+/g, ' ').trim(); }
+  function plain(s) { return String(s || '').normalize('NFKD').replace(/[^\p{L}\p{N}]/gu, '').toLowerCase(); }
+  // a name as the builder writes it, put right if its capitals slipped ("KIprono" -> "Kiprono", "VAhan’S" -> "Vahan’s")
+  function fixName(n) { return clean(n).replace(/(^|\s)(\p{Lu})(\p{Lu}+)(?=\p{Ll})/gu, function (m, s, x, y) { return s + x + y.toLowerCase(); }).replace(/([’'])S\b/g, '$1s'); }
+  function isNarr(c) { return !c || /^NARRATOR/.test(c.who || '') || /^narration$/i.test(c.name || ''); }
+  function keeperOf(who) { var k = plain(who); return KEEPERS[k] ? k : null; }
+  function colorOf(who) { if (!who || /^NARRATOR/.test(who)) return '#e9b062'; var h = 0, s = plain(who); for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return EMBERS[h % EMBERS.length]; }
+  function say(t) { $('note').textContent = t || ''; }
+  function partAt(Tw) { var i = 0; for (var k = 0; k < P.length; k++) if (off[k] <= Tw + 0.01) i = k; return i; }
+  function playing() { return !a.paused && !a.ended; }
+
+  // ---- the place kept on this phone, the speed, the reader's own marks
+  function store(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function load(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
+  function keep(force) {
+    var now = Date.now(); if (!force && now - lastSave < 4000) return; lastSave = now;
+    if (ci < 0 || !started) return;     // only opening the page never writes over the kept place
+    store(KEY, { part: P[ci].part, title: P[ci].title, t: Math.floor(pos) });
+  }
+  function findSaved() {
+    var s = load(KEY); if (!s) return null; var i = -1;
+    for (var k = 0; k < P.length; k++) if (P[k].part === s.part && clean(P[k].title) === clean(s.title)) i = k;
+    if (i < 0) for (k = 0; k < P.length; k++) if (clean(P[k].title) === clean(s.title)) { i = k; break; }
+    if (i < 0) for (k = 0; k < P.length; k++) if (P[k].part === s.part) i = k;
+    if (i < 0) return null;
+    var t = typeof s.t === 'number' && s.t > 0 && s.t < P[i].dur - 2 ? s.t : 0;
+    return { i: i, t: t };
+  }
+
+  // ---- the contents: the book in order, its key places
+  function drawLists() {
+    var ol = $('list'); ol.textContent = '';
+    P.forEach(function (p, i) {
+      var li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.dataset.i = i;
+      b.innerHTML = '<span class="n"></span><span class="t"></span><span class="d"></span>';
+      b.children[0].textContent = String(i + 1); b.children[1].textContent = clean(p.title); b.children[2].textContent = clock(p.dur);
+      li.appendChild(b); ol.appendChild(li);
+    });
+    var ks = $('keys'); ks.textContent = '';
+    P.forEach(function (p, i) {
+      if (i && !/^(PROLOGUE|PART\s|A FINAL WORD|APPENDIX)/i.test(clean(p.title))) return;
+      var li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.dataset.i = i;
+      b.innerHTML = '<span class="t"></span><span class="d"></span>';
+      b.children[0].textContent = clean(p.title); b.children[1].textContent = clock(off[i]);
+      li.appendChild(b); ks.appendChild(li);
+    });
+    var tk = $('ticks'); tk.textContent = '';
+    for (var i = 1; i < P.length; i++) { var s = document.createElement('span'); s.style.left = (100 * off[i] / TOTAL) + '%'; tk.appendChild(s); }
+    $('len').innerHTML = 'The whole book, performed by a cast · <b></b> · <span></span>';
+    $('len').children[0].textContent = long(TOTAL); $('len').children[1].textContent = P.length + ' parts';
+    $('tAll').textContent = clock(TOTAL);
+  }
+  function markLists() {
+    [$('list'), $('keys')].forEach(function (ol) { ol.querySelectorAll('button').forEach(function (b) {
+      var on = +b.dataset.i === ci; b.parentNode.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); }); });
+  }
+  function drawMarks() {
+    var M = load(MKEY) || [], ol = $('marks'); ol.textContent = '';
+    $('markN').textContent = M.length ? ' ' + M.length : '';
+    if (!M.length) { var li0 = document.createElement('li'), p = document.createElement('p'); p.className = 'empty'; p.textContent = 'Press “Mark this place” while you listen, and the place is kept here.'; li0.appendChild(p); ol.appendChild(li0); return; }
+    M.forEach(function (m, k) {
+      var i = partAt(m.T), li = document.createElement('li'), g = document.createElement('button'); g.type = 'button'; g.className = 'go'; g.dataset.k = k;
+      g.innerHTML = '<span class="t"></span><span class="d"></span>';
+      g.children[0].textContent = P[i] ? clean(P[i].title) : ''; g.children[1].textContent = P[i] ? clock(m.T - off[i]) : clock(m.T);
+      var r = document.createElement('button'); r.type = 'button'; r.className = 'rm'; r.dataset.k = k; r.setAttribute('aria-label', 'Remove this mark'); r.textContent = '×';
+      li.appendChild(g); li.appendChild(r); ol.appendChild(li);
+    });
+  }
+
+  // ---- one part's words, loaded when that part is opened
+  function getWords(i, cb) {
+    if (cache[i]) return cb(cache[i]);
+    var s = document.createElement('script'); s.src = P[i].words; s.async = true;
+    s.onload = function () { var d = window.CF_PART || window.FM_CH; window.CF_PART = window.FM_CH = null; s.remove();
+      if (d && +d.part === +P[i].part) { cache[i] = d; cb(d); } else cb(null); };
+    s.onerror = function () { s.remove(); cb(null); };
+    document.head.appendChild(s);
+  }
+  function render(d) {
+    D = d; W = []; T = []; WHO = []; PARA = []; MARK = []; paraEl = []; paraStart = []; NAME = {};
+    cur = -1; curPara = -1; curWho = undefined; book.textContent = '';
+    var i = ci, frag = document.createDocumentFragment();
+    $('whPart').textContent = P[i] ? (i + 1) + ' of ' + P.length : '';
+    if (!d) {
+      var h = document.createElement('p'); h.className = 'h'; h.textContent = clean(P[i].title); frag.appendChild(h);
+      var w = document.createElement('p'); w.className = 'wait'; w.textContent = '…'; frag.appendChild(w);
+      book.appendChild(frag); showWho(null); return;
+    }
+    (d.cast || []).forEach(function (c) { NAME[c.who] = isNarr(c) ? '' : fixName(c.name); });
+    var secAt = {}; (d.parts || []).forEach(function (s, k) { if (k) secAt[s.piece + '@' + s.t] = s; });
+    var secs = (d.parts || []).slice(1), si = 0;
+    d.paras.forEach(function (p, pi) {
+      var first = p.lines[0] && p.lines[0].s && p.lines[0].s.length ? p.lines[0].s[0] : null;
+      while (si < secs.length && first != null && secs[si].t <= first + 0.6) {   // a section of the part begins here
+        if (!p.h) { var sh = document.createElement('p'); sh.className = 'sect'; sh.textContent = clean(secs[si].title); frag.appendChild(sh); }
+        si++;
+      }
+      var el = document.createElement('p'); if (p.h) el.className = 'h'; el.dataset.p = pi; paraStart[pi] = W.length;
+      p.lines.forEach(function (l, li) {
+        if (li) el.appendChild(document.createTextNode(' '));
+        if (l.label) { var nm = document.createElement('b'); nm.className = 'nm'; nm.textContent = clean(l.label); nm.style.setProperty('--c', colorOf(l.who)); el.appendChild(nm); el.appendChild(document.createTextNode(' ')); }
+        var ok = l.s && l.s.length === l.w.length;
+        l.w.forEach(function (w, wi) {
+          var s = document.createElement('span'); s.className = 'w'; s.textContent = w; el.appendChild(s);
+          if (wi < l.w.length - 1) el.appendChild(document.createTextNode(' '));
+          W.push(s); T.push(ok ? l.s[wi] : (T.length ? T[T.length - 1] : 0)); WHO.push(l.who); PARA.push(pi); MARK.push(!/[\p{L}\p{N}]/u.test(w));
+        });
+      });
+      paraEl[pi] = el; frag.appendChild(el);
+    });
+    if (i + 1 < P.length) {
+      var nx = document.createElement('button'); nx.type = 'button'; nx.className = 'nextp';
+      nx.innerHTML = '<span></span><small aria-hidden="true">→</small>'; nx.children[0].textContent = 'Next: ' + clean(P[i + 1].title);
+      nx.addEventListener('click', function () { openPart(i + 1, 0, true); });
+      frag.appendChild(nx);
+    }
+    book.appendChild(frag);
+  }
+
+  // ---- lighting the words and naming who speaks
+  function wordAt(t) { var lo = 0, hi = T.length - 1, r = -1; while (lo <= hi) { var m = (lo + hi) >> 1; if (T[m] <= t) { r = m; lo = m + 1; } else hi = m - 1; }
+    while (r > 0 && MARK[r] && T[r - 1] === T[r]) r--; return r; }
+  function lightTo(i) {
+    if (i === cur || !W.length) return;
+    if (i < cur) { for (var k = Math.max(0, i); k <= cur && k < W.length; k++) W[k].className = 'w'; }
+    else for (var k2 = Math.max(0, cur); k2 < i; k2++) W[k2].className = 'w r';
+    if (i >= 0 && W[i]) W[i].className = 'w r c';
+    cur = i;
+    var pi = i >= 0 ? PARA[i] : -1;
+    if (pi !== curPara) {
+      if (paraEl[curPara]) paraEl[curPara].classList.remove('now');
+      curPara = pi; if (paraEl[pi]) { paraEl[pi].classList.add('now'); if (follow && started && !hearthSeen && playing()) bring(paraEl[pi]); }
+    }
+  }
+  var plateOn = 'plC', plateKey = '';
+  function plate(key, src, cap) {
+    if (key === plateKey) return; plateKey = key;
+    var next = src ? (plateOn === 'plA' ? 'plB' : 'plA') : 'plC';
+    if (src) { var im = $(next); im.onload = null; if (im.getAttribute('src') !== src) im.src = src; }
+    ['plC', 'plA', 'plB'].forEach(function (id) { $(id).classList.toggle('on', id === next); });
+    plateOn = next; $('plCap').textContent = cap || ''; $('plCap').classList.toggle('on', !!cap);
+  }
+  function showWho(who) {
+    if (who === curWho) return; curWho = who;
+    var n = who ? NAME[who] : '', k = who ? keeperOf(who) : null;
+    var sec = secTitle();
+    $('whoN').textContent = n || (who !== null && D ? '—' : '');
+    $('whoS').textContent = n ? '' : sec;
+    $('dot').style.setProperty('--c', colorOf(who));
+    $('miniW').textContent = n || clean(P[ci] ? P[ci].title : 'The Council Fire');
+    if (k) plate('k:' + k, LANDS + k + '.jpg', KEEPERS[k][1]);
+    else if (PLATES[P[ci] && P[ci].part]) plate('p:' + ci, PLATES[P[ci].part], '');
+    else plate('', '', '');
+  }
+  var lastSec = -1;
+  function secTitle() { if (!D || !D.parts || D.parts.length < 2) return ''; var k = 0; for (var j = 0; j < D.parts.length; j++) if (D.parts[j].t <= pos + 0.05) k = j; return k ? clean(D.parts[k].title) : ''; }
+  function bring(el) { if (!el) return; ours = Date.now() + 900; var y = el.getBoundingClientRect().top + scrollY - innerHeight * 0.26;
+    scrollTo({ top: Math.max(0, y), behavior: Math.abs(y - scrollY) > innerHeight * 1.5 ? 'auto' : 'smooth' }); }
+
+  function show(t) {
+    var Tw = (off[ci] || 0) + t;
+    if (D) { lightTo(wordAt(t + 0.06)); showWho(WHO[Math.max(0, cur)] || null); }
+    if (!drag) paintLine(Tw);
+    $('tNow').textContent = clock(Tw);
+    $('tLeft').textContent = TOTAL ? long(Math.max(0, TOTAL - Tw)) + ' left' : '';
+    var nm = D && cur >= 0 ? NAME[WHO[cur]] : '';
+    $('miniS').textContent = (nm ? clean(P[ci].title) + ' · ' : '') + clock(t) + ' / ' + clock(P[ci].dur) + ' · ' + (ci + 1) + ' of ' + P.length;
+    var k = D && D.parts ? D.parts.length : 0; if (k > 1) { var s = 0; for (var j = 0; j < k; j++) if (D.parts[j].t <= t + 0.05) s = j; if (s !== lastSec) { lastSec = s; curWho = undefined; } }
+  }
+  function paintLine(Tw) {
+    var p = TOTAL ? Math.max(0, Math.min(1, Tw / TOTAL)) : 0;
+    $('fill').style.width = (100 * p) + '%'; $('thumb').style.left = (100 * p) + '%'; $('miniLine').style.width = (100 * p) + '%';
+    var tr = $('track'); tr.setAttribute('aria-valuenow', Math.round(100 * p)); tr.setAttribute('aria-valuetext', clock(Tw) + ' of ' + clock(TOTAL));
+  }
+  function paint() { var t = a.currentTime || 0; if (!(t >= 0) || pending != null) return; pos = t; show(t); keep(false); }
+  function loop() { paint(); if (playing()) raf = requestAnimationFrame(loop); }
+
+  // ---- opening a part: the sound first (so the end of a part goes straight on, screen locked or not), its words after
+  function openPart(i, t, go) {
+    if (!P.length) return;
+    i = Math.max(0, Math.min(P.length - 1, i)); t = Math.max(0, t || 0);
+    var same = i === ci && a.getAttribute('src');
+    ci = i; pos = t; lastSec = -1;
+    if (!same) {
+      var src = (/^https?:\/\//.test(P[i].audio) ? '' : MEDIA) + P[i].audio;
+      a.preload = go ? 'auto' : 'metadata'; pending = t > 0 ? t : null; a.src = src;
+      if (!go) a.load();
+      var g = ++gen; markLists(); meta();
+      $('where').textContent = (i + 1) + ' of ' + P.length; $('ptitle').textContent = clean(P[i].title);
+      if (cache[i]) render(cache[i]);
+      else { render(null); getWords(i, function (d) { if (g !== gen) return; render(d); show(pos); if (follow && started && !hearthSeen) setTimeout(function () { bring(paraEl[curPara] || book); }, 40); }); }
+    } else if (a.readyState >= 1 && pending == null) { try { a.currentTime = t; } catch (e) { pending = t; } } else pending = t;
+    show(t); keep(true);
+    if (go) { begin(); var p = a.play(); if (p && p.catch) p.catch(function () { say('Press play to begin.'); }); }
+  }
+  function begin() { started = true; body.classList.add('live'); $('cont').hidden = true; $('start').hidden = true; say(''); mini(); }
+  function mini() { $('mini').classList.toggle('show', !hearthSeen && ci >= 0 && started); if (hearthSeen) { follow = true; $('follow').hidden = true; } }
+  function seekAll(Tw) {
+    if (!P.length) return; Tw = Math.max(0, Math.min(TOTAL - 0.5, Tw)); var i = partAt(Tw), t = Tw - off[i];
+    if (i !== ci) return openPart(i, t, playing());
+    pos = t; if (a.readyState >= 1 && pending == null) { try { a.currentTime = t; } catch (e) { pending = t; } } else pending = t;
+    show(t); keep(true);
+  }
+  function play() {
+    if (ci < 0) return openPart(0, 0, true);
+    begin(); var p = a.play(); if (p && p.catch) p.catch(function () { say('Press play to begin.'); });
+  }
+  function toggle() { if (playing()) a.pause(); else play(); }
+
+  a.addEventListener('loadedmetadata', function () { if (pending != null) { var t = pending; pending = null; try { a.currentTime = t; } catch (e) {} } a.playbackRate = rate; });
+  a.addEventListener('loadstart', function () { a.playbackRate = a.defaultPlaybackRate = rate; });
+  a.addEventListener('play', function () { body.classList.add('playing'); $('pp').setAttribute('aria-label', 'Pause'); $('mpp').setAttribute('aria-label', 'Pause'); a.playbackRate = rate; say(''); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop); });
+  a.addEventListener('pause', function () { body.classList.remove('playing'); $('pp').setAttribute('aria-label', 'Play'); $('mpp').setAttribute('aria-label', 'Play'); if (a.readyState >= 1 && pending == null) paint(); keep(true); });
+  a.addEventListener('seeked', function () { if (pending == null) paint(); });
+  a.addEventListener('timeupdate', function () { if (document.hidden && pending == null) paint(); });
+  a.addEventListener('error', function () { if (ci >= 0 && a.getAttribute('src')) say('The sound did not load. Check the connection and press play again.'); });
+  a.addEventListener('ended', function () {
+    if (ci + 1 < P.length) { openPart(ci + 1, 0, true); return; }   // the next part starts by itself, in the same player
+    body.classList.remove('playing'); store(KEY, null); started = false; say('The end of the book.'); $('start').hidden = false;
+  });
+  addEventListener('pagehide', function () { keep(true); });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) keep(true); else if (ci >= 0) show(pos); });
+
+  // ---- the controls
+  $('pp').addEventListener('click', toggle); $('mpp').addEventListener('click', toggle);
+  $('b15').addEventListener('click', function () { if (ci >= 0) seekAll(off[ci] + pos - 15); });
+  $('f15').addEventListener('click', function () { if (ci >= 0) seekAll(off[ci] + pos + 15); });
+  $('start').addEventListener('click', function () { follow = true; openPart(0, 0, true); });
+  $('cont').addEventListener('click', function () { var s = findSaved(); if (s) openPart(s.i, Math.max(0, s.t - 3), true); else openPart(0, 0, true); });
+  var rate = 1;
+  function setRate(r) { r = Math.max(0.8, Math.min(1.6, Math.round(r * 20) / 20)); rate = r; a.playbackRate = a.defaultPlaybackRate = r; $('rate').value = r; $('rateO').textContent = (r % 1 ? r.toFixed(2).replace(/0$/, '') : r) + '×'; }
+  $('rate').addEventListener('input', function () { setRate(parseFloat(this.value)); store(RKEY, rate); });
+  var track = $('track'), tip = $('tip');
+  function at(e) { var r = track.getBoundingClientRect(); return TOTAL * Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); }
+  function showTip(Tw) { var i = partAt(Tw); tip.hidden = false; tip.textContent = clean(P[i].title) + ' · ' + clock(Tw - off[i]);
+    var r = track.getBoundingClientRect(), x = r.width * Tw / TOTAL, w = tip.offsetWidth / 2; tip.style.left = Math.max(w - 8, Math.min(r.width - w + 8, x)) + 'px'; }
+  track.addEventListener('pointerdown', function (e) { if (!P.length) return; drag = true; track.classList.add('drag'); try { track.setPointerCapture(e.pointerId); } catch (x) {} dragT = at(e); paintLine(dragT); showTip(dragT); });
+  track.addEventListener('pointermove', function (e) { if (!drag) return; dragT = at(e); paintLine(dragT); showTip(dragT); $('tNow').textContent = clock(dragT); });
+  function endDrag() { if (!drag) return; drag = false; track.classList.remove('drag'); tip.hidden = true; follow = true; seekAll(dragT); }
+  track.addEventListener('pointerup', endDrag); track.addEventListener('pointercancel', function () { drag = false; track.classList.remove('drag'); tip.hidden = true; if (ci >= 0) show(pos); });
+  track.addEventListener('keydown', function (e) {
+    var d = { ArrowRight: 15, ArrowLeft: -15, PageUp: 300, PageDown: -300 }[e.key]; if (d == null || ci < 0) return; e.preventDefault(); seekAll(off[ci] + pos + d); });
+  $('markb').addEventListener('click', function () {
+    if (ci < 0) return; var M = load(MKEY) || [], Tw = Math.floor(off[ci] + pos);
+    if (!M.some(function (m) { return Math.abs(m.T - Tw) < 5; })) { M.push({ T: Tw, at: Date.now() }); M.sort(function (x, y) { return x.T - y.T; }); store(MKEY, M); }
+    drawMarks(); say('Marked: ' + clean(P[ci].title) + ' · ' + clock(pos));
+  });
+  $('marks').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return; var M = load(MKEY) || [], m = M[+b.dataset.k]; if (!m) return;
+    if (b.classList.contains('rm')) { M.splice(+b.dataset.k, 1); store(MKEY, M); drawMarks(); return; }
+    follow = true; seekAll(m.T); if (!playing()) play();
+  });
+  function pick(ol) { ol.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; follow = true; openPart(+b.dataset.i, 0, true); }); }
+  pick($('list')); pick($('keys'));
+  var WAYS = { wOrder: 'pOrder', wKeys: 'pKeys', wMarks: 'pMarks' };
+  Object.keys(WAYS).forEach(function (w) { $(w).addEventListener('click', function () {
+    var open = this.getAttribute('aria-expanded') !== 'true';
+    Object.keys(WAYS).forEach(function (x) { $(x).setAttribute('aria-expanded', String(open && x === w)); $(WAYS[x]).hidden = !(open && x === w); });
+  }); });
+  book.addEventListener('click', function (e) {
+    if (String(getSelection()).length || !D || ci < 0) return;
+    var el = e.target.closest ? e.target.closest('[data-p]') : null; if (!el) return;
+    follow = true; $('follow').hidden = true; var t = T[paraStart[+el.dataset.p]]; if (t == null) return;
+    openPart(ci, Math.max(0, t - 0.05), true);
+  });
+  // the words follow the voice while the lit paragraph is on the screen; scrolled away from it, a button brings it back
+  var ours = 0, st = 0;
+  addEventListener('scroll', function () {
+    if (Date.now() < ours) return; clearTimeout(st);
+    st = setTimeout(function () {
+      if (!started || hearthSeen) { follow = true; $('follow').hidden = true; return; }
+      var el = paraEl[curPara]; if (!el) return; var r = el.getBoundingClientRect(), seen = r.bottom > 40 && r.top < innerHeight - 90;
+      follow = seen; $('follow').hidden = seen;
+    }, 220);
+  }, { passive: true });
+  $('follow').addEventListener('click', function () { follow = true; $('follow').hidden = true; bring(paraEl[curPara] || book); });
+  $('miniT').addEventListener('click', function () { $('hearth').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { es.forEach(function (x) { hearthSeen = x.isIntersecting; mini(); }); }, { threshold: 0.12 }).observe($('hearth'));
+  }
+
+  // ---- the lock screen, the car, the headphones
+  function meta() {
+    if (!('mediaSession' in navigator) || !window.MediaMetadata || ci < 0) return;
+    try { navigator.mediaSession.metadata = new MediaMetadata({ title: clean(P[ci].title), artist: 'The Council Fire', album: 'The Council Fire',
+      artwork: [{ src: COVER, sizes: '900x1350', type: 'image/jpeg' }] }); } catch (e) {}
+  }
+  if ('mediaSession' in navigator) {
+    var ms = navigator.mediaSession, set = function (k, f) { try { ms.setActionHandler(k, f); } catch (e) {} };
+    set('play', play); set('pause', function () { a.pause(); });
+    set('seekbackward', function (d) { seekAll(off[ci] + pos - ((d && d.seekOffset) || 15)); });
+    set('seekforward', function (d) { seekAll(off[ci] + pos + ((d && d.seekOffset) || 15)); });
+    set('seekto', function (d) { if (d && typeof d.seekTime === 'number') { pos = d.seekTime; try { a.currentTime = d.seekTime; } catch (e) {} } });
+    set('previoustrack', function () { openPart(pos > 5 ? ci : ci - 1, 0, true); });
+    set('nexttrack', function () { if (ci + 1 < P.length) openPart(ci + 1, 0, true); });
+  }
+
+  // ---- start: the contents, then the place he left (or the beginning) put in the player, ready for one press
+  var r0 = load(RKEY); setRate(typeof r0 === 'number' ? r0 : 1);
+  fetch(LIST + '?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (L) {
+    P = (L || []).filter(function (p) { return p && p.audio && p.dur > 0; }).sort(function (x, y) { return x.part - y.part; });
+    off = []; TOTAL = 0; P.forEach(function (p) { off.push(TOTAL); TOTAL += p.dur; });
+    if (!P.length) { say('The book is being added. Come back in a little while.'); return; }
+    drawLists(); drawMarks();
+    var h = /#part=(\d+)(?:&at=(\d+(?:\.\d+)?))?/.exec(location.hash), s = findSaved();
+    if (h) { var hi = -1; P.forEach(function (p, k) { if (p.part === +h[1]) hi = k; }); if (hi >= 0) return openPart(hi, +(h[2] || 0), false); }
+    if (s && (s.i > 0 || s.t > 5)) {
+      $('contT').textContent = 'Continue: ' + clean(P[s.i].title); $('contAt').textContent = clock(s.t); $('cont').hidden = false;
+      $('start').classList.remove('gold'); $('start').classList.add('line'); $('start').children[0].textContent = 'Start again from the beginning';
+      openPart(s.i, s.t, false);
+    } else openPart(0, 0, false);
+  }).catch(function () { say('The book did not load. Check the connection and open this page again.'); });
+})();
+</script>
+</body>
+</html>
