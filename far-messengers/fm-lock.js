@@ -96,7 +96,7 @@
   function door(el, after) {
     if (!el) return;
     if (!document.getElementById('fmd-css')) { var st = document.createElement('style'); st.id = 'fmd-css'; st.textContent = CSS; document.head.appendChild(st); }
-    el.innerHTML = '<div class="fmd"><b>The audiobook comes with the full experience.</b>' +
+    el.innerHTML = '<div class="fmd"><b>The whole experience comes with the Immersive Edition.</b>' +
       '<p>The Far Messengers, the Immersive Edition, <span data-price></span>: the whole book read by a cast of voices, the read-along with the words lit as they are read, and the e-book.</p>' +
       (SALE ? '<a class="go" href="' + SALE + '">The edition, <span data-price></span></a>' : '') +
       '<p><b>Bought the edition?</b> Tap the link on your receipt, or paste it here.</p>' +
