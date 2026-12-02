@@ -2,62 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Opening your edition · The Far Messengers · Ancestral Peaks</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Far Messengers, the Immersive Edition</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="referrer" content="no-referrer">
-<link rel="stylesheet" href="/shared/site.css?v=1126o">
-<meta name="theme-color" content="#100B0D">
-<!-- 12/1 THE BUYER'S OWN LINK, as for Stone Breath (Tony: "Why couldn't we hand them a link like you do me"), with no sign-in
-     service: /far-messengers/open/#FM-XXXX-XXXX-XXXX (or ?k=). The key leaves the address bar at once, opens the edition on
-     this device (../fm-lock.js) and the book is next. -->
-<style>
-body{background:#100B0D;color:#f3ede2;min-height:100svh;display:grid;place-items:center;margin:0}
-.box{width:min(92vw,520px);text-align:center;padding:32px 20px}
-.box img{width:min(46vw,200px);height:auto;border-radius:4px;box-shadow:0 20px 50px rgba(0,0,0,.6)}
-.box h1{font-size:clamp(1.6rem,1.2rem + 2vw,2.4rem);color:#fff;margin:1.2rem 0 0}
-.box p{color:rgba(255,255,255,.85);line-height:1.5;margin:.8rem auto 0;max-width:32rem}
-.box .acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:1.4rem}
-.box .acts[hidden]{display:none}
-.box .bad{color:#ffd9a8}
-</style>
+<link rel="canonical" href="https://ancestralpeaks.com/far-messengers/open/">
+
+<!-- 12/1/2026: this was the first preview of the edition. The edition is live at its own address; this page only forwards there. -->
+<script>location.replace('/far-messengers/open/'+(location.hash||'')+'');</script>
 </head>
-<body>
-<main class="box">
-  <img src="../cover.jpg" width="800" height="1200" alt="The Far Messengers by Tony Skrelūnas">
-  <h1 id="h">Opening your edition…</h1>
-  <p id="p">One moment. This phone or computer is being let in.</p>
-  <div class="acts" id="acts" hidden></div>
-</main>
-<script src="../fm-lock.js?v=1"></script>
-<script>
-(function(){
-  var k = location.hash.slice(1);
-  if (!k) { try { k = new URLSearchParams(location.search).get('k') || ''; } catch (e) {} }
-  try { history.replaceState(null, '', location.pathname); } catch (e) {}
-  var h = document.getElementById('h'), p = document.getElementById('p'), acts = document.getElementById('acts'), L = window.FMLock;
-  function fail(title, text, again){
-    h.textContent = title; p.textContent = text; p.className = 'bad'; acts.textContent = '';
-    if (again) { var b = document.createElement('button'); b.type = 'button'; b.className = 'btn earth'; b.textContent = 'Try again'; b.addEventListener('click', go); acts.appendChild(b); }
-    acts.insertAdjacentHTML('beforeend', '<a class="btn ghost" href="mailto:far-messenger@ancestralpeaks.com?subject=My%20Far%20Messengers%20edition">Write to us</a><a class="btn ghost" href="../">The edition</a>');
-    acts.hidden = false;
-  }
-  function go(){
-    h.textContent = 'Opening your edition…'; p.textContent = 'One moment. This phone or computer is being let in.'; p.className = ''; acts.hidden = true;
-    if (!L) return fail('That did not load.', 'Check the connection and try once more.', true);
-    if (!L.parse(k)) return fail('This link is missing its end.', 'Tap the whole link from your receipt again, or write to far-messenger@ancestralpeaks.com and we will help today.');
-    L.open(k).then(function(){
-      h.textContent = 'You are in.'; p.textContent = 'The whole edition is open on this device. The book is next.';
-      setTimeout(function(){ location.replace('../'); }, 900);
-    }, function(e){
-      var r = e && e.message;
-      if (r === 'unknown') return fail('This link does not look complete.', 'Tap the whole link from your receipt again. If it still does not open, write to far-messenger@ancestralpeaks.com and we will help today.');
-      if (r === 'old') return fail('This browser cannot open the edition.', 'Open the link in Safari or Chrome.');
-      fail('That did not go through.', 'Check the connection and try once more.', true);
-    });
-  }
-  go();
-})();
-</script>
+<body style="margin:0;background:#100e0c;color:#f3ede2;font:17px Georgia,serif;padding:24px">
+<p><a href="https://ancestralpeaks.com/far-messengers/open/" style="color:#d9b56c">The Far Messengers, the Immersive Edition</a></p>
 </body>
 </html>
