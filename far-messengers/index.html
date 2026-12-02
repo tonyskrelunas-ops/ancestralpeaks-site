@@ -12,13 +12,17 @@
      (_review/far-messengers-book-12idyk0nkr/index.html, left as it is) with a lock.
      12/1 evening, Tony: "Have people be able to see this but they have to buy.. we can share like 2 mins of a key chapter
      or 2 but thats it" / "The whole book.. thats the option that has to be upfront". So a visitor sees the cover, at once the
-     offer of the whole book (the door, fm-lock.js), two samples of two minutes (ed-v2.js) and the 52 parts, all locked.
-     With the buyer's own link (open/#FM-...) every part plays (fm-lock.js opens lock-v1/book-v2.bin).
-     Tony, same evening: "I wud rather they experience the book here and [not] have a download option? For now": KEEP below
-     is the switch for the audiobook download (its address stays in the locked data, book.whole); off for now. The section's
-     earlier wording is in this page's git history (commit 724e761).
-     The place is kept on this device as fm-ed-place; if there is none yet, the place from the earlier listening page
-     (fm-book-a1) is where it starts. fm-book-a1 is only ever read here, never written. -->
+     offer of the whole book (the door, fm-lock.js), two samples of two minutes (ed-v2.js), then the whole-book player and the
+     key places, locked (a touch brings the offer), and the 52 parts, locked.
+     12/1 night, Tony: "The long full book needs to be there ... With special sliders and key book marks". For everyone who
+     opened the edition with their receipt link (fm-lock.js opens lock-v1/book-v2.bin): directly under the title, THE WHOLE
+     BOOK as one line (one slider over all 52 parts, ticks where parts begin; a drag or a tap goes there, loading the right
+     part at the right second), play and pause, back and forward 15, a speed slider (0.8 to 1.6, kept on the device as
+     fm-ed-speed), the book's key places, and the reader's own bookmarks (fm-ed-marks).
+     Tony, same evening: no download "for now": KEEP below is the switch (its address stays in the locked data, book.whole);
+     the section's earlier wording is in this page's git history (commit 724e761).
+     The place is kept on this device as fm-ed-place (shared with read.html); if there is none yet, the place from the earlier
+     listening page (fm-book-a1) is where it starts. fm-book-a1 is only ever read here, never written. -->
 <style>
 :root{--bg:#100e0c;--panel:#17140f;--ink:#f3ede2;--quiet:#a69d8f;--dim:#6f685d;--gold:#d9b56c;--line:#2b2620}
 *{box-sizing:border-box}
@@ -34,38 +38,76 @@ h1 span{display:block;font-size:17px;font-style:italic;color:var(--ink);margin-t
 .sub{color:var(--quiet);font-size:15px;margin:0}
 .lede{margin:0 0 14px;color:var(--ink);font-size:16px}
 .blurb{margin:0 0 16px;color:var(--quiet);font-size:15px;font-style:italic}
-.more{margin:-4px 0 16px;line-height:1.9}
+.more{margin:0 0 16px;line-height:1.9}
 a{color:var(--gold)}
-.player{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 12px 10px;margin:0 0 16px}
-.now{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--quiet);margin:0 0 2px}
-.title{font-size:18px;margin:0 0 8px;min-height:1.4em;overflow-wrap:anywhere}
-audio{width:100%;display:block}
-.row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-button{font:inherit;font-size:15px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:8px;padding:9px 12px;min-height:44px;cursor:pointer}
+button{font:inherit;font-size:15px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:8px;padding:9px 12px;min-height:44px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 button:active{background:#221d16}
 button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.row button{flex:1 1 auto}
 .big{width:100%;margin:0 0 12px;border-color:var(--gold);color:var(--gold);text-align:left;font-size:17px;padding:13px 14px}
 .big.on{background:#221d16}
 .note{color:var(--quiet);font-size:14px;margin:8px 0 0;min-height:1.2em}
 h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--quiet);font-weight:normal;margin:22px 0 6px}
+h2 b{font-weight:normal;color:var(--ink);letter-spacing:.06em}
 #offer h2{margin-top:4px}
 #offer .fmd{margin-top:6px}
+#samples audio{width:100%;display:block;margin:0 0 12px}
 ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 li{border-bottom:1px solid var(--line)}
 li button{width:100%;display:flex;gap:12px;align-items:baseline;text-align:left;border:0;border-radius:0;padding:13px 4px;min-height:48px}
 li .n{color:var(--quiet);font-size:14px;width:1.9em;flex:none;font-variant-numeric:tabular-nums}
 li .t{flex:1;min-width:0;overflow-wrap:anywhere}
 li .d{color:var(--quiet);font-size:14px;flex:none;font-variant-numeric:tabular-nums}
-li .lk{flex:none;width:14px;height:14px;align-self:center;opacity:.6;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d9b56c' stroke-width='2' stroke-linecap='round'%3E%3Crect x='5' y='10.5' width='14' height='10' rx='2'/%3E%3Cpath d='M8 10.5V8a4 4 0 0 1 8 0v2.5'/%3E%3C/svg%3E")}
+.lk{flex:none;width:14px;height:14px;align-self:center;opacity:.6;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d9b56c' stroke-width='2' stroke-linecap='round'%3E%3Crect x='5' y='10.5' width='14' height='10' rx='2'/%3E%3Cpath d='M8 10.5V8a4 4 0 0 1 8 0v2.5'/%3E%3C/svg%3E")}
 li.on .t{color:var(--gold)}
 li.locked .t{color:var(--quiet)}
-.keep{margin:22px 0 0;padding:14px 0 0;border-top:1px solid var(--line);color:var(--quiet);font-size:15px}
-.keep p{margin:0 0 8px}
-.keep .go{display:inline-block;margin:4px 0 8px;padding:12px 18px;border:1px solid var(--gold);border-radius:999px;color:var(--gold);text-decoration:none}
 #offer{scroll-margin-top:12px}
+
+/* THE WHOLE BOOK: one line over all 52 parts */
+.wbx{position:relative;margin:0 0 8px}
+.wb{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px 14px}
+.wb h2{margin:0 0 8px}
+.wb-now{margin:0;font-size:18px;line-height:1.3;min-height:1.3em;overflow-wrap:anywhere}
+.wb-no{margin:2px 0 0;color:var(--quiet);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.wb-track{position:relative;height:48px;margin:6px 0 0;touch-action:none;cursor:pointer;-webkit-user-select:none;user-select:none}
+.wb-track::before{content:"";position:absolute;left:0;right:0;top:21px;height:6px;border-radius:3px;background:#3a332a}
+.wb-fill{position:absolute;left:0;top:21px;height:6px;border-radius:3px;background:var(--gold);width:0}
+.wb-ticks span{position:absolute;top:17px;width:1px;height:14px;background:rgba(243,237,226,.35)}
+.wb-thumb{position:absolute;top:12px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(217,181,108,.25);left:0}
+.wb-track.drag .wb-thumb{width:30px;height:30px;top:9px;margin-left:-15px}
+.wb-times{display:flex;justify-content:space-between;color:var(--quiet);font-size:14px;font-variant-numeric:tabular-nums;margin-top:-4px}
+.wb-keys{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin-top:10px}
+.wb-pp{width:72px;height:72px;border-radius:50%;border:0;background:var(--gold);color:#100e0c;display:grid;place-items:center;padding:0}
+.wb-pp svg{width:30px;height:30px;fill:currentColor}
+.wb-pp .ic-pause,.wb.playing .wb-pp .ic-play{display:none}
+.wb.playing .wb-pp .ic-pause{display:block}
+.wb-keys .sk{min-height:52px;font-size:16px}
+.wb-speed{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;margin-top:12px;color:var(--quiet);font-size:15px}
+.wb-speed output{color:var(--ink);font-variant-numeric:tabular-nums;min-width:3.4em;text-align:right}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:#3a332a}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-11px;border-radius:50%;background:var(--gold);border:0}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:#3a332a}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--gold);border:0}
+.wb-mark{width:100%;margin-top:12px}
+.wb .note{min-height:0}
+.places h2,.marks h2{margin-top:18px}
+.grp{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.grp+.grp{border-top:1px solid var(--line);padding-top:10px}
+.grp button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:52px;padding:7px 11px;font-size:14px;line-height:1.25;max-width:100%}
+.grp button small{color:var(--quiet);font-size:12px;font-variant-numeric:tabular-nums;margin-top:2px}
+.marks ol li{display:flex;gap:8px;align-items:center}
+.marks ol li .go{flex:1;min-width:0;display:flex;justify-content:space-between;gap:10px}
+.marks ol li .rm{flex:none;color:var(--quiet)}
+.marks[hidden]{display:none}
+/* a visitor: the whole book shows, locked; any touch brings the offer */
+.shield{display:none;position:absolute;inset:0;width:100%;height:100%;z-index:3;border:0;border-radius:12px;background:transparent;min-height:0;padding:0}
+body.closed .shield{display:block}
+body.closed .wbx .wb,body.closed .wbx .places{opacity:.62}
+body.closed .wb-pp{background:#3a332a}
+body.closed .wb-pp svg{display:none!important}
+body.closed .wb-pp::after{content:"";width:30px;height:30px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d9b56c' stroke-width='2' stroke-linecap='round'%3E%3Crect x='5' y='10.5' width='14' height='10' rx='2'/%3E%3Cpath d='M8 10.5V8a4 4 0 0 1 8 0v2.5'/%3E%3C/svg%3E")}
 /* who sees what: .vis for a visitor (the offer, the samples), .own once this device holds the edition */
-body.wait .vis,body.wait .own,body.open .vis,body.closed .own,body.closed #nxt,[hidden]{display:none!important}
+body.wait .vis,body.wait .own,body.open .vis,body.closed .own,[hidden]{display:none!important}
 </style>
 </head>
 <body class="wait">
@@ -80,73 +122,123 @@ body.wait .vis,body.wait .own,body.open .vis,body.closed .own,body.closed #nxt,[
 <div id="door"></div>
 </section>
 
-<div class="own">
-<p class="lede">The whole book, read to you by a cast of voices, with the words lighting as they are read. Press play and it reads on. It keeps your place.</p>
-<p class="blurb">Seven days, two hundred and forty people, one valley where the ice used to be. A song keeper from a forest country in the Baltic. A navigator from an island in the Pacific. They had never met.</p>
-<p class="sub more"><a href="read.html">Read along: the same recording, with the words lit as they are read</a></p>
-<button id="cont" class="big" type="button" hidden>Continue</button>
-<button id="start" class="big" type="button">Play the whole book from the beginning</button>
-</div>
-
 <section id="samples" class="vis" aria-labelledby="h-samples">
 <h2 id="h-samples">Hear two minutes</h2>
 <div id="sampleBtns"></div>
+<audio id="sa" controls preload="none" playsinline></audio>
 </section>
 
-<div class="player">
-<p class="now" id="now">The whole book, start to finish</p>
-<p class="title" id="title"></p>
-<audio id="a" controls preload="metadata" playsinline></audio>
-<div class="row">
-<button id="b15" type="button">Back 15</button>
-<button id="f15" type="button">Forward 15</button>
-<button id="spd" type="button">Speed 1×</button>
-<button id="nxt" type="button">Next</button>
+<div class="wbx">
+<section class="wb" id="wb" aria-labelledby="h-wb">
+<h2 id="h-wb">The whole book · <b id="wbTotal"></b></h2>
+<p class="wb-now" id="wbNow"></p>
+<p class="wb-no" id="wbNo"></p>
+<div class="wb-track" id="wbTrack" role="slider" tabindex="0" aria-label="The whole book" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="wb-ticks" id="wbTicks"></div><i class="wb-fill" id="wbFill"></i><i class="wb-thumb" id="wbThumb"></i></div>
+<div class="wb-times"><span id="wbGone">0:00</span><span id="wbAll"></span></div>
+<div class="wb-keys">
+<button type="button" class="sk" id="b15" aria-label="Back 15 seconds">Back 15</button>
+<button type="button" class="wb-pp" id="pp" aria-label="Play"><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+<button type="button" class="sk" id="f15" aria-label="Forward 15 seconds">Forward 15</button>
 </div>
+<label class="wb-speed"><span>Speed</span><input type="range" id="spd" min="0.8" max="1.6" step="0.05" value="1" aria-label="Speed"><output id="spdOut">1×</output></label>
+<button type="button" class="big wb-mark own" id="mark">Bookmark this spot</button>
 <p class="note" id="note"></p>
+<audio id="a" preload="metadata" playsinline></audio>
+</section>
+<div class="marks own" id="marks" hidden>
+<h2>Your bookmarks</h2>
+<ol id="markList"></ol>
+</div>
+<div class="places">
+<h2>Key places</h2>
+<div id="places"></div>
+</div>
+<button type="button" class="shield" id="shield" aria-label="The whole book"></button>
+</div>
+
+<div class="own">
+<button id="cont" class="big" type="button" hidden>Continue</button>
+<p class="lede">The whole book, read to you by a cast of voices, with the words lighting as they are read. Press play and it reads on. It keeps your place.</p>
+<p class="blurb">Seven days, two hundred and forty people, one valley where the ice used to be. A song keeper from a forest country in the Baltic. A navigator from an island in the Pacific. They had never met.</p>
+<p class="sub more"><a href="read.html">Read along: the same recording, with the words lit as they are read</a></p>
 </div>
 
 <h2>The book, in order</h2>
 <ol id="list"></ol>
 
-<div class="keep" id="keep" hidden><a class="go" id="whole" href="#">The audiobook</a></div>
+<div class="keep own" id="keep" hidden><a class="big" id="whole" href="#">The audiobook</a></div>
 </div>
 
 <script src="ed-v2.js"></script>
-<script src="fm-lock.js?v=2"></script>
+<script src="fm-lock.js?v=3"></script>
 <script>
 (function () {
-  var KEY = 'fm-ed-place', OLD = 'fm-book-a1';
+  'use strict';
+  var KEY = 'fm-ed-place', OLD = 'fm-book-a1', MARKS = 'fm-ed-marks', SPEED = 'fm-ed-speed';
   var KEEP = false;   // the audiobook download (Tony 12/1: no download "for now"); true shows it to the edition's readers again
-  var a = document.getElementById('a'), list = document.getElementById('list'), now = document.getElementById('now'),
-      title = document.getElementById('title'), note = document.getElementById('note'), cont = document.getElementById('cont'),
-      sub = document.getElementById('sub'), spd = document.getElementById('spd'), start = document.getElementById('start'),
-      offer = document.getElementById('offer'), body = document.body;
-  var ch = [], cur = -1, rate = 1, seekTo = null, lastSave = 0, rates = [1, 1.15, 1.25, 1.5, 0.9], started = false, open = false;
-  var S = (window.FM_ED && FM_ED.samples) || [], smp = -1, sBtn = [];
+  // the book's own key places, grouped as the book is built (part numbers): the opening; the recorded sessions before the
+  // Congress; The Crossing; Day One to Day Seven and After; For Reading Aloud; the appendices and A Final Word
+  var PLACES = [[3, 4, 5, 6, 7], [8, 9, 10, 11, 13, 14, 17], [12, 15, 16, 18, 19], [20, 22, 24, 28, 31, 35, 38, 39, 40, 42, 43], [44, 45, 46], [47, 48, 49]];
+  var $ = function (id) { return document.getElementById(id); };
+  var a = $('a'), sa = $('sa'), body = document.body, offer = $('offer'), wb = $('wb'), track = $('wbTrack'), note = $('note');
+  var ch = [], off = [], TOTAL = 0, cur = -1, seekTo = null, started = false, open = false, lastSave = 0, drag = false, dragT = 0, speed = 1;
+  var S = (window.FM_ED && FM_ED.samples) || [], sBtn = [];
 
-  function fmt(s) { s = Math.max(0, Math.round(s)); var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
+  function fmt(s) { s = Math.max(0, Math.floor(s)); var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
     return (h ? h + ':' + (m < 10 ? '0' : '') : '') + m + ':' + (x < 10 ? '0' : '') + x; }
   function long(s) { var h = Math.floor(s / 3600), m = Math.round(s % 3600 / 60); return (h ? h + ' h ' : '') + m + ' min'; }
+  function getJ(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
+  function setJ(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   // the kept place: the edition's own; else (the owner's devices) where the earlier listening page stopped. Read only.
-  function saved() { try { return JSON.parse(localStorage.getItem(KEY) || 'null') || JSON.parse(localStorage.getItem(OLD) || 'null'); } catch (e) { return null; } }
-  function save() { if (cur < 0 || !started || smp >= 0) return; try { localStorage.setItem(KEY, JSON.stringify({ id: ch[cur].id, t: Math.floor(a.currentTime || 0) })); } catch (e) {} }
+  function saved() { return getJ(KEY) || getJ(OLD); }
+  function save() { if (cur < 0 || !started) return; setJ(KEY, { id: ch[cur].id, t: Math.floor(a.currentTime || 0) }); }
   function idx(id) { for (var i = 0; i < ch.length; i++) if (ch[i].id === id) return i; return -1; }
   function playable(i) { return !!(ch[i] && ch[i].file); }
+  function say(t) { note.textContent = t || ''; }
 
-  // the list: the plain one (titles and lengths) or, once opened, the whole one
-  function use(list) { ch = list.chapters.map(function (c) { return { id: c.ch, title: c.title, seconds: c.dur, file: c.audio || null }; }); }
+  // the list: the plain one (titles and lengths) or, once opened, the whole one; where each part begins in the whole book
+  function use(list) {
+    ch = list.chapters.map(function (c) { return { id: c.ch, title: c.title, seconds: c.dur, file: c.audio || null }; });
+    off = []; TOTAL = 0; ch.forEach(function (c) { off.push(TOTAL); TOTAL += c.seconds; });
+  }
+  function partAt(T) { var i = 0; for (var k = 0; k < ch.length; k++) if (off[k] <= T + 0.01) i = k; return i; }
+  function pos() { return cur < 0 ? 0 : off[cur] + (seekTo != null ? seekTo : (a.currentTime || 0)); }
 
-  // a locked part: the eye goes back to the offer
+  // a locked part or a touch on the locked whole book: the eye goes back to the offer
   function toOffer() { offer.scrollIntoView({ behavior: 'smooth', block: 'start' }); window.FMLock && FMLock.nudge(offer); }
 
-  function draw() {
-    list.textContent = '';
-    var tot = 0;
+  // ---- the whole book on screen
+  function show(T) {
+    if (T == null) T = pos();
+    var p = TOTAL ? Math.max(0, Math.min(1, T / TOTAL)) : 0, i = partAt(T);
+    $('wbFill').style.width = (100 * p) + '%'; $('wbThumb').style.left = (100 * p) + '%';
+    track.setAttribute('aria-valuenow', String(Math.round(100 * p))); track.setAttribute('aria-valuetext', fmt(T) + ' of ' + fmt(TOTAL));
+    $('wbGone').textContent = fmt(T);
+    if (ch[i]) { $('wbNow').textContent = ch[i].title; $('wbNo').textContent = (i + 1) + ' of ' + ch.length + ' · ' + fmt(T - off[i]); }
+  }
+  function frame() {
+    $('wbTotal').textContent = long(TOTAL); $('wbAll').textContent = fmt(TOTAL);
+    var tk = $('wbTicks'); tk.textContent = '';
+    for (var i = 1; i < ch.length; i++) { var s = document.createElement('span'); s.style.left = (100 * off[i] / TOTAL) + '%'; tk.appendChild(s); }
+    var pl = $('places'); pl.textContent = '';
+    PLACES.forEach(function (g) {
+      var d = document.createElement('div'); d.className = 'grp';
+      g.forEach(function (n) {
+        var i = n - 1; if (!ch[i]) return;
+        var b = document.createElement('button'); b.type = 'button';
+        b.appendChild(document.createTextNode(ch[i].title));
+        var sm = document.createElement('small'); sm.textContent = fmt(off[i]); b.appendChild(sm);
+        b.addEventListener('click', function () { load(i, 0, true); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+        d.appendChild(b);
+      });
+      pl.appendChild(d);
+    });
+  }
+  function drawList() {
+    var list = $('list'); list.textContent = '';
     ch.forEach(function (c, i) {
-      tot += c.seconds;
       var li = document.createElement('li');
-      li.className = ((i === cur && smp < 0 ? 'on ' : '') + (playable(i) ? '' : 'locked')).trim();
+      li.className = ((i === cur ? 'on ' : '') + (playable(i) ? '' : 'locked')).trim();
       var b = document.createElement('button'); b.type = 'button';
       var n = document.createElement('span'); n.className = 'n'; n.textContent = String(i + 1);
       var t = document.createElement('span'); t.className = 't'; t.textContent = c.title;
@@ -154,112 +246,145 @@ body.wait .vis,body.wait .own,body.open .vis,body.closed .own,body.closed #nxt,[
       b.appendChild(n); b.appendChild(t);
       if (!playable(i)) { var lk = document.createElement('span'); lk.className = 'lk'; lk.setAttribute('aria-label', 'In the edition'); b.appendChild(lk); }
       b.appendChild(d);
-      b.addEventListener('click', function () { play(i, 0); });
+      b.addEventListener('click', function () { load(i, 0, true); });
       li.appendChild(b); list.appendChild(li);
     });
-    sub.textContent = 'The whole book, read by the cast · ' + long(tot) + ' · ' + ch.length + ' parts';
-    var s = saved(), si = s ? idx(s.id) : -1; if (si >= 0 && !playable(si)) si = -1;
-    if (!started && si >= 0) { cont.hidden = false; cont.textContent = 'Continue: ' + ch[si].title + ', at ' + fmt(s.t); } else { cont.hidden = true; }
-    start.hidden = started;
-    start.textContent = (!started && si >= 0) ? 'Start again from the beginning' : 'Play the whole book from the beginning';
-    sBtn.forEach(function (b, j) { b.classList.toggle('on', j === smp); });
+    $('sub').textContent = 'The whole book, read by the cast · ' + long(TOTAL) + ' · ' + ch.length + ' parts';
+    var s = saved(), si = s ? idx(s.id) : -1, cont = $('cont');
+    if (open && !started && si >= 0 && playable(si) && (si > 0 || s.t > 5)) { cont.hidden = false; cont.textContent = 'Continue: ' + ch[si].title + ', at ' + fmt(s.t); } else cont.hidden = true;
   }
 
-  // Put the first part (or the place he left) in the player as soon as the list is here,
-  // so the player's own play button starts the book without choosing a part first. A visitor: the first sample.
-  function prime() {
-    if (cur >= 0 || smp >= 0 || !ch.length) return;
-    if (!open) { if (S.length) { smp = 0; a.src = S[0].file; now.textContent = 'Hear two minutes'; title.textContent = S[0].title; meta(); draw(); } return; }
-    var s = saved(), i = s ? idx(s.id) : -1, at = 0;
-    if (i >= 0 && playable(i)) { at = Math.max(0, s.t - 3); } else { i = 0; }
-    if (!playable(i)) return;
-    cur = i; seekTo = at > 0 ? at : null;
-    a.src = ch[i].file;
-    now.textContent = (i + 1) + ' of ' + ch.length; title.textContent = ch[i].title;
-    meta(); draw();
-  }
-
+  // ---- playing: one part at a time in one player; the next part follows by itself
   function meta() {
-    if (!('mediaSession' in navigator)) return;
-    var t = smp >= 0 ? S[smp].title : cur >= 0 ? ch[cur].title : null; if (!t) return;
-    try {
-      navigator.mediaSession.metadata = new MediaMetadata({ title: t, artist: 'The Far Messengers', album: 'The Far Messengers',
-        artwork: [{ src: new URL('cover.jpg', location.href).href, sizes: '800x1200', type: 'image/jpeg' }] });
-    } catch (e) {}
+    if (!('mediaSession' in navigator) || cur < 0) return;
+    try { navigator.mediaSession.metadata = new MediaMetadata({ title: ch[cur].title, artist: 'The Far Messengers', album: 'The Far Messengers',
+      artwork: [{ src: new URL('cover.jpg', location.href).href, sizes: '800x1200', type: 'image/jpeg' }] }); } catch (e) {}
   }
-
-  function playSample(j) {
-    var x = S[j]; if (!x) return;
-    note.textContent = ''; smp = j; seekTo = null;
-    if (a.getAttribute('src') !== x.file) { a.src = x.file; a.load(); } else { try { a.currentTime = 0; } catch (e) {} }
-    now.textContent = 'Hear two minutes'; title.textContent = x.title;
-    var p = a.play(); if (p && p.catch) p.catch(function () { note.textContent = 'Press play to begin.'; });
-    meta(); draw();
-  }
-
-  function play(i, at) {
+  function load(i, at, go) {
     var c = ch[i]; if (!c) return;
-    if (!playable(i)) { note.textContent = ''; toOffer(); return; }
-    note.textContent = ''; smp = -1;
-    cur = i; seekTo = at > 0 ? at : null;
-    a.src = c.file; a.load();
-    now.textContent = (i + 1) + ' of ' + ch.length; title.textContent = c.title;
-    var p = a.play(); if (p && p.catch) p.catch(function () { note.textContent = 'Press play to begin.'; });
-    meta(); draw();
+    if (!playable(i)) { toOffer(); return; }
+    at = Math.max(0, Math.min(c.seconds - 0.5, at || 0)); say('');
+    if (i === cur && a.getAttribute('src')) {
+      if (a.readyState >= 1) { try { a.currentTime = at; } catch (e) { seekTo = at; } } else seekTo = at;
+    } else {
+      cur = i; seekTo = at > 0 ? at : null; a.src = c.file; a.load(); meta(); drawList();
+    }
+    if (go) { started = true; $('cont').hidden = true; var p = a.play(); if (p && p.catch) p.catch(function () { say('Press play to begin.'); }); }
+    show(off[i] + at);
   }
+  function seekAll(T) { if (!open) return toOffer(); T = Math.max(0, Math.min(TOTAL - 0.5, T)); var i = partAt(T); load(i, T - off[i], !a.paused); }
+  function prime() {
+    if (cur >= 0 || !open) return;
+    var s = saved(), i = s ? idx(s.id) : -1, at = 0;
+    if (i >= 0 && playable(i)) at = Math.max(0, (s.t || 0) - 3); else i = 0;
+    if (playable(i)) load(i, at, false);
+  }
+  function toggle() {
+    if (!open) return toOffer();
+    if (cur < 0) prime();
+    if (a.paused) { started = true; $('cont').hidden = true; var p = a.play(); if (p && p.catch) p.catch(function () { say('Press play to begin.'); }); }
+    else a.pause();
+  }
+  function rate() { try { a.defaultPlaybackRate = speed; a.playbackRate = speed; } catch (e) {} }
 
-  a.addEventListener('loadedmetadata', function () { if (seekTo != null) { try { a.currentTime = seekTo; } catch (e) {} seekTo = null; } a.playbackRate = rate; });
-  a.addEventListener('play', function () { a.playbackRate = rate; note.textContent = ''; if (!started && smp < 0) { started = true; draw(); } });
-  a.addEventListener('timeupdate', function () { var t = Date.now(); if (t - lastSave > 4000) { lastSave = t; save(); } });
-  a.addEventListener('pause', save);
-  a.addEventListener('error', function () { if (cur >= 0 || smp >= 0) note.textContent = 'The sound did not load. Check the connection and press that part again.'; });
+  a.addEventListener('loadedmetadata', function () { if (seekTo != null) { try { a.currentTime = seekTo; } catch (e) {} seekTo = null; } rate(); });
+  a.addEventListener('play', function () { rate(); say(''); wb.classList.add('playing'); $('pp').setAttribute('aria-label', 'Pause'); if (!sa.paused) sa.pause(); });
+  a.addEventListener('pause', function () { wb.classList.remove('playing'); $('pp').setAttribute('aria-label', 'Play'); save(); });
+  a.addEventListener('timeupdate', function () { if (!drag) show(); var t = Date.now(); if (t - lastSave > 4000) { lastSave = t; save(); } });
+  a.addEventListener('seeked', function () { if (!drag) show(); });
+  a.addEventListener('error', function () { if (cur >= 0) say('The sound did not load. Check the connection and press that part again.'); });
   a.addEventListener('ended', function () {
-    if (smp >= 0) return;                                  // a sample stops at its end
-    if (cur + 1 >= ch.length) { note.textContent = 'The end of the book.'; return; }
-    if (playable(cur + 1)) { play(cur + 1, 0); return; }
-    toOffer();
+    if (cur + 1 >= ch.length) { say('The end of the book.'); return; }
+    if (playable(cur + 1)) load(cur + 1, 0, true); else toOffer();
   });
 
-  document.getElementById('b15').addEventListener('click', function () { try { a.currentTime = Math.max(0, a.currentTime - 15); } catch (e) {} });
-  document.getElementById('f15').addEventListener('click', function () { try { a.currentTime = Math.min((a.duration || 1e9) - 1, a.currentTime + 15); } catch (e) {} });
-  spd.addEventListener('click', function () { rate = rates[(rates.indexOf(rate) + 1) % rates.length]; a.playbackRate = rate; spd.textContent = 'Speed ' + rate + '×'; });
-  document.getElementById('nxt').addEventListener('click', function () { if (!open) return; if (cur < 0) play(0, 0); else if (cur + 1 < ch.length) play(cur + 1, 0); });
-  cont.addEventListener('click', function () { var s = saved(); if (!s) return; var i = idx(s.id); if (i >= 0) play(i, Math.max(0, s.t - 3)); });
-  start.addEventListener('click', function () { play(0, 0); });
+  // the whole-book slider: a drag or a tap anywhere on it goes there
+  function tAt(e) { var r = track.getBoundingClientRect(); return TOTAL * Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); }
+  track.addEventListener('pointerdown', function (e) {
+    if (!open) return toOffer();
+    drag = true; track.classList.add('drag'); try { track.setPointerCapture(e.pointerId); } catch (x) {}
+    dragT = tAt(e); show(dragT); e.preventDefault();
+  });
+  track.addEventListener('pointermove', function (e) { if (drag) { dragT = tAt(e); show(dragT); } });
+  track.addEventListener('pointerup', function () { if (!drag) return; drag = false; track.classList.remove('drag'); seekAll(dragT); });
+  track.addEventListener('pointercancel', function () { drag = false; track.classList.remove('drag'); show(); });
+  track.addEventListener('keydown', function (e) {
+    var d = { ArrowRight: 15, ArrowLeft: -15, PageUp: 300, PageDown: -300 }[e.key]; if (!d) return;
+    e.preventDefault(); seekAll(pos() + d);
+  });
+  $('pp').addEventListener('click', toggle);
+  $('b15').addEventListener('click', function () { if (!open) return toOffer(); seekAll(pos() - 15); });
+  $('f15').addEventListener('click', function () { if (!open) return toOffer(); seekAll(pos() + 15); });
 
+  // speed: 0.8 to 1.6, kept on this device
+  var spd = $('spd');
+  function setSpeed(v) { speed = Math.max(0.8, Math.min(1.6, Math.round(v * 20) / 20)); spd.value = String(speed); $('spdOut').textContent = String(+speed.toFixed(2)) + '×'; rate(); }
+  spd.addEventListener('input', function () { setSpeed(parseFloat(spd.value)); try { localStorage.setItem(SPEED, String(speed)); } catch (e) {} });
+  try { var s0 = parseFloat(localStorage.getItem(SPEED)); if (s0) setSpeed(s0); else setSpeed(1); } catch (e) { setSpeed(1); }
+
+  // the reader's own bookmarks, kept on this device
+  function marks() { var m = getJ(MARKS); return Array.isArray(m) ? m : []; }
+  function drawMarks() {
+    var m = marks(), ol = $('markList'); ol.textContent = ''; $('marks').hidden = !open || !m.length;
+    m.forEach(function (k, j) {
+      var i = idx(k.id); if (i < 0) return;
+      var li = document.createElement('li');
+      var go = document.createElement('button'); go.type = 'button'; go.className = 'go';
+      var t = document.createElement('span'); t.textContent = ch[i].title; var d = document.createElement('span'); d.className = 'd'; d.textContent = fmt(k.t);
+      go.appendChild(t); go.appendChild(d); go.addEventListener('click', function () { load(i, k.t, true); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+      var rm = document.createElement('button'); rm.type = 'button'; rm.className = 'rm'; rm.textContent = 'Remove';
+      rm.addEventListener('click', function () { var x = marks(); x.splice(j, 1); setJ(MARKS, x); drawMarks(); });
+      li.appendChild(go); li.appendChild(rm); ol.appendChild(li);
+    });
+  }
+  $('mark').addEventListener('click', function () {
+    if (!open) return toOffer();
+    if (cur < 0) prime(); if (cur < 0) return;
+    var m = marks(), t = Math.floor(seekTo != null ? seekTo : (a.currentTime || 0));
+    m.push({ id: ch[cur].id, t: t, at: Date.now() }); setJ(MARKS, m); drawMarks();
+  });
+  $('shield').addEventListener('click', toOffer);
+  $('cont').addEventListener('click', function () { var s = saved(), i = s ? idx(s.id) : -1; if (i >= 0) load(i, Math.max(0, s.t - 3), true); });
+
+  // the lock screen, the car, the headphones
   if ('mediaSession' in navigator) {
-    try {
-      navigator.mediaSession.setActionHandler('nexttrack', function () { if (open && cur + 1 < ch.length) play(cur + 1, 0); });
-      navigator.mediaSession.setActionHandler('previoustrack', function () { if (!open || a.currentTime > 5 || cur <= 0) { a.currentTime = 0; } else { play(cur - 1, 0); } });
-      navigator.mediaSession.setActionHandler('seekbackward', function () { a.currentTime = Math.max(0, a.currentTime - 15); });
-      navigator.mediaSession.setActionHandler('seekforward', function () { a.currentTime = a.currentTime + 15; });
-    } catch (e) {}
+    var ms = navigator.mediaSession, set = function (k, f) { try { ms.setActionHandler(k, f); } catch (e) {} };
+    set('play', function () { if (a.paused) toggle(); }); set('pause', function () { a.pause(); });
+    set('seekbackward', function (d) { seekAll(pos() - ((d && d.seekOffset) || 15)); });
+    set('seekforward', function (d) { seekAll(pos() + ((d && d.seekOffset) || 15)); });
+    set('nexttrack', function () { if (open && cur + 1 < ch.length) load(cur + 1, 0, true); });
+    set('previoustrack', function () { if (!open) return; if (a.currentTime > 5 || cur <= 0) load(Math.max(cur, 0), 0, !a.paused); else load(cur - 1, 0, true); });
   }
   document.addEventListener('visibilitychange', save);
   window.addEventListener('pagehide', save);
 
-  // the two samples, each a button on this page's player
-  var sb = document.getElementById('sampleBtns');
+  // the two samples (a visitor), on their own small player
   S.forEach(function (x, j) {
     var b = document.createElement('button'); b.type = 'button'; b.className = 'big';
     b.textContent = x.title + ' · ' + fmt(x.dur);
-    b.addEventListener('click', function () { playSample(j); });
-    sb.appendChild(b); sBtn.push(b);
+    b.addEventListener('click', function () {
+      sBtn.forEach(function (o, k) { o.classList.toggle('on', k === j); });
+      if (sa.getAttribute('src') !== x.file) { sa.src = x.file; sa.load(); } else { try { sa.currentTime = 0; } catch (e) {} }
+      var p = sa.play(); if (p && p.catch) p.catch(function () {});
+    });
+    $('sampleBtns').appendChild(b); sBtn.push(b);
   });
+  if (S[0]) sa.src = S[0].file;
+  sa.addEventListener('play', function () { if (!a.paused) a.pause(); });
 
-  // closed: the offer, the samples, every part locked; if this device holds the edition, the whole list takes over
-  use(window.FM_ED); draw();
+  // closed: the offer, the samples, the whole book locked; if this device holds the edition, the whole book opens
+  use(window.FM_ED); frame(); drawList(); show(0);
   var L = window.FMLock;
-  if (L) FMLock.door(document.getElementById('door'));
+  if (L) FMLock.door($('door'));
   (L ? L.load() : Promise.resolve(null)).then(function (book) {
     if (!book) {
-      body.className = 'closed'; prime();
-      if (L && L.offline) note.textContent = 'That did not go through. Check the connection and try once more.';
+      body.className = 'closed';
+      if (L && L.offline) say('That did not go through. Check the connection and try once more.');
       return;
     }
-    open = true; body.className = 'open'; use(book);
-    if (KEEP && book.whole) { document.getElementById('whole').href = book.whole.url; document.getElementById('keep').hidden = false; }
-    draw(); prime();
+    open = true; body.className = 'open'; use(book); frame();
+    if (KEEP && book.whole) { $('whole').href = book.whole.url; $('keep').hidden = false; }
+    drawList(); drawMarks(); prime();
   });
 })();
 </script>
