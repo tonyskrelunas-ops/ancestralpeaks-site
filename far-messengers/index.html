@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-root="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -29,15 +29,23 @@
      of the edition, each section shown only when ed-x.js names it (tools/build.py locks the data from
      ~/far-messengers-edition/experience/): Ways to read, The tools, The background, For reading groups, Study materials,
      From the author. A visitor sees each heading and the titles of its items, locked. read.html now brings a reader here. -->
+<link rel="stylesheet" href="/shared/site.css?v=1126p">
 <style>
 :root{--bg:#100e0c;--panel:#17140f;--ink:#f3ede2;--quiet:#a69d8f;--dim:#6f685d;--gold:#d9b56c;--line:#2b2620}
 *{box-sizing:border-box}
+/* the site's menu bar (shared/site.css + site.js, the same as /books/ and /stone-breath/); this page keeps its own type */
+:root{color-scheme:dark;--bar-h:72px}
+h1,h2,h3,h4{font-family:Georgia,"Times New Roman",serif;font-weight:normal;letter-spacing:normal;line-height:1.3;text-wrap:wrap}
+[id]{scroll-margin-top:calc(var(--bar-h) + 12px)}
+.ap-bar,.ap-menu,.ap-season{font-family:var(--text)}
+.ap-bar .btn.light,.ap-menu .btn.light{color:#262723}   /* the site's dark ink on its white button (this page's --ink is light) */
+.ap-thumb{display:none!important}   /* the bottom bar of the site would sit over the player and its pause button: the top bar and its menu carry the site here */
 html{background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;font-size:17px;line-height:1.45;-webkit-text-size-adjust:100%}
-.wrap{max-width:640px;margin:0 auto;padding-top:calc(20px + env(safe-area-inset-top,0px));padding-bottom:calc(48px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-header{display:flex;gap:16px;align-items:center;margin-bottom:14px}
-header img{width:92px;height:auto;border:1px solid var(--line);flex:none}
-header div{min-width:0}
+.wrap{max-width:640px;margin:0 auto;padding-top:calc(var(--bar-h) + 16px + env(safe-area-inset-top,0px));padding-bottom:calc(48px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap>header{display:flex;gap:16px;align-items:center;margin-bottom:14px}
+.wrap>header img{width:92px;height:auto;border:1px solid var(--line);flex:none}
+.wrap>header div{min-width:0}
 .k{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--quiet);margin:0 0 4px}
 h1{font-size:26px;line-height:1.15;margin:0 0 6px;font-weight:normal;color:var(--gold)}
 h1 span{display:block;font-size:17px;font-style:italic;color:var(--ink);margin-top:2px}
@@ -228,7 +236,7 @@ details.xi summary span{flex:1;min-width:0;overflow-wrap:anywhere}
 .xi .pdf{display:flex;gap:10px;align-items:center;text-align:left;border-color:var(--gold);color:var(--gold)}
 .xi .pdf svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}
 .xi audio{width:100%;margin:4px 0 12px}
-.pdfv{position:fixed;inset:0;z-index:50;background:#0b0a08;display:flex;flex-direction:column}
+.pdfv{position:fixed;inset:0;z-index:70;background:#0b0a08;display:flex;flex-direction:column}
 .pdfv[hidden]{display:none}
 .pdfv .bar{display:flex;gap:8px;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px;background:var(--panel);border-bottom:1px solid var(--line)}
 .pdfv .bar b{flex:1;min-width:0;font-weight:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -239,6 +247,7 @@ body.wait .vis,body.wait .own,body.open .vis,body.closed .own,[hidden]{display:n
 </style>
 </head>
 <body class="wait">
+<header data-ap-nav data-active="/books/"></header>
 <div class="wrap">
 <header>
 <img src="cover.jpg" alt="The cover of The Far Messengers" width="92" height="138">
@@ -841,5 +850,7 @@ body.wait .vis,body.wait .own,body.open .vis,body.closed .own,[hidden]{display:n
   drawX(null);
 })();
 </script>
+<script>window.AP_NO_GATE = true; /* a reader is not stopped by a sign-up */</script>
+<script src="/shared/site.js?v=1127a"></script>
 </body>
 </html>
