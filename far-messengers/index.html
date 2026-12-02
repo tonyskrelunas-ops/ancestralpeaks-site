@@ -22,7 +22,13 @@
      Tony, same evening: no download "for now": KEEP below is the switch (its address stays in the locked data, book.whole);
      the section's earlier wording is in this page's git history (commit 724e761).
      The place is kept on this device as fm-ed-place (shared with read.html); if there is none yet, the place from the earlier
-     listening page (fm-book-a1) is where it starts. fm-book-a1 is only ever read here, never written. -->
+     listening page (fm-book-a1) is where it starts. fm-book-a1 is only ever read here, never written.
+     12/1 night, ONE PAGE (Tony: "And all this has to be on one major immersive page for each book"): the words of the part
+     that is playing, lit as they are read, right under the whole-book player (the read-along's code, from lock-v1/chNNN.bin);
+     three modes kept on the device as fm-ed-mode ("Hear and read", "Hear", "Read"); a short way around the page; and the rest
+     of the edition, each section shown only when ed-x.js names it (tools/build.py locks the data from
+     ~/far-messengers-edition/experience/): Ways to read, The tools, The background, For reading groups, Study materials,
+     From the author. A visitor sees each heading and the titles of its items, locked. read.html now brings a reader here. -->
 <style>
 :root{--bg:#100e0c;--panel:#17140f;--ink:#f3ede2;--quiet:#a69d8f;--dim:#6f685d;--gold:#d9b56c;--line:#2b2620}
 *{box-sizing:border-box}
@@ -103,10 +109,85 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
 /* a visitor: the whole book shows, locked; any touch brings the offer */
 .shield{display:none;position:absolute;inset:0;width:100%;height:100%;z-index:3;border:0;border-radius:12px;background:transparent;min-height:0;padding:0}
 body.closed .shield{display:block}
-body.closed .wbx .wb,body.closed .wbx .places{opacity:.62}
+body.closed .wbx .wb,body.closed .wbx .places,body.closed .wbx .modes{opacity:.62}
 body.closed .wb-pp{background:#3a332a}
 body.closed .wb-pp svg{display:none!important}
 body.closed .wb-pp::after{content:"";width:30px;height:30px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d9b56c' stroke-width='2' stroke-linecap='round'%3E%3Crect x='5' y='10.5' width='14' height='10' rx='2'/%3E%3Cpath d='M8 10.5V8a4 4 0 0 1 8 0v2.5'/%3E%3C/svg%3E")}
+/* the short way around the page (a reader) */
+.way{display:flex;flex-wrap:wrap;gap:2px 16px;margin:0 0 12px;font-size:15px;line-height:1.3}
+.way a{display:inline-block;padding:7px 0;text-decoration:none;border-bottom:1px solid rgba(217,181,108,.35)}
+.way a[hidden]{display:none}
+/* the three modes */
+.modes{display:grid;grid-template-columns:1.25fr 1fr 1fr;margin:0 0 10px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.modes button{border:0;border-radius:0;min-height:46px;padding:8px 4px;font-size:15px;color:var(--quiet);text-align:center}
+.modes button+button{border-left:1px solid var(--line)}
+.modes button[aria-checked=true]{background:#221d16;color:var(--gold)}
+html[data-mode=hear] #words,html[data-mode=read] #wb{display:none!important}
+/* the words, under the player */
+.words{position:relative;margin:10px 0 0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px 12px;scroll-margin-top:8px}
+.spk{display:flex;align-items:center;gap:10px;min-height:46px}
+.spk .dot{flex:none;width:12px;height:12px;border-radius:50%;background:var(--c,#D1A63C);box-shadow:0 0 0 4px rgba(217,181,108,.18);transition:background .3s}
+.spk .who{flex:1;min-width:0}
+.spk b{display:block;font-weight:normal;font-size:19px;line-height:1.15;color:#fff}
+.spk i{display:block;font-style:normal;font-size:13px;color:var(--quiet);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mpp{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--gold);color:#100e0c;display:grid;place-items:center;padding:0}
+.mpp svg{width:22px;height:22px;fill:currentColor}
+.mpp .ic-pause,.words.playing .mpp .ic-play{display:none}
+.words.playing .mpp .ic-pause{display:block}
+html[data-mode=read] .mpp{display:none}
+.wbox{position:relative;height:60vh;min-height:300px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border-top:1px solid var(--line);margin-top:6px}
+html[data-mode=read] .wbox{height:72vh}
+.book{padding:12px 2px 28px;font-size:19px;line-height:1.7;color:var(--ink);overflow-wrap:break-word}
+.book p{margin:0 0 1.05em;border-radius:6px;transition:background .3s}
+html[data-mode=both] .book p{cursor:pointer}
+.book p.h{font-size:21px;line-height:1.25;color:#fff;margin:1.6em 0 .7em;letter-spacing:.01em}
+.book p.h:first-child{margin-top:.2em}
+.book .nm{font:700 .72em -apple-system,"Helvetica Neue",Arial,sans-serif;letter-spacing:.1em;color:var(--c)}
+.reading .book .w{color:rgba(243,237,226,.6);transition:color .35s}
+.reading .book .w.r{color:#FBF6EC}
+.reading .book .w.c{color:#FFD98A;text-shadow:0 0 14px rgba(255,200,110,.55)}
+.reading .book .now{background:rgba(217,168,76,.07);box-shadow:-8px 0 0 rgba(217,168,76,.07),8px 0 0 rgba(217,168,76,.07)}
+.reading.nt .book .w{color:var(--ink)}
+.follow{position:absolute;left:50%;bottom:76px;transform:translateX(-50%);z-index:2;background:var(--gold);color:#100e0c;border:0;border-radius:999px;padding:.5em 1em;min-height:40px;font-size:15px;box-shadow:0 8px 20px -6px #000;white-space:nowrap}
+.follow[hidden]{display:none}
+.rnav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.rnav button{font-size:14px;line-height:1.25;text-align:left;overflow-wrap:anywhere;min-height:48px}
+.rnav #rNext{text-align:right;grid-column:2}
+.rnav button[hidden]{display:none}
+details.wl{margin-top:8px;border-top:1px solid var(--line)}
+details.wl summary{list-style:none;cursor:pointer;min-height:44px;padding:12px 2px 0;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--quiet)}
+details.wl summary::-webkit-details-marker{display:none}
+details.wl ol{border-top:0;margin-top:6px}
+details.wl li button{padding:10px 4px;min-height:44px;font-size:15px}
+details.wl li.on .t{color:var(--gold)}
+@media (prefers-reduced-motion:reduce){.reading .book .w,.spk .dot{transition:none}}
+/* the rest of the edition */
+.xs{margin:26px 0 0;scroll-margin-top:8px}
+.xs[hidden]{display:none}
+.xs .intro{color:var(--quiet);font-size:15px;margin:0 0 10px}
+.xs ol{border-top:1px solid var(--line)}
+details.xi{border-bottom:1px solid var(--line)}
+details.xi summary{list-style:none;cursor:pointer;display:flex;gap:10px;align-items:baseline;min-height:48px;padding:13px 4px;font-size:17px}
+details.xi summary::-webkit-details-marker{display:none}
+details.xi summary::after{content:"\25BE";margin-left:auto;color:var(--quiet);font-size:13px}
+details.xi[open] summary::after{content:"\25B4"}
+details.xi summary span{flex:1;min-width:0;overflow-wrap:anywhere}
+.xi .tx{padding:0 4px 14px}
+.xi .tx p{margin:0 0 .85em;font-size:16px;line-height:1.55}
+.xi .pts{list-style:none;margin:6px 0 10px;padding:0;border-top:1px solid var(--line)}
+.xi .pts li button{padding:10px 4px;min-height:44px;font-size:15px}
+.xi .act{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 12px}
+.xi .pplay{width:52px;height:52px;border-radius:50%;border:0;background:var(--gold);color:#100e0c;display:grid;place-items:center;padding:0}
+.xi .pplay svg{width:24px;height:24px;fill:currentColor}
+.xi .pdf{display:flex;gap:10px;align-items:center;text-align:left;border-color:var(--gold);color:var(--gold)}
+.xi .pdf svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}
+.xi audio{width:100%;margin:4px 0 12px}
+.pdfv{position:fixed;inset:0;z-index:50;background:#0b0a08;display:flex;flex-direction:column}
+.pdfv[hidden]{display:none}
+.pdfv .bar{display:flex;gap:8px;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px;background:var(--panel);border-bottom:1px solid var(--line)}
+.pdfv .bar b{flex:1;min-width:0;font-weight:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pdfv .bar a,.pdfv .bar button{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:8px;text-decoration:none;font-size:20px;color:var(--ink)}
+.pdfv iframe{flex:1;width:100%;border:0;background:#fff}
 /* who sees what: .vis for a visitor (the offer, the samples), .own once this device holds the edition */
 body.wait .vis,body.wait .own,body.open .vis,body.closed .own,[hidden]{display:none!important}
 </style>
@@ -117,6 +198,8 @@ body.wait .vis,body.wait .own,body.open .vis,body.closed .own,[hidden]{display:n
 <img src="cover.jpg" alt="The cover of The Far Messengers" width="92" height="138">
 <div><p class="k">Book Four · The Ancestral Watch</p><h1>The Far Messengers <span>the Immersive Edition</span></h1><p class="sub" id="sub">The whole book, read by the cast</p></div>
 </header>
+
+<nav class="way own" id="way" aria-label="On this page"><a href="#wb">The whole book</a><a href="#words" id="toWords">Read</a><a href="#placesH">Key places</a><a href="#x-paths" hidden>Ways to read</a><a href="#x-tools" hidden>The tools</a><a href="#x-background" hidden>The background</a><a href="#x-groups" hidden>For reading groups</a><a href="#x-study" hidden>Study materials</a><a href="#x-commentary" hidden>From the author</a></nav>
 
 <section id="offer" class="vis" aria-labelledby="h-offer">
 <h2 id="h-offer">The whole book</h2>
@@ -129,7 +212,8 @@ body.wait .vis,body.wait .own,body.open .vis,body.closed .own,[hidden]{display:n
 <audio id="sa" controls preload="none" playsinline></audio>
 </section>
 
-<div class="wbx">
+<div class="wbx" id="wbx">
+<div class="modes" id="modes" role="radiogroup"><button type="button" role="radio" data-m="both" aria-checked="true">Hear and read</button><button type="button" role="radio" data-m="hear" aria-checked="false">Hear</button><button type="button" role="radio" data-m="read" aria-checked="false">Read</button></div>
 <section class="wb" id="wb" aria-labelledby="h-wb">
 <h2 id="h-wb">The whole book · <b id="wbTotal"></b></h2>
 <p class="wb-now" id="wbNow"></p>
@@ -146,12 +230,20 @@ body.wait .vis,body.wait .own,body.open .vis,body.closed .own,[hidden]{display:n
 <p class="note" id="note"></p>
 <audio id="a" preload="metadata" playsinline></audio>
 </section>
+<section class="words own" id="words" aria-label="Read">
+<div class="spk" aria-live="polite"><span class="dot" id="dot" aria-hidden="true"></span><span class="who"><b id="who">The Far Messengers</b><i id="wpart"></i></span><button type="button" class="mpp" id="mpp" aria-label="Play"><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button></div>
+<div class="wbox" id="wbox"><article class="book" id="book" lang="en"></article></div>
+<button class="follow" id="follow" type="button" hidden>Back to the reading &darr;</button>
+<div class="rnav"><button type="button" id="rPrev" hidden></button><button type="button" id="rNext" hidden></button></div>
+<details class="wl" id="wlV"><summary>The voices</summary><ol id="voices"></ol></details>
+<details class="wl" id="wlP"><summary>The parts</summary><ol id="wparts"></ol></details>
+</section>
 <div class="marks own" id="marks" hidden>
 <h2>Your bookmarks</h2>
 <ol id="markList"></ol>
 </div>
 <div class="places">
-<h2>Key places</h2>
+<h2 id="placesH">Key places</h2>
 <div id="places"></div>
 </div>
 <button type="button" class="shield" id="shield" aria-label="The whole book"></button>
@@ -161,22 +253,27 @@ body.wait .vis,body.wait .own,body.open .vis,body.closed .own,[hidden]{display:n
 <button id="cont" class="big" type="button" hidden>Continue</button>
 <p class="lede">The whole book, read to you by a cast of voices, with the words lighting as they are read. Press play and it reads on. It keeps your place.</p>
 <p class="blurb">Seven days, two hundred and forty people, one valley where the ice used to be. A song keeper from a forest country in the Baltic. A navigator from an island in the Pacific. They had never met.</p>
-<p class="sub more"><a href="read.html">Read along: the same recording, with the words lit as they are read</a></p>
+<p class="sub more"><a href="#words" id="toWords2">Read along: the same recording, with the words lit as they are read</a></p>
 </div>
+
+<div id="xs"></div>
 
 <h2>The book, in order</h2>
 <ol id="list"></ol>
 
-<div class="keep own" id="keep" hidden><a class="big" id="whole" href="#">The audiobook</a></div>
+<div class="keep own" id="keep" hidden><a class="big" id="whole" href="#">The whole book</a></div>
 </div>
 
+<div class="pdfv" id="pdfv" hidden role="dialog" aria-modal="true" aria-labelledby="pdfT"><div class="bar"><b id="pdfT"></b><a id="pdfOpen" href="#" target="_blank" rel="noopener" aria-label="Open">&#8599;</a><button type="button" id="pdfX" aria-label="Close">&times;</button></div><iframe id="pdfF" title="PDF"></iframe></div>
+
 <script src="ed-v2.js"></script>
-<script src="fm-lock.js?v=3"></script>
+<script src="ed-x.js"></script>
+<script src="fm-lock.js?v=4"></script>
 <script>
 (function () {
   'use strict';
   var KEY = 'fm-ed-place', OLD = 'fm-book-a1', MARKS = 'fm-ed-marks', SPEED = 'fm-ed-speed';
-  var KEEP = false;   // the audiobook download (Tony 12/1: no download "for now"); true shows it to the edition's readers again
+  var KEEP = false;   // the one-file download (Tony 12/1: no download "for now"); true shows it to the edition's readers again
   // the book's own key places, grouped as the book is built (part numbers): the opening; the recorded sessions before the
   // Congress; The Crossing; Day One to Day Seven and After; For Reading Aloud; the appendices and A Final Word
   var PLACES = [[3, 4, 5, 6, 7], [8, 9, 10, 11, 13, 14, 17], [12, 15, 16, 18, 19], [20, 22, 24, 28, 31, 35, 38, 39, 40, 42, 43], [44, 45, 46], [47, 48, 49]];
@@ -192,14 +289,15 @@ body.wait .vis,body.wait .own,body.open .vis,body.closed .own,[hidden]{display:n
   function setJ(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   // the kept place: the edition's own; else (the owner's devices) where the earlier listening page stopped. Read only.
   function saved() { return getJ(KEY) || getJ(OLD); }
-  function save() { if (cur < 0 || !started) return; setJ(KEY, { id: ch[cur].id, t: Math.floor(a.currentTime || 0) }); }
+  function save() { if (cur < 0 || !started || mode === 'read') return;   // Read keeps its own place (the words' scroll)
+    setJ(KEY, { id: ch[cur].id, t: Math.floor(a.currentTime || 0) }); }
   function idx(id) { for (var i = 0; i < ch.length; i++) if (ch[i].id === id) return i; return -1; }
   function playable(i) { return !!(ch[i] && ch[i].file); }
   function say(t) { note.textContent = t || ''; }
 
   // the list: the plain one (titles and lengths) or, once opened, the whole one; where each part begins in the whole book
   function use(list) {
-    ch = list.chapters.map(function (c) { return { id: c.ch, title: c.title, seconds: c.dur, file: c.audio || null }; });
+    ch = list.chapters.map(function (c) { return { id: c.ch, title: c.title, seconds: c.dur, file: c.audio || null, data: c.data || '' }; });
     off = []; TOTAL = 0; ch.forEach(function (c) { off.push(TOTAL); TOTAL += c.seconds; });
   }
   function partAt(T) { var i = 0; for (var k = 0; k < ch.length; k++) if (off[k] <= T + 0.01) i = k; return i; }
@@ -229,7 +327,7 @@ body.wait .vis,body.wait .own,body.open .vis,body.closed .own,[hidden]{display:n
         var b = document.createElement('button'); b.type = 'button';
         b.appendChild(document.createTextNode(ch[i].title));
         var sm = document.createElement('small'); sm.textContent = fmt(off[i]); b.appendChild(sm);
-        b.addEventListener('click', function () { load(i, 0, true); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+        b.addEventListener('click', function () { goTo(i, 0, true); });
         d.appendChild(b);
       });
       pl.appendChild(d);
@@ -247,7 +345,7 @@ body.wait .vis,body.wait .own,body.open .vis,body.closed .own,[hidden]{display:n
       b.appendChild(n); b.appendChild(t);
       if (!playable(i)) { var lk = document.createElement('span'); lk.className = 'lk'; lk.setAttribute('aria-label', 'In the edition'); b.appendChild(lk); }
       b.appendChild(d);
-      b.addEventListener('click', function () { load(i, 0, true); });
+      b.addEventListener('click', function () { goTo(i, 0, true, true); });
       li.appendChild(b); list.appendChild(li);
     });
     $('sub').textContent = 'The whole book, read by the cast · ' + long(TOTAL) + ' · ' + ch.length + ' parts';
@@ -265,6 +363,7 @@ body.wait .vis,body.wait .own,body.open .vis,body.closed .own,[hidden]{display:n
     var c = ch[i]; if (!c) return;
     if (!playable(i)) { toOffer(); return; }
     at = Math.max(0, Math.min(c.seconds - 0.5, at || 0)); say('');
+    if (run && run.parts[run.k] !== i) { var rk = run.parts.indexOf(i); if (rk >= 0) run.k = rk; else run = null; }
     if (i === cur && a.getAttribute('src')) {
       if (a.readyState >= 1) { try { a.currentTime = at; } catch (e) { seekTo = at; } } else seekTo = at;
     } else {
@@ -272,6 +371,7 @@ body.wait .vis,body.wait .own,body.open .vis,body.closed .own,[hidden]{display:n
     }
     if (go) { started = true; $('cont').hidden = true; var p = a.play(); if (p && p.catch) p.catch(function () { say('Press play to begin.'); }); }
     show(off[i] + at);
+    wordsFor(i, at);
   }
   function seekAll(T) { if (!open) return toOffer(); T = Math.max(0, Math.min(TOTAL - 0.5, T)); var i = partAt(T); load(i, T - off[i], !a.paused); }
   function prime() {
@@ -289,14 +389,17 @@ body.wait .vis,body.wait .own,body.open .vis,body.closed .own,[hidden]{display:n
   function rate() { try { a.defaultPlaybackRate = speed; a.playbackRate = speed; } catch (e) {} }
 
   a.addEventListener('loadedmetadata', function () { if (seekTo != null) { try { a.currentTime = seekTo; } catch (e) {} seekTo = null; } rate(); });
-  a.addEventListener('play', function () { rate(); say(''); wb.classList.add('playing'); $('pp').setAttribute('aria-label', 'Pause'); if (!sa.paused) sa.pause(); });
-  a.addEventListener('pause', function () { wb.classList.remove('playing'); $('pp').setAttribute('aria-label', 'Play'); save(); });
+  a.addEventListener('play', function () { rate(); say(''); wb.classList.add('playing'); words.classList.add('playing'); $('pp').setAttribute('aria-label', 'Pause'); $('mpp').setAttribute('aria-label', 'Pause'); if (!sa.paused) sa.pause();
+    pauseOthers(a); reading(); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); });
+  a.addEventListener('pause', function () { wb.classList.remove('playing'); words.classList.remove('playing'); $('pp').setAttribute('aria-label', 'Play'); $('mpp').setAttribute('aria-label', 'Play'); save(); });
   a.addEventListener('timeupdate', function () { if (!drag) show(); var t = Date.now(); if (t - lastSave > 4000) { lastSave = t; save(); } });
   a.addEventListener('seeked', function () { if (!drag) show(); });
   a.addEventListener('error', function () { if (cur >= 0) say('The sound did not load. Check the connection and press that part again.'); });
   a.addEventListener('ended', function () {
-    if (cur + 1 >= ch.length) { say('The end of the book.'); return; }
-    if (playable(cur + 1)) load(cur + 1, 0, true); else toOffer();
+    var n = nextOf(cur);
+    if (n < 0) { if (run) { run = null; return; } say('The end of the book.'); return; }
+    if (run) run.k++;
+    if (playable(n)) load(n, 0, true); else toOffer();
   });
 
   // the whole-book slider: a drag or a tap anywhere on it goes there
@@ -332,7 +435,7 @@ body.wait .vis,body.wait .own,body.open .vis,body.closed .own,[hidden]{display:n
       var li = document.createElement('li');
       var go = document.createElement('button'); go.type = 'button'; go.className = 'go';
       var t = document.createElement('span'); t.textContent = ch[i].title; var d = document.createElement('span'); d.className = 'd'; d.textContent = fmt(k.t);
-      go.appendChild(t); go.appendChild(d); go.addEventListener('click', function () { load(i, k.t, true); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+      go.appendChild(t); go.appendChild(d); go.addEventListener('click', function () { goTo(i, k.t, true); });
       var rm = document.createElement('button'); rm.type = 'button'; rm.className = 'rm'; rm.textContent = 'Remove';
       rm.addEventListener('click', function () { var x = marks(); x.splice(j, 1); setJ(MARKS, x); drawMarks(); });
       li.appendChild(go); li.appendChild(rm); ol.appendChild(li);
@@ -345,7 +448,7 @@ body.wait .vis,body.wait .own,body.open .vis,body.closed .own,[hidden]{display:n
     m.push({ id: ch[cur].id, t: t, at: Date.now() }); setJ(MARKS, m); drawMarks();
   });
   $('shield').addEventListener('click', toOffer);
-  $('cont').addEventListener('click', function () { var s = saved(), i = s ? idx(s.id) : -1; if (i >= 0) load(i, Math.max(0, s.t - 3), true); });
+  $('cont').addEventListener('click', function () { var s = saved(), i = s ? idx(s.id) : -1; if (i >= 0) goTo(i, Math.max(0, s.t - 3), true); });
 
   // the lock screen, the car, the headphones
   if ('mediaSession' in navigator) {
@@ -353,7 +456,7 @@ body.wait .vis,body.wait .own,body.open .vis,body.closed .own,[hidden]{display:n
     set('play', function () { if (a.paused) toggle(); }); set('pause', function () { a.pause(); });
     set('seekbackward', function (d) { seekAll(pos() - ((d && d.seekOffset) || 15)); });
     set('seekforward', function (d) { seekAll(pos() + ((d && d.seekOffset) || 15)); });
-    set('nexttrack', function () { if (open && cur + 1 < ch.length) load(cur + 1, 0, true); });
+    set('nexttrack', function () { var n = nextOf(cur); if (open && n >= 0) { if (run) run.k++; load(n, 0, true); } });
     set('previoustrack', function () { if (!open) return; if (a.currentTime > 5 || cur <= 0) load(Math.max(cur, 0), 0, !a.paused); else load(cur - 1, 0, true); });
   }
   document.addEventListener('visibilitychange', save);
@@ -373,6 +476,269 @@ body.wait .vis,body.wait .own,body.open .vis,body.closed .own,[hidden]{display:n
   if (S[0]) sa.src = S[0].file;
   sa.addEventListener('play', function () { if (!a.paused) a.pause(); });
 
+  // ==== ONE PAGE (12/1 night): the words under the player, the three modes, the paths, the rest of the edition ====
+  var MODE = 'fm-ed-mode', root = document.documentElement, words = $('words'), bookEl = $('book'), wbox = $('wbox');
+  var vb = $('voices'), wpl = $('wparts'), mode = 'both', run = null, raf = 0;
+  // who is speaking, named as the book prints it (the read-along's own rules)
+  var COLOR = { RECORD: '#D1A63C', FREYA: '#F2A7C3', RASA: '#E9B07E', NALU: '#8EC9D6' }, CORE = { RECORD: 1, FREYA: 1, RASA: 1, NALU: 1 };
+  var BYNAME = { LITIA: 'Litia', TAVAKE: 'Tavake', DANA: 'Dana', SANAE: 'Sanae', GRANDMOTHER: 'Grandmother', 'VOYAGE ELDER': 'The elder' };
+  function color(w) { return COLOR[w] || '#C9C1B0'; }
+  function nameOf(c) { if (CORE[c.who]) return c.name; if (c.label) return c.label.replace(/:\s*$/, ''); return BYNAME[c.who] || ''; }
+
+  // the part after (or before) i: along a path from "Ways to read" while one runs, else the book's order
+  function nextOf(i) { if (run && run.parts[run.k] === i) return run.k + 1 < run.parts.length ? run.parts[run.k + 1] : -1; return i + 1 < ch.length ? i + 1 : -1; }
+  function prevOf(i) { if (run && run.parts[run.k] === i) return run.k > 0 ? run.parts[run.k - 1] : -1; return i - 1; }
+
+  // ---- one part's words (lock-v1/chNNN.bin through the lock)
+  var wcache = {}, wi = -1, D = null, wgen = 0, W = [], T = [], WHO = [], PARA = [], MARK = [], paraEl = [], paraStart = [], NAME = {};
+  var wcur = -1, wpara = -1, wwho = null, wpi = -1, follow = true, rt = 0;
+  function getWords(i) {
+    if (wcache[i]) return Promise.resolve(wcache[i]);
+    var src = (ch[i] && ch[i].data) || '';
+    if (!/^lock:/.test(src) || !window.FMLock) return Promise.resolve(null);
+    return FMLock.text(src.slice(5)).then(function (t) { var d = JSON.parse(t); if (d && d.ch === ch[i].id) { wcache[i] = d; return d; } return null; }).catch(function () { return null; });
+  }
+  function render(d) {
+    D = d; W = []; T = []; WHO = []; PARA = []; MARK = []; paraEl = []; paraStart = []; NAME = {};
+    wcur = -1; wpara = -1; wwho = null; wpi = -1;
+    bookEl.textContent = ''; vb.textContent = ''; wpl.textContent = '';
+    var timed = !!(d && !d.nt); words.classList.toggle('nt', !timed);
+    $('wlV').hidden = !(d && d.cast && d.cast.length); $('wlP').hidden = true;
+    if (!d) { var p0 = document.createElement('p'); p0.className = 'h'; p0.textContent = wi >= 0 ? ch[wi].title : ''; bookEl.appendChild(p0); who(null); return; }
+    d.cast.forEach(function (c) { NAME[c.who] = nameOf(c); });
+    var frag = document.createDocumentFragment();
+    d.paras.forEach(function (p, pi) {
+      var el = document.createElement('p'); if (p.h) el.className = 'h'; el.dataset.p = pi; paraStart[pi] = W.length;
+      p.lines.forEach(function (l, li) {
+        if (li) el.appendChild(document.createTextNode(' '));
+        if (l.label) { var nm = document.createElement('b'); nm.className = 'nm'; nm.textContent = l.label; nm.style.setProperty('--c', color(l.who)); el.appendChild(nm); el.appendChild(document.createTextNode(' ')); }
+        l.w.forEach(function (w, k) {
+          var sp = document.createElement('span'); sp.className = 'w'; sp.textContent = w; el.appendChild(sp);
+          if (k < l.w.length - 1) el.appendChild(document.createTextNode(' '));
+          W.push(sp); T.push(timed ? l.s[k] : 0); WHO.push(l.who); PARA.push(pi); MARK.push(!/[\p{L}\p{N}]/u.test(w));
+        });
+      });
+      paraEl[pi] = el; frag.appendChild(el);
+    });
+    bookEl.appendChild(frag);
+    d.cast.forEach(function (c) {
+      var nm = CORE[c.who] ? (c.full || c.name) : NAME[c.who]; if (!nm) return;
+      var li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.dataset.who = c.who;
+      var t = document.createElement('span'); t.className = 't'; t.textContent = nm; t.style.color = color(c.who); b.appendChild(t);
+      if (c.label && CORE[c.who]) { var l = document.createElement('span'); l.className = 'd'; l.textContent = c.label.replace(/:$/, ''); b.appendChild(l); }
+      li.appendChild(b); vb.appendChild(li);
+    });
+    var dur = ch[wi] ? ch[wi].seconds : 0;
+    if (d.parts && d.parts.length > 1 && timed) {
+      $('wlP').hidden = false;
+      d.parts.forEach(function (p, k) {
+        var end = k + 1 < d.parts.length ? d.parts[k + 1].t : dur;
+        var li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.dataset.i = k;
+        var t = document.createElement('span'); t.className = 't'; t.textContent = p.title; var dd = document.createElement('span'); dd.className = 'd'; dd.textContent = fmt(end - p.t);
+        b.appendChild(t); b.appendChild(dd); li.appendChild(b); wpl.appendChild(li);
+      });
+    }
+  }
+  function wordAt(t) { if (!D || D.nt) return -1; var lo = 0, hi = T.length - 1, r = -1; while (lo <= hi) { var m = (lo + hi) >> 1; if (T[m] <= t) { r = m; lo = m + 1; } else hi = m - 1; }
+    while (r > 0 && MARK[r] && T[r - 1] === T[r]) r--; return r; }
+  function paraAt(t) { var w = wordAt(t + 0.06); return w >= 0 ? PARA[w] : 0; }
+  function who(w) {
+    if (w === wwho && w !== null) return; wwho = w;
+    $('who').textContent = w && NAME[w] ? NAME[w] : 'The Far Messengers'; $('dot').style.setProperty('--c', color(w));
+    vb.querySelectorAll('li').forEach(function (li) { li.classList.toggle('on', li.firstChild.dataset.who === w); });
+  }
+  function partLine(t) {
+    var k = 0; if (D && !D.nt && D.parts) for (var j = 0; j < D.parts.length; j++) if (D.parts[j].t <= t + 0.05) k = j;
+    if (k === wpi) return; wpi = k;
+    var sub = wi >= 0 ? (wi + 1) + ' · ' + ch[wi].title : ''; if (D && !D.nt && D.parts && D.parts.length > 1 && k > 0) sub += ' · ' + D.parts[k].title;
+    $('wpart').textContent = sub;
+    wpl.querySelectorAll('li').forEach(function (li) { li.classList.toggle('on', +li.firstChild.dataset.i === k); });
+  }
+  // the page follows the place being read, inside the words' own window
+  function bring(el, now) { if (!el) return; var y = Math.max(0, el.offsetTop - 18); wbox.scrollTo({ top: y, behavior: now || Math.abs(y - wbox.scrollTop) > wbox.clientHeight * 1.5 ? 'auto' : 'smooth' }); }
+  function lightTo(i, jump) {
+    if (!W.length || !D || D.nt) return;
+    if (i !== wcur) {
+      if (i < wcur) { for (var k = Math.max(0, i); k <= wcur && k < W.length; k++) W[k].className = 'w'; }
+      else for (var k2 = Math.max(0, wcur); k2 < i; k2++) W[k2].className = 'w r';
+      if (i >= 0 && W[i]) W[i].className = 'w r c';
+      wcur = i;
+    }
+    var pi = i >= 0 ? PARA[i] : 0;
+    if (pi !== wpara) { if (paraEl[wpara]) paraEl[wpara].classList.remove('now'); wpara = pi; if (paraEl[pi]) paraEl[pi].classList.add('now'); if (follow && (started || jump)) bring(paraEl[pi], jump); }
+    else if (jump && follow) bring(paraEl[pi], true);
+    who(WHO[Math.max(0, i)]);
+  }
+  function paintW(t, jump) {
+    if (mode === 'read') { partLine(t); var pi = paraAt(t); who(WHO[paraStart[pi]] || null); if (jump) bring(paraEl[pi], true); return; }
+    lightTo(wordAt(t + 0.06), jump); partLine(t);
+  }
+  function reading() { words.classList.toggle('reading', started && mode === 'both'); }
+  function drawRnav() {
+    var p = wi >= 0 ? prevOf(wi) : -1, n = wi >= 0 ? nextOf(wi) : -1, bp = $('rPrev'), bn = $('rNext');
+    bp.hidden = !(p >= 0 && ch[p]); bn.hidden = !(n >= 0 && ch[n]);
+    if (!bp.hidden) bp.textContent = '← ' + ch[p].title; if (!bn.hidden) bn.textContent = 'Next: ' + ch[n].title;
+  }
+  // show part i's words at second t (Hear and read: lit and followed; Read: plain, at that paragraph)
+  function wordsFor(i, t) {
+    if (!open || mode === 'hear' || i < 0 || !ch[i]) return;
+    if (mode === 'read') rt = t || 0;
+    if (i === wi && D) { paintW(t, true); drawRnav(); return; }
+    wi = i; var g = ++wgen; D = null; render(null); partLine(0); drawRnav(); reading();
+    getWords(i).then(function (d) { if (g !== wgen) return; render(d); follow = true; $('follow').hidden = true; paintW(mode === 'read' ? t : (i === cur ? (seekTo != null ? seekTo : (a.currentTime || t)) : t), true); });
+  }
+  function tick() { if (wi === cur && mode === 'both' && D) { if (!drag) paintW(a.currentTime || 0, false); } if (!a.paused) raf = requestAnimationFrame(tick); }
+  a.addEventListener('timeupdate', function () { if (document.hidden) return; if (a.paused && wi === cur && mode === 'both' && D) paintW(a.currentTime || 0, false); });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && wi === cur && mode === 'both' && D) paintW(a.currentTime || 0, false); });
+
+  // a tap on the words (Hear and read): from that paragraph
+  bookEl.addEventListener('click', function (e) {
+    if (mode !== 'both' || String(getSelection()).length || !D || D.nt) return;
+    var el = e.target.closest ? e.target.closest('[data-p]') : null; if (!el) return;
+    var w = paraStart[+el.dataset.p]; if (w == null || T[w] == null) return;
+    follow = true; $('follow').hidden = true; load(wi, Math.max(0, T[w] - 0.05), true);
+  });
+  vb.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b || !D) return; for (var k = 0; k < D.cast.length; k++) if (D.cast[k].who === b.dataset.who) return jumpIn(Math.max(0, D.cast[k].t - 0.05)); });
+  wpl.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b || !D) return; jumpIn(D.parts[+b.dataset.i].t); });
+  function jumpIn(t) { if (mode === 'read') { follow = true; paintW(t, true); return; } follow = true; $('follow').hidden = true; load(wi, t, true); }
+  // the reader scrolls the words by hand: the page stops following until asked
+  function letGo() { if (mode === 'both' && started && !a.paused && follow) { follow = false; $('follow').hidden = false; } }
+  wbox.addEventListener('wheel', letGo, { passive: true }); wbox.addEventListener('touchmove', letGo, { passive: true });
+  $('follow').addEventListener('click', function () { follow = true; $('follow').hidden = true; bring(paraEl[wpara], false); });
+  $('mpp').addEventListener('click', toggle);
+  // Read: the place is where the reader is, kept as the edition's place (so Hear goes on from there)
+  function topPara() { var y = wbox.scrollTop + 24, r = 0; for (var k = 0; k < paraEl.length; k++) { if (paraEl[k] && paraEl[k].offsetTop <= y) r = k; else if (paraEl[k] && paraEl[k].offsetTop > y) break; } return r; }
+  var rsave = 0;
+  wbox.addEventListener('scroll', function () {
+    if (mode !== 'read' || !D || wi < 0) return;
+    var now = Date.now(); if (now - rsave < 700) return; rsave = now;
+    var w = paraStart[topPara()]; rt = (w != null && T[w] != null) ? T[w] : 0; partLine(rt); who(WHO[w] || null);
+    setJ(KEY, { id: ch[wi].id, t: Math.floor(rt) });
+  }, { passive: true });
+  function readAt(i, t) { rt = t || 0; wordsFor(i, rt); }
+  $('rPrev').addEventListener('click', function () { var p = prevOf(wi); if (p < 0) return; if (run) run.k--; step(p); });
+  $('rNext').addEventListener('click', function () { var n = nextOf(wi); if (n < 0) return; if (run) run.k++; step(n); });
+  function step(i) { if (mode === 'read') { readAt(i, 0); wbox.scrollTop = 0; setJ(KEY, { id: ch[i].id, t: 0 }); } else load(i, 0, true); }
+
+  // anywhere a part is chosen (key places, the list, bookmarks, Continue, a path): Read opens its words, else it plays there
+  function goTo(i, t, go, stay) {
+    if (!open || !playable(i)) return toOffer();
+    if (mode === 'read') { readAt(i, t); words.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+    load(i, t, go);
+    if (!stay) $('wbx').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // ---- the three modes, kept on this device
+  function setMode(m) {
+    if (['both', 'hear', 'read'].indexOf(m) < 0) m = 'both';
+    var was = mode; mode = m; root.setAttribute('data-mode', m);
+    try { localStorage.setItem(MODE, m); } catch (e) {}
+    $('modes').querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-checked', String(b.dataset.m === m)); });
+    reading();
+    if (!open) return;
+    if (m === 'read') {
+      if (!a.paused) a.pause();
+      var i = wi >= 0 && was === 'read' ? wi : (cur >= 0 ? cur : 0), t = i === cur ? (seekTo != null ? seekTo : (a.currentTime || 0)) : rt;
+      wi = -1; readAt(i, t);           // drawn again, plain
+      if (ch[i]) setJ(KEY, { id: ch[i].id, t: Math.floor(t) });
+    } else if (was === 'read' && wi >= 0) {   // from reading to hearing: the sound goes on from where the reader is
+      var ri = wi; wi = -1; load(ri, rt, false);
+    } else if (m === 'both') { wi = -1; wordsFor(cur, seekTo != null ? seekTo : (a.currentTime || 0)); }
+  }
+  $('modes').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; if (!open) return toOffer(); setMode(b.dataset.m); });
+  function toWords(e) { if (e) e.preventDefault(); if (!open) return toOffer(); if (mode === 'hear') setMode('both'); words.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  $('toWords').addEventListener('click', toWords); $('toWords2').addEventListener('click', toWords);
+  try { mode = localStorage.getItem(MODE) || 'both'; } catch (e) {}
+  if (['both', 'hear', 'read'].indexOf(mode) < 0) mode = 'both';
+  root.setAttribute('data-mode', mode);
+  $('modes').querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-checked', String(b.dataset.m === mode)); });
+
+  // ---- only one sound at a time on the page
+  function pauseOthers(el) { document.querySelectorAll('audio').forEach(function (x) { if (x !== el && !x.paused) x.pause(); }); }
+  document.addEventListener('play', function (e) { if (e.target !== a && e.target.tagName === 'AUDIO') pauseOthers(e.target); }, true);
+
+  // ---- the rest of the edition: Ways to read, The tools, The background, For reading groups, Study materials, From the author
+  var XN = { paths: 'Ways to read', tools: 'The tools', background: 'The background', groups: 'For reading groups', study: 'Study materials', commentary: 'From the author' };
+  var XS = ((window.FM_X && FM_X.sections) || []).filter(function (x) { return XN[x.key] && x.items && x.items.length; });
+  var PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+  var DOC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.8h8l4 4V21H6z"/><path d="M14 2.8v4h4M9 12h6M9 15.5h6"/></svg>';
+  function el(tag, cls, txt) { var x = document.createElement(tag); if (cls) x.className = cls; if (txt != null) x.textContent = txt; return x; }
+  function partBtn(n, fn) {
+    var i = n - 1, li = el('li'), b = el('button'); b.type = 'button'; if (!ch[i]) return li;
+    b.appendChild(el('span', 'n', String(n))); b.appendChild(el('span', 't', ch[i].title)); b.appendChild(el('span', 'd', fmt(ch[i].seconds)));
+    b.addEventListener('click', fn); li.appendChild(b); return li;
+  }
+  function startPath(it, k) {
+    var ps = (it.parts || []).map(function (n) { return n - 1; }).filter(function (i) { return !!ch[i]; }); if (!ps.length) return;
+    run = { parts: ps, k: k || 0 };
+    goTo(ps[run.k], 0, true); drawRnav();
+  }
+  // drawn for everyone: headings and titles. Opened (data): the whole of each item.
+  function drawX(data) {
+    var box = $('xs'); box.textContent = '';
+    XS.forEach(function (sec) {
+      var s = el('section', 'xs'); s.id = 'x-' + sec.key; s.setAttribute('aria-labelledby', 'h-x-' + sec.key);
+      var h = el('h2', null, XN[sec.key]); h.id = 'h-x-' + sec.key; s.appendChild(h);
+      var d = data && data[sec.key];
+      if (!d) {   // closed: the titles, locked; a touch brings the offer
+        var ol = el('ol');
+        sec.items.forEach(function (x) {
+          var li = el('li', 'locked'), b = el('button'); b.type = 'button';
+          b.appendChild(el('span', 't', x.title)); var lk = el('span', 'lk'); lk.setAttribute('aria-label', 'In the edition'); b.appendChild(lk);
+          b.addEventListener('click', toOffer); li.appendChild(b); ol.appendChild(li);
+        });
+        s.appendChild(ol);
+      } else {
+        (d.intro || []).forEach(function (t) { s.appendChild(el('p', 'intro', t)); });
+        var wrap = el('div'); wrap.style.borderTop = '1px solid var(--line)';
+        (d.items || []).forEach(function (it) {
+          var det = el('details', 'xi'), sm = el('summary'); sm.appendChild(el('span', null, it.title)); det.appendChild(sm);
+          var tx = el('div', 'tx');
+          (Array.isArray(it.text) ? it.text : [it.text || '']).forEach(function (t) { if (t) tx.appendChild(el('p', null, t)); });
+          if (sec.key === 'commentary' && it.audio) { var au = el('audio'); au.controls = true; au.preload = 'none'; au.setAttribute('playsinline', ''); au.src = it.audio; tx.appendChild(au); }
+          if (it.pdfLock) {
+            var act = el('div', 'act'), pb = el('button', 'pdf'); pb.type = 'button'; pb.innerHTML = DOC; pb.appendChild(el('span', null, it.title));
+            pb.addEventListener('click', function () { openPdf(it.pdfLock, it.title); }); act.appendChild(pb); tx.appendChild(act);
+          }
+          var parts = (it.parts || []).filter(function (n) { return ch[n - 1]; });
+          if (parts.length) {
+            if (sec.key === 'paths') {
+              var a2 = el('div', 'act'), pp = el('button', 'pplay'); pp.type = 'button'; pp.setAttribute('aria-label', 'Play'); pp.innerHTML = PLAY;
+              pp.addEventListener('click', function () { startPath(it, 0); }); a2.appendChild(pp); tx.appendChild(a2);
+            }
+            var ol2 = el('ol', 'pts');
+            parts.forEach(function (n, k) { ol2.appendChild(partBtn(n, function () { if (sec.key === 'paths') startPath(it, k); else { run = null; goTo(n - 1, 0, true); } })); });
+            tx.appendChild(ol2);
+          }
+          det.appendChild(tx); wrap.appendChild(det);
+        });
+        s.appendChild(wrap);
+      }
+      box.appendChild(s);
+      var lnk = document.querySelector('.way a[href="#x-' + sec.key + '"]'); if (lnk) lnk.hidden = false;
+    });
+  }
+  function openX() {
+    if (!XS.length || !window.FMLock) return;
+    var got = {};
+    Promise.all(XS.map(function (sec) { return FMLock.text(sec.lock).then(function (t) { got[sec.key] = JSON.parse(t); }, function () {}); }))
+      .then(function () { drawX(got); });
+  }
+  // a PDF opens on the page (study sheets, group plans: to read or print)
+  var pdfUrl = null;
+  function openPdf(name, title) {
+    if (!open) return toOffer();
+    FMLock.bytes(name).then(function (b) {
+      if (pdfUrl) URL.revokeObjectURL(pdfUrl);
+      pdfUrl = URL.createObjectURL(new Blob([b], { type: 'application/pdf' }));
+      $('pdfT').textContent = title; $('pdfOpen').href = pdfUrl; $('pdfF').src = pdfUrl; $('pdfv').hidden = false; $('pdfX').focus();
+    }, function () { say('That did not go through. Check the connection and try once more.'); });
+  }
+  function closePdf() { $('pdfv').hidden = true; $('pdfF').src = 'about:blank'; }
+  $('pdfX').addEventListener('click', closePdf);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('pdfv').hidden) closePdf(); });
+
+
   // closed: the offer, the samples, the whole book locked; if this device holds the edition, the whole book opens
   use(window.FM_ED); frame(); drawList(); show(0);
   var L = window.FMLock;
@@ -386,7 +752,11 @@ body.wait .vis,body.wait .own,body.open .vis,body.closed .own,[hidden]{display:n
     open = true; body.className = 'open'; use(book); frame();
     if (KEEP && book.whole) { $('whole').href = book.whole.url; $('keep').hidden = false; }
     drawList(); drawMarks(); prime();
+    openX();
+    // from the read-along's old address (read.html): the words, at the kept place
+    if (location.hash === '#words' || location.hash === '#read') { if (mode === 'hear') setMode('both'); setTimeout(function () { words.scrollIntoView({ block: 'start' }); }, 60); }
   });
+  drawX(null);
 })();
 </script>
 </body>

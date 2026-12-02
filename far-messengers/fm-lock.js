@@ -1,12 +1,16 @@
 /* THE FAR MESSENGERS · THE IMMERSIVE EDITION · the lock and the door (12/1/2026)
    Each buyer's own link: .../open/#FM-XXXX-XXXX-XXXX (also ?k=). The key never leaves this device: from it the page makes
    (PBKDF2, 300,000 rounds) the id of the buyer's small record in lock-v1/keys/, unwraps the edition's secret from it
-   (AES-GCM under an HKDF key) and with that secret opens lock-v1/book-v2.bin (every sound address, and the audiobook download's address, not offered for now)
+   (AES-GCM under an HKDF key) and with that secret opens lock-v1/book-v2.bin (every sound address, and the one-file address, not offered for now)
    and lock-v1/chNNN.bin (each part's words and times). Made to match tools/build.py in ~/far-messengers-edition.
    The device remembers (localStorage 'fm-ed-key'); if it forgets, the door's paste box brings it back.
    FMLock.load()        -> Promise of the whole list, or null (closed); FMLock.text('ch012') -> Promise of that part's words
    FMLock.open(str)     -> Promise of the whole list; rejects with Error('code'|'unknown'|'net'|'old')
-   FMLock.door(el, after) draws the door (price, the edition button, "paste your link") inside el. */
+   FMLock.door(el, after) draws the door (price, the edition button, "paste your link") inside el.
+   12/1 night (one page): FMLock.bytes(name) -> Promise of the raw bytes of lock-v1/<name>.bin (the edition's PDFs);
+   FMLock.text('x-…') opens the rest of the edition (ed-x.js names the files). FAMILY BY FIRST NAME, prepared: when
+   build.py finds the private names file it writes lock-v1/names.json and ed-x.js says names:1; only then the door
+   shows the first-name box. A name is lower-cased and stretched (PBKDF2, 2,000,000 rounds) and opens the same secret. */
 (function () {
   'use strict';
   var ROOT = (function () { var s = document.currentScript; return new URL('.', s && s.src ? s.src : location.href).href; })();
@@ -15,7 +19,7 @@
   // empty the door shows no button. Put the sale page here then, as Stone Breath's door does (its sale page at Ancestral Watch),
   // e.g. 'https://ancestralwatch.com/edition/the-far-messengers/'.
   var SALE = 'https://ancestralwatch.com/edition/the-far-messengers/';
-  var LOCK = ROOT + 'lock-v1/', BOOK = 'book-v2', ITER = 300000, SKEY = 'fm-ed-key';   // book-v2 (12/1 evening): all 52 parts locked
+  var LOCK = ROOT + 'lock-v1/', BOOK = 'book-v2', ITER = 300000, NITER = 2000000, SKEY = 'fm-ed-key';   // book-v2 (12/1 evening): all 52 parts locked
   var subtle = window.crypto && window.crypto.subtle, te = new TextEncoder(), td = new TextDecoder();
   var RE = /FM[\s\-‐-―]*([A-Z0-9]{4})[\s\-‐-―]*([A-Z0-9]{4})[\s\-‐-―]*([A-Z0-9]{4})/;
 
@@ -30,12 +34,13 @@
 
   var mk = null;   // the edition's secret, once opened
   function get(url) { return fetch(url, { cache: 'no-cache', referrerPolicy: 'no-referrer' }).then(function (r) { if (!r.ok) throw new Error(r.status === 404 ? 'unknown' : 'net'); return r; }, fail('net')); }
-  function dec(key, name) {
+  function raw(key, name) {
     return get(LOCK + name + '.bin').then(function (r) { return r.arrayBuffer(); }).then(function (b) {
       b = new Uint8Array(b);
       return subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12), additionalData: te.encode(name) }, key, b.slice(12));
-    }).then(function (p) { return td.decode(p); });
+    });
   }
+  function dec(key, name) { return raw(key, name).then(function (p) { return td.decode(p); }); }
   function withMaster(raw) {
     return subtle.importKey('raw', raw, { name: 'AES-GCM' }, false, ['decrypt']).then(function (k) {
       return dec(k, BOOK).then(function (t) { mk = k; return JSON.parse(t); });
@@ -52,6 +57,34 @@
       return subtle.deriveKey({ name: 'HKDF', hash: 'SHA-256', salt: te.encode('fm-edition-1/salt'), info: te.encode('fm-edition-1/wrap') },
         r[1], { name: 'AES-GCM', length: 256 }, false, ['decrypt']).then(function (wk) { return { id: id, wk: wk }; });
     });
+  }
+  // a first name (family): the same steps under its own salts, stretched much harder (names are short)
+  function nameOf(str) { return String(str || '').normalize('NFC').trim().toLowerCase(); }
+  function deriveName(n) {
+    return subtle.importKey('raw', te.encode(n), 'PBKDF2', false, ['deriveBits']).then(function (pk) {
+      return subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: te.encode('fm-edition-1/name-stretch'), iterations: NITER }, pk, 256);
+    }).then(function (s) {
+      s = new Uint8Array(s);
+      return Promise.all([subtle.digest('SHA-256', cat(te.encode('fm-edition-1/name-id|'), s)), subtle.importKey('raw', s, 'HKDF', false, ['deriveKey'])]);
+    }).then(function (r) {
+      var id = hex(r[0]).slice(0, 16);
+      return subtle.deriveKey({ name: 'HKDF', hash: 'SHA-256', salt: te.encode('fm-edition-1/name-salt'), info: te.encode('fm-edition-1/name-wrap') },
+        r[1], { name: 'AES-GCM', length: 256 }, false, ['decrypt']).then(function (wk) { return { id: id, wk: wk }; });
+    });
+  }
+  function openName(str) {
+    var n = nameOf(str);
+    if (!n || n.length > 40) return Promise.reject(new Error('name'));
+    if (!subtle) return Promise.reject(new Error('old'));
+    var d;
+    return deriveName(n).then(function (x) { d = x; return get(LOCK + 'names.json').then(function (r) { return r.json(); }); })
+      .then(function (j) {
+        var rec = j && j[d.id]; if (!rec) throw new Error('name');
+        var b = b64d(rec);
+        return subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12), additionalData: te.encode(d.id) }, d.wk, b.slice(12)).then(null, fail('name'));
+      })
+      .then(function (raw) { return withMaster(raw).then(function (book) { keep({ v: 1, n: n, m: b64e(raw) }); return book; }); })
+      .catch(function (e) { throw new Error(e && /^(name|old|net)$/.test(e.message) ? e.message : (e && e.message === 'unknown' ? 'name' : 'net')); });
   }
   function open(str) {
     var key = parse(str);
@@ -70,20 +103,22 @@
   // the device remembers: the secret itself (no waiting), and the key (if the secret ever changes, the key opens the new one)
   function load() {
     if (!subtle) return Promise.resolve(null);
-    var s = stored(); if (!s || !s.k) return Promise.resolve(null);
+    var s = stored(); if (!s || !(s.k || s.n)) return Promise.resolve(null);
     return (s.m ? withMaster(b64d(s.m)) : Promise.reject(new Error('x'))).catch(function (e) {
       if (e && e.message === 'net') throw e;            // offline: keep what is stored, try again next time
-      return open(s.k);
+      return s.k ? open(s.k) : openName(s.n);
     }).catch(function (e) { if (e && e.message === 'net') { FMLock.offline = true; } return null; });
   }
   function text(ch) { return mk ? dec(mk, ch) : Promise.reject(new Error('closed')); }
+  function bytes(name) { return mk ? raw(mk, name) : Promise.reject(new Error('closed')); }
 
   // ---- the door, in Stone Breath's words (11/27-28) with this book's name and facts put in
   var SAY = {
     code: 'That does not look like the link from your receipt. Paste all of it, or write to far-messenger@ancestralpeaks.com.',
     unknown: 'This link does not look complete. Tap the whole link from your receipt again. If it still does not open, write to far-messenger@ancestralpeaks.com and we will help today.',
     net: 'That did not go through. Check the connection and try once more.',
-    old: 'This browser cannot open the edition. Open the link in Safari or Chrome.'
+    old: 'This browser cannot open the edition. Open the link in Safari or Chrome.',
+    name: 'That name does not open the edition.'
   };
   var CSS = '.fmd{margin:1rem 0 0;padding:1.1rem 1.2rem 1.25rem;border:1.5px solid #d9b56c;border-radius:16px;background:rgba(217,181,108,.09);color:#f3ede2;font-family:inherit}' +
     '.fmd>b{display:block;color:#fff;font-size:1.25rem;line-height:1.25}.fmd p{margin:.55rem 0 0;line-height:1.5;color:rgba(255,255,255,.86)}' +
@@ -101,7 +136,9 @@
       (SALE ? '<a class="go" href="' + SALE + '">The edition, <span data-price></span></a>' : '') +
       '<p><b>Bought the edition?</b> Tap the link on your receipt, or paste it here.</p>' +
       '<form novalidate><label>Paste the link from your receipt<input name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ancestralpeaks.com/far-messengers/open/#FM-…"></label>' +
-      '<button type="submit">Open my edition</button><p class="msg" aria-live="polite"></p></form></div>';
+      '<button type="submit">Open my edition</button><p class="msg" aria-live="polite"></p></form>' +
+      (window.FM_X && FM_X.names ? '<form novalidate class="fam"><label>Family? Type your first name<input name="nm" autocomplete="off" autocapitalize="words" spellcheck="false"></label>' +
+        '<button type="submit">Open my edition</button><p class="msg" aria-live="polite"></p></form>' : '') + '</div>';
     el.querySelectorAll('[data-price]').forEach(function (s) { s.textContent = PRICE; });
     var f = el.querySelector('form'), msg = el.querySelector('.msg'), btn = el.querySelector('button');
     f.addEventListener('submit', function (e) {
@@ -114,6 +151,17 @@
         (after || function () { location.reload(); })();
       }, function (er) { btn.disabled = false; msg.textContent = SAY[er.message] || SAY.net; msg.className = 'msg bad'; });
     });
+    var g = el.querySelector('form.fam'); if (!g) return;
+    var gm = g.querySelector('.msg'), gb = g.querySelector('button');
+    g.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var v = g.nm.value; if (!nameOf(v)) return;
+      gb.disabled = true; gm.textContent = 'Opening…'; gm.className = 'msg';
+      openName(v).then(function () {
+        g.nm.value = ''; gm.innerHTML = '<b>You are in.</b> The whole edition is open on this device.';
+        (after || function () { location.reload(); })();
+      }, function (er) { gb.disabled = false; gm.textContent = SAY[er.message] || SAY.net; gm.className = 'msg bad'; });
+    });
   }
   function nudge(el) { var d = el && el.querySelector('.fmd'); if (!d) return; d.classList.remove('nudge'); void d.offsetWidth; d.classList.add('nudge'); }
 
@@ -124,5 +172,5 @@
     if (parse(h) || parse(q)) location.replace(ROOT + 'open/#' + parse(h || q));
   })();
 
-  window.FMLock = { open: open, load: load, text: text, parse: parse, door: door, nudge: nudge, SAY: SAY, PRICE: PRICE, SALE: SALE, ROOT: ROOT };
+  window.FMLock = { open: open, openName: openName, load: load, text: text, bytes: bytes, parse: parse, door: door, nudge: nudge, SAY: SAY, PRICE: PRICE, SALE: SALE, ROOT: ROOT };
 })();
