@@ -14,7 +14,7 @@
   // THE ONE PLACE the door's button gets its address. Empty until the edition is on sale (no store product yet): while it is
   // empty the door shows no button. Put the sale page here then, as Stone Breath's door does (its sale page at Ancestral Watch),
   // e.g. 'https://ancestralwatch.com/edition/the-far-messengers/'.
-  var SALE = '';
+  var SALE = 'https://ancestralwatch.com/edition/the-far-messengers/';
   var LOCK = ROOT + 'lock-v1/', ITER = 300000, SKEY = 'fm-ed-key';
   var subtle = window.crypto && window.crypto.subtle, te = new TextEncoder(), td = new TextDecoder();
   var RE = /FM[\s\-‐-―]*([A-Z0-9]{4})[\s\-‐-―]*([A-Z0-9]{4})[\s\-‐-―]*([A-Z0-9]{4})/;
