@@ -37,10 +37,10 @@ li .w{color:var(--quiet);font-size:15px;display:block;overflow-wrap:anywhere}
 <div><h1>The Council Fire</h1><p class="sub">Chapter Nine: The Running People, from “What Was in the Morning” to the end of the chapter</p></div>
 </header>
 
-<button id="go" class="big" type="button">Play the scene · 8 min</button>
+<button id="go" class="big" type="button">Play the scene · 10 min</button>
 
 <div class="player">
-<audio id="a" controls preload="metadata" playsinline src="council-fire-running-people-v3.m4a"></audio>
+<audio id="a" controls preload="metadata" playsinline src="council-fire-running-people-v4.m4a"></audio>
 <p class="note" id="note"></p>
 </div>
 
@@ -64,7 +64,7 @@ li .w{color:var(--quiet);font-size:15px;display:block;overflow-wrap:anywhere}
 <script>
 (function () {
   var a = document.getElementById('a'), go = document.getElementById('go'), note = document.getElementById('note');
-  function label() { go.textContent = a.paused ? (a.currentTime > 1 && !a.ended ? 'Go on playing' : 'Play the scene · 8 min') : 'Pause'; }
+  function label() { go.textContent = a.paused ? (a.currentTime > 1 && !a.ended ? 'Go on playing' : 'Play the scene · 10 min') : 'Pause'; }
   go.addEventListener('click', function () {
     if (a.paused) { var p = a.play(); if (p && p.catch) p.catch(function () { note.textContent = 'Press play on the player to begin.'; }); }
     else a.pause();
