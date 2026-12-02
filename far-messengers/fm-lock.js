@@ -1,7 +1,7 @@
 /* THE FAR MESSENGERS · THE IMMERSIVE EDITION · the lock and the door (12/1/2026)
    Each buyer's own link: .../open/#FM-XXXX-XXXX-XXXX (also ?k=). The key never leaves this device: from it the page makes
    (PBKDF2, 300,000 rounds) the id of the buyer's small record in lock-v1/keys/, unwraps the edition's secret from it
-   (AES-GCM under an HKDF key) and with that secret opens lock-v1/book-v2.bin (every sound address, and the one-file address, not offered for now)
+   (AES-GCM under an HKDF key) and with that secret opens the locked list (lock-v1/book-r1.bin, the first reading, or book-v2.bin, version 4: every sound address)
    and lock-v1/chNNN.bin (each part's words and times). Made to match tools/build.py in ~/far-messengers-edition.
    The device remembers (localStorage 'fm-ed-key'); if it forgets, the door's paste box brings it back.
    FMLock.load()        -> Promise of the whole list, or null (closed); FMLock.text('ch012') -> Promise of that part's words
@@ -19,7 +19,11 @@
   // empty the door shows no button. Put the sale page here then, as Stone Breath's door does (its sale page at Ancestral Watch),
   // e.g. 'https://ancestralwatch.com/edition/the-far-messengers/'.
   var SALE = 'https://ancestralwatch.com/edition/the-far-messengers/';
-  var LOCK = ROOT + 'lock-v1/', BOOK = 'book-v2', ITER = 300000, NITER = 2000000, SKEY = 'fm-ed-key';   // book-v2 (12/1 evening): all 52 parts locked
+  var LOCK = ROOT + 'lock-v1/', ITER = 300000, NITER = 2000000, SKEY = 'fm-ed-key';
+  // The locked list to open: the one the page's plain list names (ed-r1.js says book-r1, the first reading, 12/1 night);
+  // a plain list without a name (ed-v2.js, or a page without one) = book-v2 (12/1 evening, version 4). The reading is chosen
+  // by the ONE line in index.html that loads the plain list, never here.
+  function BOOK() { return (window.FM_ED && window.FM_ED.book) || 'book-v2'; }
   var subtle = window.crypto && window.crypto.subtle, te = new TextEncoder(), td = new TextDecoder();
   var RE = /FM[\s\-‐-―]*([A-Z0-9]{4})[\s\-‐-―]*([A-Z0-9]{4})[\s\-‐-―]*([A-Z0-9]{4})/;
 
@@ -43,7 +47,7 @@
   function dec(key, name) { return raw(key, name).then(function (p) { return td.decode(p); }); }
   function withMaster(raw) {
     return subtle.importKey('raw', raw, { name: 'AES-GCM' }, false, ['decrypt']).then(function (k) {
-      return dec(k, BOOK).then(function (t) { mk = k; return JSON.parse(t); });
+      return dec(k, BOOK()).then(function (t) { mk = k; return JSON.parse(t); });
     });
   }
   function derive(key) {
