@@ -242,6 +242,13 @@ details.xi summary span{flex:1;min-width:0;overflow-wrap:anywhere}
 .pdfv .bar b{flex:1;min-width:0;font-weight:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pdfv .bar a,.pdfv .bar button{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:8px;text-decoration:none;font-size:20px;color:var(--ink)}
 .pdfv iframe{flex:1;width:100%;border:0;background:#fff}
+/* the list of parts: the row that is playing shows a pause mark (a play mark when paused) in place of its number */
+html:not([data-mode=read]) #list li.on .n{color:transparent;background:no-repeat center/15px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23d9b56c'%3E%3Cpath d='M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z'/%3E%3C/svg%3E")}
+html:not([data-mode=read]) #list.playing li.on .n{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23d9b56c'%3E%3Crect x='6' y='5' width='4.2' height='14' rx='1.2'/%3E%3Crect x='13.8' y='5' width='4.2' height='14' rx='1.2'/%3E%3C/svg%3E")}
+/* the small pause button, while the sound plays and the player is out of view */
+.fpp{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;width:52px;height:52px;min-height:0;border-radius:50%;border:0;padding:0;display:grid;place-items:center;color:#17120a;background:radial-gradient(circle at 32% 26%,#f6dea4 0%,#e0bd74 45%,#b98f45 100%);box-shadow:0 0 0 5px rgba(217,181,108,.16),0 10px 24px -6px rgba(0,0,0,.8)}
+.fpp:active{transform:scale(.94)}
+.fpp svg{width:22px;height:22px;fill:currentColor}
 /* who sees what: .vis for a visitor (the offer, the samples), .own once this device holds the edition */
 body.wait .vis,body.wait .own,body.open .vis,body.closed .own,[hidden]{display:none!important}
 </style>
@@ -352,6 +359,40 @@ body.wait .vis,body.wait .own,body.open .vis,body.closed .own,[hidden]{display:n
 <div class="keep own" id="keep" hidden><a class="big" id="whole" href="#">The whole book</a></div>
 </div>
 
+<script>
+/* the list of parts: a tap on the part that is playing pauses it; a tap on it while paused plays on from where it stopped */
+(function () { var list = document.getElementById('list'), a = document.getElementById('a'), pp = document.getElementById('pp');
+  function mark() { list.classList.toggle('playing', !a.paused); }
+  a.addEventListener('play', mark); a.addEventListener('pause', mark); a.addEventListener('ended', mark);
+  list.addEventListener('click', function (e) {
+    var li = e.target.closest ? e.target.closest('li') : null;
+    if (!li || !li.classList.contains('on') || document.documentElement.getAttribute('data-mode') === 'read' || !document.body.classList.contains('open')) return;
+    e.stopPropagation(); e.preventDefault();
+    if (a.paused) pp.click(); else a.pause();
+  }, true); })();
+</script>
+<button type="button" class="fpp" id="fpp" aria-label="Pause" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg></button>
+<script>
+/* shown only while sound plays and the whole-book player is off screen; a tap pauses every sound on the page */
+(function () { var b = document.getElementById('fpp'), wb = document.getElementById('wb'), seen = true;
+  function au() { return document.getElementsByTagName('audio'); }
+  function playing() { var l = au(); for (var i = 0; i < l.length; i++) if (!l[i].paused) return true; return false; }
+  function put() { b.hidden = seen || !playing(); }
+  if (window.IntersectionObserver) new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; put(); }).observe(wb);
+  else { seen = false; }
+  ['play', 'pause', 'ended'].forEach(function (k) { document.addEventListener(k, function () { setTimeout(put, 0); }, true); });
+  b.addEventListener('click', function () { var l = au(); for (var i = 0; i < l.length; i++) if (!l[i].paused) l[i].pause(); put(); }); })();
+</script>
+<script>
+/* one reader at a time: when the book's sound starts in this tab, every other open tab of the book pauses (it never plays) */
+(function () { var CH = 'fm-one-reader', ID = Math.random().toString(36).slice(2), bc = null;
+  try { bc = new BroadcastChannel(CH); } catch (e) {}
+  function hush(m) { if (!m || m.from === ID) return; var l = document.getElementsByTagName('audio'); for (var i = 0; i < l.length; i++) if (!l[i].paused) l[i].pause(); }
+  if (bc) bc.onmessage = function (e) { hush(e.data); };
+  window.addEventListener('storage', function (e) { if (e.key === CH && e.newValue) { try { hush(JSON.parse(e.newValue)); } catch (x) {} } });
+  document.addEventListener('play', function (e) { if (!e.target || e.target.tagName !== 'AUDIO') return; var m = { from: ID, t: Date.now() };
+    if (bc) { try { bc.postMessage(m); } catch (x) {} } try { localStorage.setItem(CH, JSON.stringify(m)); } catch (x) {} }, true); })();
+</script>
 <div class="pdfv" id="pdfv" hidden role="dialog" aria-modal="true" aria-labelledby="pdfT"><div class="bar"><b id="pdfT"></b><a id="pdfOpen" href="#" target="_blank" rel="noopener" aria-label="Open">&#8599;</a><button type="button" id="pdfX" aria-label="Close">&times;</button></div><iframe id="pdfF" title="PDF"></iframe></div>
 
 <!-- THE READING (12/1 night, Tony: "I didnt sound crazy yesterday"): the ONE line that chooses which recording the edition plays.

@@ -335,5 +335,15 @@ details.toc[open] summary .tg::after{content:" \25B4"}details.toc:not([open]) su
   $('contBtn').addEventListener('click', function(){ openCh(saved.i, saved.t, true); });
 })();
 </script>
+<script>
+/* one reader at a time: when the book's sound starts in this tab, every other open tab of the book pauses (it never plays) */
+(function () { var CH = 'fm-one-reader', ID = Math.random().toString(36).slice(2), bc = null;
+  try { bc = new BroadcastChannel(CH); } catch (e) {}
+  function hush(m) { if (!m || m.from === ID) return; var l = document.getElementsByTagName('audio'); for (var i = 0; i < l.length; i++) if (!l[i].paused) l[i].pause(); }
+  if (bc) bc.onmessage = function (e) { hush(e.data); };
+  window.addEventListener('storage', function (e) { if (e.key === CH && e.newValue) { try { hush(JSON.parse(e.newValue)); } catch (x) {} } });
+  document.addEventListener('play', function (e) { if (!e.target || e.target.tagName !== 'AUDIO') return; var m = { from: ID, t: Date.now() };
+    if (bc) { try { bc.postMessage(m); } catch (x) {} } try { localStorage.setItem(CH, JSON.stringify(m)); } catch (x) {} }, true); })();
+</script>
 </body>
 </html>
