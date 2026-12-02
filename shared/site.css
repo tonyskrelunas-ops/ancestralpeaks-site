@@ -408,3 +408,7 @@ html.has-season .ap-bar{top:34px;height:72px;padding-top:0}
   .ap-bar .ap-sound{border-color:transparent;padding-inline:.5em}
 }
 @media (min-width:981px) and (max-width:1500px){.ap-bar .ap-nav{flex-wrap:nowrap;max-width:none;font-size:.95rem}}
+/* 12/2 Tony: "it doesnt scroll below this": the menu scrolls when it is taller than the screen, so every page in it can be reached */
+.ap-menu{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;grid-template-rows:minmax(min-content,1fr) auto}
+.ap-menu nav{justify-content:safe center}
+.ap-menu .bg{position:fixed}

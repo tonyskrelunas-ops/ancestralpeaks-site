@@ -130,7 +130,7 @@ AP.nav = function(host, opts){
   // phone menu
   let menu = $('#apMenu');
   if (!menu) {
-    menu = document.createElement('div'); menu.className = 'ap-menu'; menu.id = 'apMenu'; menu.setAttribute('aria-hidden', 'true');
+    menu = document.createElement('div'); menu.className = 'ap-menu'; menu.id = 'apMenu'; menu.setAttribute('aria-hidden', 'true'); menu.setAttribute('data-lenis-prevent', '');   // 12/2: the smooth-scroll layer must not hold the menu still
     menu.innerHTML = `${opts.menuImage ? `<div class="bg"><img src="${opts.menuImage}" alt=""></div>` : ''}
       <nav aria-label="Pages">${(function(){ let i = 0; return AP.menuGroups().map(g => `<div class="grp">${g.name ? `<p class="grp-h">${g.name}</p>` : ''}${g.items.map(p => `<a href="${AP.href(p.href)}"${p.href === opts.active ? ' aria-current="page"' : ''} style="transition-delay:${.08 + (i++) * .04}s">${p.label}</a>`).join('')}</div>`).join(''); })()}</nav>
       <div class="foot"><a class="btn light" href="${opts.begin}">Begin <span class="arrow">→</span></a></div>`;
