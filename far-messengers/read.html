@@ -10,8 +10,8 @@
 <meta name="theme-color" content="#100B0D">
 <link rel="apple-touch-icon" href="cover.jpg">
 <!-- 12/1/2026 THE FAR MESSENGERS · THE IMMERSIVE EDITION, the read-along (a preview). A copy of the review page's read.html
-     (_review/far-messengers-book-12idyk0nkr/read.html, left as it is) with a lock: ed-v1.js = the plain contents (the first
-     four parts play, their words in free-v1/); with the buyer's own link, fm-lock.js opens the whole contents and each later
+     (_review/far-messengers-book-12idyk0nkr/read.html, left as it is) with a lock: ed-v2.js = the plain contents (titles and
+     lengths; 12/1 evening, Tony: nothing free here, a visitor sees the offer); with the buyer's own link, fm-lock.js opens the whole contents and each
      part's words (lock-v1/). The place is kept under the edition's own name (fm-ed-place), shared with index.html. -->
 <style>
 body.fml{background:var(--night);color:#F4EFE7;overflow-x:hidden}
@@ -79,6 +79,7 @@ details.toc[open] summary .tg::after{content:" \25B4"}details.toc:not([open]) su
 .fml-top .ed{display:block;font:italic 400 .42em/1.2 Georgia,"Times New Roman",serif;color:rgba(255,255,255,.75);margin-top:.35rem}
 .fml-back{max-width:44rem;margin:0 auto;padding:0 var(--gutter) 10px;font:600 .9rem var(--text)}
 .fml-back a{color:var(--gold)}
+body.ed-closed #player,body.ed-closed #cont,body.ed-closed #chnav{display:none!important}
 .nextch{display:block;margin:1.5em 0 0;width:100%;min-height:52px;border:1px solid rgba(255,255,255,.2);border-radius:14px;background:transparent;color:#fff;font:700 1rem var(--text);cursor:pointer}
 @media (prefers-reduced-motion:reduce){.reading .book .w,.spk .dot{transition:none}}
 </style>
@@ -123,12 +124,13 @@ details.toc[open] summary .tg::after{content:" \25B4"}details.toc:not([open]) su
   <article class="book" id="book" lang="en"></article>
   <audio id="audio" preload="none"></audio>
 </main>
-<script src="ed-v1.js"></script>
-<script src="fm-lock.js?v=1"></script>
+<script src="ed-v2.js"></script>
+<script src="fm-lock.js?v=2"></script>
 <script>
-// closed, the plain contents (the first four parts play); if this device holds the edition, the whole contents
+// closed, the plain contents (nothing plays); if this device holds the edition, the whole contents
 (window.FMLock ? FMLock.load() : Promise.resolve(null)).then(function(book){ start(book || window.FM_ED, !!book); });
 function start(B, OPEN){
+  document.body.classList.add(OPEN ? 'ed-open' : 'ed-closed');   // a visitor: no player, the offer where the reading would be
   'use strict';
   if (!B) return;
   var MEDIA = '';                    // every sound address in the contents is whole (https://...)
@@ -163,7 +165,7 @@ function start(B, OPEN){
   var W = [], T = [], WHO = [], PARA = [], MARK = [], paraEl = [], paraStart = [], NAME = {};
   function getData(i, cb){
     if (cache[i]) return cb(cache[i]);
-    // the free opening's words are plain (free-v1/chNNN.json); every later part's are opened with the edition (lock-v1/chNNN.bin)
+    // every part's words are opened with the edition (lock-v1/chNNN.bin)
     var src = C[i].data || '', got = /^lock:/.test(src) ? FMLock.text(src.slice(5))
       : fetch(src, { referrerPolicy: 'no-referrer' }).then(function(r){ if (!r.ok) throw new Error('net'); return r.text(); });
     got.then(function(t){ var d = JSON.parse(t); if (d && d.ch === C[i].ch) { cache[i] = d; cb(d); } else cb(null); }).catch(function(){ cb(null); });
@@ -350,7 +352,7 @@ function start(B, OPEN){
   // ---- the place kept on this phone
   var saved = null;
   try {
-    var s = JSON.parse(localStorage.getItem(KEY) || 'null');
+    var s = JSON.parse(localStorage.getItem(KEY) || 'null') || JSON.parse(localStorage.getItem('fm-book-a1') || 'null');   // none yet: the earlier listening page's place (read only)
     if (s && s.id) for (var k = 0; k < C.length; k++) if (C[k].ch === s.id && !locked(k)) saved = { i: k, t: typeof s.t === 'number' && s.t >= 0 && s.t < C[k].dur - 2 ? s.t : 0 };
     var r0 = parseFloat(localStorage.getItem(RKEY)); if (r0) setRate(r0);
   } catch (e) {}

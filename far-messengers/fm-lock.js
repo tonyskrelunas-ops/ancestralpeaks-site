@@ -1,7 +1,7 @@
 /* THE FAR MESSENGERS · THE IMMERSIVE EDITION · the lock and the door (12/1/2026)
    Each buyer's own link: .../open/#FM-XXXX-XXXX-XXXX (also ?k=). The key never leaves this device: from it the page makes
    (PBKDF2, 300,000 rounds) the id of the buyer's small record in lock-v1/keys/, unwraps the edition's secret from it
-   (AES-GCM under an HKDF key) and with that secret opens lock-v1/book.bin (every sound address and the one file to keep)
+   (AES-GCM under an HKDF key) and with that secret opens lock-v1/book-v2.bin (every sound address, and the audiobook download's address, not offered for now)
    and lock-v1/chNNN.bin (each part's words and times). Made to match tools/build.py in ~/far-messengers-edition.
    The device remembers (localStorage 'fm-ed-key'); if it forgets, the door's paste box brings it back.
    FMLock.load()        -> Promise of the whole list, or null (closed); FMLock.text('ch012') -> Promise of that part's words
@@ -15,7 +15,7 @@
   // empty the door shows no button. Put the sale page here then, as Stone Breath's door does (its sale page at Ancestral Watch),
   // e.g. 'https://ancestralwatch.com/edition/the-far-messengers/'.
   var SALE = 'https://ancestralwatch.com/edition/the-far-messengers/';
-  var LOCK = ROOT + 'lock-v1/', ITER = 300000, SKEY = 'fm-ed-key';
+  var LOCK = ROOT + 'lock-v1/', BOOK = 'book-v2', ITER = 300000, SKEY = 'fm-ed-key';   // book-v2 (12/1 evening): all 52 parts locked
   var subtle = window.crypto && window.crypto.subtle, te = new TextEncoder(), td = new TextDecoder();
   var RE = /FM[\s\-‐-―]*([A-Z0-9]{4})[\s\-‐-―]*([A-Z0-9]{4})[\s\-‐-―]*([A-Z0-9]{4})/;
 
@@ -38,7 +38,7 @@
   }
   function withMaster(raw) {
     return subtle.importKey('raw', raw, { name: 'AES-GCM' }, false, ['decrypt']).then(function (k) {
-      return dec(k, 'book').then(function (t) { mk = k; return JSON.parse(t); });
+      return dec(k, BOOK).then(function (t) { mk = k; return JSON.parse(t); });
     });
   }
   function derive(key) {
@@ -97,7 +97,7 @@
     if (!el) return;
     if (!document.getElementById('fmd-css')) { var st = document.createElement('style'); st.id = 'fmd-css'; st.textContent = CSS; document.head.appendChild(st); }
     el.innerHTML = '<div class="fmd"><b>The audiobook comes with the full experience.</b>' +
-      '<p>The Far Messengers, the Immersive Edition, <span data-price></span>: the whole book read by a cast of voices, the read-along with the words lit as they are read, the e-book and the audiobook to keep.</p>' +
+      '<p>The Far Messengers, the Immersive Edition, <span data-price></span>: the whole book read by a cast of voices, the read-along with the words lit as they are read, and the e-book.</p>' +
       (SALE ? '<a class="go" href="' + SALE + '">The edition, <span data-price></span></a>' : '') +
       '<p><b>Bought the edition?</b> Tap the link on your receipt, or paste it here.</p>' +
       '<form novalidate><label>Paste the link from your receipt<input name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ancestralpeaks.com/far-messengers/open/#FM-…"></label>' +
