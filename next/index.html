@@ -427,14 +427,22 @@ html.founding-open .join .founding-block{display:block}
   </div>
 </section>
 
-<!-- ===== THE APP, IN THE HAND (temp site, for Tony's review) ===== -->
-<section class="app-hand" aria-label="The Ancestral Peaks app">
-  <figure style="margin:0 auto;max-width:520px;padding:28px 18px 8px">
-    <img src="/next/media/app-in-hand-4x5.jpg" alt="A hand holding up a phone with the Ancestral Peaks app open, a fire glowing behind" width="1200" height="1500" style="width:100%;height:auto;display:block;border-radius:18px">
-    <figcaption style="margin-top:10px;text-align:center;font:500 .9rem/1.45 inherit;opacity:.8">Ancestral Peaks, in your hand: a stone, a counted breath, and a story each morning.</figcaption>
-  </figure>
+<!-- ===== THE APP (temp site, for Tony's review): the app video he chose, beside the app in a real hand ===== -->
+<section class="app-front" aria-label="The Ancestral Peaks app">
+  <div class="af-in">
+    <figure class="af-vid"><video src="/next/media/app-how-it-works-clean-540x960.mp4" poster="/next/media/app-how-it-works-poster.jpg" muted autoplay loop playsinline preload="metadata" aria-label="How the Ancestral Peaks app works"></video></figure>
+    <figure class="af-hand"><img src="/next/media/app-in-hand-4x5.jpg" alt="A hand holding up a phone with the Ancestral Peaks app open, a fire glowing behind" loading="lazy"><figcaption>Ancestral Peaks, in your hand: a stone, a counted breath, and a story each morning.</figcaption></figure>
+  </div>
 </section>
-<style>@media (min-width:900px) and (orientation:landscape){.app-hand{display:none}}</style>
+<style>
+.app-front{background:#100B0D;padding:34px 16px 10px}
+.af-in{max-width:980px;margin:0 auto;display:grid;grid-template-columns:300px 1fr;gap:28px;align-items:center}
+.af-vid{margin:0;border-radius:22px;overflow:hidden;aspect-ratio:9/16;box-shadow:0 28px 70px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.12)}
+.af-vid video{width:100%;height:100%;object-fit:cover;display:block}
+.af-hand{margin:0}.af-hand img{width:100%;display:block;border-radius:18px}
+.af-hand figcaption{margin-top:10px;text-align:center;color:#e9dfca;opacity:.85;font-size:.95rem}
+@media (max-width:760px){.af-in{grid-template-columns:1fr}.af-vid{max-width:300px;margin:0 auto}}
+</style>
 
 <!-- ===== THE CARRY, AND THE WELCOME FILM (the film loads only when pressed) ===== -->
 <section class="carry h-sec" id="welcome-film">
