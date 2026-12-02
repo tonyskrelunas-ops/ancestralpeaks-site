@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Welcome, friend · Ancestral Peaks</title>
+<meta name="description" content="A friend's way into Ancestral Peaks: the practices, the recordings and the films.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#100B0D">
+<meta property="og:title" content="Welcome, friend · Ancestral Peaks">
+<meta property="og:description" content="Tony Skrelūnas invites you in: the practices, the recordings and the films.">
+<meta property="og:image" content="https://ancestralpeaks.com/share/the-push/share.jpg">
+<!-- 12/1/2026. Tony: "the friends link.. is there one that ask for an email?" / "go ahead and set up that link". The friend gives a
+     first name and an email and comes straight in as a guest (until 1 March 2027); Tony sees who came in. Not linked from the site;
+     the pass is in the link (?k=) and only its hash is on the server. -->
+<style>
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;background:#100B0D;color:#f3ede2;font:18px/1.55 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;display:flex;align-items:center}
+main{width:100%;max-width:30rem;margin:0 auto;padding:40px 16px 56px}
+.k{margin:0 0 10px;font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#D1A63C}
+h1{margin:0 0 12px;font:700 clamp(2.2rem,9vw,3rem)/1.05 Georgia,"Times New Roman",serif;color:#fff}
+p{margin:0 0 20px;color:rgba(243,237,226,.78)}
+label{display:block;margin:0 0 6px;font-size:.9rem;color:rgba(243,237,226,.78)}
+input{width:100%;font:inherit;padding:14px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:#1b1418;color:#fff;margin:0 0 16px}
+button{width:100%;font:700 1.05rem/1 inherit;padding:16px;border:0;border-radius:999px;background:#A4431F;color:#fff;cursor:pointer}
+button[disabled]{opacity:.6}
+.msg{margin-top:16px;min-height:1.5em;color:#D1A63C}
+</style>
+</head>
+<body>
+<main>
+  <p class="k">Ancestral Peaks</p>
+  <h1>Welcome, friend.</h1>
+  <p>Tony invites you in: the dawn practices, the recordings and the films, as his guest. Your name and email, and you're in.</p>
+  <form id="f">
+    <label for="first">First name</label>
+    <input id="first" name="first" autocomplete="given-name" required>
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required>
+    <button id="go" type="submit">Come in</button>
+    <div class="msg" id="msg" role="status"></div>
+  </form>
+</main>
+<script src="/js/peaks-members.js?v=1126s"></script>
+<script>
+(function () {
+  var k = new URLSearchParams(location.search).get('k') || '';
+  var f = document.getElementById('f'), go = document.getElementById('go'), msg = document.getElementById('msg');
+  if (!k) { msg.textContent = 'This page opens from the link Tony sent you.'; go.disabled = true; return; }
+  f.addEventListener('submit', function (e) {
+    e.preventDefault(); go.disabled = true; msg.textContent = 'One moment…';
+    var first = document.getElementById('first').value.trim(), email = document.getElementById('email').value.trim();
+    window.PeaksMembers.redeem(k, email, first).then(function (j) {
+      if (j && j.ok) { msg.textContent = 'You’re in, ' + (first || 'friend') + '. Taking you to the practices…'; setTimeout(function () { location.href = '/'; }, 1400); return; }
+      go.disabled = false;
+      msg.textContent = j && j.reason === 'email' ? 'Please check the email address.' : j && j.reason === 'slow' ? 'Please wait a minute and try again.' : 'This link has ended. Please ask Tony for a new one.';
+    }).catch(function () { go.disabled = false; msg.textContent = 'The connection dropped. Please try again.'; });
+  });
+})();
+</script>
+</body>
+</html>
