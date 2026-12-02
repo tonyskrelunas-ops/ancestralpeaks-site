@@ -1,0 +1,254 @@
+{
+ "book": "Stone Breath",
+ "version": "r3",
+ "chapters": [
+  {
+   "id": "t01",
+   "title": "Opening Credits",
+   "seconds": 14.5,
+   "file": "https://members.ancestralpeaks.com/p/books/sb-reading-3-ppqd0fv1w4fb/sb3-01.m4a",
+   "ready": true,
+   "bytes": 182030
+  },
+  {
+   "id": "t02",
+   "title": "Dedication",
+   "seconds": 71.2,
+   "file": "https://members.ancestralpeaks.com/p/books/sb-reading-3-ppqd0fv1w4fb/sb3-02.m4a",
+   "ready": true,
+   "bytes": 889873
+  },
+  {
+   "id": "t03",
+   "title": "Welcome",
+   "seconds": 613.2,
+   "file": "https://members.ancestralpeaks.com/p/books/sb-reading-3-ppqd0fv1w4fb/sb3-03.m4a",
+   "ready": true,
+   "bytes": 7606196
+  },
+  {
+   "id": "t04",
+   "title": "Why I Wrote This Book",
+   "seconds": 126.1,
+   "file": "https://members.ancestralpeaks.com/p/books/sb-reading-3-ppqd0fv1w4fb/sb3-04.m4a",
+   "ready": true,
+   "bytes": 1565827
+  },
+  {
+   "id": "t05",
+   "title": "How to Read This Book",
+   "seconds": 106.0,
+   "file": "https://members.ancestralpeaks.com/p/books/sb-reading-3-ppqd0fv1w4fb/sb3-05.m4a",
+   "ready": true,
+   "bytes": 1319271
+  },
+  {
+   "id": "t06",
+   "title": "Before We Begin: Austėja",
+   "seconds": 230.7,
+   "file": "https://members.ancestralpeaks.com/p/books/sb-reading-3-ppqd0fv1w4fb/sb3-06.m4a",
+   "ready": true,
+   "bytes": 2871066
+  },
+  {
+   "id": "t07",
+   "title": "Chapter 1: The Canyon Within",
+   "seconds": 1661.1,
+   "file": "https://members.ancestralpeaks.com/p/books/sb-reading-3-ppqd0fv1w4fb/sb3-07.m4a",
+   "ready": true,
+   "bytes": 20591795
+  },
+  {
+   "id": "t08",
+   "title": "Chapter 2: The Box He Carried",
+   "seconds": 1722.0,
+   "file": "https://members.ancestralpeaks.com/p/books/sb-reading-3-ppqd0fv1w4fb/sb3-08.m4a",
+   "ready": true,
+   "bytes": 21360428
+  },
+  {
+   "id": "t09",
+   "title": "Chapter 3: Fifty Years of Weather",
+   "seconds": 1006.1,
+   "file": "https://members.ancestralpeaks.com/p/books/sb-reading-3-ppqd0fv1w4fb/sb3-09.m4a",
+   "ready": true,
+   "bytes": 12485981
+  },
+  {
+   "id": "t10",
+   "title": "Chapter 4: That Is Not What I Asked",
+   "seconds": 624.5,
+   "file": "https://members.ancestralpeaks.com/p/books/sb-reading-3-ppqd0fv1w4fb/sb3-10.m4a",
+   "ready": true,
+   "bytes": 7753642
+  },
+  {
+   "id": "t11",
+   "title": "Chapter 5: An Oak Dies Standing",
+   "seconds": 903.2,
+   "file": "https://members.ancestralpeaks.com/p/books/sb-reading-3-ppqd0fv1w4fb/sb3-11.m4a",
+   "ready": true,
+   "bytes": 11205499
+  },
+  {
+   "id": "t12",
+   "title": "Chapter 6: Morning Has Gold in Its Mouth",
+   "seconds": 1302.2,
+   "file": "https://members.ancestralpeaks.com/p/books/sb-reading-3-ppqd0fv1w4fb/sb3-12.m4a",
+   "ready": true,
+   "bytes": 16155381
+  },
+  {
+   "id": "t13",
+   "title": "Chapter 7: The Talka",
+   "seconds": 886.1,
+   "file": "https://members.ancestralpeaks.com/p/books/sb-reading-3-ppqd0fv1w4fb/sb3-13.m4a",
+   "ready": true,
+   "bytes": 11004392
+  },
+  {
+   "id": "t14",
+   "title": "Chapter 8: Two Weeks",
+   "seconds": 2395.6,
+   "file": "https://members.ancestralpeaks.com/p/books/sb-reading-3-ppqd0fv1w4fb/sb3-14.m4a",
+   "ready": true,
+   "bytes": 29702448
+  },
+  {
+   "id": "t15",
+   "title": "Chapter 9: Face-First in the Ferns",
+   "seconds": 1217.8,
+   "file": "https://members.ancestralpeaks.com/p/books/sb-reading-3-ppqd0fv1w4fb/sb3-15.m4a",
+   "ready": true,
+   "bytes": 15102375
+  },
+  {
+   "id": "t16",
+   "title": "Chapter 10: The Third Arrow",
+   "seconds": 1188.4,
+   "file": "https://members.ancestralpeaks.com/p/books/sb-reading-3-ppqd0fv1w4fb/sb3-16.m4a",
+   "ready": true,
+   "bytes": 14745688
+  },
+  {
+   "id": "t17",
+   "title": "Chapter 11: A Meeting Without Food",
+   "seconds": 1016.8,
+   "file": "https://members.ancestralpeaks.com/p/books/sb-reading-3-ppqd0fv1w4fb/sb3-17.m4a",
+   "ready": true,
+   "bytes": 12618004
+  },
+  {
+   "id": "t18",
+   "title": "Chapter 12: She Asked for the Stone",
+   "seconds": 1348.5,
+   "file": "https://members.ancestralpeaks.com/p/books/sb-reading-3-ppqd0fv1w4fb/sb3-18.m4a",
+   "ready": true,
+   "bytes": 16725125
+  },
+  {
+   "id": "t19",
+   "title": "Chapter 13: The Broken Bowl",
+   "seconds": 1708.8,
+   "file": "https://members.ancestralpeaks.com/p/books/sb-reading-3-ppqd0fv1w4fb/sb3-19.m4a",
+   "ready": true,
+   "bytes": 21194421
+  },
+  {
+   "id": "t20",
+   "title": "Chapter 14: The Wound and the Medicine",
+   "seconds": 1139.6,
+   "file": "https://members.ancestralpeaks.com/p/books/sb-reading-3-ppqd0fv1w4fb/sb3-20.m4a",
+   "ready": true,
+   "bytes": 14146419
+  },
+  {
+   "id": "t21",
+   "title": "Chapter 15: Where Two Lands Meet",
+   "seconds": 1374.5,
+   "file": "https://members.ancestralpeaks.com/p/books/sb-reading-3-ppqd0fv1w4fb/sb3-21.m4a",
+   "ready": true,
+   "bytes": 17052995
+  },
+  {
+   "id": "t22",
+   "title": "Chapter 16: The Four Days",
+   "seconds": 1279.7,
+   "file": "https://members.ancestralpeaks.com/p/books/sb-reading-3-ppqd0fv1w4fb/sb3-22.m4a",
+   "ready": true,
+   "bytes": 15887169
+  },
+  {
+   "id": "t23",
+   "title": "Author’s Note: Why This Chapter Exists",
+   "seconds": 407.8,
+   "file": "https://members.ancestralpeaks.com/p/books/sb-reading-3-ppqd0fv1w4fb/sb3-23.m4a",
+   "ready": true,
+   "bytes": 5070960
+  },
+  {
+   "id": "t24",
+   "title": "Chapter 17: Not a Price, a Covenant",
+   "seconds": 1581.6,
+   "file": "https://members.ancestralpeaks.com/p/books/sb-reading-3-ppqd0fv1w4fb/sb3-24.m4a",
+   "ready": true,
+   "bytes": 19620712
+  },
+  {
+   "id": "t25",
+   "title": "Chapter 18: Eleven Meters of Hallway",
+   "seconds": 623.1,
+   "file": "https://members.ancestralpeaks.com/p/books/sb-reading-3-ppqd0fv1w4fb/sb3-25.m4a",
+   "ready": true,
+   "bytes": 7730689
+  },
+  {
+   "id": "t26",
+   "title": "Chapter 19: The Stillness Before the Storm",
+   "seconds": 1182.2,
+   "file": "https://members.ancestralpeaks.com/p/books/sb-reading-3-ppqd0fv1w4fb/sb3-26.m4a",
+   "ready": true,
+   "bytes": 14664320
+  },
+  {
+   "id": "t27",
+   "title": "Chapter 20: The Oak at Dusk",
+   "seconds": 845.1,
+   "file": "https://members.ancestralpeaks.com/p/books/sb-reading-3-ppqd0fv1w4fb/sb3-27.m4a",
+   "ready": true,
+   "bytes": 10485375
+  },
+  {
+   "id": "t28",
+   "title": "Chapter 21: The Headlamp in the Dark",
+   "seconds": 3906.9,
+   "file": "https://members.ancestralpeaks.com/p/books/sb-reading-3-ppqd0fv1w4fb/sb3-28.m4a",
+   "ready": true,
+   "bytes": 48460922
+  },
+  {
+   "id": "t29",
+   "title": "What Austėja Knew",
+   "seconds": 258.7,
+   "file": "https://members.ancestralpeaks.com/p/books/sb-reading-3-ppqd0fv1w4fb/sb3-29.m4a",
+   "ready": true,
+   "bytes": 3215371
+  },
+  {
+   "id": "t30",
+   "title": "Author’s Note",
+   "seconds": 201.0,
+   "file": "https://members.ancestralpeaks.com/p/books/sb-reading-3-ppqd0fv1w4fb/sb3-30.m4a",
+   "ready": true,
+   "bytes": 2499831
+  },
+  {
+   "id": "t31",
+   "title": "Closing Credits",
+   "seconds": 20.7,
+   "file": "https://members.ancestralpeaks.com/p/books/sb-reading-3-ppqd0fv1w4fb/sb3-31.m4a",
+   "ready": true,
+   "bytes": 259366
+  }
+ ]
+}

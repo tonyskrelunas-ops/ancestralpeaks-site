@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Stone Breath</title>
+<style>
+:root{--bg:#100e0c;--panel:#17140f;--ink:#f3ede2;--quiet:#a69d8f;--dim:#6f685d;--gold:#d9b56c;--line:#2b2620}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;font-size:17px;line-height:1.45;-webkit-text-size-adjust:100%}
+.wrap{max-width:640px;margin:0 auto;padding-top:calc(20px + env(safe-area-inset-top,0px));padding-bottom:calc(48px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{display:flex;gap:16px;align-items:center;margin-bottom:18px}
+header img{width:92px;height:auto;border:1px solid var(--line);flex:none}
+header div{min-width:0}
+h1{font-size:26px;line-height:1.15;margin:0 0 6px;font-weight:normal;color:var(--gold)}
+.sub{color:var(--quiet);font-size:15px;margin:0}
+.more{margin:-4px 0 16px;line-height:1.9}
+a{color:var(--gold)}
+.player{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 12px 10px;margin:0 0 16px}
+.now{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--quiet);margin:0 0 2px}
+.title{font-size:18px;margin:0 0 8px;min-height:1.4em;overflow-wrap:anywhere}
+audio{width:100%;display:block}
+.row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+button{font:inherit;font-size:15px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:8px;padding:9px 12px;min-height:44px;cursor:pointer}
+button:active{background:#221d16}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.row button{flex:1 1 auto}
+.big{width:100%;margin:0 0 12px;border-color:var(--gold);color:var(--gold);text-align:left;font-size:17px;padding:13px 14px}
+.note{color:var(--quiet);font-size:14px;margin:8px 0 0;min-height:1.2em}
+h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--quiet);font-weight:normal;margin:22px 0 6px}
+ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+li{border-bottom:1px solid var(--line)}
+li button{width:100%;display:flex;gap:12px;align-items:baseline;text-align:left;border:0;border-radius:0;padding:13px 4px;min-height:48px}
+li .n{color:var(--quiet);font-size:14px;width:1.9em;flex:none;font-variant-numeric:tabular-nums}
+li .t{flex:1;min-width:0;overflow-wrap:anywhere}
+li .d{color:var(--quiet);font-size:14px;flex:none;font-variant-numeric:tabular-nums}
+li.on .t{color:var(--gold)}
+li.wait .t,li.wait .d{color:var(--dim)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img src="cover.jpg" alt="The cover of Stone Breath" width="92" height="138">
+<div><h1>Stone Breath</h1><p class="sub" id="sub">The whole book, read aloud</p></div>
+</header>
+
+<button id="cont" class="big" type="button" hidden>Continue</button>
+<button id="start" class="big" type="button">Play the whole book from the beginning</button>
+
+<div class="player">
+<p class="now" id="now">The whole book, start to finish</p>
+<p class="title" id="title"></p>
+<audio id="a" controls preload="metadata" playsinline></audio>
+<div class="row">
+<button id="b15" type="button">Back 15</button>
+<button id="f15" type="button">Forward 15</button>
+<button id="spd" type="button">Speed 1×</button>
+<button id="nxt" type="button">Next</button>
+</div>
+<p class="note" id="note"></p>
+</div>
+
+<h2>The book, in order</h2>
+<ol id="list"></ol>
+</div>
+
+<script>
+(function () {
+  var MAN = 'chapters-r3.json', KEY = 'sb-reading-3';
+  var a = document.getElementById('a'), list = document.getElementById('list'), now = document.getElementById('now'),
+      title = document.getElementById('title'), note = document.getElementById('note'), cont = document.getElementById('cont'),
+      sub = document.getElementById('sub'), spd = document.getElementById('spd'), start = document.getElementById('start');
+  var ch = [], cur = -1, rate = 1, seekTo = null, lastSave = 0, rates = [1, 1.15, 1.25, 1.5, 0.9], started = false;
+
+  function fmt(s) { s = Math.max(0, Math.round(s)); var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
+    return (h ? h + ':' + (m < 10 ? '0' : '') : '') + m + ':' + (x < 10 ? '0' : '') + x; }
+  function long(s) { var h = Math.floor(s / 3600), m = Math.round(s % 3600 / 60); return (h ? h + ' h ' : '') + m + ' min'; }
+  function saved() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
+  function save() { if (cur < 0 || !started) return; try { localStorage.setItem(KEY, JSON.stringify({ id: ch[cur].id, t: Math.floor(a.currentTime || 0) })); } catch (e) {} }
+  function idx(id) { for (var i = 0; i < ch.length; i++) if (ch[i].id === id) return i; return -1; }
+
+  function draw() {
+    list.textContent = '';
+    var tot = 0, rdy = 0;
+    ch.forEach(function (c, i) {
+      tot += c.seconds; if (c.ready) rdy++;
+      var li = document.createElement('li');
+      li.className = ((i === cur ? 'on ' : '') + (c.ready ? '' : 'wait')).trim();
+      var b = document.createElement('button'); b.type = 'button';
+      var n = document.createElement('span'); n.className = 'n'; n.textContent = String(i + 1);
+      var t = document.createElement('span'); t.className = 't'; t.textContent = c.title;
+      var d = document.createElement('span'); d.className = 'd'; d.textContent = c.ready ? fmt(c.seconds) : 'soon';
+      b.appendChild(n); b.appendChild(t); b.appendChild(d);
+      b.addEventListener('click', function () { play(i, 0); });
+      li.appendChild(b); list.appendChild(li);
+    });
+    sub.textContent = 'The whole book, read aloud · ' + long(tot) + (rdy < ch.length ? ' · ' + rdy + ' of ' + ch.length + ' parts here so far' : '');
+    var s = saved(), si = s ? idx(s.id) : -1;
+    if (!started && si >= 0) { cont.hidden = false; cont.textContent = 'Continue: ' + ch[si].title + ', at ' + fmt(s.t); } else { cont.hidden = true; }
+    start.hidden = started;
+    start.textContent = (!started && si >= 0) ? 'Start again from the beginning' : 'Play the whole book from the beginning';
+  }
+
+  // Put the first part (or the place he left) in the player as soon as the list is here,
+  // so the player's own play button starts the book without choosing a part first.
+  function prime() {
+    if (cur >= 0 || !ch.length) return;
+    var s = saved(), i = s ? idx(s.id) : -1, at = 0;
+    if (i >= 0 && ch[i].ready) { at = Math.max(0, s.t - 3); } else { i = 0; }
+    if (!ch[i] || !ch[i].ready) return;
+    cur = i; seekTo = at > 0 ? at : null;
+    a.src = ch[i].file;
+    now.textContent = (i + 1) + ' of ' + ch.length; title.textContent = ch[i].title;
+    meta(); draw();
+  }
+
+  function getManifest() {
+    return fetch(MAN + '?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (m) {
+      if (m && m.chapters && m.chapters.length) { var id = cur >= 0 && ch[cur] ? ch[cur].id : null; ch = m.chapters; if (id) cur = idx(id); draw(); prime(); }
+    }).catch(function () {});
+  }
+
+  function meta() {
+    if (!('mediaSession' in navigator) || cur < 0) return;
+    try {
+      navigator.mediaSession.metadata = new MediaMetadata({ title: ch[cur].title, artist: 'Tony Skrelūnas', album: 'Stone Breath',
+        artwork: [{ src: new URL('cover.jpg', location.href).href, sizes: '700x1050', type: 'image/jpeg' }] });
+    } catch (e) {}
+  }
+
+  function play(i, at) {
+    var c = ch[i]; if (!c) return;
+    if (!c.ready) { note.textContent = 'That part is still being added. It will be here in a few minutes.'; getManifest(); return; }
+    note.textContent = '';
+    cur = i; seekTo = at > 0 ? at : null;
+    a.src = c.file; a.load();
+    now.textContent = (i + 1) + ' of ' + ch.length; title.textContent = c.title;
+    var p = a.play(); if (p && p.catch) p.catch(function () { note.textContent = 'Press play to begin.'; });
+    meta(); draw();
+  }
+
+  a.addEventListener('loadedmetadata', function () { if (seekTo != null) { try { a.currentTime = seekTo; } catch (e) {} seekTo = null; } a.playbackRate = rate; });
+  a.addEventListener('play', function () { a.playbackRate = rate; note.textContent = ''; if (!started) { started = true; draw(); } });
+  a.addEventListener('timeupdate', function () { var t = Date.now(); if (t - lastSave > 4000) { lastSave = t; save(); } });
+  a.addEventListener('pause', save);
+  a.addEventListener('error', function () { if (cur >= 0) note.textContent = 'The sound did not load. Check the connection and press that part again.'; });
+  a.addEventListener('ended', function () {
+    if (cur + 1 >= ch.length) { note.textContent = 'The end of the book.'; return; }
+    if (ch[cur + 1].ready) { play(cur + 1, 0); getManifest(); return; }
+    getManifest().then(function () {
+      if (cur + 1 < ch.length && ch[cur + 1].ready) play(cur + 1, 0);
+      else note.textContent = 'The next part is still being added. Press it in a few minutes.';
+    });
+  });
+
+  document.getElementById('b15').addEventListener('click', function () { try { a.currentTime = Math.max(0, a.currentTime - 15); } catch (e) {} });
+  document.getElementById('f15').addEventListener('click', function () { try { a.currentTime = Math.min((a.duration || 1e9) - 1, a.currentTime + 15); } catch (e) {} });
+  spd.addEventListener('click', function () { rate = rates[(rates.indexOf(rate) + 1) % rates.length]; a.playbackRate = rate; spd.textContent = 'Speed ' + rate + '×'; });
+  document.getElementById('nxt').addEventListener('click', function () { if (cur < 0) play(0, 0); else if (cur + 1 < ch.length) play(cur + 1, 0); });
+  cont.addEventListener('click', function () { var s = saved(); if (!s) return; var i = idx(s.id); if (i >= 0) play(i, Math.max(0, s.t - 3)); });
+  start.addEventListener('click', function () { play(0, 0); });
+
+  if ('mediaSession' in navigator) {
+    try {
+      navigator.mediaSession.setActionHandler('nexttrack', function () { if (cur + 1 < ch.length) play(cur + 1, 0); });
+      navigator.mediaSession.setActionHandler('previoustrack', function () { if (a.currentTime > 5 || cur <= 0) { a.currentTime = 0; } else { play(cur - 1, 0); } });
+      navigator.mediaSession.setActionHandler('seekbackward', function () { a.currentTime = Math.max(0, a.currentTime - 15); });
+      navigator.mediaSession.setActionHandler('seekforward', function () { a.currentTime = a.currentTime + 15; });
+    } catch (e) {}
+  }
+  document.addEventListener('visibilitychange', save);
+  window.addEventListener('pagehide', save);
+
+  getManifest();
+})();
+</script>
+</body>
+</html>
