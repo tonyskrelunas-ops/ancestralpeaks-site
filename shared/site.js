@@ -96,6 +96,8 @@ AP.pages = [
   { href: '/films/',    label: 'Films from the books',     n: '06', group: 'Read and watch', bar: true, short: 'Films', ic: 'films', desc: 'The novels as short films' },
   { href: '/mountain-within/', label: 'The Mountain Within', n: '', group: 'Read and watch', bar: false, ic: 'mountain', desc: 'Three short films for hard days' },
   { href: '/books/',    label: 'The Books',                n: '08', group: 'Read and watch', bar: true, ic: 'books', desc: 'The tools and deeper stories of the novels' },
+  { href: '/stone-breath/', label: 'Stone Breath · Immersive Edition', n: '', group: 'Read and watch', bar: true, short: 'Stone Breath Edition', ic: 'edition', desc: 'The book as twenty-two days, read aloud' },   // 12/2 Tony: "stone breath and far messenger interactives should also be on"
+  { href: '/far-messengers/', label: 'The Far Messengers · Immersive Edition', n: '', group: 'Read and watch', bar: true, short: 'Far Messengers Edition', ic: 'edition', desc: 'The whole book, read by a cast of voices' },
   { href: '/play/',     label: 'Games & Fireside Stories', n: '07', group: 'Gather',       bar: true,  ic: 'play',     desc: 'Two games and four stories by the fire' },
   { href: '/work/',     label: 'For Your Work',            n: '09', group: 'Gather',       bar: true,  ic: 'work',     desc: 'For teams, companies and boards' }
 ];
@@ -115,6 +117,7 @@ AP.icons = {
   books: '<svg viewBox="0 0 24 24"><path d="M5 4.5h4v15H5zM10 4.5h4v15h-4z"/><path d="M15.4 5.6l3.6-.9 3 14.6-3.6.9z"/></svg>',
   play: '<svg viewBox="0 0 24 24"><path d="M12 3c1 3.2 4.5 4.7 4.5 9a4.5 4.5 0 0 1-9 0c0-2.3 1.4-3.5 2.2-5 .5 1.5 1.3 2.2 2.3 2.6C12.4 7.5 11.8 5.4 12 3z"/></svg>',
   work: '<svg viewBox="0 0 24 24"><rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5v-2h6v2M3.5 12.5h17"/></svg>',
+  edition: '<svg viewBox="0 0 24 24"><path d="M3.5 5.8c2.6-1.1 5.2-1.1 8 .9v12.8c-2.8-2-5.4-2-8-.9z"/><path d="M15 9.6c.9.8.9 4 0 4.8M18.2 7.6c1.9 1.9 1.9 6.9 0 8.8"/></svg>',
   menu: '<svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/></svg>'
 };
 /* the menu, grouped: Start here / The practice / Explore (Tony, 11/10: "better organize the menu") */

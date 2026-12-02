@@ -432,3 +432,5 @@ html.has-season .ap-bar{top:34px;height:72px;padding-top:0}
 @media (min-width:981px) and (max-width:1800px){.ap-bar .ap-nav{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;max-width:min(760px,56vw);column-gap:1.05rem;row-gap:.2rem;font-size:.86rem;line-height:1.25}}
 .ap-thumb{grid-template-columns:repeat(5,minmax(0,1fr))}
 @media (max-width:420px){.ap-thumb a,.ap-thumb button{font-size:.64rem;padding:0 2px}.ap-thumb svg{width:20px;height:20px}}
+@media (min-width:981px) and (max-width:1800px){.ap-bar .ap-nav{max-width:min(720px,50vw);column-gap:.85rem;row-gap:.05rem;font-size:.8rem;line-height:1.2}}
+@media (min-width:1501px){.ap-bar .ap-nav{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;max-width:min(980px,54vw);column-gap:1.1rem;row-gap:.1rem;font-size:.92rem;line-height:1.25}}
