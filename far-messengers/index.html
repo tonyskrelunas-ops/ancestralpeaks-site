@@ -242,6 +242,75 @@ details.xi summary span{flex:1;min-width:0;overflow-wrap:anywhere}
 .pdfv .bar b{flex:1;min-width:0;font-weight:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pdfv .bar a,.pdfv .bar button{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:8px;text-decoration:none;font-size:20px;color:var(--ink)}
 .pdfv iframe{flex:1;width:100%;border:0;background:#fff}
+/* THE REST OF THE PAGE, to the player's bar: serif section headings with a short gold rule, the same warm cards, the same
+   round gold buttons, his pictures as plates in the key places. Words unchanged. */
+h2{font-size:23px;line-height:1.2;letter-spacing:0;text-transform:none;color:#fff;margin:38px 0 14px}
+h2::before{content:"";display:block;width:28px;height:2px;border-radius:1px;background:var(--gold);margin:0 0 12px;opacity:.85}
+h2 b{letter-spacing:0}
+.wb h2::before{display:none}
+#offer h2{margin-top:10px}
+.k{font-size:14px;letter-spacing:.02em;text-transform:none;color:rgba(243,237,226,.7);margin-bottom:6px}
+h1{font-size:30px}
+header img{width:96px;border:0;border-radius:4px;box-shadow:0 14px 26px -10px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.08)}
+.way{gap:8px;margin:6px 0 18px}
+.way a{padding:0 14px;min-height:40px;display:inline-flex;align-items:center;border:1px solid rgba(217,181,108,.32);border-radius:999px;background:rgba(217,181,108,.05);font-size:14.5px}
+.way a:active{background:rgba(217,181,108,.16)}
+/* the two samples */
+#sampleBtns .big{display:flex;align-items:center;gap:14px;min-height:64px;padding:12px 16px;border-radius:18px;border:1px solid rgba(243,237,226,.1);background:#15120e;color:var(--ink);font-size:16.5px;line-height:1.3}
+#sampleBtns .big::before{content:"";flex:none;width:40px;height:40px;border-radius:50%;background:no-repeat center/40px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%23e0bd74'/%3E%3Cpath d='M9.5 7.6v8.8l7-4.4z' fill='%2317120a'/%3E%3C/svg%3E");box-shadow:0 0 0 4px rgba(217,181,108,.12)}
+#sampleBtns .big.on{border-color:rgba(217,181,108,.5);background:rgba(217,181,108,.08);color:var(--gold)}
+#samples audio{color-scheme:dark;border-radius:999px;margin-top:4px}
+/* Continue, the lede, the lines from the book */
+#cont{display:block;width:100%;text-align:center;border:0;border-radius:999px;min-height:54px;margin:6px 0 18px;color:#17120a;font-size:17px;background:radial-gradient(circle at 30% 20%,#f6dea4 0%,#e0bd74 50%,#c39a50 100%);box-shadow:0 0 0 6px rgba(217,181,108,.1),0 12px 26px -12px rgba(217,160,70,.6)}
+.lede{font-size:18px;line-height:1.55;margin-top:30px}
+.blurb{font-size:19px;line-height:1.55;color:rgba(243,237,226,.86);border-left:2px solid rgba(217,181,108,.6);padding:2px 0 2px 16px;margin:20px 0}
+.more a{text-decoration:none;border-bottom:1px solid rgba(217,181,108,.4)}
+/* bookmarks */
+.marks ol{border:1px solid rgba(243,237,226,.09);border-radius:20px;background:#15120e;overflow:hidden}
+.marks ol li{border-bottom:1px solid rgba(243,237,226,.06);padding:0 6px 0 4px}
+.marks ol li:last-child{border-bottom:0}
+.marks ol li .go{padding:13px 10px;font-size:16px}
+.marks ol li .go .d{color:rgba(243,237,226,.6);font-size:14px;font-variant-numeric:tabular-nums}
+.marks ol li .rm{min-height:36px;padding:0 12px;border:1px solid rgba(243,237,226,.14);border-radius:999px;font-size:13.5px;color:rgba(243,237,226,.7)}
+/* key places: each division a row of cards with his picture as a plate; a thumb slides it */
+.places .grp{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;gap:10px;margin:0 -16px 14px 0;padding:2px 16px 6px 0;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.places .grp::-webkit-scrollbar{display:none}
+.grp+.grp{border-top:0;padding-top:0}
+.places .grp button{flex:0 0 150px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;padding:0 0 10px;min-height:0;border-radius:16px;border:1px solid rgba(243,237,226,.09);background:#15120e;overflow:hidden;font-size:14.5px;line-height:1.25;color:var(--ink)}
+.places .grp button .th{display:block;position:relative;width:100%;height:92px;background:#ebe1cb;overflow:hidden;margin-bottom:9px}
+.places .grp button .th::after{content:"";position:absolute;inset:6px;border:1px solid rgba(140,100,45,.28);border-radius:4px}
+.places .grp button .th.ph::after{display:none}
+.places .grp button .th img{display:block;width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;transform:scale(1.25)}
+.places .grp button .th img.fit{object-fit:contain;padding:6px 0;transform:none}
+.places .grp button .th.ph img{mix-blend-mode:normal;transform:none}
+.places .grp button .th.none{background:#211c16 no-repeat center/14px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23d9b56c'%3E%3Cpath d='M12 3l1.6 7.4L21 12l-7.4 1.6L12 21l-1.6-7.4L3 12l7.4-1.6z'/%3E%3C/svg%3E")}
+.places .grp button .th.none::after{border-color:rgba(217,181,108,.15)}
+.places .grp button>span:not(.th),.places .grp button>small{padding:0 12px}
+.places .grp button small{margin-top:4px;font-size:12.5px;color:rgba(243,237,226,.6)}
+/* the edition's sections: each a warm card of rows that open */
+.xs .intro{font-size:16px;line-height:1.55;color:rgba(243,237,226,.72)}
+.xs>ol,.xs>div{border:1px solid rgba(243,237,226,.09)!important;border-radius:20px;background:#15120e;padding:0 14px;overflow:hidden}
+.xs>ol>li{border-bottom:1px solid rgba(243,237,226,.06)}
+.xs>ol>li:last-child,.xs details.xi:last-child{border-bottom:0}
+details.xi{border-bottom:1px solid rgba(243,237,226,.06)}
+details.xi summary{min-height:56px;padding:15px 2px;font-size:17px;line-height:1.3;align-items:center}
+details.xi summary::after,details.xi[open] summary::after{content:"";flex:none;width:28px;height:28px;border-radius:50%;border:1px solid rgba(217,181,108,.35);background:no-repeat center/16px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d9b56c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E");transition:transform .25s}
+details.xi[open] summary::after{transform:rotate(180deg)}
+details.xi[open] summary{color:var(--gold)}
+.xi .tx{padding:0 2px 16px}
+.xi .tx p{font-size:16.5px;line-height:1.6}
+.xi .pts{border:1px solid rgba(243,237,226,.08);border-radius:14px;overflow:hidden}
+.xi .pts li{border-bottom:1px solid rgba(243,237,226,.06)}
+.xi .pts li:last-child{border-bottom:0}
+.xi .pts li button{padding:10px 12px}
+.xi .pplay{background:radial-gradient(circle at 32% 26%,#f6dea4 0%,#e0bd74 45%,#b98f45 100%);color:#17120a;box-shadow:0 0 0 5px rgba(217,181,108,.12)}
+.xi .pdf{border-radius:999px;min-height:46px;padding:0 18px;background:rgba(217,181,108,.07)}
+.xs li.locked button{padding:14px 2px;min-height:52px;font-size:16px}
+/* the words panel's own small parts */
+.rnav button{border-radius:14px;border-color:rgba(243,237,226,.12);background:rgba(243,237,226,.03);padding:10px 14px}
+details.wl summary{font-size:15px;letter-spacing:0;text-transform:none;color:rgba(243,237,226,.72)}
+.pdfv .bar{background:#15120e}
+@media (prefers-reduced-motion:reduce){details.xi summary::after{transition:none}}
 /* THE BOOK, IN ORDER: the 52 parts gathered as the book is built, each division a card that folds; his pictures as small
    plates; the part being heard in gold with its mark and a thin line of progress; parts already heard marked quietly */
 #list{border-top:0;margin-top:4px}
@@ -378,6 +447,19 @@ body.wait .vis,body.wait .own,body.open .vis,body.closed .own,[hidden]{display:n
 <h2 id="placesH">Key places</h2>
 <div id="places"></div>
 </div>
+<script>
+/* key places: his picture for each place as a small plate (same pictures and rule as the player); found by the part's title */
+(function () { var MAP = {2:1,3:2,4:3,5:4,6:6,8:7,9:33,10:9,12:10,14:1,15:11,16:12,17:13,18:14,19:15,20:16,21:17,22:19,23:20,24:21,26:22,28:23,30:24,31:25,33:26,35:27,39:26,40:28,42:29,43:30}, TALL = { 7: 1, 13: 1, 20: 1, 22: 1, 26: 1, 29: 1 }, PH = { 31: 1, 33: 1 }, box = document.getElementById('places');
+  function put() {
+    var t = {}; [].forEach.call(document.querySelectorAll('#list li .t'), function (x, i) { t[x.textContent] = i + 1; });
+    [].forEach.call(box.querySelectorAll('.grp button'), function (b) { if (b.querySelector('.th')) return;
+      var p = t[b.firstChild && b.firstChild.nodeValue], n = MAP[p] || 0, s = document.createElement('span'); s.setAttribute('aria-hidden', 'true');
+      s.className = 'th' + (n ? (PH[n] ? ' ph' : '') : ' none');
+      if (n) { var i = document.createElement('img'); i.alt = ''; i.loading = 'lazy'; i.decoding = 'async'; if (TALL[n]) i.className = 'fit'; i.src = 'art/t/' + (n < 10 ? '0' : '') + n + '.jpg'; s.appendChild(i); }
+      var w = document.createElement('span'); w.appendChild(b.firstChild); b.insertBefore(w, b.firstChild); b.insertBefore(s, w); });
+  }
+  if (window.MutationObserver) new MutationObserver(put).observe(box, { childList: true }); put(); })();
+</script>
 <button type="button" class="shield" id="shield" aria-label="The whole book"></button>
 </div>
 
