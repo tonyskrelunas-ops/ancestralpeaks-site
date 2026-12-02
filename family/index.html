@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Welcome home · Ancestral Peaks</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#100B0D">
+<!-- 12/1/2026. Tony: "All my kids shud just use there names and they have free access to everything". The family link carries
+     its passes after the # (they are never sent to a server and never written in this page): k is the guest pass of the friends
+     link, f is a key of The Far Messengers edition. A first name is all that is asked. The sign-in service needs an address for
+     every guest, so the page makes a stand-in at Tony's own mailbox from the name. Not linked from the site. -->
+<style>
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;background:#100B0D;color:#f3ede2;font:18px/1.55 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;display:flex;align-items:center}
+main{width:100%;max-width:30rem;margin:0 auto;padding:40px 16px 56px}
+.k{margin:0 0 10px;font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#D1A63C}
+h1{margin:0 0 12px;font:700 clamp(2.2rem,9vw,3rem)/1.05 Georgia,"Times New Roman",serif;color:#fff}
+p{margin:0 0 20px;color:rgba(243,237,226,.78)}
+label{display:block;margin:0 0 6px;font-size:.9rem;color:rgba(243,237,226,.78)}
+input{width:100%;font:inherit;padding:14px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:#1b1418;color:#fff;margin:0 0 16px}
+button{width:100%;font:700 1.05rem/1 inherit;padding:16px;border:0;border-radius:999px;background:#A4431F;color:#fff;cursor:pointer}
+button[disabled]{opacity:.6}
+.msg{margin-top:16px;min-height:1.5em;color:#D1A63C}
+.in{display:grid;gap:10px;margin-top:18px}
+.in a{display:block;text-align:center;font:700 1.02rem/1.2 inherit;padding:15px;border-radius:999px;border:1.5px solid #D1A63C;color:#D1A63C;text-decoration:none}
+</style>
+</head>
+<body>
+<main>
+  <p class="k">Ancestral Peaks</p>
+  <h1>Welcome home.</h1>
+  <p id="lede">This is yours, free: the dawn practices, the recordings, the films and the books. Your first name, and you're in.</p>
+  <form id="f">
+    <label for="first">First name</label>
+    <input id="first" name="first" autocomplete="given-name" required>
+    <button id="go" type="submit">Come in</button>
+    <div class="msg" id="msg" role="status"></div>
+  </form>
+  <div class="in" id="in" hidden>
+    <a href="/">Ancestral Peaks</a>
+    <a href="/stone-breath/listen/">Stone Breath: hear the whole book</a>
+    <a href="/far-messengers/">The Far Messengers: hear the whole book</a>
+  </div>
+</main>
+<script src="/js/peaks-members.js?v=1126s"></script>
+<script>
+(function () {
+  var h = new URLSearchParams(location.hash.slice(1)), q = new URLSearchParams(location.search);
+  var k = h.get('k') || q.get('k') || '', fm = h.get('f') || q.get('f') || '';
+  try { history.replaceState(null, '', location.pathname); } catch (e) {}      // the passes leave the address bar at once
+  var f = document.getElementById('f'), go = document.getElementById('go'), msg = document.getElementById('msg'), inn = document.getElementById('in');
+  if (!k) { msg.textContent = 'This page opens from the link Tony sent you.'; go.disabled = true; return; }
+  function book() {           // The Far Messengers edition opens on this device too; a miss here never stops the rest
+    if (!fm) return Promise.resolve();
+    return new Promise(function (done) {
+      var s = document.createElement('script'); s.src = '/far-messengers/fm-lock.js';
+      s.onload = function () { try { window.FMLock.open(fm).then(done, done); } catch (e) { done(); } };
+      s.onerror = done; document.head.appendChild(s);
+    });
+  }
+  f.addEventListener('submit', function (e) {
+    e.preventDefault(); go.disabled = true; msg.textContent = 'One moment…';
+    var first = document.getElementById('first').value.trim();
+    var slug = first.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '').slice(0, 24) || 'family';
+    var email = 'far-messenger+family-' + slug + '@ancestralpeaks.com';
+    window.PeaksMembers.redeem(k, email, first).then(function (j) {
+      if (j && j.ok) {
+        return book().then(function () {
+          msg.textContent = 'You’re in, ' + (first || 'welcome') + '.';
+          f.hidden = true; document.getElementById('lede').hidden = true; inn.hidden = false;
+        });
+      }
+      go.disabled = false;
+      msg.textContent = j && j.reason === 'slow' ? 'Please wait a minute and try again.' : 'This link has ended. Please ask Tony for a new one.';
+    }).catch(function () { go.disabled = false; msg.textContent = 'The connection dropped. Please try again.'; });
+  });
+})();
+</script>
+</body>
+</html>
