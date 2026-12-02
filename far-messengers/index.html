@@ -242,9 +242,46 @@ details.xi summary span{flex:1;min-width:0;overflow-wrap:anywhere}
 .pdfv .bar b{flex:1;min-width:0;font-weight:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pdfv .bar a,.pdfv .bar button{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:8px;text-decoration:none;font-size:20px;color:var(--ink)}
 .pdfv iframe{flex:1;width:100%;border:0;background:#fff}
-/* the list of parts: the row that is playing shows a pause mark (a play mark when paused) in place of its number */
-html:not([data-mode=read]) #list li.on .n{color:transparent;background:no-repeat center/15px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23d9b56c'%3E%3Cpath d='M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z'/%3E%3C/svg%3E")}
-html:not([data-mode=read]) #list.playing li.on .n{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23d9b56c'%3E%3Crect x='6' y='5' width='4.2' height='14' rx='1.2'/%3E%3Crect x='13.8' y='5' width='4.2' height='14' rx='1.2'/%3E%3C/svg%3E")}
+/* THE BOOK, IN ORDER: the 52 parts gathered as the book is built, each division a card that folds; his pictures as small
+   plates; the part being heard in gold with its mark and a thin line of progress; parts already heard marked quietly */
+#list{border-top:0;margin-top:4px}
+#list li.gi{border:0;border-left:1px solid rgba(243,237,226,.09);border-right:1px solid rgba(243,237,226,.09);background:#15120e}
+#list li.gfirst{margin-top:12px;border-top:1px solid rgba(243,237,226,.09);border-radius:20px 20px 0 0}
+#list li.glast,#list li.gfirst.shut{border-bottom:1px solid rgba(243,237,226,.09);border-radius:0 0 20px 20px}
+#list li.gfirst.shut{border-radius:20px}
+#list li.gfirst.glast{border-radius:20px}
+#list li.shut:not(.gfirst),#list li.gfirst.shut>button{display:none}
+#list .gh{display:grid;grid-template-columns:64px 1fr 28px;gap:14px;align-items:center;min-height:72px;padding:14px 14px 14px 14px;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:20px}
+#list .gh:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+#list .gh .th{width:64px;height:40px}
+#list .ght{min-width:0}
+#list .ght b{display:block;font-weight:normal;font-size:18px;line-height:1.2;color:#fff;overflow-wrap:anywhere}
+#list .gh.now .ght b{color:var(--gold)}
+#list .ght small{display:block;margin-top:3px;font-size:13.5px;color:rgba(243,237,226,.6);font-variant-numeric:tabular-nums}
+#list .ghc{width:28px;height:28px;border-radius:50%;border:1px solid rgba(217,181,108,.35);background:no-repeat center/16px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d9b56c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E");transition:transform .25s}
+#list .gh[aria-expanded=true] .ghc{transform:rotate(180deg)}
+#list li.gi>button{position:relative;display:grid;grid-template-columns:56px 1fr auto;grid-template-areas:"th n d" "th t d";gap:1px 12px;align-items:center;padding:10px 14px;min-height:60px;border-top:1px solid rgba(243,237,226,.06)}
+#list li.gi>button .th{grid-area:th}
+#list li.gi>button .n{grid-area:n;width:auto;font-size:12.5px;line-height:1.2;color:rgba(243,237,226,.5)}
+#list li.gi>button .t{grid-area:t;font-size:16px;line-height:1.25}
+#list li.gi>button .d{grid-area:d;font-size:13.5px;color:rgba(243,237,226,.6)}
+#list li.gi>button .lk{grid-area:d;align-self:start;justify-self:end;margin-top:2px}
+#list li.locked>button .d{align-self:end}
+#list .th{position:relative;display:block;width:56px;height:35px;border-radius:6px;overflow:hidden;background:#ebe1cb;box-shadow:0 0 0 1px rgba(255,255,255,.06)}
+#list .th img{display:block;width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;transform:scale(1.45)}
+#list .th.ph img,#list .th img.fit{transform:none}
+#list .th img.fit{object-fit:contain;padding:3px 0}
+#list .th.ph img{mix-blend-mode:normal}
+#list .th.none{background:#211c16 no-repeat center/12px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23d9b56c'%3E%3Cpath d='M12 3l1.6 7.4L21 12l-7.4 1.6L12 21l-1.6-7.4L3 12l7.4-1.6z'/%3E%3C/svg%3E");box-shadow:inset 0 0 0 1px rgba(217,181,108,.18)}
+#list li.heard .t{color:rgba(243,237,226,.62)}
+#list li.heard .n::after{content:"";display:inline-block;width:11px;height:11px;margin-left:6px;vertical-align:-1px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d9b56c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+#list li.on .t{color:var(--gold)}
+html:not([data-mode=read]) #list li.on>button .th::after{content:"";position:absolute;inset:0;background:rgba(16,14,12,.45) no-repeat center/22px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%23e0bd74'/%3E%3Cpath d='M9.5 7.6v8.8l7-4.4z' fill='%2317120a'/%3E%3C/svg%3E")}
+html:not([data-mode=read]) #list.playing li.on>button .th::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%23e0bd74'/%3E%3Crect x='8' y='7.5' width='2.8' height='9' rx='.8' fill='%2317120a'/%3E%3Crect x='13.2' y='7.5' width='2.8' height='9' rx='.8' fill='%2317120a'/%3E%3C/svg%3E")}
+#list li.on>button::after{content:"";position:absolute;left:14px;right:14px;bottom:0;height:2px;border-radius:1px;background:linear-gradient(90deg,#b8924a,#e7c886);transform-origin:left;transform:scaleX(var(--p,0))}
+.lup{display:grid;place-items:center;width:52px;height:52px;min-height:0;margin:18px auto 0;padding:0;border-radius:50%;border:1px solid rgba(243,237,226,.18);background:rgba(243,237,226,.05);color:var(--gold)}
+.lup svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion:reduce){#list .ghc{transition:none}}
 /* the small pause button, while the sound plays and the player is out of view */
 .fpp{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;width:52px;height:52px;min-height:0;border-radius:50%;border:0;padding:0;display:grid;place-items:center;color:#17120a;background:radial-gradient(circle at 32% 26%,#f6dea4 0%,#e0bd74 45%,#b98f45 100%);box-shadow:0 0 0 5px rgba(217,181,108,.16),0 10px 24px -6px rgba(0,0,0,.8)}
 .fpp:active{transform:scale(.94)}
@@ -355,6 +392,57 @@ body.wait .vis,body.wait .own,body.open .vis,body.closed .own,[hidden]{display:n
 
 <h2>The book, in order</h2>
 <ol id="list"></ol>
+<button type="button" class="lup" id="lup" aria-label="The whole book"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></button>
+<script>
+/* the book, in order: the parts gathered as the book is built (its own titles head each division), the division being heard
+   open, his pictures as small plates (same pictures and rule as the player), parts already heard marked. Reads the list
+   the main script draws; adds to it, changes nothing it uses. */
+(function () { var MAP = {2:1,3:2,4:3,5:4,6:6,8:7,9:33,10:9,12:10,14:1,15:11,16:12,17:13,18:14,19:15,20:16,21:17,22:19,23:20,24:21,26:22,28:23,30:24,31:25,33:26,35:27,39:26,40:28,42:29,43:30}, TALL = { 7: 1, 13: 1, 20: 1, 22: 1, 26: 1, 29: 1 }, PH = { 31: 1, 33: 1 };
+  var G = [[1, 7], [8, 19], [20, 21], [22, 23], [24, 27], [28, 30], [31, 34], [35, 39], [40, 42], [43, 43], [44, 46], [47, 52]];
+  var list = document.getElementById('list'), a = document.getElementById('a'), opened = {}, mine = {}, auto = -2;
+  function gOf(p) { for (var k = 0; k < G.length; k++) if (p >= G[k][0] && p <= G[k][1]) return k; return -1; }
+  function sec(s) { return (s || '').split(':').reduce(function (n, x) { return n * 60 + (+x || 0); }, 0); }
+  function long(s) { var h = Math.floor(s / 3600), m = Math.round(s % 3600 / 60); if (m === 60) { h++; m = 0; } return (h ? h + ' h ' : '') + m + ' min'; }
+  function th(n) { var s = document.createElement('span'); s.setAttribute('aria-hidden', 'true');
+    if (!n) { s.className = 'th none'; return s; }
+    s.className = 'th' + (PH[n] ? ' ph' : ''); var i = document.createElement('img'); i.alt = ''; i.loading = 'lazy'; i.decoding = 'async';
+    if (TALL[n]) i.className = 'fit'; i.src = 'art/t/' + (n < 10 ? '0' : '') + n + '.jpg'; s.appendChild(i); return s; }
+  function place() { try { var v = JSON.parse(localStorage.getItem('fm-ed-place') || 'null'), m = v && /^ch(\d+)$/.exec(v.id); return m ? +m[1] : 0; } catch (e) { return 0; } }
+  function lis() { return [].filter.call(list.children, function (x) { return x.tagName === 'LI'; }); }
+  function shut(k) { var L = lis(), g = G[k]; for (var p = g[0]; p <= g[1]; p++) if (L[p - 1]) L[p - 1].classList.toggle('shut', !opened[k]);
+    var h = list.querySelector('.gh[data-g="' + k + '"]'); if (h) h.setAttribute('aria-expanded', String(!!opened[k])); }
+  function build() {
+    var L = lis(); if (L.length < 40 || list.querySelector('.gh')) return;
+    var on = 0; L.forEach(function (li, i) { if (li.classList.contains('on')) on = i + 1; });
+    var here = on || (document.body.classList.contains('open') ? place() : 0), gk = here ? gOf(here) : 0;
+    if (gk !== auto) { if (auto >= 0 && !mine[auto]) opened[auto] = false; auto = gk; opened[gk] = true; }
+    G.forEach(function (g, k) {
+      var tot = 0, pic = 0;
+      for (var p = g[0]; p <= g[1]; p++) { var li = L[p - 1]; if (!li) continue; var d = li.querySelector('.d'); tot += sec(d && d.textContent);
+        li.classList.add('gi'); li.classList.toggle('gfirst', p === g[0]); li.classList.toggle('glast', p === g[1]);
+        li.classList.toggle('heard', here > 0 && p < here); li.classList.toggle('shut', !opened[k]);
+        var b = li.querySelector('button'); if (b && !b.querySelector('.th')) b.insertBefore(th(MAP[p] || 0), b.firstChild);
+        if (!pic) pic = MAP[p] || 0; }
+      var first = L[g[0] - 1]; if (!first) return;
+      var h = document.createElement('div'); h.className = 'gh' + (here >= g[0] && here <= g[1] ? ' now' : ''); h.setAttribute('role', 'button'); h.tabIndex = 0; h.dataset.g = k;
+      h.setAttribute('aria-expanded', String(!!opened[k]));
+      var tx = document.createElement('span'); tx.className = 'ght'; var t = document.createElement('b'); t.textContent = first.querySelector('.t').textContent;
+      var sm = document.createElement('small'); sm.textContent = (g[0] === g[1] ? g[0] : g[0] + '–' + g[1]) + ' · ' + long(tot); tx.appendChild(t); tx.appendChild(sm);
+      var c = document.createElement('i'); c.className = 'ghc'; c.setAttribute('aria-hidden', 'true');
+      h.appendChild(th(pic)); h.appendChild(tx); h.appendChild(c); first.insertBefore(h, first.firstChild);
+    });
+    prog();
+  }
+  function toggle(h) { var k = +h.dataset.g; opened[k] = !opened[k]; mine[k] = true; shut(k); }
+  list.addEventListener('click', function (e) { var h = e.target.closest ? e.target.closest('.gh') : null; if (h) toggle(h); });
+  list.addEventListener('keydown', function (e) { var h = e.target.closest ? e.target.closest('.gh') : null; if (h && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggle(h); } });
+  function prog() { var li = list.querySelector('li.on'); if (li && a.duration) li.style.setProperty('--p', String(Math.min(1, (a.currentTime || 0) / a.duration))); }
+  a.addEventListener('timeupdate', prog); a.addEventListener('seeked', prog);
+  if (window.MutationObserver) new MutationObserver(build).observe(list, { childList: true });
+  build();
+  document.getElementById('lup').addEventListener('click', function () { document.getElementById('wbx').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+})();
+</script>
 
 <div class="keep own" id="keep" hidden><a class="big" id="whole" href="#">The whole book</a></div>
 </div>
@@ -365,7 +453,7 @@ body.wait .vis,body.wait .own,body.open .vis,body.closed .own,[hidden]{display:n
   function mark() { list.classList.toggle('playing', !a.paused); }
   a.addEventListener('play', mark); a.addEventListener('pause', mark); a.addEventListener('ended', mark);
   list.addEventListener('click', function (e) {
-    var li = e.target.closest ? e.target.closest('li') : null;
+    var bt = e.target.closest ? e.target.closest('button') : null, li = bt ? bt.closest('li') : null;
     if (!li || !li.classList.contains('on') || document.documentElement.getAttribute('data-mode') === 'read' || !document.body.classList.contains('open')) return;
     e.stopPropagation(); e.preventDefault();
     if (a.paused) pp.click(); else a.pause();
