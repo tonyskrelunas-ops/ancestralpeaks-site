@@ -96,8 +96,9 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
 .grp button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:52px;padding:7px 11px;font-size:14px;line-height:1.25;max-width:100%}
 .grp button small{color:var(--quiet);font-size:12px;font-variant-numeric:tabular-nums;margin-top:2px}
 .marks ol li{display:flex;gap:8px;align-items:center}
-.marks ol li .go{flex:1;min-width:0;display:flex;justify-content:space-between;gap:10px}
-.marks ol li .rm{flex:none;color:var(--quiet)}
+.marks ol li .go{flex:1;min-width:0;width:auto;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.marks ol li .go span:first-child{flex:1;min-width:0;overflow-wrap:anywhere}
+.marks ol li .rm{flex:none;width:auto;color:var(--quiet);padding:13px 10px}
 .marks[hidden]{display:none}
 /* a visitor: the whole book shows, locked; any touch brings the offer */
 .shield{display:none;position:absolute;inset:0;width:100%;height:100%;z-index:3;border:0;border-radius:12px;background:transparent;min-height:0;padding:0}
