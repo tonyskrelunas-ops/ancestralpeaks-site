@@ -407,8 +407,28 @@ html.has-season .ap-bar{top:34px;height:72px;padding-top:0}
   .ap-burger b{display:block;font-weight:600;font-size:.95rem}
   .ap-bar .ap-sound{border-color:transparent;padding-inline:.5em}
 }
-@media (min-width:981px) and (max-width:1500px){.ap-bar .ap-nav{flex-wrap:nowrap;max-width:none;font-size:.95rem}}
+/* 12/2: the 11/26 one-row rule removed; the 11/10 two-row top bar is back (Tony: "not sure why the top only has like 5 items") */
 /* 12/2 Tony: "it doesnt scroll below this": the menu scrolls when it is taller than the screen, so every page in it can be reached */
 .ap-menu{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;grid-template-rows:minmax(min-content,1fr) auto}
 .ap-menu nav{justify-content:safe center}
 .ap-menu .bg{position:fixed}
+/* 12/2 Tony: "better oranize this": the menu in four groups of tiles, each saying what it is; on a phone it fits one screen */
+.ap-menu{padding-top:calc(var(--bar-h) + 14px)}
+.ap-menu nav{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-content:start;width:100%;max-width:1180px;margin:0 auto}
+.ap-menu nav .grp{display:block}
+.ap-menu nav .grp-h{margin:0 0 7px;font:700 .7rem/1.2 var(--text);letter-spacing:.18em;text-transform:uppercase;color:var(--gold,#D1A63C)}
+.ap-menu nav .grp-i{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.ap-menu nav a{display:flex;align-items:flex-start;gap:9px;padding:9px 10px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);font:inherit;letter-spacing:0;line-height:1.2}
+.ap-menu nav a i{flex:none;display:block;width:22px;height:22px;margin-top:1px;color:var(--gold,#D1A63C)}
+.ap-menu nav a i svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ap-menu nav a b{display:block;font-family:var(--display);font-weight:800;font-size:1rem;letter-spacing:-.01em;color:#fff}
+.ap-menu nav a small{display:block;margin:3px 0 0;font:500 .74rem/1.3 var(--text);letter-spacing:0;color:rgba(255,255,255,.64)}
+.ap-menu nav a:hover{background:rgba(255,255,255,.12)}
+.ap-menu nav a[aria-current="page"]{border-color:rgba(209,166,60,.75)}
+.ap-menu nav a[aria-current="page"] b{color:var(--gold,#D1A63C)}
+@media (min-width:900px){.ap-menu nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;align-content:center}.ap-menu nav .grp-i{grid-template-columns:minmax(0,1fr)}.ap-menu nav a{padding:11px 12px}.ap-menu nav a b{font-size:1.12rem}.ap-menu nav a small{font-size:.82rem}}
+@media (max-width:599px){.ap-menu nav{gap:12px}.ap-menu nav a{align-items:center;padding:10px 10px;min-height:46px}.ap-menu nav a small{display:none}.ap-menu nav a b{font-size:.98rem;line-height:1.15}.ap-menu nav .grp-h{margin-bottom:6px}}
+/* 12/2: the top bar carries the pages again, in two rows on laptops (as on 11/10); the floating bar has five across */
+@media (min-width:981px) and (max-width:1800px){.ap-bar .ap-nav{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;max-width:min(760px,56vw);column-gap:1.05rem;row-gap:.2rem;font-size:.86rem;line-height:1.25}}
+.ap-thumb{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:420px){.ap-thumb a,.ap-thumb button{font-size:.64rem;padding:0 2px}.ap-thumb svg{width:20px;height:20px}}

@@ -83,23 +83,40 @@ AP.season = function(){
 
 /* ---------- the pages (one source of truth for nav + footer) ---------- */
 AP.pages = [
-  // group: where it sits in the menu; bar: shown in the wide-screen bar (short = its shorter name there); menu:false keeps it out of the menu (the logo goes home)
-  // 11/26: the wide bar carries five links, then Menu and one button (it was eight links in two rows). The Path left with its section of the home page.
-  { href: '/',          label: 'Home',                     n: '',   group: '',             bar: false, menu: false },
-  { href: '/join/',     label: 'Membership',               n: '',   group: 'Start here',   bar: true },    // the sale page (11/25)
-  { href: '/listen/',   label: 'Listening Room',           n: '02', group: 'The practice', bar: true, short: 'Listen' },
-  { href: '/listen/#with-you', label: 'Move, Drive, Rest',  n: '',   group: 'The practice', bar: false },   // the three listening pages (11/26)
-  { href: '/heal-the-healer/', label: 'Heal the Healer',     n: '',   group: 'The practice', bar: false },   // basecamp for the people who carry others (11/26)
-  { href: '/weeks/',    label: 'Eight Weeks',              n: '03', group: 'The practice', bar: true },
-  { href: '/practice/', label: 'Practice',                 n: '04', group: 'The practice', bar: false },
-  { href: '/reading/',  label: 'Reading Room',             n: '05', group: 'The practice', bar: false },
-  { href: '/films/',    label: 'Films from the books',     n: '06', group: 'The practice', bar: true, short: 'Films' },   // 11/27 Tony: "the films are hard to find"
-  { href: '/mountain-within/', label: 'The Mountain Within · films', n: '', group: 'The practice', bar: false },
-  { href: '/play/',     label: 'Games & Fireside Stories', n: '07', group: 'Explore',      bar: false },
-  { href: '/books/',    label: 'The Books',                n: '08', group: 'Explore',      bar: true, short: 'Books' },
-  { href: '/work/',     label: 'For Your Work',            n: '09', group: 'Explore',      bar: false },
-  { href: '/gift/',     label: 'Give a Year',              n: '10', group: 'Explore',      bar: false }
+  // group: where it sits in the menu; bar: shown in the wide-screen bar (short = its shorter name there); ic + desc: the menu tile (12/2 Tony: "better oranize this")
+  { href: '/',          label: 'Home',                     n: '',   group: 'Start here',   bar: false, ic: 'home',     desc: 'Back to the front page' },
+  { href: '/join/',     label: 'Membership',               n: '',   group: 'Start here',   bar: true,  ic: 'key',      desc: 'Everything open in full, $29 a year' },
+  { href: '/gift/',     label: 'Give a Year',              n: '10', group: 'Start here',   bar: false, ic: 'gift',     desc: 'A year of Peaks for someone carrying a lot' },
+  { href: '/listen/',   label: 'Listening Room',           n: '02', group: 'The practice', bar: true,  ic: 'listen', desc: 'Every session and voice note' },
+  { href: '/listen/#with-you', label: 'Move, Drive, Rest',  n: '',   group: 'The practice', bar: false, ic: 'move',     desc: 'Sessions for a workout, the road, the night' },
+  { href: '/weeks/',    label: 'Eight Weeks',              n: '03', group: 'The practice', bar: true,  ic: 'weeks',    desc: 'One training a week, in order' },
+  { href: '/practice/', label: 'Practice',                 n: '04', group: 'The practice', bar: true,  ic: 'practice', desc: 'The stone breath over the creek' },
+  { href: '/heal-the-healer/', label: 'Heal the Healer',     n: '',   group: 'The practice', bar: false, ic: 'heart',    desc: 'For the people who carry others' },
+  { href: '/reading/',  label: 'Reading Room',             n: '05', group: 'Read and watch', bar: true,  ic: 'reading', desc: 'The writings, the science, the research' },
+  { href: '/films/',    label: 'Films from the books',     n: '06', group: 'Read and watch', bar: true, short: 'Films', ic: 'films', desc: 'The novels as short films' },
+  { href: '/mountain-within/', label: 'The Mountain Within', n: '', group: 'Read and watch', bar: false, ic: 'mountain', desc: 'Three short films for hard days' },
+  { href: '/books/',    label: 'The Books',                n: '08', group: 'Read and watch', bar: true, ic: 'books', desc: 'The tools and deeper stories of the novels' },
+  { href: '/play/',     label: 'Games & Fireside Stories', n: '07', group: 'Gather',       bar: true,  ic: 'play',     desc: 'Two games and four stories by the fire' },
+  { href: '/work/',     label: 'For Your Work',            n: '09', group: 'Gather',       bar: true,  ic: 'work',     desc: 'For teams, companies and boards' }
 ];
+/* the icons for the menu tiles and the floating bar (12/2) */
+AP.icons = {
+  home: '<svg viewBox="0 0 24 24"><path d="M4 11.5 12 4.5l8 7"/><path d="M6 10v9h4.5v-5h3v5H18v-9"/></svg>',
+  key: '<svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="3.5"/><path d="M11.5 12H21M17.5 12v3M20.5 12v2"/></svg>',
+  gift: '<svg viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M3 9h18M12 9v11M12 9C10.5 6 7 5.6 7 7.8 7 9 12 9 12 9zM12 9c1.5-3 5-3.4 5-1.2C17 9 12 9 12 9z"/></svg>',
+  listen: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><circle cx="12" cy="12" r="8.5" opacity=".55"/></svg>',
+  move: '<svg viewBox="0 0 24 24"><path d="M3 9.5c2.5-3 5-3 7.5 0s5 3 7.5 0 2.5-2 3-2"/><path d="M3 15.5c2.5-3 5-3 7.5 0s5 3 7.5 0 2.5-2 3-2"/></svg>',
+  practice: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3.5v3.5M12 17v3.5M3.5 12H7M17 12h3.5"/></svg>',
+  weeks: '<svg viewBox="0 0 24 24"><path d="M4 18h4v-4h4v-4h4V6h4"/></svg>',
+  heart: '<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>',
+  reading: '<svg viewBox="0 0 24 24"><path d="M3 6.5c3-1.3 6-1.3 9 .8 3-2.1 6-2.1 9-.8V19c-3-1.3-6-1.3-9 .8-3-2.1-6-2.1-9-.8z"/><path d="M12 7.3v12.5"/></svg>',
+  films: '<svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M10 9.3v5.4l4.6-2.7z"/></svg>',
+  mountain: '<svg viewBox="0 0 24 24"><path d="M2.5 19.5 9 8.5l4 6.5 3-4 5.5 8.5z"/></svg>',
+  books: '<svg viewBox="0 0 24 24"><path d="M5 4.5h4v15H5zM10 4.5h4v15h-4z"/><path d="M15.4 5.6l3.6-.9 3 14.6-3.6.9z"/></svg>',
+  play: '<svg viewBox="0 0 24 24"><path d="M12 3c1 3.2 4.5 4.7 4.5 9a4.5 4.5 0 0 1-9 0c0-2.3 1.4-3.5 2.2-5 .5 1.5 1.3 2.2 2.3 2.6C12.4 7.5 11.8 5.4 12 3z"/></svg>',
+  work: '<svg viewBox="0 0 24 24"><rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5v-2h6v2M3.5 12.5h17"/></svg>',
+  menu: '<svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/></svg>'
+};
 /* the menu, grouped: Start here / The practice / Explore (Tony, 11/10: "better organize the menu") */
 AP.menuGroups = function(){
   const out = [];
@@ -132,7 +149,7 @@ AP.nav = function(host, opts){
   if (!menu) {
     menu = document.createElement('div'); menu.className = 'ap-menu'; menu.id = 'apMenu'; menu.setAttribute('aria-hidden', 'true'); menu.setAttribute('data-lenis-prevent', '');   // 12/2: the smooth-scroll layer must not hold the menu still
     menu.innerHTML = `${opts.menuImage ? `<div class="bg"><img src="${opts.menuImage}" alt=""></div>` : ''}
-      <nav aria-label="Pages">${(function(){ let i = 0; return AP.menuGroups().map(g => `<div class="grp">${g.name ? `<p class="grp-h">${g.name}</p>` : ''}${g.items.map(p => `<a href="${AP.href(p.href)}"${p.href === opts.active ? ' aria-current="page"' : ''} style="transition-delay:${.08 + (i++) * .04}s">${p.label}</a>`).join('')}</div>`).join(''); })()}</nav>
+      <nav aria-label="Pages">${(function(){ let i = 0; return AP.menuGroups().map(g => `<div class="grp">${g.name ? `<p class="grp-h">${g.name}</p>` : ''}<div class="grp-i">${g.items.map(p => `<a href="${AP.href(p.href)}"${p.href === opts.active ? ' aria-current="page"' : ''} style="transition-delay:${.06 + (i++) * .025}s"><i>${AP.icons[p.ic] || ''}</i><span><b>${p.label}</b>${p.desc ? `<small>${p.desc}</small>` : ''}</span></a>`).join('')}</div></div>`).join(''); })()}</nav>
       <div class="foot"><a class="btn light" href="${opts.begin}">Begin <span class="arrow">→</span></a></div>`;
     document.body.appendChild(menu);
   }
@@ -171,11 +188,13 @@ AP.thumb = function(){
     practice: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3.5v3.5M12 17v3.5M3.5 12H7M17 12h3.5"/></svg>',
     books: '<svg viewBox="0 0 24 24"><path d="M5 4.5h4v15H5zM10 4.5h4v15h-4z"/><path d="M15.4 5.6l3.6-.9 3 14.6-3.6.9z"/></svg>',
     menu: '<svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/></svg>',
+    key: '<svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="3.5"/><path d="M11.5 12H21M17.5 12v3M20.5 12v2"/></svg>',
     films: '<svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M10 9.3v5.4l4.6-2.7z"/></svg>'
   };
   // 11/10 (Tony): two rows, with the Reading Room in it, on phones and laptops
-  const items = [['/', 'Home', 'home'], ['/listen/', 'Listen', 'listen'], ['/reading/', 'Reading', 'reading'], ['/weeks/', '8 Weeks', 'weeks'],
-                 ['/practice/', 'Practice', 'practice'], ['/films/', 'Films', 'films'], ['/books/', 'Books', 'books']];   // 11/27 Tony: "the films are hard to find" (Play stays in the menu)
+  // 12/2 Tony: "the floatining menu bar has to have everything": Games & Fireside back (it left on 11/27), and Join; Menu opens every page
+  const items = [['/', 'Home', 'home'], ['/listen/', 'Listen', 'listen'], ['/reading/', 'Reading', 'reading'], ['/weeks/', '8 Weeks', 'weeks'], ['/practice/', 'Practice', 'practice'],
+                 ['/films/', 'Films', 'films'], ['/play/', 'Games', 'play'], ['/books/', 'Books', 'books'], ['/join/', 'Join', 'key']];   // 11/27 Tony: "the films are hard to find" (Play stays in the menu)
   const bar = document.createElement('nav'); bar.className = 'ap-thumb'; bar.setAttribute('aria-label', 'Quick links');
   bar.innerHTML = items.map(([h, t, k]) => `<a href="${AP.href(h)}"${h === active ? ' aria-current="page"' : ''}>${ico[k]}<span>${t}</span></a>`).join('')
     + `<button type="button" aria-label="Menu">${ico.menu}<span>Menu</span></button>`;
