@@ -434,3 +434,24 @@ html.has-season .ap-bar{top:34px;height:72px;padding-top:0}
 @media (max-width:420px){.ap-thumb a,.ap-thumb button{font-size:.64rem;padding:0 2px}.ap-thumb svg{width:20px;height:20px}}
 @media (min-width:981px) and (max-width:1800px){.ap-bar .ap-nav{max-width:min(720px,50vw);column-gap:.85rem;row-gap:.05rem;font-size:.8rem;line-height:1.2}}
 @media (min-width:1501px){.ap-bar .ap-nav{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;max-width:min(980px,54vw);column-gap:1.1rem;row-gap:.1rem;font-size:.92rem;line-height:1.25}}
+
+/* 12/3 Tony: "we can never ever do this" (a third row of links over the page). The top bar holds two rows at most: the
+   Immersive Editions sit in one item that opens, and AP.fitBar moves the least-used links into Menu on narrow screens. */
+.ap-bar .ap-nav{min-width:0}
+.ap-bar .ap-mark,.ap-bar .acts{flex:none}
+.ap-nav .ap-off{display:none!important}
+.ap-drop{position:relative;display:flex;align-items:center}
+.ap-drop-b{position:relative;background:none;border:0;margin:0;padding:.3em 1.05em .3em 0;color:inherit;font:inherit;font-weight:inherit;letter-spacing:inherit;line-height:inherit;white-space:nowrap;opacity:.88;cursor:pointer}
+.ap-drop-b::after{content:"";position:absolute;right:.2em;top:50%;width:.42em;height:.42em;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:translateY(-70%) rotate(45deg);transition:transform .25s}
+.ap-drop-b:hover,.ap-drop-b.on,.ap-drop.open .ap-drop-b{opacity:1}
+.ap-drop-b.on{box-shadow:inset 0 -2px 0 currentColor}
+.ap-drop.open .ap-drop-b::after{transform:translateY(-30%) rotate(225deg)}
+.ap-drop-b:focus-visible{outline:2px solid var(--gold,#D1A63C);outline-offset:3px;border-radius:4px}
+.ap-dd{position:absolute;left:50%;top:calc(100% + 12px);z-index:5;min-width:17.5rem;padding:.45rem;border-radius:16px;background:rgba(20,22,20,.97);border:1px solid rgba(255,255,255,.14);box-shadow:0 22px 50px rgba(0,0,0,.45);opacity:0;visibility:hidden;transform:translate(-50%,6px);transition:opacity .2s,transform .2s,visibility .2s}
+.ap-dd::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
+.ap-drop:hover .ap-dd,.ap-drop:focus-within .ap-dd,.ap-drop.open .ap-dd{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.ap-nav .ap-dd a{display:block;padding:.62rem .85rem;border-radius:10px;color:#fff;opacity:1;white-space:nowrap;font-size:.95rem;font-weight:700;line-height:1.25}
+.ap-nav .ap-dd a::after{display:none}
+.ap-nav .ap-dd a small{display:block;font-weight:500;font-size:.76rem;color:rgba(255,255,255,.62);margin-top:2px}
+.ap-nav .ap-dd a:hover,.ap-nav .ap-dd a:focus-visible{background:rgba(255,255,255,.1)}
+.ap-nav .ap-dd a[aria-current="page"]{color:var(--gold,#D1A63C)}

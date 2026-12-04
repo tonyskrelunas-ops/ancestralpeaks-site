@@ -135,12 +135,39 @@ AP.markSVG = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 31 L15 11 
 AP.href = p => (AP.root || '') + p;
 
 /* ---------- nav ---------- */
+AP.fitBar = function(nav, host){
+  if (!nav) return;
+  const items = Array.from(nav.children);
+  items.forEach(i => i.classList.remove('ap-off'));
+  if (getComputedStyle(nav).display === 'none') return;
+  const mark = host && host.querySelector('.ap-mark'), acts = host && host.querySelector('.acts');
+  const shown = () => items.filter(i => !i.classList.contains('ap-off'));
+  const rows = () => { const tops = []; shown().forEach(i => { const t = i.getBoundingClientRect().top; if (!tops.some(x => Math.abs(x - t) < 8)) tops.push(t); }); return tops.length; };
+  const clear = () => { const r = nav.getBoundingClientRect(); const okL = !mark || mark.getBoundingClientRect().right + 14 <= r.left; const okR = !acts || r.right + 14 <= acts.getBoundingClientRect().left; return okL && okR; };
+  const order = items.filter(i => +(i.dataset.pri || 1) > 1).sort((a, b) => (+b.dataset.pri - +a.dataset.pri) || (items.indexOf(b) - items.indexOf(a)));
+  for (const it of order) { if (rows() <= 2 && clear()) break; it.classList.add('ap-off'); }
+};
 AP.nav = function(host, opts){
   host = typeof host === 'string' ? $(host) : (host || $('[data-ap-nav]'));
   if (!host) return null;
   opts = Object.assign({ active: host.dataset.active || '', light: host.dataset.light === '1', begin: AP.BEGIN, menuImage: host.dataset.menuImage || '' }, opts || {});
   host.classList.add('ap-bar'); if (opts.light) host.classList.add('on-light');
-  const links = AP.pages.filter(p => p.bar).sort((x, y) => (x.href === '/join/') - (y.href === '/join/')).map(p => `<a href="${AP.href(p.href)}"${p.href === opts.active ? ' aria-current="page"' : ''}>${p.short || p.label}</a>`).join('');
+  // 12/3 Tony: "we can never ever do this" (a third row of links over the page). The bar holds at most two rows: the
+  // Immersive Editions sit together in one item that opens, and AP.fitBar moves the least-used links into Menu when a
+  // screen is too narrow for two rows. Every page stays in the full menu and the floating bar.
+  const PRI = { '/listen/': 1, '/books/': 1, '/join/': 1, '/practice/': 2, '/weeks/': 2, '/reading/': 2, '/films/': 2, '/play/': 3, '/work/': 3 };
+  const barPages = AP.pages.filter(p => p.bar).sort((x, y) => (x.href === '/join/') - (y.href === '/join/'));
+  const eds = barPages.filter(p => p.ic === 'edition');
+  let edsDone = false;
+  const links = barPages.map(p => {
+    if (p.ic === 'edition') {
+      if (edsDone) return '';
+      edsDone = true;
+      const on = eds.some(e => e.href === opts.active);
+      return `<div class="ap-drop" data-pri="1"><button class="ap-drop-b${on ? ' on' : ''}" type="button" aria-expanded="false" aria-haspopup="true">Immersive Editions</button><div class="ap-dd">${eds.map(e => `<a href="${AP.href(e.href)}"${e.href === opts.active ? ' aria-current="page"' : ''}>${e.label.replace(' · Immersive Edition', '')}<small>Immersive Edition</small></a>`).join('')}</div></div>`;
+    }
+    return `<a href="${AP.href(p.href)}" data-pri="${PRI[p.href] || 2}"${p.href === opts.active ? ' aria-current="page"' : ''}>${p.short || p.label}</a>`;
+  }).join('');
   host.innerHTML = `<a class="ap-mark" href="${AP.href('/')}" aria-label="Ancestral Peaks">${AP.markSVG}Ancestral Peaks</a>
     <nav class="ap-nav" aria-label="Pages">${links}</nav>
     <div class="acts">
@@ -162,6 +189,21 @@ AP.nav = function(host, opts){
   burger.addEventListener('click', () => { setOpen(burger.getAttribute('aria-expanded') !== 'true'); AP.sound.tick(); });
   $$('a', menu).forEach(a => a.addEventListener('click', () => setOpen(false)));
   addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
+  // the Immersive Editions item: opens on hover or focus, and on a tap or click; Escape or a click outside closes it
+  const drop = $('.ap-drop', host);
+  if (drop) {
+    const db = $('.ap-drop-b', drop);
+    const setDrop = o => { drop.classList.toggle('open', o); db.setAttribute('aria-expanded', String(o)); };
+    db.addEventListener('click', e => { e.stopPropagation(); setDrop(!drop.classList.contains('open')); });
+    document.addEventListener('click', e => { if (!drop.contains(e.target)) setDrop(false); });
+    addEventListener('keydown', e => { if (e.key === 'Escape') { setDrop(false); if (drop.contains(document.activeElement)) document.activeElement.blur(); } });
+  }
+  // two rows at most, never touching the name or the buttons
+  const navEl = $('.ap-nav', host);
+  const fit = () => AP.fitBar(navEl, host);
+  fit(); addEventListener('resize', () => { clearTimeout(fit.t); fit.t = setTimeout(fit, 120); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  addEventListener('load', fit);
   // sound toggle
   const sb = $('.ap-sound', host);
   sb.addEventListener('click', () => AP.sound.toggle());
