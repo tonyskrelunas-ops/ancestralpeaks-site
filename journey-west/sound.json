@@ -1,0 +1,164 @@
+{
+ "made": "sound_sessions.py",
+ "clips": {
+  "hand-drum": {
+   "ready": true
+  },
+  "big-drum": {
+   "ready": true
+  },
+  "rattle": {
+   "ready": true
+  },
+  "flute": {
+   "ready": true
+  },
+  "singing-bowl": {
+   "ready": true
+  },
+  "crystal-bowl": {
+   "ready": true
+  },
+  "gong": {
+   "ready": true
+  },
+  "chimes": {
+   "ready": true
+  },
+  "rain-stick": {
+   "ready": true
+  },
+  "ocean-drum": {
+   "ready": true
+  },
+  "handpan": {
+   "ready": true
+  }
+ },
+ "messages": {
+  "01": {
+   "ready": true,
+   "words": true
+  },
+  "02": {
+   "ready": true,
+   "words": true
+  },
+  "03": {
+   "ready": true,
+   "words": true
+  },
+  "04": {
+   "ready": true,
+   "words": true
+  },
+  "05": {
+   "ready": true,
+   "words": true
+  },
+  "06": {
+   "ready": true,
+   "words": true
+  },
+  "07": {
+   "ready": true,
+   "words": true
+  },
+  "08": {
+   "ready": true,
+   "words": true
+  },
+  "09": {
+   "ready": true,
+   "words": true
+  },
+  "10": {
+   "ready": true,
+   "words": true
+  },
+  "11": {
+   "ready": true,
+   "words": true
+  },
+  "12": {
+   "ready": true,
+   "words": true
+  },
+  "13": {
+   "ready": true,
+   "words": true
+  },
+  "14": {
+   "ready": true,
+   "words": true
+  },
+  "15": {
+   "ready": true,
+   "words": true
+  },
+  "16": {
+   "ready": true,
+   "words": true
+  },
+  "17": {
+   "ready": true,
+   "words": true
+  },
+  "18": {
+   "ready": true,
+   "words": true
+  },
+  "19": {
+   "ready": true,
+   "words": true
+  },
+  "20": {
+   "ready": true,
+   "words": true
+  },
+  "21": {
+   "ready": true,
+   "words": true
+  },
+  "22": {
+   "ready": true,
+   "words": true
+  },
+  "23": {
+   "ready": true,
+   "words": true
+  },
+  "24": {
+   "ready": true,
+   "words": true
+  },
+  "25": {
+   "ready": true,
+   "words": true
+  },
+  "26": {
+   "ready": true,
+   "words": true
+  },
+  "27": {
+   "ready": true,
+   "words": true
+  },
+  "28": {
+   "ready": true,
+   "words": true
+  },
+  "29": {
+   "ready": true,
+   "words": true
+  },
+  "30": {
+   "ready": true,
+   "words": true
+  },
+  "31": {
+   "ready": true,
+   "words": true
+  }
+ }
+}

@@ -1,0 +1,64 @@
+THE SOUND SESSIONS (site/sound/) · PICTURE CREDITS
+Made December 3, 2026. Sandbox only. The same pictures serve the Ancestral Peaks working copy (journey-west/img/sound/).
+
+Every picture is a real photograph. All but one come from Unsplash; each photo page was opened on 12/3/2026 and reads
+free to use under the Unsplash License (none is an Unsplash+ picture). Credit is kept here all the same. One is Tony's own.
+Each slot was chosen from at least ten candidates (the count is in the last column), cropped and edited in GIMP 3.2 with the
+batch recipe ~/aw-home-grid/edit_gimp.py (gentle S-curve, warm midtone grade, light unsharp mask, JPEG quality 86).
+Candidates and contact sheets: how it was put together/sound-photos/
+
+Three to know about: the flute is a wooden side-blown flute (a Native American style flute photograph is still to be found);
+the ocean drum is a round drum lying flat; the bird in the long flight is a large raptor seen from far.
+
+----- INSTRUMENTS, FIRST SIX -----
+file | what it shows (alt text) | photographer | photo page | licence as read on the page | candidates looked at
+inst-hand-drum-1000.jpg, inst-hand-drum-600.jpg | A hide frame drum with a soft wool beater resting against it, a small tree behind | Tamas Sandor | https://unsplash.com/photos/cviBBQE53dM | Free to use under the Unsplash License | 16
+inst-big-drum-1000.jpg, inst-big-drum-600.jpg | A large hide-topped drum with a rope-wound body against a dark background | Łukasz Rawa | https://unsplash.com/photos/lUSYREUSXBg | Free to use under the Unsplash License | 18
+inst-rattle-1000.jpg, inst-rattle-600.jpg | A carved gourd rattle trimmed with feathers lying on a rock | Stéfano Girardelli | https://unsplash.com/photos/dYYBqghqF2M | Free to use under the Unsplash License | 17
+inst-flute-1000.jpg, inst-flute-600.jpg | A hand holding a wooden flute, seen along its length in low light | Aswin Raj | https://unsplash.com/photos/uP0p1A0XnBw | Free to use under the Unsplash License | 14
+inst-rain-stick-1000.jpg, inst-rain-stick-600.jpg | Two hands tilting a wooden rain stick over grass | Frances Y | https://unsplash.com/photos/uK3vt5gveEw | Free to use under the Unsplash License | 13
+inst-ocean-drum-1000.jpg, inst-ocean-drum-600.jpg | A hand resting on the pale head of a round drum lying flat in soft light | Valentina Pescape' | https://unsplash.com/photos/pUP4x69F9Ew | Free to use under the Unsplash License | 23
+
+Notes
+Edited in GIMP 3.2 with the aw-home-grid recipe: crop to 4:5, gentle S-curve, warm midtone grade, light unsharp mask, JPEG quality 86.
+inst-ocean-drum: no photograph of a true ocean drum was found on Unsplash; this is a round drum lying flat that reads as one, and the 4:5 crop shows part of the drum head.
+inst-flute: a wooden side-blown flute, not a Native American style flute; no clean free photograph of one was found.
+inst-big-drum: a large hide drum on a dark studio background, not a powwow drum.
+inst-rain-stick: found under the photographer's rain-maker tag; the photo page itself describes it only as a bamboo stick.
+Pexels could not be searched (its pages turned away automated reading); all six are from Unsplash.
+
+----- INSTRUMENTS, FIVE MORE, AND THE SESSION PICTURES -----
+THE SOUND SESSIONS (site/sound/img/) · PICTURE CREDITS, SET B
+Made December 3, 2026. Sandbox only. Every picture is a real photograph from Unsplash.
+Each photo page was opened on 12/3/2026 and reads "Free Photo on Unsplash" (the Unsplash License; none is an Unsplash+ picture).
+Cropped and edited in GIMP 3.2 with the batch recipe edit_gimp.py (gentle S-curve, warm midtone grade, NoHalo scaling, light unsharp mask, JPEG quality 86).
+Candidates and working files: how it was put together/sound-photos/instruments-b/
+
+FILE | WHAT IT SHOWS (alt text) | PHOTOGRAPHER | PHOTO PAGE | LICENCE AS READ ON THE PAGE | CANDIDATES LOOKED AT
+
+inst-singing-bowl-1000.jpg, -600.jpg | An engraved metal singing bowl on dark wood with its red felt mallet lying in front | petr sidorov | https://unsplash.com/photos/red-and-brown-wooden-rolling-pin-beside-brown-round-bowl-y0wkjVGUT9s | Free Photo on Unsplash (Unsplash License) | 26
+inst-crystal-bowl-1000.jpg, -600.jpg | Frosted white crystal singing bowls set out on a woven mat in a quiet room | Raymond Petrik | https://unsplash.com/photos/a-group-of-white-lights-sitting-on-top-of-a-rug-glw_1cjKBYs | Free Photo on Unsplash (Unsplash License) | 18
+inst-gong-1000.jpg, -600.jpg | A black and white gong hanging in a plain wooden frame against a pale wall | Content Pixie | https://unsplash.com/photos/black-and-white-round-wall-mounted-decor-turiJMIxQwY | Free Photo on Unsplash (Unsplash License) | 22
+inst-chimes-1000.jpg, -600.jpg | Wind chimes hanging still in front of bare winter branches | Helen Potter | https://unsplash.com/photos/gray-wind-chime-on-roof-_e26zcBEHXQ | Free Photo on Unsplash (Unsplash License) | 43
+inst-handpan-1000.jpg, -600.jpg | Close view of a steel handpan, its dimples and woven rim in warm light | Barney Goodman | https://unsplash.com/photos/dimpled-steel-handpan-with-woven-rim-in-warm-light-OZ9CLTGlcNk | Free Photo on Unsplash (Unsplash License) | 22
+sess-sound-bath-1200.jpg | Metal singing bowls of several sizes laid out on a cloth, ready for a session | Julio Lopez | https://unsplash.com/photos/stainless-steel-bowl-on-white-table-cloth-Iv9bn9PaEI8 | Free Photo on Unsplash (Unsplash License) | 43
+sess-abundance-bath-1200.jpg | A golden field of ripe grass in evening light, one tree by the water and hills beyond | Christos Aspromatis | https://unsplash.com/photos/a-grassy-field-with-a-tree-in-the-distance-NPUfajUqBAM | Free Photo on Unsplash (Unsplash License) | 60
+sess-long-flight-1200.jpg | A large bird soaring high in a wide sky above forested and snowy mountains | Rishi Jhajharia | https://unsplash.com/photos/a-bird-flying-in-the-sky-over-a-mountain-AkBxAFgLLqI | Free Photo on Unsplash (Unsplash License) | 56
+sess-drum-journey-1200.jpg | A soft mallet resting on the hide of a drum, close up in low warm light | Tamas Sandor | https://unsplash.com/photos/white-bird-on-brown-sand-qk-OFjJB-0o | Free Photo on Unsplash (Unsplash License) | 59
+
+Notes: the gong carries two painted characters that are part of the instrument. The bird in sess-long-flight is a large raptor seen from far; the species is not confirmed as an eagle.
+
+----- THE PLACES AND THE OPENINGS -----
+file | what it shows and where (alt text) | photographer | photo page | licence as read on the page | candidates looked at
+
+place-japan-1600.jpg, place-japan-800.jpg | Cloud drifting between forested mountain ridges after summer rain, near Ogizawa on the Tateyama Kurobe Alpine Route, Japan | Zion C | https://unsplash.com/photos/a-herd-of-sheep-grazing-on-a-lush-green-hillside-EEEXP16vbPw | "Free Photo on Unsplash", Unsplash License (not Unsplash+) | 46
+place-mountains-1600.jpg, place-mountains-800.jpg | First light on snowy peaks above Val Lumnezia, near Vrin, in the Swiss Alps | Mario Häfliger | https://unsplash.com/photos/a-view-of-a-mountain-range-with-snow-on-it-DzE-ObSQ6Rg | "Free Photo on Unsplash", Unsplash License (not Unsplash+) | 42
+place-coast-1600.jpg, place-coast-800.jpg | Headlands falling into the Pacific in morning haze on the Big Sur coast, California | Yuval Levy | https://unsplash.com/photos/mountain-beside-body-of-water-1W0IaUEjZ6w | "Free Photo on Unsplash", Unsplash License (not Unsplash+) | 42 | NOTE: the page carries no map location; the place rests on the photographer's own tags "big sur" and "california"
+place-baltic-1600.jpg, place-baltic-800.jpg | Grass-covered dunes above the water in Curonian Spit National Park, near Nida, Lithuania | Alexander Gluschenko | https://unsplash.com/photos/28Oj4QHF3-4 | "Free Photo on Unsplash", Unsplash License (not Unsplash+) | 56 (the Russian-side photos of the spit were set aside)
+place-southwest-1600.jpg, place-southwest-800.jpg | Red rock buttes under evening cloud, seen from a slickrock rise near Sedona, Arizona | Tony Skrelūnas | his own photograph (sedona-sunset-2200.jpg, from the Peaks site media) | his own | 3 of his own (sedona-sunset, oakcreek-rim, sedona-bellrock)
+hero-sound-2400.jpg, hero-sound-1200.jpg, hero-sound-p1000.jpg | Mist over a still mountain lake at blue hour, upturned boats on the shore, Jasper National Park, Canada | Anna Goncharova | https://unsplash.com/photos/boat-on-ground-beside-body-of-water-K0Gznapbxr8 | "Free Photo on Unsplash", Unsplash License (not Unsplash+) | 42 | NOTE: the open water at left and lower left is the place for white type; it is mid-toned, so a light dark gradient under the type is advised
+band-water-2000.jpg, band-water-1000.jpg | A red navigation light reflected on calm water at dusk, a far shore of hills behind (place not stated by the photographer) | Oliver Fuß | https://unsplash.com/photos/a-red-navigation-light-reflects-on-calm-water-at-dusk-Y1lmoyFDRW0 | "Free Photo on Unsplash", Unsplash License (not Unsplash+) | 42
+
+Edit: GIMP 3.2 batch, the aw-home-grid recipe (crop, gentle S-curve, mild warm midtone grade, NoHalo scale, light unsharp mask, JPEG quality 86). Candidates, contact sheets and originals: how it was put together/sound-photos/places/
+
+eagle-flight.jpg, fire-moon-800.jpg, hand-stone-800.jpg: already on the Journey page; see site/journey/CREDITS.txt.

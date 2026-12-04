@@ -1,0 +1,1217 @@
+{
+ "made": "make_journey_data.py",
+ "safe": "Listen only when you can be still. Not while driving.",
+ "routes": {
+  "east": {
+   "title": "East",
+   "toward": "toward dawn",
+   "line": "Waking, breath, strength, beginnings. The reply carried home."
+  },
+  "west": {
+   "title": "West",
+   "toward": "toward evening",
+   "line": "The long road, the hard country, the welcome fire, and rest."
+  }
+ },
+ "kinds": [
+  {
+   "id": "journey",
+   "title": "The Journey",
+   "line": "The whole road, station by station."
+  },
+  {
+   "id": "sound",
+   "title": "Guided sound journeys",
+   "line": "Freya and Nalu guide; the drum, rattle and flute carry you."
+  },
+  {
+   "id": "bath",
+   "title": "Sound baths",
+   "line": "A real sound bath: a welcome, each instrument named and played, the long arc, the return, and a far messenger message for the day."
+  },
+  {
+   "id": "abundance",
+   "title": "Deep abundance meditations",
+   "line": "His own long work. The deep end of the journey."
+  },
+  {
+   "id": "breath",
+   "title": "Breath",
+   "line": "In for four, hold for four, out for six, rest for four. The exhale is where the calm lives."
+  },
+  {
+   "id": "crossing",
+   "title": "Crossings",
+   "line": "A hard country, and the people who crossed it."
+  },
+  {
+   "id": "move",
+   "title": "On the move",
+   "line": "For the run, the walk and the workout."
+  },
+  {
+   "id": "place",
+   "title": "The places",
+   "line": "A session in the sound of one country: Japan, the mountains, the California coast, the Baltic shore."
+  },
+  {
+   "id": "walk",
+   "title": "Walking",
+   "line": "Eyes open, phone in a pocket, aware of the path."
+  }
+ ],
+ "pieces": [
+  {
+   "id": "journey-west",
+   "title": "The Journey West",
+   "sub": "The whole road, fourteen stations",
+   "kind": "journey",
+   "route": "west",
+   "voices": [
+    "Nalu",
+    "Freya"
+   ],
+   "length": 2306.01,
+   "status": "ready",
+   "access": "members",
+   "art": "valley-sunset-900.jpg",
+   "line": "His Journey West, whole. Nalu tells the road. Freya guides the body and the breath. Water, wind, native drum and a far native flute.",
+   "parts": [
+    {
+     "src": "media/journey-west-1.mp4",
+     "start": 0.0,
+     "length": 479.02
+    },
+    {
+     "src": "media/journey-west-2.mp4",
+     "start": 479.02,
+     "length": 490.0
+    },
+    {
+     "src": "media/journey-west-3.mp4",
+     "start": 969.02,
+     "length": 529.01
+    },
+    {
+     "src": "media/journey-west-4.mp4",
+     "start": 1498.03,
+     "length": 338.01
+    },
+    {
+     "src": "media/journey-west-5.mp4",
+     "start": 1836.04,
+     "length": 469.99
+    }
+   ],
+   "stations": [
+    {
+     "n": "I",
+     "title": "The teachings",
+     "start": 0.0,
+     "length": 115.69,
+     "voice": "Nalu",
+     "art": "peaks-morning-1000.jpg",
+     "line": "Thank you before your feet touch the floor. Give before you take.",
+     "access": "free"
+    },
+    {
+     "n": "II",
+     "title": "Getting into state",
+     "start": 115.69,
+     "length": 363.85,
+     "voice": "Freya",
+     "art": "hand-stone-800.jpg",
+     "line": "Three breaths of joy, the ground, the water, and the stone breath, counted.",
+     "access": "members"
+    },
+    {
+     "n": "III",
+     "title": "The call west",
+     "start": 479.54,
+     "length": 117.49,
+     "voice": "Nalu",
+     "art": "oakcreek-pebbles-photo-800.jpg",
+     "line": "A song, faint and old, from the west. Somebody has to go.",
+     "access": "members"
+    },
+    {
+     "n": "IV",
+     "title": "Loading the bundle",
+     "start": 597.03,
+     "length": 160.49,
+     "voice": "Freya",
+     "art": "stone-bowl-800.jpg",
+     "line": "The cargo is gratitude. One gift to a breath.",
+     "access": "members"
+    },
+    {
+     "n": "V",
+     "title": "The road, and the eagle",
+     "start": 757.52,
+     "length": 211.67,
+     "voice": "Nalu",
+     "art": "./img/eagle-flight.jpg",
+     "line": "High above you, the eagle. It never left.",
+     "access": "members",
+     "eagle": true
+    },
+    {
+     "n": "VI",
+     "title": "A country of relatives",
+     "start": 969.19,
+     "length": 148.73,
+     "voice": "Nalu",
+     "art": "peaks-trail-1100.jpg",
+     "line": "You are not crossing scenery. The tree that has been listening.",
+     "access": "members"
+    },
+    {
+     "n": "VII",
+     "title": "The fire, and the visit",
+     "start": 1117.92,
+     "length": 187.13,
+     "voice": "Nalu",
+     "art": "fire-circle-800.jpg",
+     "line": "A small fire at dusk, and one of your wise ones comes to sit.",
+     "access": "members"
+    },
+    {
+     "n": "VIII",
+     "title": "The hard country, and the fourth day",
+     "start": 1305.05,
+     "length": 193.69,
+     "voice": "Nalu",
+     "art": "peaks-snow-800.jpg",
+     "line": "Panic in the hard country. Then the fourth day, and pride answered: bearing.",
+     "access": "members",
+     "monsters": [
+      "panic",
+      "pride"
+     ]
+    },
+    {
+     "n": "IX",
+     "title": "The outpost",
+     "start": 1498.74,
+     "length": 68.48,
+     "voice": "Nalu",
+     "art": "sheep-butte-900.jpg",
+     "line": "A seat before they ask you anything. Both bags full, both ways.",
+     "access": "members"
+    },
+    {
+     "n": "X",
+     "title": "The dry spring",
+     "start": 1567.22,
+     "length": 131.19,
+     "voice": "Nalu",
+     "art": "dune-bank-800.jpg",
+     "line": "The spring you counted on is dry. Sit down. Count the breath.",
+     "access": "members",
+     "monsters": [
+      "panic"
+     ]
+    },
+    {
+     "n": "XI",
+     "title": "The arrival",
+     "start": 1698.41,
+     "length": 137.86,
+     "voice": "Nalu",
+     "art": "pacific-torrey-800.jpg",
+     "line": "The land runs out and the water begins. You were expected.",
+     "access": "members",
+     "monsters": [
+      "ego"
+     ]
+    },
+    {
+     "n": "XII",
+     "title": "The gifts at the fire",
+     "start": 1836.27,
+     "length": 146.69,
+     "voice": "Freya",
+     "art": "fire-moon-800.jpg",
+     "line": "At the welcome fire the gifts come, one to a breath.",
+     "access": "members"
+    },
+    {
+     "n": "XIII",
+     "title": "The sealing",
+     "start": 1982.96,
+     "length": 103.6,
+     "voice": "Nalu",
+     "art": "palm-shells-800.jpg",
+     "line": "It is not a wish. It is a description.",
+     "access": "members"
+    },
+    {
+     "n": "XIV",
+     "title": "The return",
+     "start": 2086.56,
+     "length": 219.45,
+     "voice": "Nalu",
+     "art": "valley-sunset-900.jpg",
+     "line": "Everything the road gave you comes back with you.",
+     "access": "members"
+    }
+   ],
+   "words": "words/journey-west.json",
+   "peaks": {
+    "src": "media/journey-west-first-station.mp4",
+    "length": 115.01,
+    "words": "words/journey-west-first-station.json",
+    "note": "That was station I. The whole road, fourteen stations and 38 minutes, opens in full for members.",
+    "full": {
+     "src": "media/journey-west.mp4",
+     "length": 2306.01,
+     "words": "words/journey-west.json"
+    }
+   }
+  },
+  {
+   "id": "journey-east",
+   "title": "The Journey East",
+   "sub": "Toward dawn",
+   "kind": "journey",
+   "route": "east",
+   "voices": [
+    "Freya",
+    "Nalu"
+   ],
+   "status": "ready",
+   "access": "members",
+   "art": "peaks-morning-1000.jpg",
+   "line": "The road toward dawn: the thanks before light, the breath, the call east, strength on the road, arriving with the rain.",
+   "length": 780.01,
+   "src": "media/journey-east.mp4",
+   "stations": [
+    {
+     "n": "I",
+     "title": "Before light",
+     "start": 0.0,
+     "length": 43.03,
+     "art": "peaks-morning-1000.jpg",
+     "access": "members"
+    },
+    {
+     "n": "II",
+     "title": "The breath at dawn",
+     "start": 43.03,
+     "length": 97.22,
+     "art": "peaks-morning-1000.jpg",
+     "access": "members"
+    },
+    {
+     "n": "III",
+     "title": "The call east",
+     "start": 140.25,
+     "length": 134.57,
+     "art": "pacific-torrey-800.jpg",
+     "access": "members"
+    },
+    {
+     "n": "IV",
+     "title": "What the old ones watched",
+     "start": 274.82,
+     "length": 174.4,
+     "art": "peaks-snow-800.jpg",
+     "access": "members"
+    },
+    {
+     "n": "V",
+     "title": "Strength on the road",
+     "start": 449.22,
+     "length": 121.31,
+     "art": "peaks-trail-1100.jpg",
+     "access": "members"
+    },
+    {
+     "n": "VI",
+     "title": "Arriving with the rain",
+     "start": 570.53,
+     "length": 143.6,
+     "art": "corn-sunset-900.jpg",
+     "access": "members"
+    },
+    {
+     "n": "VII",
+     "title": "Into the day",
+     "start": 714.13,
+     "length": 65.88,
+     "art": "peaks-morning-1000.jpg",
+     "access": "members"
+    }
+   ],
+   "words": "words/journey-east.json",
+   "peaks": {
+    "src": "media/journey-east.mp4",
+    "length": 780.01,
+    "whole": true,
+    "members": true,
+    "note": "",
+    "words": "words/journey-east.json"
+   }
+  },
+  {
+   "id": "eagle-journey",
+   "title": "The Eagle Journey",
+   "sub": "Guided by Nalu",
+   "kind": "sound",
+   "route": "both",
+   "voices": [
+    "Nalu"
+   ],
+   "line": "Nalu guides the flight from take-off to the summit. Hand drum, rattle and flute, each one named and played alone before they join the wind.",
+   "access": "members",
+   "art": "./img/eagle-flight.jpg",
+   "status": "ready",
+   "guided": true,
+   "src": "media/eagle-journey.mp4",
+   "length": 638.46,
+   "words": "words/eagle-journey.json",
+   "peaks": {
+    "src": "media/eagle-journey.mp4",
+    "length": 638.46,
+    "whole": true,
+    "signup": true,
+    "note": "",
+    "words": "words/eagle-journey.json"
+   }
+  },
+  {
+   "id": "long-flight",
+   "title": "The Eagle Journey, the Long Flight",
+   "sub": "Guided by Nalu",
+   "kind": "sound",
+   "route": "both",
+   "voices": [
+    "Nalu"
+   ],
+   "line": "Nalu guides the whole flight: the take-off, the long ride on the air, the summit, and the slow circle home. Drum, rattle, flute and wind.",
+   "access": "members",
+   "art": "./img/sound/sess-long-flight-1200.jpg",
+   "status": "ready",
+   "guided": true,
+   "src": "media/long-flight.mp4",
+   "length": 1195.46,
+   "words": "words/long-flight.json",
+   "peaks": {
+    "src": "media/long-flight.mp4",
+    "length": 1195.46,
+    "whole": true,
+    "members": true,
+    "note": "",
+    "words": "words/long-flight.json"
+   }
+  },
+  {
+   "id": "grateful-for-what-is",
+   "title": "Grateful for What Is",
+   "sub": "Abundance, led by the chant",
+   "kind": "abundance",
+   "route": "both",
+   "voices": [
+    "Freya",
+    "Nalu"
+   ],
+   "status": "ready",
+   "access": "members",
+   "art": "corn-sunset-900.jpg",
+   "line": "Six rounds on the drum, a line to each: what you care for cares for you back.",
+   "length": 554.01,
+   "src": "media/grateful-for-what-is.mp4",
+   "stations": [
+    {
+     "n": "I",
+     "title": "The drum alone",
+     "start": 0.0,
+     "length": 62.5,
+     "art": "fire-circle-800.jpg",
+     "access": "members"
+    },
+    {
+     "n": "II",
+     "title": "The breath",
+     "start": 62.5,
+     "length": 66.67,
+     "art": "hand-stone-800.jpg",
+     "access": "members"
+    },
+    {
+     "n": "III",
+     "title": "Round 1",
+     "start": 129.17,
+     "length": 60.0,
+     "art": "hand-stone-800.jpg",
+     "access": "members"
+    },
+    {
+     "n": "IV",
+     "title": "Round 2",
+     "start": 189.17,
+     "length": 60.0,
+     "art": "hand-stone-800.jpg",
+     "access": "members"
+    },
+    {
+     "n": "V",
+     "title": "Round 3",
+     "start": 249.17,
+     "length": 60.0,
+     "art": "hand-stone-800.jpg",
+     "access": "members"
+    },
+    {
+     "n": "VI",
+     "title": "Round 4",
+     "start": 309.17,
+     "length": 60.0,
+     "art": "hand-stone-800.jpg",
+     "access": "members"
+    },
+    {
+     "n": "VII",
+     "title": "Round 5",
+     "start": 369.17,
+     "length": 60.0,
+     "art": "hand-stone-800.jpg",
+     "access": "members"
+    },
+    {
+     "n": "VIII",
+     "title": "Round 6",
+     "start": 429.17,
+     "length": 60.0,
+     "art": "hand-stone-800.jpg",
+     "access": "members"
+    },
+    {
+     "n": "IX",
+     "title": "Close",
+     "start": 489.17,
+     "length": 64.84,
+     "art": "corn-sunset-900.jpg",
+     "access": "members"
+    }
+   ],
+   "words": "words/grateful-for-what-is.json",
+   "peaks": {
+    "src": "media/grateful-for-what-is.mp4",
+    "length": 554.01,
+    "whole": true,
+    "signup": true,
+    "note": "",
+    "words": "words/grateful-for-what-is.json"
+   }
+  },
+  {
+   "id": "walk-far-messenger",
+   "title": "The Far Messenger’s Walk",
+   "sub": "A hike, guided by Nalu",
+   "kind": "walk",
+   "route": "both",
+   "voices": [
+    "Nalu",
+    "Freya"
+   ],
+   "status": "ready",
+   "access": "members",
+   "art": "../media/home/week1-ridge-first-light-900.jpg",
+   "line": "A hiking meditation in the far messenger’s way: thanks before the first step, the breath counted to your feet, and a mountain stream over stones under the wind in the pines. Nalu guides; Freya counts.",
+   "length": 881.56,
+   "src": "media/walk-far-messenger.mp4",
+   "words": "words/walk-far-messenger.json",
+   "moving": true,
+   "only": "peaks",
+   "peaks": {
+    "src": "media/walk-far-messenger.mp4",
+    "length": 881.56,
+    "whole": true,
+    "members": true,
+    "note": "",
+    "words": "words/walk-far-messenger.json"
+   }
+  },
+  {
+   "id": "walk-stone-breath",
+   "title": "The Stone Breath Walk",
+   "sub": "The breath counted to your steps",
+   "kind": "walk",
+   "route": "both",
+   "voices": [
+    "Freya",
+    "Nalu"
+   ],
+   "status": "ready",
+   "access": "members",
+   "art": "meadow-trail-walker-1600.jpg",
+   "line": "Freya counts the breath to your steps, four in and six out, with a soft hand drum on each count and a river over stones far below. Any path will do: a street, a park, a trail.",
+   "length": 613.67,
+   "src": "media/walk-stone-breath.mp4",
+   "words": "words/walk-stone-breath.json",
+   "moving": true,
+   "only": "peaks",
+   "peaks": {
+    "src": "media/walk-stone-breath.mp4",
+    "length": 613.67,
+    "whole": true,
+    "signup": true,
+    "note": "",
+    "words": "words/walk-stone-breath.json"
+   }
+  },
+  {
+   "id": "walk-forest",
+   "title": "The Forest Walk",
+   "sub": "The senses, one by one",
+   "kind": "walk",
+   "route": "both",
+   "voices": [
+    "Freya",
+    "Nalu"
+   ],
+   "status": "ready",
+   "access": "members",
+   "art": "peaks-trail-1100.jpg",
+   "line": "Forest bathing, as Japan names it: slow, with nowhere to get to. Freya opens the senses one at a time under the wind in a pine forest. A park, or a single tree on your street, will do.",
+   "length": 849.39,
+   "src": "media/walk-forest.mp4",
+   "words": "words/walk-forest.json",
+   "moving": true,
+   "only": "peaks",
+   "peaks": {
+    "src": "media/walk-forest.mp4",
+    "length": 849.39,
+    "whole": true,
+    "members": true,
+    "note": "",
+    "words": "words/walk-forest.json"
+   }
+  },
+  {
+   "id": "walk-home",
+   "title": "The Walk Home",
+   "sub": "The evening walk of thanks",
+   "kind": "walk",
+   "route": "both",
+   "voices": [
+    "Freya",
+    "Nalu"
+   ],
+   "status": "ready",
+   "access": "members",
+   "art": "peaks-meadow-evening-800.jpg",
+   "line": "An evening walk of thanks, home from work or around the block as the light goes. On the way you count the ones who carried you, under crickets in the high desert and the wind in the pines.",
+   "length": 697.66,
+   "src": "media/walk-home.mp4",
+   "words": "words/walk-home.json",
+   "moving": true,
+   "only": "peaks",
+   "peaks": {
+    "src": "media/walk-home.mp4",
+    "length": 697.66,
+    "whole": true,
+    "members": true,
+    "note": "",
+    "words": "words/walk-home.json"
+   }
+  },
+  {
+   "id": "walk-before-the-big-moment",
+   "title": "A Walk Before the Big Moment",
+   "sub": "Five minutes on your feet",
+   "kind": "walk",
+   "route": "both",
+   "voices": [
+    "Freya",
+    "Nalu"
+   ],
+   "status": "ready",
+   "access": "members",
+   "art": "sand-road-800.jpg",
+   "line": "Five minutes between one thing and the next: walk the ground until it is ordinary, then the breath counted to your steps, by a small canyon stream.",
+   "length": 316.42,
+   "src": "media/walk-before-the-big-moment.mp4",
+   "words": "words/walk-before-the-big-moment.json",
+   "moving": true,
+   "only": "peaks",
+   "peaks": {
+    "src": "media/walk-before-the-big-moment.mp4",
+    "length": 316.42,
+    "whole": true,
+    "members": true,
+    "note": "",
+    "words": "words/walk-before-the-big-moment.json"
+   }
+  },
+  {
+   "id": "sound-bath",
+   "title": "The Sound Bath",
+   "sub": "A full guided session",
+   "kind": "bath",
+   "route": "west",
+   "voices": [
+    "Freya",
+    "Nalu"
+   ],
+   "line": "The whole set, one long arc. Freya opens and names each instrument as it enters: drums, rattle, flute, bowls, gong, chimes, rain stick, ocean drum. Stone breaths, a return, and Nalu’s message for the day.",
+   "access": "members",
+   "art": "./img/sound/sess-sound-bath-1200.jpg",
+   "status": "ready",
+   "guided": true,
+   "src": "media/sound-bath.mp4",
+   "length": 1724.93,
+   "words": "words/sound-bath.json",
+   "peaks": {
+    "src": "media/sound-bath.mp4",
+    "length": 1724.93,
+    "whole": true,
+    "members": true,
+    "note": "",
+    "words": "words/sound-bath.json"
+   }
+  },
+  {
+   "id": "abundance-bath",
+   "title": "A Sound Bath for Abundance",
+   "sub": "What you care for cares for you back",
+   "kind": "bath",
+   "route": "both",
+   "voices": [
+    "Freya",
+    "Nalu"
+   ],
+   "line": "Bowls and a warm steady drum under words of thanks and plenty. For the morning of a big day, or the evening after one.",
+   "access": "members",
+   "art": "./img/sound/sess-abundance-bath-1200.jpg",
+   "status": "ready",
+   "guided": true,
+   "src": "media/abundance-bath.mp4",
+   "length": 1327.34,
+   "words": "words/abundance-bath.json",
+   "peaks": {
+    "src": "media/abundance-bath.mp4",
+    "length": 1327.34,
+    "whole": true,
+    "members": true,
+    "note": "",
+    "words": "words/abundance-bath.json"
+   }
+  },
+  {
+   "id": "drum-journey",
+   "title": "The Drum Journey",
+   "sub": "For the deep end",
+   "kind": "sound",
+   "route": "both",
+   "voices": [
+    "Freya",
+    "Nalu"
+   ],
+   "line": "The big deep drum, steady, with the hand drum and rattle beside it. A beat to lie down inside, and a clear call back at the end.",
+   "access": "members",
+   "art": "./img/sound/sess-drum-journey-1200.jpg",
+   "status": "ready",
+   "guided": true,
+   "src": "media/drum-journey.mp4",
+   "length": 938.5,
+   "words": "words/drum-journey.json",
+   "peaks": {
+    "src": "media/drum-journey.mp4",
+    "length": 938.5,
+    "whole": true,
+    "members": true,
+    "note": "",
+    "words": "words/drum-journey.json"
+   }
+  },
+  {
+   "id": "embers-and-stars",
+   "title": "Embers and Stars",
+   "sub": "For the evening",
+   "kind": "sound",
+   "route": "west",
+   "voices": [
+    "Freya",
+    "Nalu"
+   ],
+   "line": "The fire low and far water. Freya opens and names each instrument, the drum thins to almost nothing, and Nalu leaves a message for the day.",
+   "access": "members",
+   "art": "fire-moon-800.jpg",
+   "status": "ready",
+   "guided": true,
+   "src": "media/embers-and-stars.mp4",
+   "length": 588.14,
+   "words": "words/embers-and-stars.json",
+   "peaks": {
+    "src": "media/embers-and-stars.mp4",
+    "length": 588.14,
+    "whole": true,
+    "signup": true,
+    "note": "",
+    "words": "words/embers-and-stars.json"
+   }
+  },
+  {
+   "id": "place-japan",
+   "title": "Rain in the Mountains of Japan",
+   "sub": "A place session",
+   "kind": "place",
+   "route": "both",
+   "voices": [
+    "Freya",
+    "Nalu"
+   ],
+   "line": "A mountain river in the Japanese Alps. Bowls, chimes and a far flute, each one named and played alone, with stone breaths between.",
+   "access": "members",
+   "art": "./img/sound/place-japan-800.jpg",
+   "only": "peaks",
+   "status": "ready",
+   "guided": true,
+   "src": "media/place-japan.mp4",
+   "length": 911.47,
+   "words": "words/place-japan.json",
+   "peaks": {
+    "src": "media/place-japan.mp4",
+    "length": 911.47,
+    "whole": true,
+    "signup": true,
+    "note": "",
+    "words": "words/place-japan.json"
+   }
+  },
+  {
+   "id": "place-mountains",
+   "title": "High in the Mountains",
+   "sub": "A place session",
+   "kind": "place",
+   "route": "both",
+   "voices": [
+    "Freya",
+    "Nalu"
+   ],
+   "line": "A mountain stream in the high country and wind in the pines. The big deep drum far below, the flute above it, and room to breathe.",
+   "access": "members",
+   "art": "river-peaks-900.jpg",
+   "only": "peaks",
+   "status": "ready",
+   "guided": true,
+   "src": "media/place-mountains.mp4",
+   "length": 895.04,
+   "words": "words/place-mountains.json",
+   "peaks": {
+    "src": "media/place-mountains.mp4",
+    "length": 895.04,
+    "whole": true,
+    "members": true,
+    "note": "",
+    "words": "words/place-mountains.json"
+   }
+  },
+  {
+   "id": "place-coast",
+   "title": "The California Coast",
+   "sub": "A place session",
+   "kind": "place",
+   "route": "both",
+   "voices": [
+    "Freya",
+    "Nalu"
+   ],
+   "line": "Slow waves on a California beach. The ocean drum answers the waves, the hand drum keeps the count, and the breath rides both.",
+   "access": "members",
+   "art": "pacific-waves-800.jpg",
+   "only": "peaks",
+   "status": "ready",
+   "guided": true,
+   "src": "media/place-coast.mp4",
+   "length": 927.96,
+   "words": "words/place-coast.json",
+   "peaks": {
+    "src": "media/place-coast.mp4",
+    "length": 927.96,
+    "whole": true,
+    "members": true,
+    "note": "",
+    "words": "words/place-coast.json"
+   }
+  },
+  {
+   "id": "place-baltic",
+   "title": "The Baltic Shore",
+   "sub": "The Baltic Sea",
+   "kind": "place",
+   "route": "both",
+   "voices": [
+    "Freya",
+    "Nalu"
+   ],
+   "line": "Small waves on the Baltic shore and wind in the pines. Soft drum, rattle and chimes, and a far messenger message for the day.",
+   "access": "members",
+   "art": "./img/sound/place-baltic-800.jpg",
+   "only": "peaks",
+   "status": "ready",
+   "guided": true,
+   "src": "media/place-baltic.mp4",
+   "length": 909.99,
+   "words": "words/place-baltic.json",
+   "peaks": {
+    "src": "media/place-baltic.mp4",
+    "length": 909.99,
+    "whole": true,
+    "members": true,
+    "note": "",
+    "words": "words/place-baltic.json"
+   }
+  },
+  {
+   "id": "stone-breath",
+   "title": "The Stone Breath, Five Rounds",
+   "sub": "In four, hold four, out six, rest four",
+   "kind": "breath",
+   "route": "both",
+   "voices": [
+    "Freya"
+   ],
+   "status": "ready",
+   "access": "free",
+   "art": "hand-stone-800.jpg",
+   "line": "The simplest door. Freya counts five rounds with the drum. The exhale is where the calm lives.",
+   "length": 198.08,
+   "src": "media/stone-breath.mp4",
+   "stations": [
+    {
+     "n": "I",
+     "title": "The stone breath",
+     "start": 0.0,
+     "length": 47.3,
+     "art": "hand-stone-800.jpg",
+     "access": "free"
+    },
+    {
+     "n": "II",
+     "title": "Round one",
+     "start": 47.3,
+     "length": 19.58,
+     "art": "hand-stone-800.jpg",
+     "access": "free"
+    },
+    {
+     "n": "III",
+     "title": "Round two",
+     "start": 66.88,
+     "length": 19.43,
+     "art": "hand-stone-800.jpg",
+     "access": "free"
+    },
+    {
+     "n": "IV",
+     "title": "Round three",
+     "start": 86.31,
+     "length": 19.43,
+     "art": "hand-stone-800.jpg",
+     "access": "free"
+    },
+    {
+     "n": "V",
+     "title": "Round four",
+     "start": 105.74,
+     "length": 19.43,
+     "art": "hand-stone-800.jpg",
+     "access": "free"
+    },
+    {
+     "n": "VI",
+     "title": "Round five",
+     "start": 125.17,
+     "length": 19.22,
+     "art": "hand-stone-800.jpg",
+     "access": "free"
+    },
+    {
+     "n": "VII",
+     "title": "After",
+     "start": 144.39,
+     "length": 53.69,
+     "art": "hand-stone-800.jpg",
+     "access": "free"
+    }
+   ],
+   "words": "words/stone-breath.json",
+   "peaks": {
+    "src": "media/stone-breath.mp4",
+    "length": 198.08,
+    "whole": true,
+    "words": "words/stone-breath.json",
+    "note": ""
+   }
+  },
+  {
+   "id": "before-the-big-moment",
+   "title": "Before the Big Moment",
+   "sub": "The board, the race, the stage",
+   "kind": "breath",
+   "route": "east",
+   "voices": [
+    "Freya",
+    "Nalu"
+   ],
+   "status": "ready",
+   "access": "members",
+   "art": "sedona-bellrock-800.jpg",
+   "line": "Six minutes before you walk in. Panic, ego and pride named, and answered with the breath.",
+   "length": 361.56,
+   "src": "media/before-the-big-moment.mp4",
+   "stations": [
+    {
+     "n": "I",
+     "title": "Before you walk in",
+     "start": 0.0,
+     "length": 49.0,
+     "art": "peaks-morning-1000.jpg",
+     "access": "members"
+    },
+    {
+     "n": "II",
+     "title": "Stay in state",
+     "start": 49.0,
+     "length": 43.75,
+     "art": "peaks-snow-800.jpg",
+     "access": "members"
+    },
+    {
+     "n": "III",
+     "title": "The breath",
+     "start": 92.75,
+     "length": 60.07,
+     "art": "hand-stone-800.jpg",
+     "access": "members"
+    },
+    {
+     "n": "IV",
+     "title": "Panic",
+     "start": 152.82,
+     "length": 73.93,
+     "art": "dune-bank-800.jpg",
+     "access": "members"
+    },
+    {
+     "n": "V",
+     "title": "Ego",
+     "start": 226.75,
+     "length": 35.73,
+     "art": "sheep-butte-900.jpg",
+     "access": "members"
+    },
+    {
+     "n": "VI",
+     "title": "Pride",
+     "start": 262.48,
+     "length": 24.76,
+     "art": "sheep-butte-900.jpg",
+     "access": "members"
+    },
+    {
+     "n": "VII",
+     "title": "Name it",
+     "start": 287.24,
+     "length": 23.83,
+     "art": "sheep-butte-900.jpg",
+     "access": "members"
+    },
+    {
+     "n": "VIII",
+     "title": "Walk in",
+     "start": 311.07,
+     "length": 50.49,
+     "art": "peaks-morning-1000.jpg",
+     "access": "members"
+    }
+   ],
+   "words": "words/before-the-big-moment.json",
+   "peaks": {
+    "src": "media/before-the-big-moment.mp4",
+    "length": 361.56,
+    "whole": true,
+    "signup": true,
+    "note": "",
+    "words": "words/before-the-big-moment.json"
+   }
+  },
+  {
+   "id": "the-long-exhale",
+   "title": "The Long Exhale",
+   "sub": "For night",
+   "kind": "breath",
+   "route": "west",
+   "voices": [
+    "Nalu"
+   ],
+   "status": "ready",
+   "access": "members",
+   "art": "peaks-lake-sunset-1000.jpg",
+   "line": "A small fire, the long breath out, the visit, and the night. Nalu, slow, for the end of the day.",
+   "length": 762.26,
+   "src": "media/the-long-exhale.mp4",
+   "stations": [
+    {
+     "n": "I",
+     "title": "Evening",
+     "start": 0.0,
+     "length": 39.48,
+     "art": "fire-circle-800.jpg",
+     "access": "members"
+    },
+    {
+     "n": "II",
+     "title": "The long breath out",
+     "start": 39.48,
+     "length": 107.61,
+     "art": "hand-stone-800.jpg",
+     "access": "members"
+    },
+    {
+     "n": "III",
+     "title": "The visit",
+     "start": 147.09,
+     "length": 102.72,
+     "art": "fire-circle-800.jpg",
+     "access": "members"
+    },
+    {
+     "n": "IV",
+     "title": "Held up by hands like these",
+     "start": 249.81,
+     "length": 49.63,
+     "art": "stone-bowl-800.jpg",
+     "access": "members"
+    },
+    {
+     "n": "V",
+     "title": "Her heartbeat",
+     "start": 299.44,
+     "length": 47.36,
+     "art": "fire-moon-800.jpg",
+     "access": "members"
+    },
+    {
+     "n": "VI",
+     "title": "Outward",
+     "start": 346.8,
+     "length": 45.63,
+     "art": "valley-sunset-900.jpg",
+     "access": "members"
+    },
+    {
+     "n": "VII",
+     "title": "Night",
+     "start": 392.43,
+     "length": 369.83,
+     "art": "fire-moon-800.jpg",
+     "access": "members"
+    }
+   ],
+   "words": "words/the-long-exhale.json",
+   "peaks": {
+    "src": "media/the-long-exhale.mp4",
+    "length": 762.26,
+    "whole": true,
+    "signup": true,
+    "note": "",
+    "words": "words/the-long-exhale.json"
+   }
+  },
+  {
+   "id": "the-push",
+   "title": "The Push",
+   "sub": "The workout",
+   "kind": "move",
+   "route": "east",
+   "voices": [
+    "Freya"
+   ],
+   "length": 277.74,
+   "status": "ready",
+   "access": "members",
+   "art": "red-trail-walker-800.jpg",
+   "line": "One easy minute, then the build. Freya is the coach: the breath locked to the feet, the museum of proof opened.",
+   "src": "media/the-push.mp4",
+   "words": "words/the-push.json",
+   "moving": true,
+   "peaks": {
+    "src": "media/the-push.mp4",
+    "length": 277.74,
+    "whole": true,
+    "members": true,
+    "note": "",
+    "words": "words/the-push.json"
+   }
+  },
+  {
+   "id": "empty-quarter",
+   "title": "The Empty Quarter",
+   "sub": "A crossing",
+   "kind": "crossing",
+   "route": "west",
+   "voices": [
+    "Nalu"
+   ],
+   "length": 367.72,
+   "status": "ready",
+   "access": "members",
+   "art": "dune-slope-800.jpg",
+   "line": "The largest sand desert on earth, and the people who crossed it. Nalu tells it over the desert wind.",
+   "src": "media/empty-quarter.mp4",
+   "words": "words/empty-quarter.json"
+  },
+  {
+   "id": "the-abundance-meditation",
+   "title": "The Abundance Meditation",
+   "kind": "abundance",
+   "route": "both",
+   "voices": [],
+   "status": "coming",
+   "access": "members",
+   "art": "corn-sunset-900.jpg",
+   "shown": "15 min",
+   "line": "Tony’s own long work. The deep end of the journey."
+  },
+  {
+   "id": "four-movements",
+   "title": "Four Movements",
+   "kind": "abundance",
+   "route": "both",
+   "voices": [],
+   "status": "coming",
+   "access": "members",
+   "art": "corn-sunset-900.jpg",
+   "shown": "17 min",
+   "line": "Tony’s own long work. The deep end of the journey."
+  },
+  {
+   "id": "the-full-crossing",
+   "title": "The Full Crossing",
+   "kind": "abundance",
+   "route": "both",
+   "voices": [],
+   "status": "coming",
+   "access": "members",
+   "art": "corn-sunset-900.jpg",
+   "shown": "27 min",
+   "line": "Tony’s own long work. The deep end of the journey."
+  },
+  {
+   "id": "the-whole-crossing",
+   "title": "The Whole Crossing",
+   "kind": "abundance",
+   "route": "both",
+   "voices": [],
+   "status": "coming",
+   "access": "members",
+   "art": "corn-sunset-900.jpg",
+   "shown": "43 min",
+   "line": "Tony’s own long work. The deep end of the journey."
+  }
+ ]
+}

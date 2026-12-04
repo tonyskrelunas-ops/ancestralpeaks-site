@@ -1,0 +1,196 @@
+/* THE SOUND SESSIONS (12/3/2026). One sheet for both pages: unlostcode.com/sound/ and the sound part of ancestralpeaks.com/journey-west/.
+   Every name begins snd- . Each site gives its own fonts and colours through the few values below; nothing in either site's shell is touched. */
+body.sound{
+  --s-display:var(--display); --s-text:var(--text); --s-ink:var(--ink); --s-soft:var(--soft); --s-paper:var(--paper); --s-paper2:var(--paper2);
+  --s-dark:var(--ink); --s-on:var(--paper); --s-on-soft:#D9CFBD; --s-acc:var(--gold-ink); --s-acc-d:var(--gold);
+  --s-line:var(--ink); --s-line-soft:var(--line); --s-line-d:var(--line-d); --s-pad:var(--pad); --s-r:0px; --s-opsz:'opsz' 144; --s-hw:800;
+}
+body.jw{
+  --s-display:var(--display); --s-text:var(--text); --s-ink:var(--ink); --s-soft:var(--ink-2); --s-paper:var(--stone); --s-paper2:var(--stone-2);
+  --s-dark:var(--night); --s-on:#fff; --s-on-soft:rgba(255,255,255,.86); --s-acc:var(--earth); --s-acc-d:var(--amber);
+  --s-line:var(--ink); --s-line-soft:var(--line); --s-line-d:var(--line-light); --s-pad:var(--gutter); --s-r:14px; --s-opsz:normal; --s-hw:800;
+}
+
+/* ---------- small shared pieces ---------- */
+.snd-k{font:800 .85rem/1.3 var(--s-text);letter-spacing:.16em;text-transform:uppercase;color:var(--s-acc);margin:0}
+.snd-dark .snd-k,.snd-band .snd-k{color:var(--s-acc-d)}
+.snd-h3{font:var(--s-hw) clamp(1.75rem,7.4vw,2.5rem)/1 var(--s-display);letter-spacing:-.022em;font-variation-settings:var(--s-opsz);margin:0;text-wrap:balance}
+.snd-p{font:500 clamp(1.08rem,4.5vw,1.22rem)/1.48 var(--s-text);margin:0;text-wrap:pretty}
+.snd-dark{background:var(--s-dark);color:var(--s-on)}
+.snd-dark .snd-p{color:var(--s-on-soft)}
+.snd-in{max-width:84rem;margin:0 auto;padding:clamp(3.4rem,11vw,6.8rem) var(--s-pad)}
+.snd-disc{display:inline-grid;place-items:center;width:3.4rem;height:3.4rem;border-radius:50%;background:var(--s-on);color:var(--s-dark);flex:none;box-shadow:0 .5rem 1.4rem -.4rem rgba(0,0,0,.6)}
+.snd-disc svg{width:1.5rem;height:1.5rem;fill:currentColor}
+.snd-disc .ic-pause{display:none}
+.is-playing>.snd-disc .ic-play,.is-playing .snd-disc .ic-play{display:none}
+.is-playing>.snd-disc .ic-pause,.is-playing .snd-disc .ic-pause{display:block}
+
+/* ---------- the opening (unlostcode.com) ---------- */
+.snd-hero{position:relative;isolation:isolate;display:grid;align-items:end;min-height:min(50rem,calc(100svh - 5.6rem));padding:0;background:#16130F;color:var(--s-on);overflow:hidden}
+.snd-hero picture,.snd-hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.snd-hero picture img{object-position:50% 40%}
+.snd-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(22,19,15,.28) 0%,rgba(22,19,15,.08) 26%,rgba(22,19,15,.62) 58%,rgba(22,19,15,.95) 100%)}
+.snd-hero__in{width:100%;padding-top:13rem;padding-bottom:2.4rem}
+.snd-hero .h1{margin-top:.9rem;text-shadow:0 2px 30px rgba(0,0,0,.4)}
+.snd-hero .h1 em{font-style:italic;font-weight:600;color:var(--gold)}
+.snd-hero .lede{margin-top:1.3rem;max-width:29em}
+.snd-hero .go{color:var(--paper)}
+.snd-hero__safe{margin-top:1.6rem;font:700 .95rem/1.4 var(--s-text);letter-spacing:.03em;color:#E6DDCB}
+.snd-today{display:inline-flex;align-items:center;gap:1rem;background:none;border:0;padding:0;margin-top:1.9rem;color:inherit;cursor:pointer;text-align:left}
+.snd-today span.t{display:grid;gap:.15rem}
+.snd-today small{font:800 .82rem/1.3 var(--s-text);letter-spacing:.16em;text-transform:uppercase;color:var(--s-acc-d)}
+.snd-today b{font:var(--s-hw) clamp(1.45rem,6.2vw,2rem)/1.05 var(--s-display);letter-spacing:-.02em;border-bottom:3px solid currentColor;padding-bottom:.2rem}
+.snd-today .snd-disc{width:4.4rem;height:4.4rem}
+.snd-today .snd-disc svg{width:1.9rem;height:1.9rem}
+.snd-today:hover .snd-disc{transform:scale(1.05)}
+.snd-disc{transition:transform .2s ease}
+@media (min-width:860px){
+  .snd-hero{min-height:min(54rem,calc(100svh - 4.4rem))}
+  .snd-hero::after{background:linear-gradient(180deg,rgba(22,19,15,.2) 0%,rgba(22,19,15,.05) 30%,rgba(22,19,15,.55) 66%,rgba(22,19,15,.94) 100%),linear-gradient(90deg,rgba(22,19,15,.5) 0%,rgba(22,19,15,0) 62%)}
+  .snd-hero__in{padding-top:5.5rem;padding-bottom:2.6rem}
+  .snd-hero .h1{font-size:clamp(4rem,8.6vw,7.6rem)}
+  .snd-hero .lede{margin-top:1.1rem}
+  .snd-today{margin-top:1.5rem}
+  .snd-hero__safe{margin-top:1.2rem}
+}
+
+/* ---------- the opening band (Peaks) ---------- */
+.snd-band{position:relative;isolation:isolate;display:grid;align-items:end;min-height:min(86svh,44rem);background:var(--s-dark);color:#fff;overflow:hidden}
+.snd-band>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.snd-band::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(16,11,13,.25) 0%,rgba(16,11,13,.1) 30%,rgba(16,11,13,.7) 68%,rgba(16,11,13,.94) 100%)}
+.snd-band__in{padding:9rem var(--s-pad) clamp(2.4rem,7vw,4.2rem);max-width:84rem;width:100%;margin:0 auto}
+.snd-band h2{font-size:clamp(2.7rem,11.5vw,5.6rem);margin-top:.7rem;max-width:12em;text-shadow:0 2px 30px rgba(0,0,0,.4)}
+.snd-band .snd-p{margin-top:1.1rem;max-width:32em;color:rgba(255,255,255,.93)}
+
+/* ---------- the sessions ---------- */
+.snd-cards{display:grid;gap:2.8rem 2rem;margin-top:2.6rem;list-style:none;padding:0}
+.snd-card{display:grid;align-content:start;gap:0}
+.snd-card__pic{position:relative;display:block;width:100%;padding:0;border:0;background:#1b1712;cursor:pointer;overflow:hidden;border-radius:var(--s-r)}
+.snd-card__pic img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;transition:transform .6s ease}
+.snd-card__pic:hover img{transform:scale(1.03)}
+.snd-card__pic .snd-disc{position:absolute;left:1rem;bottom:1rem}
+.snd-card .snd-k{margin-top:1.1rem}
+.snd-card .snd-h3{margin-top:.45rem}
+.snd-card .snd-p{margin-top:.7rem;max-width:30em;color:var(--s-soft)}
+.snd-dark .snd-card .snd-p{color:var(--s-on-soft)}
+.snd-cards--big .snd-h3{font-size:clamp(2.1rem,9vw,3.3rem)}
+.snd-cards--big .snd-card__pic img{aspect-ratio:3/2}
+@media (min-width:720px){
+  .snd-cards{grid-template-columns:1fr 1fr;gap:3.4rem 2.4rem}
+  .snd-cards--3{grid-template-columns:repeat(3,1fr)}
+  .snd-cards--3 .snd-h3{font-size:clamp(1.6rem,2.6vw,2.2rem)}
+}
+@media (min-width:1100px){.snd-cards--big{gap:4.4rem 3.4rem}}
+.snd-sub{font:var(--s-hw) clamp(1.9rem,8vw,2.8rem)/1 var(--s-display);letter-spacing:-.02em;font-variation-settings:var(--s-opsz);margin:3.6rem 0 0}
+
+/* ---------- how a session goes ---------- */
+.snd-how{list-style:none;padding:0;margin:2.6rem 0 0;display:grid;border-top:2px solid var(--s-line-d);counter-reset:how}
+.snd-how li{counter-increment:how;display:grid;grid-template-columns:3.2rem 1fr;gap:.2rem 1rem;padding:1.25rem 0 1.35rem;border-bottom:1px solid var(--s-line-d)}
+.snd-how li::before{content:counter(how);font:var(--s-hw) 2.4rem/1 var(--s-display);color:var(--s-acc-d);font-variation-settings:var(--s-opsz)}
+.snd-how b{font:var(--s-hw) clamp(1.4rem,6vw,1.75rem)/1.1 var(--s-display);letter-spacing:-.015em}
+.snd-how span{grid-column:2;font:500 1.08rem/1.45 var(--s-text);color:var(--s-on-soft)}
+@media (min-width:900px){.snd-how{grid-template-columns:1fr 1fr;column-gap:4.5rem}}
+.snd-reader{margin-top:2.6rem}
+
+/* ---------- the instruments ---------- */
+.snd-inst{list-style:none;padding:0;margin:2.6rem 0 0;display:grid;gap:0;border-top:2px solid var(--s-line)}
+.snd-inst li{display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr);gap:1.1rem;align-items:start;padding:1.3rem 0;border-bottom:1px solid var(--s-line-soft)}
+.snd-inst figure{margin:0;position:relative;overflow:hidden;border-radius:var(--s-r);background:#1b1712}
+.snd-inst img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.snd-inst .snd-h3{font-size:clamp(1.55rem,6.6vw,2.1rem)}
+.snd-inst .snd-p{margin-top:.55rem;font-size:clamp(1.02rem,4.2vw,1.12rem);color:var(--s-soft)}
+.snd-clip{display:inline-flex;align-items:center;gap:.7rem;margin-top:.95rem;padding:0;border:0;background:none;cursor:pointer;color:inherit;font:800 1rem/1.2 var(--s-text);text-align:left}
+.snd-clip .snd-disc{width:2.9rem;height:2.9rem;background:var(--s-ink);color:var(--s-paper);box-shadow:none}
+.snd-clip .snd-disc svg{width:1.2rem;height:1.2rem}
+.snd-clip span.l{border-bottom:2px solid currentColor;padding-bottom:.1rem}
+.snd-clip.is-wait{cursor:default}
+.snd-clip.is-wait .snd-disc{background:none;color:var(--s-soft);border:2px dashed currentColor}
+.snd-clip.is-wait span.l{border-bottom-style:dashed;color:var(--s-soft)}
+@media (min-width:720px){
+  .snd-inst{grid-template-columns:repeat(3,1fr);gap:3rem 2rem;border-top:0}
+  .snd-inst li{display:block;padding:0;border:0}
+  .snd-inst .snd-h3{margin-top:1.1rem}
+}
+@media (min-width:1100px){.snd-inst{grid-template-columns:repeat(4,1fr);gap:3.6rem 2.2rem}}
+
+/* ---------- the places ---------- */
+.snd-places{list-style:none;padding:0;margin:2.6rem 0 0;display:grid;gap:1rem}
+.snd-place{position:relative;isolation:isolate;display:grid;align-items:end;min-height:19rem;overflow:hidden;border-radius:var(--s-r);background:#16130F;color:#fff}
+.snd-place img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.snd-place::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(16,13,10,0) 30%,rgba(16,13,10,.78) 100%)}
+.snd-place div{padding:1.3rem 1.2rem 1.25rem}
+.snd-place .snd-k{color:#fff;opacity:.92}
+.snd-place .snd-h3{font-size:clamp(2.2rem,9.6vw,3.8rem);margin-top:.3rem;color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.45)}
+.snd-place .snd-p{margin-top:.5rem;color:rgba(255,255,255,.95);max-width:26em}
+.snd-place a{color:inherit;font-weight:800;text-underline-offset:3px}
+@media (min-width:860px){
+  .snd-places{grid-template-columns:1fr 1fr;gap:1.2rem}
+  .snd-place{min-height:24rem}
+  .snd-place:first-child{grid-column:1/-1;min-height:34rem}
+  .snd-place div{padding:2rem 2rem 1.9rem}
+}
+
+/* ---------- the far messengers ---------- */
+.snd-fm{display:grid;gap:0;margin-top:2.6rem;border-top:2px solid var(--s-line)}
+.snd-fm article{padding:1.7rem 0 1.9rem;border-bottom:1px solid var(--s-line-soft)}
+.snd-fm .snd-h3{font-size:clamp(2.1rem,9vw,3.2rem)}
+.snd-fm .snd-p{margin-top:.75rem;max-width:31em}
+.snd-fm .snd-p+.snd-p{margin-top:.7rem}
+.snd-fm em.his{font-style:normal;font-weight:800;color:var(--s-acc)}
+@media (min-width:860px){
+  .snd-fm{grid-template-columns:1fr 1fr;column-gap:4.5rem}
+  .snd-fm article{padding:2.1rem 0 2.3rem}
+}
+.snd-said{font:italic 600 clamp(1.6rem,6.8vw,2.6rem)/1.15 var(--s-display);letter-spacing:-.012em;max-width:22em;margin:1.6rem 0 0;text-wrap:balance}
+body.jw .snd-said{font-style:normal;font-weight:800;letter-spacing:-.02em}
+.snd-src{margin-top:1.8rem;font:500 .98rem/1.5 var(--s-text);color:var(--s-soft);max-width:60em}
+
+/* ---------- the science ---------- */
+.snd-paper2{background:var(--s-paper2)}
+.snd-sci{display:grid;gap:0;margin-top:2.6rem;border-top:2px solid var(--s-line)}
+.snd-sci article{padding:1.6rem 0 1.8rem;border-bottom:1px solid var(--s-line-soft)}
+.snd-sci .snd-p{margin-top:.7rem;max-width:32em}
+.snd-sci sup{font:800 .72em/1 var(--s-text);color:var(--s-acc);margin-left:.1em}
+@media (min-width:860px){.snd-sci{grid-template-columns:1fr 1fr;column-gap:4.5rem}}
+.snd-plain{font:var(--s-hw) clamp(1.5rem,6.4vw,2.2rem)/1.1 var(--s-display);letter-spacing:-.018em;margin:2.2rem 0 0;max-width:22em;font-variation-settings:var(--s-opsz)}
+.snd-notes{margin:1.8rem 0 0;padding:0 0 0 1.4rem;font:500 .98rem/1.5 var(--s-text);color:var(--s-soft);max-width:62em}
+.snd-notes li{padding-left:.3rem}
+.snd-notes li+li{margin-top:.5rem}
+.snd-notes i{font-style:italic}
+
+/* ---------- the message for the day ---------- */
+.snd-msg{position:relative;isolation:isolate;background:var(--s-dark);color:#fff;overflow:hidden}
+.snd-msg>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.snd-msg::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(14,12,18,.62),rgba(14,12,18,.8))}
+.snd-msg .snd-in{max-width:60rem;margin:0 auto}
+.snd-msg .snd-k{color:var(--s-acc-d)}
+.snd-msg h2{font:var(--s-hw) clamp(2.5rem,10.5vw,4.8rem)/.98 var(--s-display);letter-spacing:-.025em;font-variation-settings:var(--s-opsz);margin:.7rem 0 0;color:#fff}
+.snd-msg .snd-p{margin-top:1.1rem;max-width:30em;color:rgba(255,255,255,.92)}
+.snd-msg__play{display:inline-flex;align-items:center;gap:1.1rem;margin-top:2rem;padding:0;border:0;background:none;color:#fff;cursor:pointer;text-align:left}
+.snd-msg__play .snd-disc{width:4.6rem;height:4.6rem;background:#fff;color:#16130F}
+.snd-msg__play .snd-disc svg{width:2rem;height:2rem}
+.snd-msg__play span.t{display:grid;gap:.2rem}
+.snd-msg__play b{font:var(--s-hw) clamp(1.5rem,6.4vw,2rem)/1.05 var(--s-display);letter-spacing:-.02em}
+.snd-msg__play small{font:700 1rem/1.3 var(--s-text);color:rgba(255,255,255,.85)}
+.snd-msg__play.is-wait{cursor:default}
+.snd-msg__play.is-wait .snd-disc{background:none;color:#fff;border:2px dashed rgba(255,255,255,.75);box-shadow:none}
+.snd-msg__words{margin-top:1.8rem;font:500 clamp(1.3rem,5.6vw,1.75rem)/1.42 var(--s-display);max-width:28em}
+.snd-msg__words p{margin:0}.snd-msg__words p+p{margin-top:.7em}
+.snd-msg__words .w{color:rgba(255,255,255,.55);transition:color .2s}
+.snd-msg__words .w.r{color:rgba(255,255,255,.95)}
+.snd-msg__words .w.c{color:var(--s-acc-d)}
+
+/* ---------- where it goes next (unlostcode.com) ---------- */
+.snd-daily{margin-top:1.4rem;display:grid;gap:.1rem;list-style:none;padding:0;border-top:2px solid var(--s-line)}
+.snd-daily li{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;padding:.85rem 0;border-bottom:1px solid var(--s-line-soft);font:700 clamp(1.15rem,4.9vw,1.4rem)/1.25 var(--s-text)}
+.snd-daily span{font:600 1rem/1.3 var(--s-text);color:var(--s-soft);white-space:nowrap}
+.sound .foot{padding-bottom:8rem}
+.sound .whole .jp{margin-top:2.4rem}
+
+/* ---------- Peaks: the page's own section heads over the shared parts ---------- */
+body.jw .snd-dark .jw-head p:not(.label){color:rgba(255,255,255,.9)}
+body.jw .snd-dark .label{color:rgba(255,255,255,.75)}
+body.jw .snd-dark h2{color:#fff}
+body.jw .snd-wide{max-width:none;padding:0}
+body.jw .snd-clip,body.jw .snd-card__pic,body.jw .snd-msg__play,body.jw .snd-today{font-family:var(--text)}
+body.jw .snd-next{display:grid;gap:.8rem}
