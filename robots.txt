@@ -7,6 +7,7 @@ Disallow: /films/new/
 Disallow: /family/
 Disallow: /friends/
 Disallow: /three-months/
+Disallow: /review/
 Disallow: /member/
 Disallow: /reader/
 Disallow: /stone-breath/listen/

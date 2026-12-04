@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your word · Ancestral Peaks</title>
+<meta name="description" content="What did Ancestral Peaks settle or do for you? A few lines, shared with your first name only.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#100B0D">
+<!-- 12/4/2026. Tony: "one ask is they offer a site review as soon as they experience.. only first names wil be shared .. what did it
+     settle or do for them", "its a way to start buildign reviews". The review goes to the one list's enquiry form (tribe-enquiry on
+     tribeawaken-capture, source peaks-review), read on the Mac. Nothing is published on the site until Tony says yes, and then
+     with the first name only. Not linked from the site. -->
+<style>
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;background:#100B0D;color:#f3ede2;font:18px/1.55 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+main{width:100%;max-width:32rem;margin:0 auto;padding:44px max(16px,env(safe-area-inset-right,0px)) 56px max(16px,env(safe-area-inset-left,0px))}
+.k{margin:0 0 10px;font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#D1A63C}
+h1{margin:0 0 12px;font:700 clamp(2.1rem,8.5vw,2.9rem)/1.06 Georgia,"Times New Roman",serif;color:#fff;text-wrap:balance}
+p{margin:0 0 18px;color:rgba(243,237,226,.8)}
+label{display:block;margin:0 0 6px;font-size:.95rem;color:rgba(243,237,226,.9)}
+.hint{display:block;margin:-2px 0 8px;font-size:.82rem;color:rgba(243,237,226,.6)}
+input,textarea{width:100%;font:inherit;padding:14px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:#1b1418;color:#fff;margin:0 0 18px}
+textarea{min-height:8.5em;resize:vertical;line-height:1.5}
+input:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid #D1A63C;outline-offset:2px}
+.ok{display:flex;gap:10px;align-items:flex-start;margin:0 0 20px;font-size:.92rem;color:rgba(243,237,226,.85)}
+.ok input{width:auto;margin:4px 0 0;accent-color:#D1A63C}
+button{width:100%;font:700 1.05rem/1 inherit;padding:16px;border:0;border-radius:999px;background:#A4431F;color:#fff;cursor:pointer}
+button[disabled]{opacity:.6}
+.msg{margin-top:16px;min-height:1.5em;color:#D1A63C}
+.done h1{margin-top:8px}
+</style>
+</head>
+<body>
+<main>
+  <section id="ask">
+    <p class="k">Ancestral Peaks · your word</p>
+    <h1>What did it settle or do for you?</h1>
+    <p>A few honest lines help the next person find their way here. Only your first name is ever shared.</p>
+    <form id="f" novalidate>
+      <label for="first">First name</label>
+      <input id="first" name="first" autocomplete="given-name" required maxlength="40">
+      <label for="what">What did it settle, or do for you?</label>
+      <span class="hint" id="what-hint">A morning, a hard day, a run, a night's sleep: whatever was true.</span>
+      <textarea id="what" name="what" required maxlength="1200" aria-describedby="what-hint"></textarea>
+      <label for="which">Which session or practice, if one stood out</label>
+      <input id="which" name="which" maxlength="120">
+      <label for="note">Anything for Tony alone <span class="hint" style="display:inline">(never shared)</span></label>
+      <textarea id="note" name="note" maxlength="1200" style="min-height:5em"></textarea>
+      <label class="ok" for="share"><input id="share" type="checkbox" checked> Ancestral Peaks may share my words with my first name.</label>
+      <button id="go" type="submit">Send my word</button>
+      <div class="msg" id="msg" role="status" aria-live="polite"></div>
+    </form>
+  </section>
+  <section id="thanks" class="done" hidden>
+    <p class="k">Ancestral Peaks</p>
+    <h1>Thank you.</h1>
+    <p>Your words reach Tony today. They help the next far messenger find the road.</p>
+    <p><a href="/listen/" style="color:#D1A63C">Back to the Listening Room</a></p>
+  </section>
+</main>
+<script src="/js/peaks-members.js?v=1204h"></script>
+<script>
+(function () {
+  var f = document.getElementById('f'), go = document.getElementById('go'), msg = document.getElementById('msg');
+  try {   // the first name the device already knows: the member's, or the free sign-up's
+    var n = (window.PeaksMembers && window.PeaksMembers.first) || ((JSON.parse(localStorage.getItem('ap.free') || 'null') || {}).name) || '';
+    if (n && n !== 'Member') document.getElementById('first').value = n.split(' ')[0];
+  } catch (e) {}
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var first = document.getElementById('first').value.trim().split(' ')[0], what = document.getElementById('what').value.trim();
+    if (!first) { msg.textContent = 'Please add your first name.'; document.getElementById('first').focus(); return; }
+    if (what.length < 3) { msg.textContent = 'A line or two about what it did for you, please.'; document.getElementById('what').focus(); return; }
+    var share = document.getElementById('share').checked, which = document.getElementById('which').value.trim(), note = document.getElementById('note').value.trim();
+    var b = new URLSearchParams();
+    b.set('form-name', 'tribe-enquiry'); b.set('name', first);
+    b.set('subject', 'Ancestral Peaks review' + (share ? '' : ' (not for sharing)'));
+    b.set('message', 'WHAT IT SETTLED OR DID: ' + what + (which ? '\nSESSION: ' + which : '') + (note ? '\nFOR TONY ALONE: ' + note : '') + '\nMAY SHARE WITH FIRST NAME: ' + (share ? 'yes' : 'no'));
+    b.set('source', 'peaks-review'); b.set('page', 'ancestralpeaks.com/review/'); b.set('bot-field', '');
+    go.disabled = true; msg.textContent = 'Sending…';
+    fetch('https://tribeawaken-capture.netlify.app/', { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: b.toString() })
+      .then(function () { document.getElementById('ask').hidden = true; document.getElementById('thanks').hidden = false; window.scrollTo(0, 0); })
+      .catch(function () { go.disabled = false; msg.textContent = 'The connection dropped. Please try again.'; });
+  });
+})();
+</script>
+</body>
+</html>
