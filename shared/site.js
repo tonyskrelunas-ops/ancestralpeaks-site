@@ -98,6 +98,7 @@ AP.pages = [
   { href: '/books/',    label: 'The Books',                n: '08', group: 'Read and watch', bar: true, ic: 'books', desc: 'The tools and deeper stories of the novels' },
   { href: '/stone-breath/', label: 'Stone Breath · Immersive Edition', n: '', group: 'Read and watch', bar: true, short: 'Stone Breath Edition', ic: 'edition', desc: 'The book as twenty-two days, read aloud' },   // 12/2 Tony: "stone breath and far messenger interactives should also be on"
   { href: '/far-messengers/', label: 'The Far Messengers · Immersive Edition', n: '', group: 'Read and watch', bar: true, short: 'Far Messengers Edition', ic: 'edition', desc: 'The whole book, read by a cast of voices' },
+  { href: '/council-fire/', label: 'The Council Fire · Immersive Edition', n: '', group: 'Read and watch', bar: true, short: 'Council Fire Edition', ic: 'edition', desc: 'The whole book, read by a cast of voices' },   // 12/3 Tony: "lets put council fire on the website too"
   { href: '/play/',     label: 'Games & Fireside Stories', n: '07', group: 'Gather',       bar: true,  ic: 'play',     desc: 'Two games and four stories by the fire' },
   { href: '/work/',     label: 'For Your Work',            n: '09', group: 'Gather',       bar: true,  ic: 'work',     desc: 'For teams, companies and boards' }
 ];
