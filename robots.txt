@@ -1,6 +1,20 @@
 User-agent: *
-Allow: /
+Disallow: /_review/
+Disallow: /versions/
+Disallow: /next/
+Disallow: /home-next/
+Disallow: /films/new/
+Disallow: /family/
+Disallow: /friends/
+Disallow: /member/
 Disallow: /reader/
+Disallow: /stone-breath/listen/
+Disallow: /stone-breath/open/
+Disallow: /far-messengers/open/
+Disallow: /far-messengers/read.html
+Disallow: /council-fire/open/
+Disallow: /play/next/
+Disallow: /play/versions/
 Disallow: /work/assets/
 
 Sitemap: https://ancestralpeaks.com/sitemap.xml
