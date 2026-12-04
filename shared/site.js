@@ -437,6 +437,9 @@ AP.cut = function(el, opts){
 AP.sound = {
   on: false, scene: null, ctx: null, master: null, _buttons: [], files: {}, _bed: null, _fileBed: null, _level: 1, _duck: 1, _noise: null, _started: false,
   register(scene, url){ AP.sound.files[scene] = url; },
+  // 12/3 Tony: "There is a water sound the whole time" / "Yes match them". Every scene plays a real recording of its own
+  // (the made-up noise beds all read as rushing water). A page may still register its own file; these are the defaults.
+  defaults: (function(){ const b = '/media/beds/bed-', m = { creek: 'creek', water: 'creek', dawn: 'dawn', morning: 'dawn', wind: 'desert', desert: 'desert', mesa: 'desert', ocean: 'ocean', sea: 'ocean', hearth: 'hearth', fire: 'hearth', council: 'hearth', night: 'night' }; const o = {}; Object.keys(m).forEach(k => { o[k] = b + m[k] + '.mp3?v=1203'; }); return o; })(),
   ensure(){
     const S = AP.sound; if (S.ctx) { if (S.ctx.state === 'suspended') S.ctx.resume(); return S.ctx; }
     try { S.ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; }
@@ -474,8 +477,9 @@ AP.sound = {
     // fade out whatever plays
     if (S._bed) { const old = S._bed; old.out.gain.setTargetAtTime(0, S.ctx.currentTime, 1.1); setTimeout(() => old.stop(), 3200); S._bed = null; }
     if (S._fileBed) { S._fadeEl(S._fileBed, 0, 2800, true); S._fileBed = null; }
-    if (S.files[scene]) {
-      const a = new Audio(); a.src = S.files[scene]; a.loop = true; a.preload = 'auto'; a.volume = 0; a.crossOrigin = 'anonymous';
+    const url = S.files[scene] || S.defaults[scene];
+    if (url) {
+      const a = new Audio(); a.src = url; a.loop = true; a.preload = 'auto'; a.volume = 0; a.crossOrigin = 'anonymous';
       a.play().then(() => S._fadeEl(a, 0.55 * S._level * S._duck, 2600)).catch(() => {});
       S._fileBed = a;
     } else {
