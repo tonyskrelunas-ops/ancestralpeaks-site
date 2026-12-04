@@ -18,6 +18,11 @@ const local = { get(k){ try { const v = localStorage.getItem(k); return v ? JSON
 let me = local.get(K), cache = local.get(KU);
 if (me && !me.s) { me = null; local.del(K); }
 const fresh = () => cache && cache.urls && cache.exp - Date.now() > 45 * 60000;   // links last 8 hours; renew with 45 minutes left
+// 12/4: the early adopters' Half pass (three months) opens the Listening Room, Move, Drive, Rest and the workouts. In the rooms it
+// does not open, the page treats the device as a visitor, so the reader meets the membership door (never an error). The server
+// signs only what the pass opens; this only keeps the pages calm.
+const HALF_SHUT_PAGES = /^\/(journey-west|heal-the-healer|films|stone-breath|far-messengers|council-fire|books)(\/|$)/;
+const shutHere = () => !!me && me.plan === 'Half' && HALF_SHUT_PAGES.test(location.pathname);
 let pending = null;
 
 function post(path, body, auth){
@@ -33,7 +38,8 @@ function refresh(){
     if (!j.urls) return !!fresh();
     cache = { exp: j.exp, at: Date.now(), urls: j.urls, durs: j.durs || {}, hls: j.hls || {} }; local.set(KU, cache);   // hls: the long films in top quality (11/26)
     if (j.first !== undefined && j.first !== me.first) { me.first = j.first; local.set(K, me); }
-    dispatchEvent(new CustomEvent('ap:member', { detail: { on: true } }));
+    if ((j.plan || '') !== (me.plan || '')) { me.plan = j.plan || ''; local.set(K, me); }
+    dispatchEvent(new CustomEvent('ap:member', { detail: { on: !shutHere() } }));
     return true;
   }).catch(() => { pending = null; return !!fresh(); });                     // offline: keep what we have
   return pending;
@@ -50,13 +56,14 @@ function signedIn(session, first){
 
 window.PeaksMembers = {
   API,
-  get on(){ return !!me; },
+  get on(){ return !!me && !shutHere(); },
+  get plan(){ return (me && me.plan) || ''; },
   get first(){ return (me && me.first) || ''; },
-  has(id){ return !!me && (!cache || !cache.urls || id in cache.urls); },
-  src(id){ return me && fresh() && cache.urls[id] || null; },
+  has(id){ return !!me && !shutHere() && (!cache || !cache.urls || id in cache.urls); },
+  src(id){ return me && !shutHere() && fresh() && cache.urls[id] || null; },
   get(id){ return fresh() ? Promise.resolve(this.src(id)) : refresh().then(() => this.src(id)); },
   dur(id){ return cache && cache.durs && cache.durs[id] || 0; },
-  hls(id){ return me && fresh() && cache.hls && cache.hls[id] || null; },
+  hls(id){ return me && !shutHere() && fresh() && cache.hls && cache.hls[id] || null; },
   refresh, signOut,
   // sign-in, used by /member/
   ask(email){ return post('/api/signin', { email }); },
@@ -68,7 +75,7 @@ window.PeaksMembers = {
 };
 // the links are used at once when fresh; the membership itself is re-checked in the background every 20 minutes
 if (me) window.PeaksMembers.ready = fresh() && cache.at && Date.now() - cache.at < 20 * 60000 ? Promise.resolve(true) : (fresh() ? (refresh(), Promise.resolve(true)) : refresh());
-document.documentElement.classList.toggle('is-member', !!me);
+document.documentElement.classList.toggle('is-member', !!me && !shutHere());
 addEventListener('ap:member', e => document.documentElement.classList.toggle('is-member', !!(e.detail && e.detail.on)));
 // a link that ran out while a long film or session sat paused: renew it and carry on from the same second
 window.PeaksMembers.renew = function(el, id){

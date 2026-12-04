@@ -6,6 +6,7 @@ Disallow: /home-next/
 Disallow: /films/new/
 Disallow: /family/
 Disallow: /friends/
+Disallow: /three-months/
 Disallow: /member/
 Disallow: /reader/
 Disallow: /stone-breath/listen/
