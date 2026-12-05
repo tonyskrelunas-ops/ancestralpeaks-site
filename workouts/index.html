@@ -38,6 +38,7 @@
 .wk audio{width:100%;display:block}
 .wk-jump{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}.wk-jump a{padding:8px 14px;border:1px solid var(--line);border-radius:999px;color:#fff;text-decoration:none;font-size:.92rem;font-weight:600}.wk-jump a:hover{border-color:var(--gold);color:var(--gold)}
 .wk h2{scroll-margin-top:90px}
+.wk-resume{margin:.5rem 0 0;color:var(--gold);font-size:.95rem}.wk-resume button{margin-left:.4rem;background:none;border:0;color:#fff;text-decoration:underline;font:inherit;cursor:pointer;padding:0}
 .wk-note{margin:2.4rem 0 0;padding-top:16px;border-top:1px solid var(--line);color:var(--mute);font-size:.95rem}
 </style>
 </head>
@@ -74,17 +75,17 @@
   <h2 id="whole">The whole workouts</h2>
   <p class="wk-sub">Thirty to forty-five minutes, start to finish.</p>
 
-  <div class="wk-card"><div class="wk-row"><h3>The Night Run</h3><span class="wk-len">30:00</span></div>
+  <div class="wk-card"><div class="wk-row"><h3>The Night Run</h3><span class="wk-len">29:59</span></div>
     <p>A walk and the stone breath, counted on the drum, before the work begins. Then the beat sets your stride, the coach says less as you work harder, and the music carries the push.</p>
-    <audio controls preload="none" src="https://members.ancestralpeaks.com/p/workouts-2026-12-05/night-run-30.m4a"></audio></div>
+    <audio controls preload="none" src="https://members.ancestralpeaks.com/p/workouts-2026-12-05/night-run-30-v2.m4a"></audio></div>
 
-  <div class="wk-card"><div class="wk-row"><h3>Strength and Intervals</h3><span class="wk-len">35:02</span></div>
+  <div class="wk-card"><div class="wk-row"><h3>Strength and Intervals</h3><span class="wk-len">35:01</span></div>
     <p>For the gym or the garage. A warm-up, six rounds of two minutes of work and one of rest, a short finisher, and a long breath out. The coaching comes in the rests.</p>
-    <audio controls preload="none" src="https://members.ancestralpeaks.com/p/workouts-2026-12-05/strength-intervals-35.m4a"></audio></div>
+    <audio controls preload="none" src="https://members.ancestralpeaks.com/p/workouts-2026-12-05/strength-intervals-35-v2.m4a"></audio></div>
 
-  <div class="wk-card"><div class="wk-row"><h3>The Long Carry</h3><span class="wk-len">45:02</span></div>
+  <div class="wk-card"><div class="wk-row"><h3>The Long Carry</h3><span class="wk-len">45:00</span></div>
     <p>Forty-five steady minutes with few words. The gratitude footfall, the Headlamp Circle, two short surges, and long stretches where the music runs alone.</p>
-    <audio controls preload="none" src="https://members.ancestralpeaks.com/p/workouts-2026-12-05/long-carry-45.m4a"></audio></div>
+    <audio controls preload="none" src="https://members.ancestralpeaks.com/p/workouts-2026-12-05/long-carry-45-v2.m4a"></audio></div>
 
   <div class="wk-card"><div class="wk-row"><h3>The Crossing</h3><span class="wk-len">35:56</span></div>
     <p>A coached half hour for a run, a walk or the weights, over a running drum. A walking warm-up with the stone breath, the museum of proof room by room, four hard minutes, and a cool-down that is only for you.</p>
@@ -121,6 +122,53 @@
 <script src="../shared/vendor/ScrollTrigger.min.js?v=1108e"></script>
 <script src="../shared/vendor/lenis.min.js?v=1108e"></script>
 <script src="../shared/site.js?v=1205w"></script>
-<script>document.querySelectorAll('.wk audio').forEach(a=>a.addEventListener('play',()=>document.querySelectorAll('.wk audio').forEach(b=>{if(b!==a)b.pause()})));</script>
+<script>
+/* 12/5 Tony: "The long carry just reset". Each workout remembers where you are on this phone: a reload, a dropped connection or a
+   page the phone closed in the background picks up at the same minute. Lock-screen controls jump 15 seconds. */
+(function(){
+  var list=[].slice.call(document.querySelectorAll('.wk audio'));
+  function key(a){ return 'wk.pos.'+(a.getAttribute('src')||'').split('/').pop(); }
+  function get(a){ try{ return +localStorage.getItem(key(a))||0; }catch(e){ return 0; } }
+  function put(a,t){ try{ localStorage.setItem(key(a),String(Math.floor(t))); }catch(e){} }
+  function drop(a){ try{ localStorage.removeItem(key(a)); }catch(e){} }
+  function clock(s){ s=Math.floor(s); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
+  function note(a,s){
+    var p=a.parentNode.querySelector('.wk-resume');
+    if(!p){ p=document.createElement('p'); p.className='wk-resume'; a.parentNode.insertBefore(p,a.nextSibling); }
+    p.innerHTML=''; p.appendChild(document.createTextNode('Picking up where you left off, at '+clock(s)+'. '));
+    var b=document.createElement('button'); b.type='button'; b.textContent='Start from the beginning';
+    b.addEventListener('click',function(){ drop(a); try{ a.currentTime=0; }catch(e){} p.remove(); });
+    p.appendChild(b);
+  }
+  list.forEach(function(a){
+    var last=0, tries=0;
+    a.addEventListener('play',function(){
+      list.forEach(function(b){ if(b!==a) b.pause(); });
+      try{ if('mediaSession' in navigator){
+        var t=a.closest('.wk-card').querySelector('h3').textContent;
+        navigator.mediaSession.metadata=new MediaMetadata({title:t,artist:'Ancestral Peaks',artwork:[{src:'/app/icon-512.png',sizes:'512x512',type:'image/png'}]});
+        navigator.mediaSession.setActionHandler('seekbackward',function(){ a.currentTime=Math.max(0,a.currentTime-15); });
+        navigator.mediaSession.setActionHandler('seekforward',function(){ a.currentTime=Math.min((a.duration||1e9)-1,a.currentTime+15); });
+      } }catch(e){}
+    });
+    a.addEventListener('timeupdate',function(){
+      var t=a.currentTime; if(Math.abs(t-last)<4) return; last=t; tries=0;
+      if(a.duration && t>=a.duration-15) drop(a); else if(t>10) put(a,t);
+    });
+    a.addEventListener('ended',function(){ drop(a); });
+    a.addEventListener('loadedmetadata',function(){
+      var s=get(a); if(s>10 && a.currentTime<2 && s<(a.duration||1e9)-15){ try{ a.currentTime=s; }catch(e){} note(a,s); }
+    });
+    a.addEventListener('error',function(){
+      if(tries>=3) return; tries++;
+      var t=Math.max(a.currentTime||0,get(a)), src=a.getAttribute('src');
+      setTimeout(function(){
+        a.src=src; a.load();
+        a.addEventListener('loadedmetadata',function(){ try{ a.currentTime=t; }catch(e){} a.play().catch(function(){}); },{once:true});
+      },1500);
+    });
+  });
+})();
+</script>
 </body>
 </html>
