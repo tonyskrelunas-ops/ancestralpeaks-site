@@ -26,6 +26,7 @@ section{position:relative}
 .btn.gold:hover{background:#E2BB58}
 .btn.line{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.42)}
 .btn.line:hover{background:rgba(255,255,255,.1)}
+.wk-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}   /* 12/5 Tony: "Its needs to be in the first area" */
 .tl{color:#fff;font-weight:600;text-decoration:none;border-bottom:1.5px solid var(--gold);padding-bottom:2px}
 .tl:hover{color:var(--gold)}
 [id]{scroll-margin-top:calc(var(--bar-h) + 8px)}
@@ -478,6 +479,7 @@ html.founding-open .join .founding-block{display:block}
     <p class="lede reveal d2">Not a hero. A person who was carried, who is now carrying, for people they will not meet. This is the practice that keeps a carrier whole: a stone in the hand, a counted breath, and a story each morning.</p>
     <div class="acts reveal d3">
       <a class="btn gold" href="#crossing">Come in</a>
+      <a class="btn line wk-btn" href="/workouts/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12.5h4l2.5-6 4.5 11 2.5-5h5.5"/></svg>Workouts</a>
       <a class="watch" href="#welcome-film"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i>Watch the welcome</a>
     </div>
     <p class="fine reveal d4">Rest first. Nothing is asked of you here.</p>
@@ -868,7 +870,7 @@ html.founding-open .join .founding-block{display:block}
 
 <script>window.AP_NO_GATE = true; /* the welcome: no wall on this page; the invitation comes after the guest has been fed */</script>
 <script>window.__render = location.hash === '#render'; window.__flat = location.hash === '#flat'; document.documentElement.dataset.noinit = '1';</script>
-<script src="/shared/site.js?v=1127a"></script>
+<script src="/shared/site.js?v=1205w"></script>
 <script>
 (function(){
 const $ = s => document.querySelector(s), $$ = s => Array.from(document.querySelectorAll(s));
