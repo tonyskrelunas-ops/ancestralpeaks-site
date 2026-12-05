@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Workouts | Ancestral Peaks</title>
-<meta name="description" content="The Push and the whole workouts: music made for the feet and a coach on the beat. Five minutes to forty-five. Open to everyone.">
+<meta name="description" content="The Push and the whole workouts: music made for the feet and a coach on the beat. Five minutes to forty-five, coached or music only. Open to everyone.">
 <link rel="stylesheet" href="../shared/vendor/lenis.css?v=1108e">
 <link rel="stylesheet" href="../shared/site.css?v=1126p">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ancestral Peaks">
 <meta property="og:title" content="Workouts: The Push and the long ones">
-<meta property="og:description" content="Music made for the feet and a coach on the beat. Five minutes to forty-five. Open to everyone.">
+<meta property="og:description" content="Music made for the feet and a coach on the beat. Five minutes to forty-five, coached or music only. Open to everyone.">
 <meta property="og:url" content="https://ancestralpeaks.com/workouts/">
 <meta property="og:image" content="https://ancestralpeaks.com/media/img/peaks-trail-2200.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -36,12 +36,14 @@
 .wk-len{color:var(--gold);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .wk-card p{margin:.35rem 0 .7rem;color:var(--mute);font-size:1rem;line-height:1.5}
 .wk audio{width:100%;display:block}
+.wk-jump{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}.wk-jump a{padding:8px 14px;border:1px solid var(--line);border-radius:999px;color:#fff;text-decoration:none;font-size:.92rem;font-weight:600}.wk-jump a:hover{border-color:var(--gold);color:var(--gold)}
+.wk h2{scroll-margin-top:90px}
 .wk-note{margin:2.4rem 0 0;padding-top:16px;border-top:1px solid var(--line);color:var(--mute);font-size:.95rem}
 </style>
 </head>
 <body class="store wk">
 
-<header data-ap-nav data-active="/listen/" data-menu-image="../media/img/oakcreek-rim-2000.jpg"></header>
+<header data-ap-nav data-active="/workouts/" data-menu-image="../media/img/oakcreek-rim-2000.jpg"></header>
 
 <section class="wk-hero">
   <div class="wk-in">
@@ -52,7 +54,9 @@
 </section>
 
 <main>
-  <h2>The Push</h2>
+  <nav class="wk-jump" aria-label="On this page"><a href="#push">The Push</a><a href="#whole">Whole workouts</a><a href="#music">Music only</a><a href="#start">Start the day</a></nav>
+
+  <h2 id="push">The Push</h2>
   <p class="wk-sub">For the end of the run, when you are already moving.</p>
 
   <div class="wk-card"><div class="wk-row"><h3>The Push, the last two miles</h3><span class="wk-len">14:29</span></div>
@@ -67,7 +71,7 @@
     <p>For when five minutes is what you have. One easy minute, a build with a countdown, ninety seconds strong, and a long breath to come down.</p>
     <audio controls preload="none" src="https://members.ancestralpeaks.com/p/workouts-2026-12-05/push-4.m4a"></audio></div>
 
-  <h2>The whole workouts</h2>
+  <h2 id="whole">The whole workouts</h2>
   <p class="wk-sub">Thirty to forty-five minutes, start to finish.</p>
 
   <div class="wk-card"><div class="wk-row"><h3>The Night Run</h3><span class="wk-len">30:00</span></div>
@@ -90,7 +94,22 @@
     <p>The same crossing, coached in a gentle voice.</p>
     <audio controls preload="none" src="https://members.ancestralpeaks.com/p/workouts-2026-12-05/gym-crossing-f.m4a"></audio></div>
 
-  <h2>To start the day</h2>
+  <h2 id="music">Music only</h2>
+  <p class="wk-sub">The Push music with no voice. Just the beat, for when you want to go inside your own head.</p>
+
+  <div class="wk-card"><div class="wk-row"><h3>The Push, music only, fifteen minutes</h3><span class="wk-len">15:17</span></div>
+    <p>The whole fifteen-minute Push: the settle, the groove, the pushes and the cool-down, all in the music.</p>
+    <audio controls preload="none" src="https://members.ancestralpeaks.com/p/workouts-2026-12-05/music-15.m4a"></audio></div>
+
+  <div class="wk-card"><div class="wk-row"><h3>The Push, music only, the last two miles</h3><span class="wk-len">14:29</span></div>
+    <p>Three pushes that grow, with short recoveries, and the beat all the way through the finish.</p>
+    <audio controls preload="none" src="https://members.ancestralpeaks.com/p/workouts-2026-12-05/music-last-two-miles.m4a"></audio></div>
+
+  <div class="wk-card"><div class="wk-row"><h3>The Push, music only, six minutes</h3><span class="wk-len">6:18</span></div>
+    <p>One long push in six minutes of music.</p>
+    <audio controls preload="none" src="https://members.ancestralpeaks.com/p/workouts-2026-12-05/music-6.m4a"></audio></div>
+
+  <h2 id="start">To start the day</h2>
   <div class="wk-card"><div class="wk-row"><h3>Out the Door</h3><span class="wk-len">10:00</span></div>
     <p>The starter, for the days when starting is the whole task. The door words and three breaths, a walk, then an easy run or a strong walk, and one short lift if you want it.</p>
     <audio controls preload="none" src="/media/guides/workout-out-the-door.m4a"></audio></div>

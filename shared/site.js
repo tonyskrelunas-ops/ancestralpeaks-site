@@ -90,6 +90,7 @@ AP.pages = [
   { href: '/journey-west/', label: 'Meditation, Sound and Breath', n: '',   group: 'Resilience and Human Performance', bar: false, ic: 'journey',  desc: 'Guided meditations, sound baths and the breath, with Freya and Nalu' },   // 12/3 Tony: "i agree to all of it"; the humble Journey West page
   { href: '/heal-the-healer/', label: 'Heal the Healer',     n: '',   group: 'Resilience and Human Performance', bar: false, ic: 'heart',    desc: 'For the people who carry others' },
   { href: '/listen/',   label: 'Listening Room',           n: '02', group: 'Resilience and Human Performance', bar: true,  ic: 'listen', desc: 'Every session and voice note' },
+  { href: '/workouts/', label: 'Workouts',                 n: '',   group: 'Resilience and Human Performance', bar: true,  ic: 'workout',  desc: 'The Push and the long workouts: music and a coach on the beat' },   // 12/5 Tony: "add to menu"
   { href: '/listen/#with-you', label: 'Move, Drive, Rest',  n: '',   group: 'Resilience and Human Performance', bar: false, ic: 'move',     desc: 'Sessions for a workout, the road, the night' },
   { href: '/weeks/',    label: 'Eight Weeks',              n: '03', group: 'Resilience and Human Performance', bar: true,  ic: 'weeks',    desc: 'One training a week, in order' },
   { href: '/practice/', label: 'Practice',                 n: '04', group: 'Resilience and Human Performance', bar: true,  ic: 'practice', desc: 'The stone breath over the creek' },
@@ -109,6 +110,7 @@ AP.icons = {
   key: '<svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="3.5"/><path d="M11.5 12H21M17.5 12v3M20.5 12v2"/></svg>',
   gift: '<svg viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M3 9h18M12 9v11M12 9C10.5 6 7 5.6 7 7.8 7 9 12 9 12 9zM12 9c1.5-3 5-3.4 5-1.2C17 9 12 9 12 9z"/></svg>',
   listen: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><circle cx="12" cy="12" r="8.5" opacity=".55"/></svg>',
+  workout: '<svg viewBox="0 0 24 24"><path d="M2.5 12.5h4l2.5-6 4.5 11 2.5-5h5.5"/></svg>',
   move: '<svg viewBox="0 0 24 24"><path d="M3 9.5c2.5-3 5-3 7.5 0s5 3 7.5 0 2.5-2 3-2"/><path d="M3 15.5c2.5-3 5-3 7.5 0s5 3 7.5 0 2.5-2 3-2"/></svg>',
   practice: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3.5v3.5M12 17v3.5M3.5 12H7M17 12h3.5"/></svg>',
   weeks: '<svg viewBox="0 0 24 24"><path d="M4 18h4v-4h4v-4h4V6h4"/></svg>',
@@ -157,7 +159,7 @@ AP.nav = function(host, opts){
   // 12/3 Tony: "we can never ever do this" (a third row of links over the page). The bar holds at most two rows: the
   // Immersive Editions sit together in one item that opens, and AP.fitBar moves the least-used links into Menu when a
   // screen is too narrow for two rows. Every page stays in the full menu and the floating bar.
-  const PRI = { '/listen/': 1, '/books/': 1, '/join/': 1, '/practice/': 2, '/weeks/': 2, '/reading/': 2, '/films/': 2, '/play/': 3, '/work/': 3 };
+  const PRI = { '/workouts/': 1, '/listen/': 1, '/books/': 1, '/join/': 1, '/practice/': 2, '/weeks/': 2, '/reading/': 2, '/films/': 2, '/play/': 3, '/work/': 3 };
   const barPages = AP.pages.filter(p => p.bar).sort((x, y) => (x.href === '/join/') - (y.href === '/join/'));
   const eds = barPages.filter(p => p.ic === 'edition');
   let edsDone = false;
@@ -235,17 +237,19 @@ AP.thumb = function(){
     reading: '<svg viewBox="0 0 24 24"><path d="M3 6.5c3-1.3 6-1.3 9 .8 3-2.1 6-2.1 9-.8V19c-3-1.3-6-1.3-9 .8-3-2.1-6-2.1-9-.8z"/><path d="M12 7.3v12.5"/></svg>',
     practice: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3.5v3.5M12 17v3.5M3.5 12H7M17 12h3.5"/></svg>',
     books: '<svg viewBox="0 0 24 24"><path d="M5 4.5h4v15H5zM10 4.5h4v15h-4z"/><path d="M15.4 5.6l3.6-.9 3 14.6-3.6.9z"/></svg>',
+    workout: '<svg viewBox="0 0 24 24"><path d="M2.5 12.5h4l2.5-6 4.5 11 2.5-5h5.5"/></svg>',
     menu: '<svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/></svg>',
     key: '<svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="3.5"/><path d="M11.5 12H21M17.5 12v3M20.5 12v2"/></svg>',
     films: '<svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M10 9.3v5.4l4.6-2.7z"/></svg>'
   };
   // 11/10 (Tony): two rows, with the Reading Room in it, on phones and laptops
   // 12/2 Tony: "the floatining menu bar has to have everything": Games & Fireside back (it left on 11/27), and Join; Menu opens every page
-  const items = [['/', 'Home', 'home'], ['/listen/', 'Listen', 'listen'], ['/reading/', 'Reading', 'reading'], ['/weeks/', '8 Weeks', 'weeks'], ['/practice/', 'Practice', 'practice'],
+  const items = [['/', 'Home', 'home'], ['/listen/', 'Listen', 'listen'], ['/workouts/', 'Workouts', 'workout'], ['/reading/', 'Reading', 'reading'], ['/weeks/', '8 Weeks', 'weeks'], ['/practice/', 'Practice', 'practice'],
                  ['/films/', 'Films', 'films'], ['/play/', 'Games', 'play'], ['/books/', 'Books', 'books'], ['/join/', 'Join', 'key']];   // 11/27 Tony: "the films are hard to find" (Play stays in the menu)
   const bar = document.createElement('nav'); bar.className = 'ap-thumb'; bar.setAttribute('aria-label', 'Quick links');
   bar.innerHTML = items.map(([h, t, k]) => `<a href="${AP.href(h)}"${h === active ? ' aria-current="page"' : ''}>${ico[k]}<span>${t}</span></a>`).join('')
     + `<button type="button" aria-label="Menu">${ico.menu}<span>Menu</span></button>`;
+  if (items.length + 1 > 10) { bar.style.gridTemplateColumns = 'repeat(6,minmax(0,1fr))'; bar.style.width = 'min(760px,calc(100vw - 20px))'; }   // 12/5: Workouts added; six across keeps it to two rows
   bar.querySelector('button').addEventListener('click', () => { const b = document.querySelector('.ap-burger'); if (b) b.click(); });
   document.body.appendChild(bar);
   document.documentElement.classList.add('has-thumb');
