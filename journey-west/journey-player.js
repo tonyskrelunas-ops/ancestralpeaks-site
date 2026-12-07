@@ -413,7 +413,7 @@
     R.book.innerHTML = '<p class="jp-quiet">Free with your first name and email.</p>' +
       '<p class="jp-quiet2">' + esc(p.line || '') + '</p>' +
       '<p class="jp-door"><button type="button" class="jp-join" data-jp-signup="' + esc(p.id) + '"><span>Open it free</span> <span aria-hidden="true">→</span></button></p>' +
-      '<p class="jp-quiet2">Seven sessions open this way, free for three months. Already a member? <a href="' + esc(cfg.signin || '../member/') + '">Sign in once on this device</a> and every session plays right here.</p>';
+      '<p class="jp-quiet2">Eight sessions open this way, free for three months. Already a member? <a href="' + esc(cfg.signin || '../member/') + '">Sign in once on this device</a> and every session plays right here.</p>';
     document.dispatchEvent(new CustomEvent('jp:door'));
     if (open) sheet(p, opener);
   }
@@ -461,7 +461,7 @@
         '<span class="jw-sheet__what"><b class="jw-sheet__title"></b><small class="jw-sheet__sub"></small></span></div>' +
       '<p class="jw-sheet__k">Free with sign-up</p>' +
       '<h2 id="jwSheetH">This one is free with your name.</h2>' +
-      '<p id="jwSheetP">Your first name and email, and it begins now. Seven sessions open with it, free for three months, and First Light comes each weekday morning.</p>' +
+      '<p id="jwSheetP">Your first name and email, and it begins now. Eight sessions open with it, free for three months, and First Light comes each weekday morning.</p>' +
       '<div class="jw-sheet__fields">' +
         '<label><span>First name</span><input name="name" autocomplete="given-name" required></label>' +
         '<label><span>Email</span><input name="email" type="email" inputmode="email" autocomplete="email" required></label>' +
@@ -494,7 +494,7 @@
         closeSheet(true);
         JP.play(id, 0);
         toReader();
-        toast('You are in, ' + first + '. Seven sessions are open on this device.');
+        toast('You are in, ' + first + '. Eight sessions are open on this device.');
       });
     });
     return S;
