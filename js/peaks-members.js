@@ -21,7 +21,8 @@ const fresh = () => cache && cache.urls && cache.exp - Date.now() > 45 * 60000; 
 // 12/4: the early adopters' Half pass (three months) opens the Listening Room, Move, Drive, Rest and the workouts. In the rooms it
 // does not open, the page treats the device as a visitor, so the reader meets the membership door (never an error). The server
 // signs only what the pass opens; this only keeps the pages calm.
-const HALF_SHUT_PAGES = /^\/(journey-west|heal-the-healer|films|stone-breath|far-messengers|council-fire|books)(\/|$)/;
+// 12/7: and the Stone Breath Immersive Edition (Tony: "1 of the books immersives"), so /stone-breath/ is open to it.
+const HALF_SHUT_PAGES = /^\/(journey-west|heal-the-healer|films|far-messengers|council-fire|books)(\/|$)/;
 const shutHere = () => !!me && me.plan === 'Half' && HALF_SHUT_PAGES.test(location.pathname);
 let pending = null;
 

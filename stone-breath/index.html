@@ -392,7 +392,7 @@ document.querySelectorAll('[data-book]').forEach(function(b){ b.addEventListener
   // readers, for Tony's own links and for the friends-and-reviewers link; everyone else sees it with the door to the
   // edition. The members service says who this device is (/api/me: the plan of its sign-in); the answer is kept for a day
   // beside that sign-in. To open the book to every paying member, make ALLOW /./.
-  var ALLOW = /^(Stone Breath Edition|Owner|Guest)$/, sec = $('audiobook'), door = $('sbaDoor'), can = null, asking = null;
+  var ALLOW = /^(Stone Breath Edition|Owner|Guest|Half)$/, sec = $('audiobook'), door = $('sbaDoor'), can = null, asking = null;
   function sess(){ try { var m = JSON.parse(localStorage.getItem('ap.member') || 'null'); return (m && m.s) || ''; } catch (e) { return ''; } }
   function lock(v){ can = v; var L = v === false; box.classList.toggle('locked', L); sec.classList.toggle('locked', L); $('h-chapters').textContent = L ? 'The chapters' : 'Go to any chapter'; state(); }
   function ask(){                        // a promise of true or false; it never rejects
