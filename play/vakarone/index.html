@@ -51,7 +51,7 @@
     </div>
     <div id="vPass" hidden>
       <div class="acts"><a class="btn earth" href="../../join/">See the membership <span class="arrow">&rarr;</span></a></div>
-      <p class="small">You are signed in. The games are part of the paid membership, and they open here as soon as you have it.</p>
+      <p class="small">You are signed in. The games are part of the full membership, and they open here as soon as you have it.</p>
     </div>
     <div id="vError" hidden>
       <div class="acts"><button class="btn earth" type="button" id="again">Try again <span class="arrow">&rarr;</span></button></div>
@@ -79,9 +79,10 @@
   function open(){
     var PM = window.PeaksMembers;
     if (!PM || !PM.on) { show('vVisitor'); return; }
-    /* 12/8 Tony: "For paid only though". A guest pass (friends link, family link), the three-month pass and an edition reader stay at the door.
-       His own sign-in ("Owner"), paid members and a pass made under any other name ("Week pass") go on to the key. */
-    if (/^(guest|half)$/i.test(String(PM.plan || '')) || /edition/i.test(String(PM.plan || ''))) { show('vPass'); return; }
+    /* 12/8 Tony, in his own words to the games conversation: "For paid only and for the ones w full access link which i already built".
+       So paid members and the full-access links (the friends link and the family link, plan "Guest") go on to the key, with his own sign-in and
+       any pass. The three-month Half pass and an edition reader stay at the door. */
+    if (/^half$/i.test(String(PM.plan || '')) || /edition/i.test(String(PM.plan || ''))) { show('vPass'); return; }
     if (!window.crypto || !crypto.subtle) { show('vError'); return; }
     show('vWait');
     Promise.resolve(PM.ready).catch(function(){}).then(function(){
@@ -89,7 +90,7 @@
     }).then(function(urls){
       var names = urls.map(folder).filter(Boolean);
       if (!names.length) { show(window.PeaksMembers && PeaksMembers.on ? 'vPass' : 'vVisitor'); return null; }
-      return fetch('game.bin?v=mxfpdkev').then(function(r){ if (!r.ok) throw new Error('file'); return r.arrayBuffer(); }).then(function(buf){
+      return fetch('game.bin?v=mxfqerr9').then(function(r){ if (!r.ok) throw new Error('file'); return r.arrayBuffer(); }).then(function(buf){
         var b = new Uint8Array(buf); if (String.fromCharCode(b[0], b[1], b[2], b[3]) !== 'APG1') throw new Error('kind');
         var n = b[4], at = 5, wraps = [], i;
         for (i = 0; i < n; i++) { wraps.push(b.subarray(at, at + 60)); at += 60; }
