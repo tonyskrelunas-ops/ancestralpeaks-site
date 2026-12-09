@@ -23,7 +23,7 @@
 <meta name="twitter:title" content="An invitation from Tony Skrelūnas">
 <meta name="twitter:description" content="Welcome home. Everything I have made is yours: Ancestral Peaks, Stone Breath and The Far Messengers.">
 <meta name="twitter:image" content="https://ancestralpeaks.com/share/invite/family-1200x630.jpg?v=1209a">
-<link rel="preload" as="image" href="/media/world/alps-headlamps-1100.webp" imagesrcset="/media/world/alps-headlamps-1100.webp 1100w, /media/world/alps-headlamps-1600.webp 1600w" imagesizes="(min-width: 900px) 52vw, 100vw" type="image/webp">
+<link rel="preload" as="image" href="/media/world/alps-headlamps-1100.webp" imagesrcset="/media/world/alps-headlamps-1100.webp 1100w, /media/world/alps-headlamps-1600.webp 1600w" imagesizes="(min-width: 900px) 52vw, 360px" type="image/webp">
 <!-- 12/9/2026. Tony: "very ammateur", "all of it needs to be more professional.. even the ones to my kids and family", "everything
      on here needs to be polished to the max". One invitation design for /family/, /friends/ and /three-months/ (make_invites.py in
      Dropbox WORKING FILES/invitations-polished-2026-12-09). The sign-in step is the same as before; the address is the same. -->
@@ -35,7 +35,7 @@ html{-webkit-text-size-adjust:100%;background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 var(--body);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 a{color:var(--gold)}
 .inv{min-height:100vh;min-height:100svh}
-.ph{position:relative;margin:0;height:clamp(260px,46svh,460px);overflow:hidden;background:#0b0809}
+.ph{position:relative;margin:0;height:clamp(260px,46svh,460px);overflow:hidden;background:#0b0809 url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAwICQsJCAwLCgsODQwOEh4UEhEREiUbHBYeLCcuLisnKyoxN0Y7MTRCNCorPVM+QkhKTk9OLztWXFVMW0ZNTkv/2wBDAQ0ODhIQEiQUFCRLMisyS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0v/wAARCAAoAB4DASIAAhEBAxEB/8QAGwAAAQUBAQAAAAAAAAAAAAAABAABAgMFBgf/xAAkEAACAQMEAgIDAAAAAAAAAAABAgADESEEEjFBBRMVI1Fxsf/EABcBAQEBAQAAAAAAAAAAAAAAAAMAAgT/xAAaEQEBAQEAAwAAAAAAAAAAAAAAARECEhMx/9oADAMBAAIRAxEAPwDzwodoYZtJ+reLqOszTp+Jql/WHpsTjDgiEUvA6kORZRY2N24j5WNYfqjihfqbh8LV3lWsCDbmGUvAYvUrU1/bTc5HenJoXpZDMBzYHuFfI6xWH3kjq/8AJQ1VfYVJ4GDHogVG24s35OJzzqnslamj17EFzXbd2vUD1Wrrah9wayDAAMCqMKYKqck8gyHtKKNvMT2X4Pwm6oBN5NXsBfqKKCQzuWOTG3Yiikn/2Q==) 50% 30%/cover no-repeat}
 .ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,11,13,.45) 0%,rgba(16,11,13,0) 26%,rgba(16,11,13,0) 52%,rgba(16,11,13,.7) 82%,var(--bg) 100%)}
 .mark{position:absolute;z-index:1;top:max(20px,env(safe-area-inset-top));left:max(22px,env(safe-area-inset-left));font:700 12px/1 var(--body);letter-spacing:.26em;text-transform:uppercase;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.55)}
@@ -77,27 +77,19 @@ input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(209,
 @media (min-width:900px){
   .inv{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
   .ph{position:sticky;top:0;height:100vh;height:100svh}
-  .ph img{object-position:50% 40%}
+  .ph{background-position:50% 40%}.ph img{object-position:50% 40%}
   .ph::after{background:linear-gradient(90deg,rgba(16,11,13,0) 62%,rgba(16,11,13,.6) 90%,var(--bg) 100%),linear-gradient(180deg,rgba(16,11,13,.4) 0%,rgba(16,11,13,0) 22%)}
   .mark{top:34px;left:40px}
   .card{align-self:center;max-width:38rem;margin:0;padding:80px clamp(44px,5.5vw,96px)}
 }
-@media (prefers-reduced-motion:no-preference){
-  .card>*{animation:up .7s cubic-bezier(.2,.7,.2,1) both}
-  .card>*:nth-child(2){animation-delay:.05s}.card>*:nth-child(3){animation-delay:.1s}.card>*:nth-child(4){animation-delay:.15s}
-  .card>*:nth-child(5){animation-delay:.2s}.card>*:nth-child(n+6){animation-delay:.25s}
-  .ph img{animation:settle 1.6s ease-out both}
-}
-@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-@keyframes settle{from{opacity:.4;transform:scale(1.04)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 <div class="inv">
   <figure class="ph">
     <picture>
-      <source type="image/webp" srcset="/media/world/alps-headlamps-1100.webp 1100w, /media/world/alps-headlamps-1600.webp 1600w" sizes="(min-width: 900px) 52vw, 100vw">
-      <img src="/media/world/alps-headlamps-1100.jpg" srcset="/media/world/alps-headlamps-1100.jpg 1100w, /media/world/alps-headlamps-1600.jpg 1600w" sizes="(min-width: 900px) 52vw, 100vw" alt="Headlamps climbing a mountain trail under the stars, snow peaks beyond" width="1100" height="1466" fetchpriority="high">
+      <source type="image/webp" srcset="/media/world/alps-headlamps-1100.webp 1100w, /media/world/alps-headlamps-1600.webp 1600w" sizes="(min-width: 900px) 52vw, 360px">
+      <img src="/media/world/alps-headlamps-1100.jpg" srcset="/media/world/alps-headlamps-1100.jpg 1100w, /media/world/alps-headlamps-1600.jpg 1600w" sizes="(min-width: 900px) 52vw, 360px" alt="Headlamps climbing a mountain trail under the stars, snow peaks beyond" width="1100" height="1466" fetchpriority="high">
     </picture>
     <span class="mark">Ancestral Peaks</span>
   </figure>
