@@ -34,7 +34,7 @@ AP.JOIN = {
   reader:  '/reader/',                                                      // book buyers
   free:    '/listen/#free'                                                  // the free quarter: what opens with a first name and an email
 };
-AP.JOIN.month = 'https://payhip.com/order?link=6bM8i&pricing_plan=__MONTHLY_PLAN__';   // 12/8: "Monthly", $24 a month, for anyone new
+AP.JOIN.month = 'https://payhip.com/order?link=6bM8i&pricing_plan=w9B3LOlbGR';   // 12/8: "Monthly", $24 a month, for anyone new
 /* ---------- the price from 12/8/2026 (Tony: "up the Membership from here on for anyone just showing up to $24 per month ...
    still the yearly discount option price for my current members through January 30") ----------
    Anyone new sees $24 a month. A current member still sees the year at $29 (and $39 with Stone Breath) through January 30:
