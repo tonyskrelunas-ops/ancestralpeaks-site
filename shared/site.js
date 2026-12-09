@@ -34,7 +34,26 @@ AP.JOIN = {
   reader:  '/reader/',                                                      // book buyers
   free:    '/listen/#free'                                                  // the free quarter: what opens with a first name and an email
 };
-AP.JOIN.monthly = AP.JOIN.year; AP.JOIN.yearly = AP.JOIN.yearBook;         // older pages still ask by these two names
+AP.JOIN.month = 'https://payhip.com/order?link=6bM8i&pricing_plan=__MONTHLY_PLAN__';   // 12/8: "Monthly", $24 a month, for anyone new
+/* ---------- the price from 12/8/2026 (Tony: "up the Membership from here on for anyone just showing up to $24 per month ...
+   still the yearly discount option price for my current members through January 30") ----------
+   Anyone new sees $24 a month. A current member still sees the year at $29 (and $39 with Stone Breath) through January 30:
+   a device that signed up or signed in before the change (ap.free / ap.free.ended / ap.member carry the time), the early
+   adopters' three-month pass, or anyone who opens a page once with ?yearly=fm1208 (the link in the members' letters).
+   Elements marked for-new / for-yearly in the pages show by this; html.yearly-open is set here, before the page is drawn. */
+AP.yearly = (function(){
+  const CUT = Date.UTC(2026, 11, 9, 6), END = Date.UTC(2027, 0, 31, 7), now = Date.now();   // the end of January 30, Arizona (UTC-7)
+  if (now >= END) return { open: false };
+  let open = false;
+  try {
+    if (/[?&]yearly=fm1208\b/.test(location.search)) localStorage.setItem('ap.yearly', JSON.stringify({ at: now }));
+    if (localStorage.getItem('ap.yearly')) open = true;
+    ['ap.free', 'ap.free.ended', 'ap.member'].forEach(k => { const r = JSON.parse(localStorage.getItem(k) || 'null'); if (r && ((r.at && r.at < CUT) || r.plan === 'Half')) open = true; });
+  } catch (e) {}
+  return { open: open };
+})();
+if (AP.yearly.open) html.classList.add('yearly-open');
+AP.JOIN.monthly = AP.yearly.open ? AP.JOIN.year : AP.JOIN.month; AP.JOIN.yearly = AP.JOIN.yearBook;   // older pages still ask by these two names
 
 /* ---------- where a visitor came from (11/25), so an ad can be judged by what it brought ----------
    Read on arrival, on any page. js/peaks-capture.js adds the tag to the sign-up; the same few lines live there. */
@@ -85,7 +104,7 @@ AP.season = function(){
 AP.pages = [
   // group: where it sits in the menu; bar: shown in the wide-screen bar (short = its shorter name there); ic + desc: the menu tile (12/2 Tony: "better oranize this")
   { href: '/',          label: 'Home',                     n: '',   group: 'Start here',   bar: false, ic: 'home',     desc: 'Back to the front page' },
-  { href: '/join/',     label: 'Membership',               n: '',   group: 'Start here',   bar: true,  ic: 'key',      desc: 'Everything open in full, $29 a year' },
+  { href: '/join/',     label: 'Membership',               n: '',   group: 'Start here',   bar: true,  ic: 'key',      desc: AP.yearly.open ? 'Everything open in full, $29 a year' : 'Everything open in full, $24 a month' },
   { href: '/gift/',     label: 'Give a Year',              n: '10', group: 'Start here',   bar: false, ic: 'gift',     desc: 'A year of Peaks for someone carrying a lot' },
   { href: '/journey-west/', label: 'Meditation, Sound and Breath', n: '',   group: 'Resilience and Human Performance', bar: false, ic: 'journey',  desc: 'Guided meditations, sound baths and the breath, with Freya and Nalu' },   // 12/3 Tony: "i agree to all of it"; the humble Journey West page
   { href: '/heal-the-healer/', label: 'Heal the Healer',     n: '',   group: 'Resilience and Human Performance', bar: false, ic: 'heart',    desc: 'For the people who carry others' },
@@ -839,8 +858,8 @@ AP.gate = function(){
   if (ended) {
     try { if (sessionStorage.getItem('ap.ended.seen')) return; sessionStorage.setItem('ap.ended.seen', '1'); } catch (e) {}
     const c = document.createElement('div'); c.className = 'ap-ended'; c.setAttribute('role', 'status');
-    c.innerHTML = `<p><b>Your three free months have ended${ended.name && ended.name !== 'Member' ? ', ' + String(ended.name).replace(/[<>&"]/g, '') : ''}.</b> What is free for everyone stays open. The whole of it is $29 for a full year.</p>
-      <div><a class="btn earth" href="${AP.JOIN.yearBook}">$39 with Stone Breath</a><a class="btn ghost" href="${AP.JOIN.year}">$29 a full year</a><button type="button" aria-label="Close">Not now</button></div>`;
+    c.innerHTML = `<p><b>Your three free months have ended${ended.name && ended.name !== 'Member' ? ', ' + String(ended.name).replace(/[<>&"]/g, '') : ''}.</b> What is free for everyone stays open. The whole of it is ${AP.yearly.open ? '$29 for a full year' : '$24 a month'}.</p>
+      <div>${AP.yearly.open ? `<a class="btn earth" href="${AP.JOIN.yearBook}">$39 with Stone Breath</a><a class="btn ghost" href="${AP.JOIN.year}">$29 a full year</a>` : `<a class="btn earth" href="${AP.JOIN.month}">$24 a month</a>`}<button type="button" aria-label="Close">Not now</button></div>`;
     c.querySelector('button').addEventListener('click', () => c.remove());
     setTimeout(() => document.body.appendChild(c), 2500);
     return;

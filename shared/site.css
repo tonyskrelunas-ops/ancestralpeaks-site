@@ -455,3 +455,12 @@ html.has-season .ap-bar{top:34px;height:72px;padding-top:0}
 .ap-nav .ap-dd a small{display:block;font-weight:500;font-size:.76rem;color:rgba(255,255,255,.62);margin-top:2px}
 .ap-nav .ap-dd a:hover,.ap-nav .ap-dd a:focus-visible{background:rgba(255,255,255,.1)}
 .ap-nav .ap-dd a[aria-current="page"]{color:var(--gold,#D1A63C)}
+
+/* 12/8/2026 the price: $24 a month for anyone new; the year at $29 for current members through January 30 (AP.yearly in site.js) */
+html:not(.yearly-open) .for-yearly{display:none!important}
+html.yearly-open .for-new{display:none!important}
+html:not(.yearly-open) .offer2{grid-template-columns:minmax(0,560px)}
+@media (min-width:901px){html:not(.yearly-open) .offer3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+html:not(.yearly-open) .plans{grid-template-columns:minmax(0,1fr)}
+.yearly-note{margin:clamp(14px,2vw,22px) 0 0;font-weight:700;line-height:1.45;max-width:40em}
+.plans .yearly-note{grid-column:1 / -1;margin:0;color:#fff}

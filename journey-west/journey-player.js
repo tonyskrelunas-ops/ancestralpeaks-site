@@ -398,7 +398,7 @@
     R.all.textContent = clock(p.total || p.length || 0) || '';
     R.book.innerHTML = '<p class="jp-quiet">Yours in full with a membership.</p>' +
       '<p class="jp-quiet2">' + esc(p.line || '') + '</p>' +
-      '<p class="jp-door"><a class="jp-join" href="' + esc(cfg.join || '#members') + '">' + ICON.lock + '<span>Join for $29 a year</span> <span aria-hidden="true">→</span></a></p>' +
+      '<p class="jp-door"><a class="jp-join" href="' + esc(cfg.join || '#members') + '">' + ICON.lock + '<span>Join for ' + (window.AP && AP.yearly && AP.yearly.open ? '$29 a year' : '$24 a month') + '</span> <span aria-hidden="true">→</span></a></p>' +
       '<p class="jp-quiet2">Every meditation, sound bath and breath session here, in full, with the Listening Room and Heal the Healer. ' +
       'Already a member? <a href="' + esc(cfg.signin || '../member/') + '">Sign in once on this device</a> and it plays right here.</p>';
     document.dispatchEvent(new CustomEvent('jp:door'));
@@ -596,7 +596,7 @@
     state();
     var html = '';
     if (cfg.site === 'peaks') {
-      html = p.taste && !p.whole ? '<p><b>' + esc(p.note || 'The whole road is for members.') + '</b></p><p><a href="' + esc(cfg.join || '#members') + '">Walk the whole road with a membership, $29 a year →</a></p><p><a href="' + esc(cfg.signin || '../member/') + '">Already a member? Sign in once on this device →</a></p>'
+      html = p.taste && !p.whole ? '<p><b>' + esc(p.note || 'The whole road is for members.') + '</b></p><p><a href="' + esc(cfg.join || '#members') + '">Walk the whole road with a membership, ' + (window.AP && AP.yearly && AP.yearly.open ? '$29 a year' : '$24 a month') + ' →</a></p><p><a href="' + esc(cfg.signin || '../member/') + '">Already a member? Sign in once on this device →</a></p>'
         : '<p><b>' + (p.id === 'journey-west' ? 'Welcome back, messenger.' : 'Carry the steadiness with you.') + '</b></p>';
     } else {
       var list = JP.pieces.filter(function (x) { return x.ready; }), n = list[list.indexOf(p) + 1];
