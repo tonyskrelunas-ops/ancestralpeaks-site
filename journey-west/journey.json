@@ -400,7 +400,7 @@
     "src": "media/long-flight.mp4",
     "length": 1195.46,
     "whole": true,
-    "signup": true,
+    "members": true, "until129": true,
     "note": "",
     "words": "words/long-flight.json"
    }
@@ -748,7 +748,7 @@
     "src": "media/embers-and-stars.mp4",
     "length": 588.14,
     "whole": true,
-    "signup": true,
+    "members": true, "until129": true,
     "note": "",
     "words": "words/embers-and-stars.json"
    }
@@ -776,7 +776,7 @@
     "src": "media/place-japan.mp4",
     "length": 911.47,
     "whole": true,
-    "signup": true,
+    "members": true, "until129": true,
     "note": "",
     "words": "words/place-japan.json"
    }
@@ -1117,7 +1117,7 @@
     "src": "media/the-long-exhale.mp4",
     "length": 762.26,
     "whole": true,
-    "signup": true,
+    "members": true, "until129": true,
     "note": "",
     "words": "words/the-long-exhale.json"
    }

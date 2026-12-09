@@ -28,6 +28,10 @@
   var stored = function (k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
   var joined = JP.joined = function () { return !!stored('ap.free'); };
   var ended = function () { return !joined() && !!stored('ap.free.ended'); };
+  // 12/9 (Tony: "meditations to 1/4 too"): four sessions that opened with the sign-up are members' sessions now (peaks.until129).
+  // They stay open on a device that joined free before the change, and on the early adopters' three-month pass: those were promised eight.
+  var CUT129 = Date.UTC(2026, 11, 9, 17, 30);
+  var early = JP.early = function () { var f = stored('ap.free'), m = stored('ap.member'); return !!((f && f.at && f.at < CUT129) || (m && m.plan === 'Half')); };
   JP.level = function () { return member() ? 'member' : joined() ? 'joined' : ended() ? 'ended' : 'visitor'; };
   function levelClasses() {
     var c = document.documentElement.classList, l = JP.level();
@@ -66,12 +70,13 @@
     if (onPeaks) {
       var k = p.peaks, full = k.full || (k.whole ? { src: k.src, length: k.length, words: k.words } : null);
       q.lib = k.lib || 'jw-' + p.id;                       // its id in the members' library
-      q.signup = !!k.signup;                               // 12/4: free with the site's sign-up, whole, from the page's own file
+      var keep = !!k.until129 && early();                  // 12/9: still open with the sign-up for the ones promised eight
+      q.signup = !!k.signup || keep;                               // 12/4: free with the site's sign-up, whole, from the page's own file
       q.free = !!k.whole && !k.members && !k.signup;       // open to everyone, whole
       q.taste = !k.whole;                                  // a free part here (station I), the whole for members
-      q.mem = !!k.members;                                 // members only
+      q.mem = !!k.members && !keep;                                 // members only
       q.note = k.note || '';
-      q.whole = q.free || ((member() || (q.signup && joined())) && !!full);
+      q.whole = q.free || ((member() || (q.signup && (joined() || keep))) && !!full);
       if (q.free) {
         q.parts = [{ src: k.src, start: 0, length: k.length }]; q.total = k.length; q.words = k.words || null;
       } else if (q.whole) {
@@ -413,7 +418,7 @@
     R.book.innerHTML = '<p class="jp-quiet">Free with your first name and email.</p>' +
       '<p class="jp-quiet2">' + esc(p.line || '') + '</p>' +
       '<p class="jp-door"><button type="button" class="jp-join" data-jp-signup="' + esc(p.id) + '"><span>Open it free</span> <span aria-hidden="true">→</span></button></p>' +
-      '<p class="jp-quiet2">Eight sessions open this way, free for three months. Already a member? <a href="' + esc(cfg.signin || '../member/') + '">Sign in once on this device</a> and every session plays right here.</p>';
+      '<p class="jp-quiet2">Four sessions open this way, free for three months. Already a member? <a href="' + esc(cfg.signin || '../member/') + '">Sign in once on this device</a> and every session plays right here.</p>';
     document.dispatchEvent(new CustomEvent('jp:door'));
     if (open) sheet(p, opener);
   }
@@ -461,7 +466,7 @@
         '<span class="jw-sheet__what"><b class="jw-sheet__title"></b><small class="jw-sheet__sub"></small></span></div>' +
       '<p class="jw-sheet__k">Free with sign-up</p>' +
       '<h2 id="jwSheetH">This one is free with your name.</h2>' +
-      '<p id="jwSheetP">Your first name and email, and it begins now. Eight sessions open with it, free for three months, and First Light comes each weekday morning.</p>' +
+      '<p id="jwSheetP">Your first name and email, and it begins now. Four sessions open with it, free for three months, and First Light comes each weekday morning.</p>' +
       '<div class="jw-sheet__fields">' +
         '<label><span>First name</span><input name="name" autocomplete="given-name" required></label>' +
         '<label><span>Email</span><input name="email" type="email" inputmode="email" autocomplete="email" required></label>' +
@@ -494,7 +499,7 @@
         closeSheet(true);
         JP.play(id, 0);
         toReader();
-        toast('You are in, ' + first + '. Eight sessions are open on this device.');
+        toast('You are in, ' + first + '. Four sessions are open on this device.');
       });
     });
     return S;
