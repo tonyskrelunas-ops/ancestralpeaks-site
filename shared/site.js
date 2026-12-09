@@ -897,6 +897,7 @@ AP.gate = function(){
     g.innerHTML = `<form class="ap-gate-card" novalidate>
       <div class="mk">${AP.markSVG}<span>Ancestral Peaks</span></div>
       <h2 id="apGateH">Come in free for three months.</h2>
+      <p style="margin:0;font-weight:600;color:#F3D488">“Sit. Eat first. Then we’ll talk.” <span style="display:block;margin-top:.15rem;font-weight:500;font-size:.82rem;color:rgba(255,255,255,.6)">Ona, in Stone Breath</span></p>
       <p>Your first name and email open about a quarter of every room for three months, and First Light each weekday morning.</p>
       <fieldset class="why"><legend>What brings you here?</legend>
         <label><input type="radio" name="why" value="hard-season"><span>A hard season</span></label>
