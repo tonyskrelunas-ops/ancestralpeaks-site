@@ -55,6 +55,14 @@ body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;backg
 .stage .btn.amber:hover{background:#E6BA66}
 .stage .btn.plain{background:rgba(255,255,255,.08);border:1px solid var(--line-light);color:#fff}
 
+.tally{display:flex;flex-wrap:wrap;gap:.3rem 1rem;margin:0 0 .8rem;font-size:.82rem;color:rgba(255,255,255,.78)}
+.tally b{color:#fff;font-weight:700}.tally .low,.tally .low b{color:#F0A28E}
+.tally i{display:inline-block;width:.55em;height:.55em;border-radius:50%;border:1.5px solid var(--amber);margin-left:.2em;vertical-align:middle}.tally i.on{background:var(--amber)}
+.reckon{margin:1rem 0 0;padding:0;list-style:none;display:grid;gap:.4rem}
+.reckon li{padding-left:1.1em;position:relative;font-size:.96rem;line-height:1.45}
+.reckon li::before{content:"";position:absolute;left:0;top:.55em;width:.45em;height:.45em;border-radius:50%;background:var(--amber)}
+.reckon li.lost::before{background:#F0A28E}
+.hit:focus-visible{outline:2px solid #D9A84C;outline-offset:2px}
 /* press and hold */
 .hold{--p:0;width:136px;height:136px;border-radius:50%;border:0;padding:0;display:grid;place-items:center;color:#fff;
   background:conic-gradient(var(--amber) calc(var(--p) * 1%),rgba(255,255,255,.14) 0);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
@@ -153,7 +161,8 @@ var svg=$('#view'), tick=null, T0=performance.now(), run=0, timers=[], boats=[];
 /* the sea and the sky, drawn behind the SVG by ocean.js; a still picture of each scene when WebGL is missing */
 var pic=$('#pic'), ocean=window.Ocean?window.Ocean(pic,{slow:CALM?.35:1,keep:/[?&]keep\b/.test(location.search)}):{ok:false}, stillPic=null;
 if(!ocean.ok){ stillPic=document.createElement('img'); stillPic.className='still'; stillPic.alt=''; stillPic.decoding='async'; pic.insertBefore(stillPic,svg); }
-function clear(){ while(svg.firstChild)svg.removeChild(svg.firstChild); tick=null; boats=[]; timers.forEach(clearInterval); timers=[]; }
+var offCalm=null;   /* the calm listens for any touch; it stops listening whenever a scene is cleared */
+function clear(){ if(offCalm){offCalm();offCalm=null;} while(svg.firstChild)svg.removeChild(svg.firstChild); tick=null; boats=[]; timers.forEach(clearInterval); timers=[]; }
 function every(ms,fn){ var id=setInterval(fn,ms); timers.push(id); return id; }
 var hidden=false; document.addEventListener('visibilitychange',function(){hidden=document.hidden;});
 (function loop(now){ var t=(now-T0)/1000; if(!hidden){ if(tick){try{tick(t);}catch(e){}} boats.forEach(function(b){wash(b,t);}); if(ocean.ok)ocean.render(t); } requestAnimationFrame(loop); })(T0);
@@ -212,6 +221,16 @@ function show(html,then){
 function go(label,act){return '<div class="foot"><button class="btn amber" type="button" data-act="'+act+'">'+label+' <span class="arrow">→</span></button></div>';}
 function addFoot(label,act){ var b=$('.body',stage); if(b)b.insertAdjacentHTML('afterend',go(label,act)); }
 var acts={};
+/* THE NEW RULES (12/9). err: how far the canoe is off its line, in points of the compass. crew and calm: three is whole.
+   looks: time and attention spent on the wrong thing. Nothing here ends the game early, and nobody is lost. */
+var S; function fresh(){ return {calm:1,err:0,crew:3,looks:0,lashed:false,log:[],lost:[]}; }
+S=fresh();
+function dots(n,max){ var s=''; for(var i=0;i<max;i++)s+='<i class="'+(i<n?'on':'')+'"></i>'; return s; }
+var COURSE=['true','a point off','two points off','three points off','well off'];
+function tally(){ return '<p class="tally" aria-label="How the crossing stands"><span'+(S.err>=2?' class="low"':'')+'>Course <b>'+COURSE[Math.min(4,S.err)]+'</b></span><span'+(S.crew<=1?' class="low"':'')+'>The crew '+dots(S.crew,3)+'</span><span>Calm '+dots(S.calm,3)+'</span></p>'; }
+function retally(){ var x=$('.tally',stage); if(x)x.outerHTML=tally(); }
+function off(n,why){ S.err+=n; if(why)S.lost.push(why); retally(); }
+function crewDown(why){ if(S.crew>0)S.crew--; if(why)S.lost.push(why); retally(); }
 stage.addEventListener('click',function(e){var b=e.target.closest('[data-act]'); if(b&&acts[b.dataset.act])acts[b.dataset.act](b);});
 againBtn.addEventListener('click',function(){title();});
 
@@ -241,14 +260,14 @@ function title(){
   show('<div class="body"><p class="move">An ocean crossing to play · from The Far Messengers</p><h1>Open Water</h1>'
    +'<p>Two great hulls lashed side by side, and water that has no marks on it. There was no map.</p>'
    +'<p class="said">“What they had was a reading.”</p>'
-   +'<p class="fine">About five minutes. One thumb, no score. The navigator and the ones aboard are invented, from the book. No star is named here: the names stay with the teachers.</p></div>'
+   +'<p class="fine">About five minutes. One thumb. The course, the crew and your calm are kept, and what is lost stays lost. The navigator and the ones aboard are invented, from the book. No star is named here: the names stay with the teachers.</p></div>'
    +'<div class="foot"><button class="btn amber" type="button" data-act="withsound">Begin with sound <span class="arrow">→</span></button><button class="btn ghost" type="button" data-act="shore">Begin quietly</button></div>');
 }
 acts.withsound=function(){sound.set(true);acts.shore();};
 
 /* ================= 1 · before the first stroke ================= */
 acts.shore=function(){
-  againBtn.hidden=false; clear(); backdrop('dawn',170);
+  S=fresh(); againBtn.hidden=false; clear(); backdrop('dawn',170);
   var c=canoe(210,232,1.15), off=0;
   var defs=el('defs',{},svg), sg=el('linearGradient',{id:'sand',x1:0,y1:0,x2:0,y2:1},defs); el('stop',{offset:0,'stop-color':'#8C7A62'},sg); el('stop',{offset:.25,'stop-color':'#B9A17C'},sg); el('stop',{offset:1,'stop-color':'#D9C49E'},sg);
   var beach=el('g',{},svg);
@@ -258,19 +277,23 @@ acts.shore=function(){
   tick=function(t){ var k=(Math.sin(t*.55)+1)/2, d='M0,'+(262-k*5).toFixed(1); for(var x=0;x<=400;x+=25){ var yy=262-(x/400)*12+Math.sin(x*.05+t*.8)*1.5*(x<120?x/120:1)-k*5+ (x>120?(x-120)*.004:0); d+=' L'+x+','+yy.toFixed(1);} foam.setAttribute('d',d); foam.setAttribute('opacity',(.35+k*.4).toFixed(2));
     var s=ocean.ok?ocean.at(210+off*70,240-off*26,t):{dy:0,slope:0};
     c.g.setAttribute('transform','translate('+(210+off*70)+','+(232-off*26+s.dy*1.2).toFixed(1)+') scale('+(1.15-off*.45)+')'); c.r.setAttribute('transform','rotate('+(Math.sin(t)*1.2-s.slope*16).toFixed(2)+')');};
-  show('<div class="body"><p class="move">1 of 6 · Before the first stroke</p><h2>The canoe is in the water. Everything is loaded. There is a pull to just go.</h2>'
+  show('<div class="body"><p class="move">1 of 6 · Before the first stroke</p>'+tally()+'<h2>The canoe is in the water. Everything is loaded. There is a pull to just go.</h2>'
    +'<p class="said">“What I do is stand there and let it settle. Feet in the water. One long breath out.”</p>'
    +'<p class="cap" id="cap"></p></div>'
-   +'<div class="foot"><button class="hold" id="hold" type="button" aria-label="Press and hold for one long breath out"><span>Hold for one long breath out</span></button></div>',
+   +'<div class="foot"><button class="hold" id="hold" type="button" aria-label="Press and hold for one long breath out"><span>Hold for one long breath out</span></button><button class="btn plain" type="button" data-act="justgo">Just go</button></div>',
    function(){
      var cap=$('#cap'), h=holdButton($('#hold'),6,false,function(){
        cap.textContent='“The crossing isn’t made out there. It’s made before.”';
-       $('.foot',stage).outerHTML=go('Push off','stars');
+       S.calm=2; S.log.push('You let it settle before the first stroke.'); retally();
+       $('.foot',stage).outerHTML='<div class="foot"><button class="btn amber" type="button" data-act="stars">Push off <span class="arrow">→</span></button><button class="btn plain" type="button" data-act="lash">Check the lashings once more</button></div>';
        var a=performance.now(); every(50,function(){off=Math.min(1,(performance.now()-a)/2600);});
      });
      var was=false; every(200,function(){ if(was&&!h.isDown()&&h.progress()<100&&h.progress()>0)cap.textContent='Again, slower. There is no hurry.'; was=h.isDown(); });
    });
 };
+
+acts.justgo=function(){ S.lost.push('You went with the pull to just go.'); acts.stars(); };
+acts.lash=function(b){ S.lashed=true; S.log.push('You checked the lashings you had already checked.'); var c=$('#cap'); if(c)c.textContent='He goes round the lashings he has already checked. Nobody hurries him.'; if(b&&b.remove)b.remove(); };
 
 /* ================= 2 · the stars ================= */
 acts.stars=function(){
@@ -278,7 +301,7 @@ acts.stars=function(){
   var HY=178, xs=[]; for(var i=0;i<9;i++){xs.push(40+i*40); el('line',{x1:40+i*40,y1:HY-4,x2:40+i*40,y2:HY+4,stroke:'rgba(255,255,255,.45)','stroke-width':1.2},svg);}
   var T=2+Math.floor(Math.random()*5), mark=el('path',{d:'M'+xs[T]+','+(HY+7)+' l-6,11 l12,0 Z',fill:'#D9A84C'},svg);
   var boat=canoe(200,268,.8);
-  var layer=el('g',{},svg), live=[], round=-1, locked=true;
+  var layer=el('g',{},svg), live=[], round=-1, locked=true, wrongRound=-9;
   function star(x0,key){
     var g=el('g',{},layer); el('circle',{r:9,fill:'#fff',opacity:.12},g); var core=el('circle',{r:3.2,fill:'#fff'},g);
     var hit=el('circle',{r:24,'class':'hit'},g); var s={g:g,core:core,x0:x0,born:performance.now(),key:key,old:false,lift:0};
@@ -298,23 +321,23 @@ acts.stars=function(){
   function next(){
     round++;
     live=live.filter(function(s){ if(s.old&&s.lift>=1&&round>1){layer.removeChild(s.g);return false;} return true; });
-    if(round>=3){ locked=true; mark.setAttribute('opacity',1); $('#task').textContent=''; $('#cap').textContent='“The whole compass carried in a man’s head.”'; sound.say('house'); addFoot('Go on','swell'); return; }
+    if(round>=3){ locked=true; mark.setAttribute('opacity',1); $('#task').textContent=''; if(S.err===0)S.log.push('You kept the star path, the last of it from memory.'); $('#cap').textContent='“The whole compass carried in a man’s head.”'; sound.say('house'); addFoot('Go on','swell'); return; }
     mark.setAttribute('opacity',[1,.4,0][round]); $('#cap').textContent='';
-    var gap=round===2?2:1, others=shuffle([0,1,2,3,4,5,6,7,8].filter(function(i){return Math.abs(i-T)>=gap&&i!==T;})).slice(0,2);
+    var gap=1, others=shuffle([0,1,2,3,4,5,6,7,8].filter(function(i){return Math.abs(i-T)>=gap&&i!==T;})).slice(0,2);
     star(xs[T],true); others.forEach(function(i){star(xs[i],false);});
     $('#task').textContent=round===0?'Your star has climbed too high to use. Tap the star now rising at the same point.':round===1?'Again. The mark is fading: hold the point in your head.':'Once more, with no mark at all.';
     locked=false;
   }
   function tap(s){
     if(locked||s.old)return;
-    if(!s.key){ $('#cap').textContent='That star rises at another point. Look where the last one rose.'; return; }
+    if(!s.key){ if(wrongRound!==round){ wrongRound=round; off(1,'A star at the wrong point swung the bow before anyone saw it.'); } $('#cap').textContent='That star rises at another point, and the bow has swung with it. Look where the last one rose.'; return; }
     locked=true; $('#cap').textContent=['One star hands the steersman to the next.','Held.','Held, from memory.'][round];
     s.core.setAttribute('fill','#D9A84C');
     live.forEach(function(o){ if(o!==s&&!o.old&&!o.key){o.g.setAttribute('pointer-events','none'); o.old=true; o.lift=.999; o.g.setAttribute('opacity',0);} });
     setTimeout(function(){ if(mine!==run)return; live=live.filter(function(o){ if(o!==s&&o.lift>=.999&&!o.key&&o.g.parentNode){layer.removeChild(o.g);return false;} return true; }); s.old=true; setTimeout(function(){ if(mine===run)next(); },1700*Math.max(FAST,.1)); },500*Math.max(FAST,.1));
   }
   var mine;
-  show('<div class="body"><p class="move">2 of 6 · The stars</p><h2>More than a hundred and fifty stars, each one known by the exact point on the horizon where it rises.</h2>'
+  show('<div class="body"><p class="move">2 of 6 · The stars</p>'+tally()+'<h2>More than a hundred and fifty stars, each one known by the exact point on the horizon where it rises.</h2>'
    +'<p class="task" id="task">Watch where this one rises. The gold mark is its point.</p><p class="cap" id="cap"></p>'
    +'<div class="compass" id="compass" aria-hidden="true"></div></div>',
    function(m){
@@ -352,21 +375,22 @@ acts.swell=function(){
   var step=0, glow=null;
   [45,105,160,225,270,330].forEach(function(d){
     var a=base+d, x=CX+(R+0)*Math.sin(a*Math.PI/180), y=CY-(R+0)*Math.cos(a*Math.PI/180), g=el('g',{transform:'translate('+x.toFixed(1)+','+y.toFixed(1)+')'},svg);
-    var dot=el('circle',{r:8,fill:'#0A1320',stroke:'rgba(255,255,255,.75)','stroke-width':1.6},g); el('circle',{r:23,'class':'hit'},g).addEventListener('click',function(){tap(d,dot);});
+    var dot=el('circle',{r:8,fill:'#0A1320',stroke:'rgba(255,255,255,.75)','stroke-width':1.6},g); el('circle',{r:23,'class':'hit','data-d':d},g).addEventListener('click',function(){tap(d,dot);});
   });
+  var sw1=false, sw2=false;
   function tap(d,dot){
     var cap=$('#cap');
     if(step===0){
-      if(d===45){ dot.setAttribute('fill','#D9A84C'); step=1; cap.textContent='That is the deep one. It has come a thousand miles from a storm you will never see.';
+      if(d===45){ if(!sw1)S.log.push('You found the deep swell with your back.'); dot.setAttribute('fill','#D9A84C'); step=1; cap.textContent='That is the deep one. It has come a thousand miles from a storm you will never see.';
         setTimeout(function(){ back=train(base+225,46,8,2.2,0,'10 9'); back.amp=3; trains.push(back); var a=performance.now(); every(60,function(){back.outer.setAttribute('opacity',Math.min(.62,(performance.now()-a)/2500*.62).toFixed(2));}); step=2;
           $('#task').textContent='Now something is sending a wave back. Tap where the broken lines come from.'; },1600*Math.max(FAST,.1)); }
-      else cap.textContent=(d===270||d===160)?'“That one is new and shallow and does not matter.” Feel for the slow one.':'Nothing is coming from there. Feel again.';
+      else { if(!sw1){ sw1=true; off(1,'You steered by a young swell for a while.'); } cap.textContent=(d===270||d===160)?'“That one is new and shallow and does not matter.” Feel for the slow one.':'Nothing is coming from there. Feel again.'; }
     } else if(step===2){
       if(d===225){ dot.setAttribute('fill','#D9A84C'); step=3; $('#task').textContent=''; cap.textContent='“There is land. Not visible land. Land beyond the horizon, announcing itself in the water twenty or thirty miles out.”'; addFoot('Go on','calm'); }
-      else cap.textContent=d===45?'That is the deep one going out. Something is bouncing it back. Where from?':'Not there. Feel for the wave that runs against the deep one.';
+      else { if(!sw2){ sw2=true; S.looks++; S.lost.push('You were slow to feel where the wave came back from.'); } cap.textContent=d===45?'That is the deep one going out. Something is bouncing it back. Where from?':'Not there. Feel for the wave that runs against the deep one.'; }
     }
   }
-  show('<div class="body"><p class="move">3 of 6 · The swell</p><h2>Eyes closed, hands flat. A navigator lies down in the hull and reads it with his back.</h2>'
+  show('<div class="body"><p class="move">3 of 6 · The swell</p>'+tally()+'<h2>Eyes closed, hands flat. A navigator lies down in the hull and reads it with his back.</h2>'
    +'<p>There are always several swells running. To an untrained person it is just water moving.</p>'
    +'<p class="task" id="task">Tap the dot on the rim where the deep swell comes from: the slow, wide one.</p><p class="cap" id="cap"></p></div>');
 };
@@ -384,12 +408,13 @@ acts.calm=function(){
     list.forEach(function(n,i){ var k=settled?0:Math.min(3.2,1+presses*.7); n.t.setAttribute('x',(n.x+Math.sin(t*6+n.ph)*k).toFixed(1)); n.t.setAttribute('y',(n.y+Math.cos(t*7.3+n.ph)*k).toFixed(1)); }); };
   function touched(){ if(!settled)still=0; }
   document.addEventListener('pointerdown',touched,true);
+  offCalm=function(){document.removeEventListener('pointerdown',touched,true);};
   acts.numbers=function(){
-    if(settled)return; presses++;
+    if(settled)return; presses++; crewDown(presses===1?'You did the arithmetic out loud, and the crew heard it.':'');
     for(var i=0;i<3&&SLOTS.length;i++){var q=SLOTS.shift(); add(pick(WORDS.slice(3)),q[0],q[1]);}
     $('#cap').textContent=presses===1?'“You could feel it coming off him like heat off a stone.”':'“Fear is the most contagious thing a human being carries.” Hands open. Touch nothing.';
   };
-  show('<div class="body"><p class="move">4 of 6 · The calm</p><h2>On the sixteenth day the wind died entirely. The sail hung like laundry.</h2>'
+  show('<div class="body"><p class="move">4 of 6 · The calm</p>'+tally()+'<h2>On the sixteenth day the wind died entirely. The sail hung like laundry.</h2>'
    +'<p>The food going, the water counted, and nothing to do. A calm asks everything of the other thing.</p>'
    +'<p class="task" id="task">Do the arithmetic again, or go still: hands open, touch nothing.</p><p class="cap" id="cap"></p></div>'
    +'<div class="foot" id="calmFoot"><div class="hold still" id="stillRing" aria-hidden="true"><span>Still</span></div><button class="btn plain" type="button" data-act="numbers">Do the numbers again</button></div>',
@@ -397,17 +422,23 @@ acts.calm=function(){
      mine=m; var ring=$('#stillRing'), need=9*FAST;
      every(100,function(){
        if(mine!==run){document.removeEventListener('pointerdown',touched,true);return;}
-       if(settled)return; still+=.1; ring.style.setProperty('--p',Math.min(100,still/need*100).toFixed(1));
+       if(settled||hidden)return; still+=.1;   /* a hidden tab is not stillness */ ring.style.setProperty('--p',Math.min(100,still/need*100).toFixed(1));
        if(still>=need){
-         settled=true; document.removeEventListener('pointerdown',touched,true); sound.say('calm');
+         settled=true; document.removeEventListener('pointerdown',touched,true); offCalm=null; sound.say('calm');
+         S.calm=Math.min(3,S.calm+1); if(S.crew<3)S.crew++; S.log.push('In the calm you went still, and the crew settled with you.'); retally();
          list.forEach(function(n,i){ if(i>2)n.t.setAttribute('opacity',0); else{n.x=200;n.y=40+i*22;n.t.setAttribute('font-size',15);} });
          $('#task').textContent=''; $('#cap').textContent='';
          $('.body',stage).insertAdjacentHTML('beforeend','<p class="said">“Good numbers. Wrong question.”</p><p>He handed the chart back and asked if I knew how to fish. The wind came back that evening, the way it always comes back.</p>');
-         $('#calmFoot').outerHTML=go('Go on','storm');
+         $('#task').textContent='The wind will come back. What do you change?';
+         $('#calmFoot').outerHTML='<div class="foot" id="calmFoot"><button class="btn amber" type="button" data-act="same">Same heading, same rations, same watch order <span class="arrow">→</span></button><button class="btn plain" type="button" data-act="newhead">Change the heading</button><button class="btn plain" type="button" data-act="back">Turn back</button></div>';
        }
      });
    });
 };
+
+acts.same=function(){ S.log.push('In the calm you changed nothing: same heading, same rations, same watch order.'); acts.storm(); };
+acts.newhead=function(){ off(1,'You changed the heading in a calm. It bought nothing and cost certainty.'); acts.storm(); };
+acts.back=function(b){ crewDown('You spoke of turning back, and the crew heard it.'); var k=$('#task'); if(k)k.textContent='There is less water behind you than ahead. The canoe holds its heading.'; if(b&&b.remove)b.remove(); };
 
 /* ================= 5 · the storm ================= */
 acts.storm=function(){
@@ -415,7 +446,7 @@ acts.storm=function(){
   var c=canoe(200,196,1.05);
   var spray=el('g',{},svg), drops=[]; if(!ocean.ok){ spray.setAttribute('stroke','rgba(200,220,255,.28)'); for(var i=0;i<46;i++){var x=rnd(0,440),y=rnd(0,300); drops.push({l:el('line',{x1:x,y1:y,x2:x-7,y2:y+16},spray),x:x,y:y,v:rnd(240,360)});} }
   var flash=el('rect',{width:400,height:300,fill:'#DCE8FF',opacity:0},svg);
-  var last=0, h=null, marks=[25,55,85], fl=0;
+  var last=0, h=null, marks=[25,55,85], fl=0, lets=0;
   tick=function(t){
     var dt=Math.min(.05,t-last); last=t;
     var s=ocean.ok?ocean.at(200,204,t):{dy:Math.sin(t*1.7)*9,slope:Math.sin(t*1.5+.6)*-.5};
@@ -423,19 +454,21 @@ acts.storm=function(){
     drops.forEach(function(d){ d.y+=d.v*dt; d.x-=d.v*dt*.44; if(d.y>300){d.y=-10;d.x=rnd(0,460);} d.l.setAttribute('x1',d.x.toFixed(0)); d.l.setAttribute('y1',d.y.toFixed(0)); d.l.setAttribute('x2',(d.x-7).toFixed(0)); d.l.setAttribute('y2',(d.y+16).toFixed(0)); });
     fl=Math.max(0,fl-dt*1.6); flash.setAttribute('opacity',(CALM?0:fl*.3).toFixed(2)); if(ocean.ok)ocean.flash(CALM?0:fl);
   };
-  show('<div class="body"><p class="move">5 of 6 · The storm</p><h2>The storm found them four days off the mainland, at night, from a quarter the sky had not advertised.</h2>'
+  show('<div class="body"><p class="move">5 of 6 · The storm</p>'+tally()+'<h2>The storm found them four days off the mainland, at night, from a quarter the sky had not advertised.</h2>'
    +'<p>Everything lashed, everyone harnessed. The job in a storm is not to make progress. It is not to get lost.</p>'
    +'<p class="cap" id="cap"></p></div>'
    +'<div class="foot"><button class="hold" id="hold" type="button" aria-label="Press and hold the steering oar"><span>Hold the steering oar</span></button></div>',
    function(){
      var cap=$('#cap'), said=['Reading water that gives nothing back.','“Every time the lightning went, I looked at his face. That was my weather report.”','“The sky said we were dying. His face said we were working.”'];
      h=holdButton($('#hold'),13,true,function(){
-       cap.textContent='“I decided to believe his face.” By morning the sea had spent itself, and they were alive.';
+       if(!lets)S.log.push('You held the oar through the whole of the storm.'); cap.textContent='“I decided to believe his face.” By morning the sea had spent itself, and they were alive.';
        $('.foot',stage).outerHTML=go('Morning','signs');
      });
      var was=false; every(150,function(){
-       var p=h.progress(); while(marks.length&&p>=marks[0]){ marks.shift(); fl=1; cap.textContent=said[2-marks.length]; }
-       if(was&&!h.isDown()&&p<100)cap.textContent='Take the oar again. Pick up the way from where you are.'; was=h.isDown();
+       var p=h.progress(); while(marks.length&&p>=marks[0]){ marks.shift(); fl=1; cap.textContent=said[2-marks.length];
+         if(marks.length===2&&!S.lashed){ crewDown('A lashing worked loose in the dark, and two hands left their places to hold it.'); cap.textContent='A lashing works loose in the dark, and two hands leave their places to hold it.'; }
+         if(marks.length===1&&S.calm<=1){ crewDown('In the lightning the crew read your face.'); } }
+       if(was&&!h.isDown()&&p<100){ if(lets<2){ lets++; off(1,'You let the oar go in a gust and lost the way for a while.'); } cap.textContent='Take the oar again. A little of the way goes each time it is let go.'; } was=h.isDown();
      });
    });
 };
@@ -464,22 +497,23 @@ acts.signs=function(){
     var o=k<.06?k/.06:k>.9?(1-k)/.1:1; home.g.setAttribute('opacity',o.toFixed(2)); home2.g.setAttribute('opacity',o.toFixed(2));
     leaf.setAttribute('transform','translate('+(196+Math.sin(t*.4)*8).toFixed(1)+','+(238+Math.sin(t*1.3)*2.5).toFixed(1)+') rotate('+(Math.sin(t*.9)*8).toFixed(1)+')');
   };
-  var found={}, n=0;
+  var found={}, n=0, wasted=0;
+  function miss(){ wasted++; S.looks++; if(wasted===2)S.lost.push('You spent the last of the light on clouds that walk and birds that only fish.'); }
   function got(k,txt,mark){
     var cap=$('#cap'); if(found[k]){cap.textContent=txt;return;}
     found[k]=1; n++; cap.textContent=txt; if(mark)mark();
     $('#task').textContent=n<3?n+' of 3. Keep looking.':'';
-    if(n===3){ var a=performance.now(); every(60,function(){island.setAttribute('opacity',Math.min(.8,(performance.now()-a)/3000*.8).toFixed(2));});
+    if(n===3){ if(!wasted)S.log.push('You named three true signs and wasted no look on the horizon.'); var a=performance.now(); every(60,function(){island.setAttribute('opacity',Math.min(.8,(performance.now()-a)/3000*.8).toFixed(2));});
       $('.body',stage).insertAdjacentHTML('beforeend','<p class="said">“Five thousand kilometers, and it looks like weather.”</p>'); addFoot('Landfall','end'); }
   }
   function ring(g,r){ return function(){ el('circle',{r:r,fill:'none',stroke:'#D9A84C','stroke-width':2},g); }; }
   stillc.hit.addEventListener('click',function(){got('cloud','A cloud that stands still while every other cloud walks, because something under it is holding it there. Green on its underside, where the water below is shallow.',ring(stillc.g,38));});
-  walkers.forEach(function(c){c.hit.addEventListener('click',function(){$('#cap').textContent='That cloud is walking with the rest. Look for the one that holds still.';});});
+  walkers.forEach(function(c){c.hit.addEventListener('click',function(){miss(); $('#cap').textContent='That cloud is walking with the rest. Look for the one that holds still.';});});
   home.hit.addEventListener('click',function(){got('bird','A bird in the evening flying with intention, a bird that sleeps ashore, and the whole canoe watches which way it goes.',ring(home.g,15));});
-  wander.forEach(function(b){b.hit.addEventListener('click',function(){$('#cap').textContent='That one is only fishing. Look for the bird that knows where it is going.';});});
+  wander.forEach(function(b){b.hit.addEventListener('click',function(){miss(); $('#cap').textContent='That one is only fishing. Look for the bird that knows where it is going.';});});
   leafHit.addEventListener('click',function(){got('leaf','Drift that is not sea drift: a leaf, a husk, a smell on the wind at dawn that is not water.',ring(leaf,17));});
-  hz.addEventListener('click',function(){$('#cap').textContent='“A man who wants land does not see the bird.” The horizon is the one place that will never tell him anything until it is too late to matter.';});
-  show('<div class="body"><p class="move">6 of 6 · The signs</p><h2>Land is the last sign, not the first.</h2>'
+  hz.addEventListener('click',function(){miss(); $('#cap').textContent='“A man who wants land does not see the bird.” The horizon is the one place that will never tell him anything until it is too late to matter.';});
+  show('<div class="body"><p class="move">6 of 6 · The signs</p>'+tally()+'<h2>Land is the last sign, not the first.</h2>'
    +'<p class="said">“Three things you can verify. Then coffee.”</p>'
    +'<p class="task" id="task">Name what is actually present. Tap three signs of land.</p><p class="cap" id="cap"></p></div>',function(){sound.say('horizon');});
 };
@@ -490,13 +524,22 @@ acts.end=function(){
   el('path',{d:'M230,190 Q262,170 290,176 Q326,160 372,190 Z',fill:'#070C16',stroke:'rgba(255,255,255,.14)'},svg);
   el('path',{d:'M230,190 Q262,170 290,176 Q326,160 372,190 L372,194 Q300,198 230,194 Z',fill:'#0B1422',opacity:.8},svg);
   var c=canoe(120,206,.9); tick=function(t){ var s=ocean.ok?ocean.at(120,213,t):{dy:0,slope:0}; c.g.setAttribute('transform','translate(120,'+(206+s.dy*1.4).toFixed(1)+') scale(.9)'); c.r.setAttribute('transform','rotate('+(Math.sin(t*.8)*2-s.slope*20).toFixed(2)+')');};
-  show('<div class="body"><p class="move">Landfall</p>'
+  var offc=S.err+Math.floor(S.looks/2), land=(offc<=1&&S.crew>=2)?'dusk':offc<=4?'late':'past';
+  var HEAD={dusk:['Landfall at dusk','The island comes up where you said it would.','The course held, and the crew came in easy.'],
+            late:['Landfall, a day late','You raise the island at dawn, a day late and on short water.','The errors were small, and they added up. The birds at first light put them right.'],
+            past:['Sailed past in the dark','The island goes by in the night, and nobody sees it.','At dawn the birds are flying the wrong way and the swell is bent behind you. You turn, and by evening you have it.']}[land];
+  S.land=land;
+  show('<div class="body"><p class="move">'+HEAD[0]+'</p>'+tally()+'<h2>'+HEAD[1]+'</h2><p>'+HEAD[2]+'</p>'
    +'<p class="said" style="font-size:clamp(1.45rem,6.4vw,1.8rem)">“On the canoe, the island is there before you can see it. The birds go home to it at night. The swell bends around it. Everything tells you it is there except your eyes.”</p>'
+   +'<ul class="reckon">'+S.log.slice(0,6).map(function(x){return '<li>'+x+'</li>';}).join('')+S.lost.filter(function(x,k,a){return a.indexOf(x)===k;}).slice(0,6).map(function(x){return '<li class="lost">'+x+'</li>';}).join('')+'</ul>'
    +'<p>The knowledge was never the difficult part. The instrument that carried the knowledge was the difficult part.</p>'
    +'<p class="fine">All of this is from <a href="../../books/">The Far Messengers</a>. The navigator, his teacher and the ones aboard are invented. The way of reading the ocean is real, and it belongs to the peoples who still teach it.</p></div>'
    +'<div class="foot"><a class="btn amber" href="../fireside/?open=all&from=open-water">Come in by the fire <span class="arrow">→</span></a><button class="btn ghost" type="button" data-act="shore">Cross again</button></div>',function(){try{localStorage.setItem('peaks-fire-all','1');}catch(e){}});
 };
 
+setInterval(function(){ [].forEach.call(svg.querySelectorAll('.hit:not([tabindex])'),function(h){
+  h.setAttribute('tabindex','0'); h.setAttribute('role','button'); h.setAttribute('aria-label','A place in the picture to choose');
+  h.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); h.dispatchEvent(new MouseEvent('click',{bubbles:true})); } }); }); },600);
 title();
 })();
 </script>

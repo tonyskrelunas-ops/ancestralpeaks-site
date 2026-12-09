@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://ancestralpeaks.com/play/crossing/">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Crossing · Ancestral Peaks</title>
-<meta name="description" content="A free two-minute game from The Council Fire. Cross hard ground, answer what steps into the path, then come in by the fire for a story.">
+<meta name="description" content="A five-minute game from The Council Fire. Cross hard ground, answer what steps into the path, then come in by the fire for a story.">
 <link rel="stylesheet" href="../../shared/site.css?v=1126p">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#100B0D">
@@ -50,6 +50,23 @@ body[data-d="mountains"]{background:linear-gradient(180deg,#13231D 0%,var(--nigh
 .scene .light.night{background:linear-gradient(180deg,rgba(6,10,28,.46),rgba(10,8,18,.42) 55%,rgba(10,6,8,.5))}
 .scene .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,11,13,.46),rgba(16,11,13,.14) 26%,rgba(16,11,13,.26) 55%,rgba(16,11,13,.72))}
 .cx-top,.road,.stage{position:relative;z-index:1}
+/* what the crossing counts: stored calm, water, the party, and the conductor's two "agains" */
+.tally{display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;margin:0 0 1rem;font-size:.82rem;letter-spacing:.04em;color:rgba(255,255,255,.82);text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.tally span{display:inline-flex;align-items:center;gap:.4em;white-space:nowrap}
+.tally i{display:inline-block;width:.62em;height:.62em;border-radius:50%;border:1.5px solid rgba(255,255,255,.7)}
+.tally i.on{background:var(--amber);border-color:var(--amber)}
+.tally .low{color:#FFB199}
+.cost{margin:1rem 0 0;padding:.9rem 1rem;border-left:3px solid #E2573B;background:rgba(40,14,10,.55);border-radius:0 10px 10px 0}
+.cost b{display:block;margin-bottom:.25rem}
+.stage p.told{color:#fff;font-family:var(--display);font-weight:700;font-size:1.42rem;line-height:1.22;letter-spacing:-.015em;margin-top:1.3rem;text-wrap:balance}
+.stage p.told+p.fine{margin-top:.5rem}
+.reckon{margin:1rem 0 0;padding:0;list-style:none;display:grid;gap:.45rem}
+.reckon li{padding-left:1.1em;position:relative;font-size:.98rem;line-height:1.45}
+.reckon li::before{content:"";position:absolute;left:0;top:.55em;width:.45em;height:.45em;border-radius:50%;background:var(--amber)}
+.elders{display:grid;gap:.5rem;margin:.6rem 0 0}
+.elders button{text-align:left;padding:.75rem .9rem;border-radius:10px;border:1.5px solid rgba(255,255,255,.4);background:rgba(16,11,13,.4);color:#fff;font:inherit;line-height:1.35}
+.elders button[aria-pressed="true"]{border-color:var(--amber);background:rgba(217,168,76,.18)}
+.breathe{margin-top:.7rem;background:none;border:0;padding:.5em 0;color:var(--amber);font:inherit;font-weight:700;font-size:.95rem;text-decoration:underline;text-underline-offset:3px;min-height:44px}
 
 .cx{width:100%;max-width:520px;margin:0 auto;padding-inline:20px}
 .cx-top{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-top:calc(env(safe-area-inset-top,0px) + 14px);padding-bottom:6px}
@@ -145,7 +162,7 @@ body[data-d="mountains"]{background:linear-gradient(180deg,#13231D 0%,var(--nigh
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ancestral Peaks">
 <meta property="og:title" content="The Crossing">
-<meta property="og:description" content="A free two-minute game from The Council Fire. Cross hard ground, answer what steps into the path, then come in by the fire for a story.">
+<meta property="og:description" content="A five-minute game from The Council Fire. Cross hard ground, answer what steps into the path, then come in by the fire for a story.">
 <meta property="og:url" content="https://ancestralpeaks.com/play/crossing/">
 <meta property="og:image" content="https://ancestralpeaks.com/books/the-far-messengers/media/open-water.jpg">
 <meta property="og:image:width" content="1500">
@@ -215,7 +232,30 @@ var KEY='peaks-crossing-met';
 function met(){try{var v=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(v)?v:[];}catch(e){return [];}}
 function addMet(id){try{var m=met();if(m.indexOf(id)<0){m.push(id);localStorage.setItem(KEY,JSON.stringify(m));}}catch(e){}}
 
-var S={d:'',carry:'',draw:[],i:0}, run=0;
+/* THE NEW RULES. What a trouble takes when it gets its way: w = days of water (strength in the mountains), c = stored calm,
+   p = the party's trust, cargo = the thing carried. The words for what happened are plain and ours; the troubles and their answers are the book's. */
+var COST={
+ thirst:{w:2, t:'The last skin is drunk too fast. Two days of {U}, gone in an hour.'},
+ spring:{w:1, t:'The party runs for water it has not seen with its own eyes. The spring is dry, and a day of {U} is spent on the running.'},
+ heat:{w:2, t:'The party pushes on through the worst of it and pours two days of {U} out through the skin.'},
+ storm:{w:1, p:1, t:'The party goes into it. A day of {U} is lost finding the way again, and nobody is speaking.'},
+ mind:{c:1, t:'The old failure sets the pace. Some of the calm you stored is spent on it.'},
+ ego:{w:1, t:'One back carries everything. It costs a day of {U} to keep that one walking.'},
+ want:{p:1, t:'The shortcut is taken, and the credit with it. The party saw.'},
+ gossip:{p:1, t:'The whisper goes round. The party walks a little apart.'},
+ doom:{c:1, t:'The voice stays loud. Calm goes, and with it the reading of the sky.'},
+ glowing:{c:1, t:'An hour goes to the glowing thing, and the quiet goes with it.'},
+ seller:{w:2, t:'The water is traded. Easy money, and two days thirstier.'},
+ voice:{cargo:1, t:'It is handed over. It will be carried beautifully, and it will not be yours to tell.'}
+};
+var WATER0=6, AGAINS=2;   /* 12/9: six days for five stretches. With seven, forty-eight machine crossings never once had to turn back. */
+function unit(){return S.d==='mountains'?'strength':'water';}
+function fresh(){return {d:'',carry:'',draw:[],i:0,calm:1,water:WATER0,party:3,cargo:true,again:AGAINS,honest:null,log:[],lost:[],breath:false,walked:0};}
+function dots(n,of){var h='';for(var k=0;k<of;k++)h+='<i'+(k<n?' class="on"':'')+'></i>';return h;}
+function tally(){
+  return '<p class="tally" aria-label="What the crossing has left"><span>Calm '+dots(S.calm,3)+'</span><span'+(S.water<=2?' class="low"':'')+'>'+(S.d==='mountains'?'Strength':'Water')+' <b>'+Math.max(0,S.water)+'</b> '+(S.water===1?'day':'days')+'</span><span'+(S.party<=1?' class="low"':'')+'>The party '+dots(S.party,3)+'</span><span>Again '+dots(S.again,AGAINS)+'</span></p>';
+}
+var S=fresh(), run=0;
 var stage=$('#stage'), againBtn=$('#again');
 
 /* ---------- the road ---------- */
@@ -399,16 +439,16 @@ function show(html,then){
 function foot(label,act,cls){return '<div class="foot"><button class="btn '+(cls||'amber')+'" type="button" data-act="'+act+'">'+label+' <span class="arrow">→</span></button></div>';}
 
 var acts={};
-stage.addEventListener('click',function(e){var b=e.target.closest('[data-act]'); if(b&&acts[b.dataset.act])acts[b.dataset.act](b);});
+stage.addEventListener('click',function(e){ if(stage.classList.contains('out'))return; var b=e.target.closest('[data-act]'); if(b&&acts[b.dataset.act])acts[b.dataset.act](b);});
 againBtn.addEventListener('click',function(){title();});
 
 /* 0 · the door */
 function title(){
-  S={d:'',carry:'',draw:[],i:0}; document.body.removeAttribute('data-d'); againBtn.hidden=true; road.reset(); scene.set('home','dusk');
+  S=fresh(); document.body.removeAttribute('data-d'); againBtn.hidden=true; road.reset(); scene.set('home','dusk');
   show('<div class="body"><p class="move">'+(SHORT?'A short crossing to play':'A crossing to play')+' · from The Council Fire</p><h1>'+(SHORT?'The Short Crossing':'The Crossing')+'</h1>'
    +'<p>You carry something your people need across a hard distance.</p>'
    +'<p>Everything you meet on the way is an ordinary trouble wearing a mask, and every one of them is answered with a discipline out of the book.</p>'
-   +'<p class="fine">'+(SHORT?'About two minutes':'About five minutes')+'. One thumb, no score. With sound you hear the creek and a few spoken lines. The party and the monsters are invented, for play. Nothing you type leaves this phone.</p></div>'
+   +'<p class="fine">'+(SHORT?'About two minutes':'About five minutes')+'. One thumb. Water, calm and the party’s trust are counted, and what is spent stays spent. With sound you hear the creek and a few spoken lines. The party and the monsters are invented, for play. Nothing you type leaves this phone.</p></div>'
    +'<div class="foot"><button class="btn amber" type="button" data-act="withsound">Begin with sound <span class="arrow">→</span></button><button class="btn ghost" type="button" data-act="dist">Begin quietly</button></div>');
 }
 acts.withsound=function(){sound.set(true);acts.dist();};
@@ -425,7 +465,8 @@ acts.pick=function(b){S.d=b.dataset.d; document.body.dataset.d=S.d; scene.set(S.
 function calm(){
   show('<div class="body"><p class="move">First · the calm</p><h2>The party is settled before it goes anywhere.</h2>'
    +'<p>Hold a smooth stone in your fist, or picture one there. Picture it cool on the tongue.</p>'
-   +'<p class="fine">The stone stays in the hand. It never goes in the mouth.</p>'
+   +'<p class="fine">The stone stays in the hand. It never goes in the mouth. It steadies the mind; it does not take the place of water.</p>'
+   +'<p class="fine">Calm is stored now and spent later. Each round of the count is calm in the bank.</p>'
    +'<div class="breath"><div class="ring" id="ring"></div>'+STONE+'</div><div class="count" id="count">&nbsp;</div></div>'
    +'<div class="foot" id="calmFoot"><button class="btn amber" type="button" data-act="count">Begin the count <span class="arrow">→</span></button><button class="quiet" type="button" data-act="send">I am already settled</button></div>',function(){sound.say('stone');});
 }
@@ -439,7 +480,7 @@ acts.count=function(){
   if(sound.say('count',begin)){ out.textContent='Listen.'; setTimeout(begin,13000*FAST); } else begin();
   function next(i){
     if(mine!==run)return;
-    if(i>=seq.length){ out.innerHTML='Settled.'; sound.say('calm'); ft.innerHTML='<button class="btn amber" type="button" data-act="send">Go on <span class="arrow">→</span></button>'; return; }
+    if(i>=seq.length){ S.calm=Math.min(3,SHORT?2:2); S.log.push('You stored the calm before you went.'); out.innerHTML='Settled.'; sound.say('calm'); ft.innerHTML='<button class="btn amber" type="button" data-act="send">Go on <span class="arrow">→</span></button>'; return; }
     var p=seq[i]; ring.style.transitionDuration=(p[1]*FAST)+'s'; ring.style.transform='scale('+p[2]+')';
     var n=1; (function tick(){ if(mine!==run)return; out.innerHTML=p[0]+'<small>'+n+'</small>'; if(n<p[1]){n++;setTimeout(tick,1000*FAST);} else setTimeout(function(){next(i+1);},1000*FAST); })();
   }
@@ -453,12 +494,17 @@ acts.send=function(){
    +'<p>A true thing your own people cannot afford to lose. Name it in a few words, or hold it in your head.</p>'
    +'<textarea class="carry" id="carry" maxlength="400" placeholder="What you carry" aria-label="What you carry"></textarea>'
    +'<p class="fine">It stays on this phone and is gone when you close the page.</p>'
+   +'<p class="ask">The elders ask what you saw</p><p class="fine">“They were finding out whether I had seen a thing or whether I had wanted to see a thing.”</p>'
+   +'<div class="elders"><button type="button" data-act="elders" data-h="1" aria-pressed="false">I said four summers. I watched three.</button><button type="button" data-act="elders" data-h="0" aria-pressed="false">Four summers. I am sure of it.</button></div>'
    +'<p class="ask">Who travels with you</p><ul class="party"><li>the one who can do everything and wants to do all of it alone</li><li>the one nobody can manage, who turns out to be the reason the party survives</li><li>the quiet one</li><li>the one who waits the whole way for a single pass</li></ul>'
    +'<p class="fine">The blessing for the road is your own people’s to say. Say it in their words, or keep the quiet.</p></div>'
    +foot('Set out','go'));
 };
+acts.elders=function(b){ S.honest=b.dataset.h==='1'; var all=stage.querySelectorAll('[data-act="elders"]'); for(var k=0;k<all.length;k++)all[k].setAttribute('aria-pressed',String(all[k]===b)); };
 acts.go=function(){
   var t=$('#carry'); S.carry=t?t.value.trim():'';
+  if(S.honest===true){ S.calm=Math.min(3,S.calm+1); S.log.push('You told the elders what you had truly seen.'); }
+  if(S.honest===false){ S.lost.push('You told the elders more than you had seen.'); }
   var seen=met(), fresh=shuffle(M.filter(function(m){return seen.indexOf(m.id)<0;})), old=shuffle(M.filter(function(m){return seen.indexOf(m.id)>=0;}));
   S.draw=shuffle(fresh.concat(old).slice(0,DRAW)); S.i=0; road.reset(); meetOne();
 };
@@ -468,33 +514,82 @@ function meetOne(){
   var m=S.draw[S.i];
   var others=shuffle(M.filter(function(o){return o.id!==m.id&&m.avoid.indexOf(o.id)<0;})).slice(0,2);
   var opts=shuffle([m].concat(others));
-  road.meet(S.i); scene.set(S.d,['morning','day','day','afternoon','gold'][Math.min(4,Math.round(S.i*4/Math.max(1,DRAW-1)))]);
-  show('<div class="body"><p class="move">Third · the crossing · '+(S.i+1)+' of '+DRAW+'</p>'
+  road.meet(S.i); S.breath=false;
+  /* the desert is walked in the cool: "He rested in the shade until the sun went down. Then he went on." */
+  scene.set(S.d,(S.d==='desert'?['dusk','night','night','night','dawn']:['morning','day','day','afternoon','gold'])[Math.min(4,Math.round(S.i*4/Math.max(1,DRAW-1)))]);
+  show('<div class="body"><p class="move">Third · the crossing · '+(S.i+1)+' of '+DRAW+(S.d==='desert'?' · walking in the cool':'')+'</p>'+tally()
    +'<div class="mask" id="mask"><div class="cord"></div><div class="card"><small>steps into the path</small><b>'+esc(m.n)+'</b></div></div>'
    +(m.dir?'<p class="dir">('+esc(m.dir)+')</p>':'')
    +'<p class="says">“'+esc(m.says)+'”</p>'
    +'<div id="turn"><p class="ask">What does the party answer?</p><div class="choices">'
    +opts.map(function(o){return '<button type="button" data-act="answer" data-id="'+o.id+'">'+esc(o.a)+'</button>';}).join('')
-   +'</div><p class="conductor" id="conductor" role="status"></p></div></div>');
+   +'</div>'+(S.calm>0?'<button type="button" class="breathe" data-act="breathe">Take the count first (spends one calm)</button>':'')+'<p class="conductor" id="conductor" role="status"></p></div></div>');
 }
+/* a count, taken from the calm that was stored: the quiet mind sets one wrong answer aside */
+acts.breathe=function(b){
+  if(S.breath||S.calm<1)return; S.breath=true; S.calm--; var m=S.draw[S.i];
+  var wrong=[].slice.call(stage.querySelectorAll('[data-act="answer"]')).filter(function(x){return x.dataset.id!==m.id&&!x.classList.contains('set');});
+  if(wrong.length){var w=wrong[Math.floor(Math.random()*wrong.length)]; w.classList.add('set'); w.disabled=true;}
+  b.remove(); var tl=stage.querySelector('.tally'); if(tl)tl.outerHTML=tally();
+  $('#conductor').textContent='Four in, four hold, six out, four hold. A calm mind remembers the one thing. One answer falls away.'; S.log.push('You took the count before you answered.');
+};
 acts.answer=function(b){
   var m=S.draw[S.i];
-  if(b.dataset.id!==m.id){ b.classList.add('set'); $('#conductor').textContent='The conductor calls pause, and again. Run the moment back and make a better choice.'; return; }
-  addMet(m.id); if(m.id==='thirst')sound.say('water'); if(m.id==='storm')sound.say('storm');
+  if(b.dataset.id!==m.id){ wrongAnswer(b,m); return; }
+  addMet(m.id); if(m.id==='thirst')sound.say('water'); if(m.id==='storm'&&S.d==='ocean')sound.say('storm'); S.log.push('You answered '+m.n+'.');
   $('#mask').classList.add('off'); road.pass(S.i,S.d==='mountains');
   var last=S.i===DRAW-1;
   $('#turn').innerHTML='<div class="answer"><p class="ask" style="margin-top:0">The party answers</p><b>'+esc(m.a)+'</b></div>'
    +(m.note?'<p class="fine">'+esc(m.note)+'</p>':'')
-   +'<p>'+esc(m.n)+' steps out of the path.'+(S.d==='mountains'&&!last?' The stretch is handed on whole.':'')+'</p>'
+   +'<p>'+esc(m.n)+' steps out of the path.'+(S.d==='mountains'&&!last?' The stretch is handed on whole.':'')+(S.d==='mountains'&&last?' The last stretch belongs to someone who has never run it before.':'')+'</p>'
    +foot(last?'To the far shore':'Go on','next');
 };
-acts.next=function(){ S.i++; if(S.i<DRAW)meetOne(); else arrive(); };
+/* the trouble gets its way, and it costs. The conductor can run the moment back twice in a crossing; after that it stands. */
+function wrongAnswer(b,m){
+  var c=COST[m.id]; b.classList.add('set'); b.disabled=true;
+  S.pend={id:m.id,w:c.w||0,c:Math.min(c.c||0,S.calm),p:c.p||0,cargo:c.cargo||0};
+  S.water-=S.pend.w; S.calm-=S.pend.c; S.party=Math.max(0,S.party-S.pend.p); if(S.pend.cargo)S.cargo=false;
+  var tl=stage.querySelector('.tally'); if(tl)tl.outerHTML=tally();
+  var br=stage.querySelector('[data-act="breathe"]'); if(br)br.remove();
+  [].forEach.call(stage.querySelectorAll('[data-act="answer"]'),function(x){x.disabled=true;});
+  $('#conductor').innerHTML='';
+  var box=document.createElement('div'); box.id='costbox';
+  box.innerHTML='<div class="cost"><b>'+esc(m.n)+' gets its way.</b>'+esc(c.t.replace('{U}',unit()))+'</div>'
+   +'<div class="foot">'+(S.again>0?'<button class="btn amber" type="button" data-act="again1">Pause, and again <span class="arrow">→</span></button>':'')+'<button class="btn ghost" type="button" data-act="standby">'+(S.again>0?'Let it stand and go on':'Go on')+'</button></div>'
+   +(S.again>0?'<p class="fine">The conductor can run a moment back so the room can watch a better choice being made. '+(S.again===1?'Once more':'Twice')+' in this crossing.</p>':'<p class="fine">The conductor has no more agains. This one stands.</p>');
+  $('#turn').appendChild(box);
+}
+acts.again1=function(){
+  var p=S.pend; if(!p||S.again<1)return; S.again--; S.water+=p.w; S.calm+=p.c; S.party=Math.min(3,S.party+p.p); if(p.cargo)S.cargo=true; S.pend=null;
+  var box=$('#costbox'); if(box)box.remove(); var tl=stage.querySelector('.tally'); if(tl)tl.outerHTML=tally();
+  [].forEach.call(stage.querySelectorAll('[data-act="answer"]'),function(x){ if(!x.classList.contains('set'))x.disabled=false; });
+  $('#conductor').textContent='The conductor calls pause, and again. The moment runs back. Make a better choice.';
+};
+acts.standby=function(){
+  var m=S.draw[S.i], p=S.pend; S.pend=null; S.lost.push(m.n+' got its way.');
+  $('#mask').classList.add('off'); road.pass(S.i,false);
+  $('#turn').innerHTML='<p>'+esc(m.n)+' walks on with the party for a while, and then falls behind.</p>'+foot(S.i===DRAW-1?'To the far shore':'Go on','next');
+};
+acts.next=function(){
+  S.i++; S.water--; S.walked++;                                 /* every stretch is a day of water */
+  if(S.water<=0&&S.i<DRAW){ turnBack(); return; }
+  if(S.i<DRAW)meetOne(); else arrive();
+};
+/* out of water with the road still ahead: the party turns for home. Nobody dies in this game; the crossing is tried again. */
+function turnBack(){
+  scene.set(S.d,'dusk');
+  show('<div class="body"><p class="move">The crossing · turned back</p><h2>The '+unit()+' is gone and the road is not. The party turns for home.</h2>'
+   +(S.d==='desert'?'<p class="told">“He did not fail because the desert was cruel. He failed because he was in a hurry, and the desert does not care how urgent your errand is.”</p><p class="fine">The Council Fire</p>':'')+'<p>Turning back in time is a discipline too. The ones who turn back are the ones who cross next season.</p>'
+   +(S.lost.length?'<ul class="reckon">'+S.lost.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>':'')+'</div>'
+   +'<div class="foot"><button class="btn amber" type="button" data-act="dist">Cross again <span class="arrow">→</span></button></div>');
+}
 
 /* 4 · the arrival */
 function arrive(){
-  road.arrive(); scene.set(S.d,'evening');
-  show('<div class="body"><p class="move">Fourth · the arrival</p><h2>The village stands, goes quiet, and says the oldest sentence there is.</h2>'
-   +'<p class="big">“Sit, eat first, then tell us.”</p></div>'+foot('Sit','story'));
+  road.arrive(); scene.set(S.d,S.d==='desert'?'morning':'evening');
+  S.whole=S.water>=1&&S.party>=2&&S.cargo;
+  show('<div class="body"><p class="move">Fourth · the arrival</p>'+tally()+'<h2>'+(S.whole?'The village stands, goes quiet, and says the oldest sentence there is.':'The party comes in spent. The village stands, goes quiet, and says the oldest sentence there is.')+'</h2>'
+   +'<p class="big">“Sit, eat first, then tell us.”</p>'+(S.cargo?'':'<p class="fine">What you carried arrived in another voice. You will have to find your own way to tell it.</p>')+'</div>'+foot('Sit','story'));
 }
 /* 5 · the story */
 acts.story=function(){
@@ -511,6 +606,7 @@ acts.wisdom=function(){
   show('<div class="body"><p class="move">Sixth · the wisdom, said by everyone together</p>'
    +'<p class="big" style="margin-top:.4rem">'+D[S.d].wisdom+'</p>'
    +'<p class="fine">Your own people’s line belongs here too. That one is theirs to fill.</p>'
+   +'<p class="ask">'+(S.whole?'What carried you across':'How you came in')+'</p><ul class="reckon">'+(S.d==='desert'?'<li>You walked in the cool and rested through the heat.</li>':'')+S.log.filter(function(x,k,a){return a.indexOf(x)===k;}).slice(0,6).concat(S.lost).map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'<li>'+(S.water>0?S.water+(S.water===1?' day':' days')+' of '+unit()+' to spare.':'Nothing to spare.')+'</li></ul>'
    +'<div class="met" aria-hidden="true">'+M.map(function(m){return '<i'+(seen.indexOf(m.id)>=0?' class="on"':'')+'></i>';}).join('')+'</div>'
    +'<p class="fine">You have met '+seen.length+' of the twelve. Cross again and different ones step into the path, until you know their voices in the street.</p>'
    +'<p class="fine">'+(SHORT?'The fire is lit, and a story is waiting. This short crossing and its story are free. The full crossing, Open Water and three more stories are for members.':'The fire is lit, and the stories are waiting.')+'</p>'
