@@ -845,7 +845,8 @@ AP.gate = function(){
   if (AP.render || AP.fileMode || /partners/.test(location.hostname)) return;
   if (window.AP_NO_GATE) return;   // a page that is itself the sign-up (the begin page that ads lead to) does not ask twice
   // 11/19, Tony: "no require signup still but lets make to 45 seconds now" (it was 30)
-  const WAIT = 45000;
+  // 12/9, Tony: "at the very least they need to sign up.. maybe its 30 secs and they sign up" (it was 45)
+  const WAIT = 30000;
   // The Mountain Within (free films for hard days): the sign-up still comes, and it carries the help lines
   const mw = /^\/mountain-within(\/|$)/.test(location.pathname);
   // 11/26: a button may open this same sign-up at once (the home page's Begin free); it does nothing for someone already in
