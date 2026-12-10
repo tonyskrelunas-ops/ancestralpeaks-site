@@ -40,9 +40,9 @@
 (function(){
   var P = 'https://members.ancestralpeaks.com/p/films/';
   var FILMS = {
-    'lt-akmens-kvepavimas': { t: 'Akmens kvėpavimas', mp4: '/media/lt/akmens-kvepavimas-1280x720.mp4', lang: 'lt' },
-    'lt-rasa': { t: 'Rasa', mp4: '/media/lt/rasa-1280x720.mp4', lang: 'lt' },
-    'lt-ka-zino-lietuva': { t: 'Ką žino Lietuva', mp4: '/media/lt/ka-zino-lietuva-1280x720.mp4', lang: 'lt' }
+    'lt-akmens-kvepavimas': { t: 'Akmens kvėpavimas', mp4: 'https://members.ancestralpeaks.com/p/site/media/lt/akmens-kvepavimas-1280x720.mp4', lang: 'lt' },
+    'lt-rasa': { t: 'Rasa', mp4: 'https://members.ancestralpeaks.com/p/site/media/lt/rasa-1280x720.mp4', lang: 'lt' },
+    'lt-ka-zino-lietuva': { t: 'Ką žino Lietuva', mp4: 'https://members.ancestralpeaks.com/p/site/media/lt/ka-zino-lietuva-1280x720.mp4', lang: 'lt' }
   };
   var q = new URLSearchParams(location.search), id = q.get('f'), f = FILMS[id];
   if (!f) { location.replace('../'); return; }
