@@ -735,6 +735,28 @@ html.founding-open .join .founding-block{display:block}
 .bb .tsq-photo{object-position:50% 0}
 @keyframes bbPan{from{transform:scale(1.07) translate(-2.2%,0)}to{transform:scale(1.07) translate(2.2%,-1%)}}
 @media (max-width:900px){.bb .tsq-photo{animation:none;transform:none;object-position:50% 0}}
+
+/* 12/10 4 pm, THE ELEVEN TURNS (Tony: "yes you got it"). Each turn of the banner is a large line and a line under it. */
+.bb .bb-page{font-size:1rem;font-weight:400;letter-spacing:0;line-height:1.4;max-width:none}
+.bb .bb-h{margin:0;max-width:19ch;font-family:var(--display);font-weight:800;font-size:clamp(1.62rem,1rem + 3.3vw,4rem);line-height:1.02;letter-spacing:-.028em;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.85),0 4px 30px rgba(0,0,0,.9);text-wrap:balance}
+.bb .bb-h span{color:#F6DC97}
+.bb .bb-s{margin:.6rem 0 0;max-width:40rem;font-size:clamp(.98rem,.93rem + .4vw,1.28rem);line-height:1.4;font-weight:500;color:rgba(255,255,255,.95);text-shadow:0 1px 4px rgba(0,0,0,.95),0 2px 18px rgba(0,0,0,.9)}
+.bb .bb-dots{gap:5px}.bb .bb-dots i{width:16px}
+@media (max-width:900px){.bb .bb-h{max-width:none;font-size:clamp(1.5rem,6.4vw,2.05rem)}.bb .bb-s{font-size:.95rem;margin-top:.45rem}.bb .bb-offer{margin-top:.55rem}}
+@media (max-width:900px) and (max-height:600px){.bb .bb-h{font-size:1.4rem}.bb .bb-s{font-size:.9rem}}
+
+/* 12/10 4:05 pm: the top value proposition stands, large and fixed; the secondary ones turn under it, smaller, behind a thin gold rule. */
+.bb .bb-top{margin:0;max-width:16ch;font-family:var(--display);font-weight:800;font-size:clamp(2rem,1.1rem + 4.4vw,4.6rem);line-height:.98;letter-spacing:-.03em;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.85),0 4px 30px rgba(0,0,0,.9);text-wrap:balance}
+.bb .bb-top span{color:#F6DC97}
+.bb .bb-topsub{margin:.6rem 0 0;max-width:36rem;font-size:clamp(1.02rem,.95rem + .5vw,1.4rem);line-height:1.36;font-weight:500;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.95),0 2px 18px rgba(0,0,0,.9)}
+.bb .bb-pages{margin-top:clamp(.9rem,2vw,1.6rem);padding-top:clamp(.7rem,1.4vw,1.1rem);border-top:2px solid rgba(243,212,136,.6);max-width:44rem}
+.bb .bb-h{max-width:none;font-size:clamp(1.18rem,.95rem + 1.3vw,2rem);line-height:1.1;letter-spacing:-.015em}
+.bb .bb-s{margin-top:.35rem;font-size:clamp(.92rem,.88rem + .3vw,1.12rem)}
+@media (max-width:900px){.bb .tsq-city{display:none}.bb .bb-brand{margin-bottom:.5rem}.bb .bb-top{font-size:clamp(1.9rem,8.4vw,2.6rem);max-width:none}.bb .bb-topsub{font-size:.98rem;margin-top:.45rem}.bb .bb-h{font-size:1.16rem}.bb .bb-s{font-size:.9rem;margin-top:.25rem}.bb .bb-dots{margin-top:.5rem}}
+@media (max-width:900px) and (max-height:600px){.bb .bb-top{font-size:1.7rem}.bb .bb-h{font-size:1.05rem}.bb .bb-s{font-size:.86rem}}
+/* a little tighter on phones so Begin free sits clear above the floating menu; on short phones the second line of each turning proposition rests */
+@media (max-width:900px){.bb .bb-top{font-size:clamp(1.8rem,7.6vw,2.4rem)}.bb .bb-pages{margin-top:.6rem;padding-top:.5rem}.bb .bb-acts{margin-top:.55rem}.bb .bb-acts .btn{padding:.72em 1.25em}.bb .bb-offer{margin-top:.45rem}}
+@media (max-width:900px) and (max-height:600px){.bb .bb-s{display:none}}
 </style>
 </head>
 <body>
@@ -754,15 +776,24 @@ html.founding-open .join .founding-block{display:block}
     <p class="tsq-city" aria-hidden="true">New York</p>
     <div class="bb-screen">
       <p class="bb-brand" aria-hidden="true">Ancestral Peaks</p>
+      <!-- THE TOP VALUE PROPOSITION stays on the screen; the secondary ones turn under it (12/10 4:05 pm, Tony: "work all that into the home page
+           and use your world class skills in the top value proposition, the 2ndary value proposition") -->
+      <p class="bb-top" role="heading" aria-level="2">We are building <span>far messengers.</span></p>
+      <p class="bb-topsub">A clear path to human resilience, so our knowledge and stories are still here 1,000 years from now.</p>
       <div class="bb-pages" id="bbPages">
-        <p class="bb-page on">Everything that steadies a person, <span>tied together in one day.</span></p>
-        <p class="bb-page" aria-hidden="true">Meditation with sound. Workouts on the beat. <span>Three books read aloud.</span></p>
-        <p class="bb-page" aria-hidden="true">First light. The day’s work. Evening. <span>Night.</span></p>
-        <p class="bb-page" aria-hidden="true">A ritual to the day, and to the prayer. <span>It worked for thousands of years.</span></p>
+        <div class="bb-page on"><p class="bb-h">Ancient tools for <span>future-proofing generations.</span></p><p class="bb-s">Stay steady on hard ground, and build what lasts.</p></div>
+        <div class="bb-page" aria-hidden="true"><p class="bb-h">Every modality, <span>in one house.</span></p><p class="bb-s">Guided meditation. Sound baths and drum journeys. Breath training. Walks. Coached workouts. Films. Readings. Games. Stories by the fire.</p></div>
+        <div class="bb-page" aria-hidden="true"><p class="bb-h">Sound from eleven instruments, <span>in five real places.</span></p><p class="bb-s">Hand drum, deep drum, rattle, flute, singing bowls, gong, chimes, rain stick, ocean drum, handpan.</p></div>
+        <div class="bb-page" aria-hidden="true"><p class="bb-h">The <span>abundance</span> teachings.</p><p class="bb-s">“Fullness is equipment.” A sound bath for abundance, and a mindset to build from.</p></div>
+        <div class="bb-page" aria-hidden="true"><p class="bb-h">Calm is stored, <span>not summoned.</span></p><p class="bb-s">A good relationship with stress, trained before you need it.</p></div>
+        <div class="bb-page" aria-hidden="true"><p class="bb-h">What are you <span>crossing right now?</span></p><p class="bb-s">A hard day, a long journey, a race, someone you are caring for: films and practices for each.</p></div>
+        <div class="bb-page" aria-hidden="true"><p class="bb-h">Sit with the elder council, <span>through the game.</span></p><p class="bb-s">Play The Crossing from The Council Fire, then answer to the elders: what did you see?</p></div>
+        <div class="bb-page" aria-hidden="true"><p class="bb-h">Eight weeks. <span>The way they actually trained.</span></p><p class="bb-s">One training a week, in the order every tradition used.</p></div>
+        <div class="bb-page" aria-hidden="true"><p class="bb-h">For you, your family <span>and your team.</span></p><p class="bb-s">Heal the Healer for those who carry others. Game tables for the family. Readings for companies and boards.</p></div>
+        <div class="bb-page" aria-hidden="true"><p class="bb-h">Become one. <span>Begin free for three months.</span></p><p class="bb-s">Two minutes tomorrow morning is the first step.</p></div>
       </div>
-      <div class="bb-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
-      <p class="bb-what">Guided meditation and sound, workouts with a coach on the beat, three books read aloud, films, and games at the family table.</p>
-      <p class="bb-offer"><b>Begin free for three months.</b> <span class="for-new">The whole house is $24 a month.</span><span class="for-yearly">The whole house is $29 for the year, kept for the first members.</span></p>
+      <div class="bb-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <p class="bb-offer"><b>Begin free for three months.</b> <span class="for-new">Everything, $24 a month.</span><span class="for-yearly">Everything, $29 for the year, kept for the first members.</span></p>
       <div class="bb-acts">
         <a class="btn gold" href="/begin/" data-offer="banner-top-begin">Begin free <span class="arrow" aria-hidden="true">→</span></a>
         <a class="bb-watch" href="#welcome-film" aria-label="Watch the welcome film, three minutes"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i><span class="long">Watch the welcome</span><span class="short">Welcome, 3 min</span></a>
@@ -1714,7 +1745,7 @@ window.seek = async t => { await AP.seekPage(t, { hold: 4, end: 46 }); return tr
         pages[i].classList.add('on'); if (dots[i]) dots[i].classList.add('on');
       }
       if (C) { if (city((k + 1) % C.length)) layer((k + 1) % C.length); }
-    }, 6000);
+    }, 7000);   /* 12/10 4 pm: seven seconds a turn, now that each turn has two lines */
   }
 })();
 
