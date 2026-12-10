@@ -724,6 +724,20 @@ html.founding-open .join .founding-block{display:block}
   .ritual .steps li>b,.ritual .steps li>p,.ritual .steps li>span{grid-column:2}
   .ritual .steps li>span{margin-top:.2rem;padding-top:0}
 }
+
+/* 12/10 3:12 pm, Tony's phone picture of his opening: "Come in" and "Workouts" sat under the floating menu and the sound label, because
+   the words above them had grown. On phones the opening now starts just under the top bar and is set a little tighter, so both buttons
+   are seen on the first screen. Not a word is dropped. */
+@media (max-width:600px){
+  html .arrive{align-items:flex-start}
+  html .arrive .copy{padding-top:calc(var(--bar-h) + 6px)}
+  html .arrive .hello{font-size:1.1rem;margin-bottom:.4rem}
+  html .arrive h1{font-size:2.4rem}
+  html .arrive .lede{margin-top:.7rem;font-size:1rem;line-height:1.4}
+  html .arrive .inside-line{margin-top:.5rem;font-size:.88rem;line-height:1.4}
+  html .arrive .acts{margin-top:.7rem;gap:.6rem .9rem}
+  html .arrive .acts .btn{padding:.85em 1.5em;font-size:1rem}
+}
 </style>
 </head>
 <body>
