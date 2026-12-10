@@ -729,6 +729,12 @@ html.founding-open .join .founding-block{display:block}
 /* 12/10 3:50 pm, Tony, with a picture from his phone of the strip of city under the lines of lights: "Take this out, please". On phones the
    banner now ends at the lights; there is no strip of picture beneath them. The photographer's line moves up under the top bar. */
 @media (max-width:900px){.bb .tsq-board{margin-bottom:0}.bb .tsq-credit{bottom:auto;top:calc(var(--bar-h,72px) + 4px)}}
+
+/* 12/10 3:50 pm, Tony: "Yes" to the sharp New York picture on the front banner. One picture, cut tall for phones and wide for laptops,
+   shown at its true size on phones (no zoom) so it stays sharp; on a wide screen it travels slowly. It does not turn from city to city. */
+.bb .tsq-photo{object-position:50% 0}
+@keyframes bbPan{from{transform:scale(1.07) translate(-2.2%,0)}to{transform:scale(1.07) translate(2.2%,-1%)}}
+@media (max-width:900px){.bb .tsq-photo{animation:none;transform:none;object-position:50% 0}}
 </style>
 </head>
 <body>
@@ -739,8 +745,10 @@ html.founding-open .join .founding-block{display:block}
 <!-- ===== THE OPENING IS THE BILLBOARD (12/10/2026): the evening cities turning one after another, and on them, in plain words, what this is and how to begin.
      3:30 pm, Tony: "I'm not sure we need the waterfall at the top as the banner I thought with the rotating pictures of the cities was gonna be at the top",
      "The pics arent rotating at the top". The waterfall stays where it was, in his opening just below. ===== -->
-<section class="tsq bb" id="open" data-slot="0" data-scene="creek" data-scene-label="Peaks Opening, an original score" aria-label="Ancestral Peaks: what it is, what is inside, and how to begin">
-  <img class="tsq-photo on" src="/home-sample/img/city-new-york.jpg" alt="Central Park and the lights of Manhattan at dusk, seen from high above" fetchpriority="high" decoding="async" style="object-position:50% 38%">
+<section class="tsq bb" id="open" data-scene="creek" data-scene-label="Peaks Opening, an original score" aria-label="Ancestral Peaks: what it is, what is inside, and how to begin">
+  <!-- 12/10 3:40 pm, his phone picture: the day's city (Tokyo, a strip 650 pixels tall) was enlarged about four times on a phone and came out a blur.
+       His "Yes" at 3:50 pm: the front carries one picture, New York at dusk from the full-size original, cut tall for phones and wide for laptops. -->
+  <picture><source media="(max-width:900px)" srcset="/home-sample/img/city-new-york-tall.jpg"><img class="tsq-photo on" src="/home-sample/img/city-new-york-wide.jpg" alt="Central Park and the lights of Manhattan at dusk, seen from high above" fetchpriority="high" decoding="async"></picture>
   <div class="tsq-haze" aria-hidden="true"></div>
   <div class="bb-in">
     <p class="tsq-city" aria-hidden="true">New York</p>
@@ -1683,6 +1691,7 @@ window.seek = async t => { await AP.seekPage(t, { hold: 4, end: 46 }); return tr
     try { C = JSON.parse(data.textContent); } catch (e) { C = null; }
     var first = hero.querySelector('.tsq-photo'); name = hero.querySelector('.tsq-city'); credit = hero.querySelector('.tsq-credit');
     if (C && C.length > 1 && first) { k = Math.floor((Date.now() - 7 * 3600000) / 86400000) % C.length; layers[k] = first; } else C = null;
+    C = null;   // 12/10 3:50 pm, his Yes: the front keeps one sharp picture; it does not turn from city to city (the other city pictures are too small for a tall phone screen)
   }
   function layer(n) {
     if (layers[n]) return layers[n];
