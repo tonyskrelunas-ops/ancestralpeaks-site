@@ -564,6 +564,7 @@ html.founding-open .join .founding-block{display:block}
 .again .p b{color:#fff}
 .again .acts{margin-top:1.5rem;display:flex;flex-wrap:wrap;gap:.9rem 1.2rem;justify-content:center}
 
+/* 12/10 (7671fb4): the hosts' small animations run on every phone */
 
 /* ---- 12/10: the intent, laid out as a day ---- */
 .ritual{background:linear-gradient(180deg,#100B0D 0%,#15100f 100%)}
@@ -620,11 +621,61 @@ html.founding-open .join .founding-block{display:block}
 .tsq-row.three i{font-style:normal;margin:0 1.1rem;color:#E2572B;font-size:.8rem}
 .tsq-row.two{padding-bottom:.3rem}
 @keyframes tsqRun{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* 12/10 (7671fb4, "Movement and sound. Always."): the lights run on every phone, also one set to reduce motion */
 
 /* 12/10/2026, Tony, with a picture from his phone: "Weird dark area". Since the welcome line and the Inside line were added the opening
    runs taller than a phone screen, so the 150 px kept clear for the floating menu showed as an empty dark band under "Rest first".
    On phones the opening now ends just under its last line and the welcome film follows at once. */
 @media (max-width:900px) and (max-height:900px){html .arrive .copy{padding-bottom:30px}}
+
+/* ===== THE OPENING IS THE BILLBOARD (12/10/2026). Tony: "I thought this was the thing that the people see right out", "it's not clear what
+   the offer is right out", "rotating pages too", "Movement and sound. Always." A lit screen over the evening city; his waterfall runs on it. ===== */
+.tsq.bb{height:auto;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding-top:calc(var(--bar-h,72px) + 8px);isolation:isolate}
+.bb .tsq-haze{background:linear-gradient(180deg,rgba(9,16,28,.62) 0%,rgba(40,52,70,.28) 40%,rgba(7,6,10,.72) 100%)}
+.bb-in{position:relative;z-index:2;width:100%;max-width:1180px;margin:0 auto;padding:14px var(--gutter,18px) 16px;flex:1 1 auto;display:flex;flex-direction:column;justify-content:center}
+.bb .tsq-city{position:static;margin:0 0 .6rem}
+.bb-screen{position:relative;overflow:hidden;border-radius:14px;max-width:900px;min-height:clamp(170px,34vh,440px);min-height:clamp(170px,34svh,440px);display:flex;flex-direction:column;justify-content:flex-end;padding:52px clamp(16px,3vw,36px) clamp(16px,2.4vw,30px);background:#07060a url(/media/opening/waterfall-p.jpg) center/cover no-repeat;border:2px solid rgba(243,212,136,.72);box-shadow:0 0 0 1px rgba(0,0,0,.6),0 0 34px rgba(246,206,120,.42),0 0 90px rgba(209,166,60,.18),0 34px 80px -24px rgba(0,0,0,.95)}
+.bb-film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#07060a;animation:bbDrift 28s ease-in-out infinite alternate}
+@keyframes bbDrift{from{transform:scale(1.02)}to{transform:scale(1.13) translate(-1.4%,-1.1%)}}
+.bb-scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(7,6,10,.5) 0%,rgba(7,6,10,.1) 20%,rgba(7,6,10,.3) 46%,rgba(7,6,10,.68) 72%,rgba(7,6,10,.86) 100%)}
+.bb-scrim::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(0,0,0,.5) 1px,transparent 1.4px);background-size:4px 4px;mix-blend-mode:multiply;opacity:.4}
+.bb-brand{position:absolute;left:clamp(16px,3vw,34px);top:13px;margin:0;font-family:var(--display);font-weight:800;font-size:clamp(.74rem,.66rem + .5vw,1rem);letter-spacing:.24em;text-transform:uppercase;white-space:nowrap;color:#fbe9bd;text-shadow:0 0 6px #f6ce78,0 0 20px rgba(246,206,120,.85),0 0 40px rgba(226,87,43,.5);animation:tsqNeon 6s ease-in-out infinite}
+.bb-pages{position:relative;display:grid}
+.bb-page{grid-area:1/1;align-self:end;margin:0;max-width:20ch;font-family:var(--display);font-weight:800;font-size:clamp(1.62rem,1rem + 3.3vw,4rem);line-height:1.02;letter-spacing:-.028em;color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.85);text-wrap:balance;opacity:0;transform:translateY(12px);transition:opacity .9s ease,transform .9s ease;pointer-events:none}
+.bb-page.on{opacity:1;transform:none}
+.bb-page span{color:#F6DC97}
+.bb-dots{position:relative;display:flex;gap:7px;margin-top:.8rem}
+.bb-dots i{width:22px;height:3px;border-radius:2px;background:rgba(255,255,255,.3);transition:background .5s}
+.bb-dots i.on{background:#F6DC97;box-shadow:0 0 10px rgba(246,206,120,.8)}
+.bb-what{position:relative;margin:.95rem 0 0;max-width:44rem;font-size:clamp(.98rem,.93rem + .35vw,1.2rem);line-height:1.42;color:rgba(255,255,255,.93);text-shadow:0 1px 12px rgba(0,0,0,.9)}
+.bb-offer{position:relative;margin:.45rem 0 0;max-width:44rem;font-size:clamp(1.02rem,.96rem + .45vw,1.3rem);line-height:1.38;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.9)}
+.bb-offer b{color:#F6DC97;font-weight:700}
+.bb-acts{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.4rem;margin-top:.95rem}
+.bb-acts .btn{padding:.95em 1.7em;font-size:1.06rem}
+.bb-watch{display:inline-flex;align-items:center;gap:.6em;color:#fff;font-weight:600;text-decoration:none;text-shadow:0 1px 10px rgba(0,0,0,.9)}
+.bb-watch i{width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(255,255,255,.7);display:grid;place-items:center;background:rgba(7,6,10,.35)}
+.bb-watch svg{width:14px;height:14px;fill:#fff;margin-left:2px}
+.bb-watch:hover i{border-color:#F6DC97}
+.bb-watch .short{display:none}
+@media (min-aspect-ratio:1/1){.bb-screen{background-image:url(/media/opening/waterfall-l.jpg)}}
+.bb .tsq-board{position:relative;left:auto;right:auto;bottom:auto;z-index:2;margin:6px 0 24px}
+/* laptops: the screen takes the left two thirds, the city stands behind and to the right */
+@media (min-width:901px){.bb-in{padding-top:22px;padding-bottom:22px}.bb-screen{min-height:clamp(300px,52svh,560px)}}
+/* phones: everything that must be read sits above the floating menu (about 135 px); the lights run at the foot, behind it */
+@media (max-width:900px){
+  .bb-in{justify-content:flex-start;padding-top:10px}
+  .bb-screen{min-height:0;padding-top:44px}
+  .bb-page{max-width:none;font-size:clamp(1.5rem,6.6vw,2.1rem)}
+  .bb-dots{margin-top:.6rem}
+  .bb-what{font-size:.93rem;margin-top:.6rem}
+  .bb-offer{font-size:1rem;margin-top:.4rem}
+  .bb-acts{margin-top:.7rem;gap:.5rem .8rem;flex-wrap:nowrap}
+  .bb-acts .btn{padding:.82em 1.25em;font-size:1rem;white-space:nowrap}
+  .bb-watch{font-size:.95rem;white-space:nowrap}.bb-watch .long{display:none}.bb-watch .short{display:inline}
+  .bb .tsq-board{margin-top:14px;margin-bottom:150px}
+}
+@media (max-width:900px) and (max-height:700px){.bb-what{display:none}}
+@media (max-width:900px) and (max-height:600px){.bb-page{font-size:1.42rem}.bb .tsq-city{margin-bottom:.4rem}}
 </style>
 </head>
 <body>
@@ -632,6 +683,39 @@ html.founding-open .join .founding-block{display:block}
 <header data-ap-nav data-active="/" data-menu-image="/media/oakcreek-rim-1000.jpg"></header>
 
 <!-- ===== THE OPENING: the film (the headlamps of mile 95 first), his headline, one promise, one button ===== -->
+<!-- ===== THE OPENING IS THE BILLBOARD (12/10/2026): a lit screen over the evening city, his waterfall running on it, the offer in plain words ===== -->
+<section class="tsq bb" id="open" data-slot="0" data-scene="creek" data-scene-label="Peaks Opening, an original score" aria-label="Ancestral Peaks: what it is, what is inside, and how to begin">
+  <img class="tsq-photo" src="/home-sample/img/city-new-york.jpg" alt="Central Park and the lights of Manhattan at dusk, seen from high above" fetchpriority="high" decoding="async" style="object-position:50% 38%">
+  <div class="tsq-haze" aria-hidden="true"></div>
+  <div class="bb-in">
+    <p class="tsq-city" aria-hidden="true">New York</p>
+    <div class="bb-screen">
+      <video class="bb-film" id="bbFilm" muted loop playsinline autoplay preload="auto" poster="/media/opening/waterfall-p.jpg" data-p="/media/opening/waterfall-p.mp4" data-l="/media/opening/waterfall-l.mp4" data-pl="/media/opening/waterfall-l.jpg" disableremoteplayback aria-hidden="true"></video>
+      <div class="bb-scrim" aria-hidden="true"></div>
+      <p class="bb-brand" aria-hidden="true">Ancestral Peaks</p>
+      <div class="bb-pages" id="bbPages">
+        <p class="bb-page on">Everything that steadies a person, <span>tied together in one day.</span></p>
+        <p class="bb-page" aria-hidden="true">Meditation with sound. Workouts on the beat. <span>Three books read aloud.</span></p>
+        <p class="bb-page" aria-hidden="true">First light. The day’s work. Evening. <span>Night.</span></p>
+        <p class="bb-page" aria-hidden="true">A ritual to the day, and to the prayer. <span>It worked for thousands of years.</span></p>
+      </div>
+      <div class="bb-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+      <p class="bb-what">Guided meditation and sound, workouts with a coach on the beat, three books read aloud, films, and games at the family table.</p>
+      <p class="bb-offer"><b>Begin free for three months.</b> <span class="for-new">The whole house is $24 a month.</span><span class="for-yearly">The whole house is $29 for the year, kept for the first members.</span></p>
+      <div class="bb-acts">
+        <a class="btn gold" href="/begin/" data-offer="banner-top-begin">Begin free <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="bb-watch" href="#welcome-film" aria-label="Watch the welcome film, three minutes"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i><span class="long">Watch the welcome</span><span class="short">Welcome, 3 min</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="tsq-board">
+    <div class="tsq-row one" aria-hidden="true"><div class="tsq-track"><span>Meditation with sound</span><i>✦</i><span>Reading</span><i>✦</i><span>Disciplined exercise</span><i>✦</i><span>Good food</span><i>✦</i><span>A purpose</span><i>✦</i><span>A good relationship with stress</span><i>✦</i><span>Honor and the teachings</span><i>✦</i><span>Stories to pass on</span><i>✦</i><span>A ritual to the day</span><i>✦</i><span>And to the prayer</span><i>✦</i><span>Ways that worked for thousands of years</span><i>✦</i><span>Meditation with sound</span><i>✦</i><span>Reading</span><i>✦</i><span>Disciplined exercise</span><i>✦</i><span>Good food</span><i>✦</i><span>A purpose</span><i>✦</i><span>A good relationship with stress</span><i>✦</i><span>Honor and the teachings</span><i>✦</i><span>Stories to pass on</span><i>✦</i><span>A ritual to the day</span><i>✦</i><span>And to the prayer</span><i>✦</i><span>Ways that worked for thousands of years</span><i>✦</i></div></div>
+    <div class="tsq-row two" aria-hidden="true"><div class="tsq-track"><span>“Sit. Eat first. Then we’ll talk.” <em>Ona, Stone Breath</em></span><i>·</i><span>“Excuses are for losers.” <em>Ugnė, Stone Breath</em></span><i>·</i><span>“We kept the cargo and we lost the carry.” <em>The Far Messengers</em></span><i>·</i><span>“I am going to be insufferable about it.” “Be less.” <em>Te Rangi and Aoi, The Council Fire</em></span><i>·</i><span>“The dawn is walking the land. Don’t let it find you asleep.” <em>Stone Breath</em></span><i>·</i><span>“I’ve had eighty-six years to practice.” <em>Ona, Stone Breath</em></span><i>·</i><span>“Nobody leaves this house hungry.” <em>Stone Breath</em></span><i>·</i><span>“There is room. There is always room.” <em>The Council Fire</em></span><i>·</i><span>“Sit. Eat first. Then we’ll talk.” <em>Ona, Stone Breath</em></span><i>·</i><span>“Excuses are for losers.” <em>Ugnė, Stone Breath</em></span><i>·</i><span>“We kept the cargo and we lost the carry.” <em>The Far Messengers</em></span><i>·</i><span>“I am going to be insufferable about it.” “Be less.” <em>Te Rangi and Aoi, The Council Fire</em></span><i>·</i><span>“The dawn is walking the land. Don’t let it find you asleep.” <em>Stone Breath</em></span><i>·</i><span>“I’ve had eighty-six years to practice.” <em>Ona, Stone Breath</em></span><i>·</i><span>“Nobody leaves this house hungry.” <em>Stone Breath</em></span><i>·</i><span>“There is room. There is always room.” <em>The Council Fire</em></span><i>·</i></div></div>
+    <div class="tsq-row three" aria-hidden="true"><div class="tsq-track"><span lang="ja">いにしえの技術を、現代（いま）の暮らしへ。</span><i>✦</i><span lang="lt">Senovės technologija šiuolaikiniam gyvenimui.</span><i>✦</i><span lang="ja">足りないのは、努力ではありません。</span><i>✦</i><span lang="lt">Tau trūksta ne pastangų.</span><i>✦</i><span lang="ja">まず、ひとつの道具を。</span><i>✦</i><span lang="lt">Pradėk nuo vieno įrankio.</span><i>✦</i><span lang="ja">石を選ぶ。水に感謝する。</span><i>✦</i><span lang="lt">Pasirink savo akmenį. Padėkok vandeniui.</span><i>✦</i><span lang="lt">Išgyventi. Prisiminti. Perduoti.</span><i>✦</i><span lang="ja">いにしえの技術を、現代（いま）の暮らしへ。</span><i>✦</i><span lang="lt">Senovės technologija šiuolaikiniam gyvenimui.</span><i>✦</i><span lang="ja">足りないのは、努力ではありません。</span><i>✦</i><span lang="lt">Tau trūksta ne pastangų.</span><i>✦</i><span lang="ja">まず、ひとつの道具を。</span><i>✦</i><span lang="lt">Pradėk nuo vieno įrankio.</span><i>✦</i><span lang="ja">石を選ぶ。水に感謝する。</span><i>✦</i><span lang="lt">Pasirink savo akmenį. Padėkok vandeniui.</span><i>✦</i><span lang="lt">Išgyventi. Prisiminti. Perduoti.</span><i>✦</i></div></div>
+  </div>
+  <p class="tsq-credit">Photograph: Nicolas Vollmer, <a href="https://commons.wikimedia.org/wiki/File:Vue_sur_Central_Park_depuis_le_sommet_du_Rockfeller_Center_(8902580642).jpg" rel="noopener">Wikimedia Commons</a>, CC BY 2.0</p>
+</section>
+
 <section class="arrive" id="top" data-scene="creek" data-scene-label="Peaks Opening, an original score">
   <div class="film" id="film" aria-hidden="true">
     <!-- 12/9, Tony: "the mountain with the headlamps right out.. it doesnt evoke anything": living water opens the page, then his own hand with the stone; the headlamps of mile 95 stay, seventh -->
@@ -662,25 +746,6 @@ html.founding-open .join .founding-block{display:block}
 </section>
 
 <script type="application/json" id="tsqCities">[{"city":"New York","img":"city-new-york.jpg","pos":"50% 38%","alt":"Central Park and the lights of Manhattan at dusk, seen from high above","credit":"Photograph: Nicolas Vollmer, \u003ca href=\"https://commons.wikimedia.org/wiki/File:Vue_sur_Central_Park_depuis_le_sommet_du_Rockfeller_Center_(8902580642).jpg\" rel=\"noopener\">Wikimedia Commons\u003c/a>, CC BY 2.0"},{"city":"Tokyo","img":"city-tokyo.jpg","pos":"58% 50%","alt":"Towers and a curving bridge over the water in Tokyo at twilight","credit":"Photograph: xegxef, \u003ca href=\"https://commons.wikimedia.org/wiki/File:Illuminated_buildings_at_twilight_in_Minato-ku,_Tokyo,_view_from_Rainbow_Bridge_(2016-12-10_by_xegxef_@Pixabay_2086645).jpg\" rel=\"noopener\">Wikimedia Commons\u003c/a>, CC0"},{"city":"Vilnius","img":"city-vilnius.jpg","pos":"72% 42%","alt":"The rooftops and church towers of the old town of Vilnius under an evening sky","credit":"Photograph: Julia Karnavusha, \u003ca href=\"https://unsplash.com/photos/a-city-with-many-buildings-HdofToH0dQg\" rel=\"noopener\">Unsplash\u003c/a>"}]</script>
-
-<!-- ===== A LIT BANNER (12/10 sample): New York ===== -->
-<div class="tsq" data-slot="0" role="region" aria-label="What Ancestral Peaks is: Meditation with sound, Reading, Disciplined exercise, Good food, A purpose, A good relationship with stress, Honor and the teachings, Stories to pass on, A ritual to the day, And to the prayer, Ways that worked for thousands of years">
-  <img class="tsq-photo" src="/home-sample/img/city-new-york.jpg" alt="Central Park and the lights of Manhattan at dusk, seen from high above" loading="eager" decoding="async" style="object-position:50% 38%">
-  <div class="tsq-haze" aria-hidden="true"></div>
-  <p class="tsq-city" aria-hidden="true">New York</p>
-  <div class="tsq-sign" aria-hidden="true">Ancestral Peaks</div>
-  <div class="tsq-copy">
-    <p class="tsq-head">Everything that steadies a person, tied together in one day.</p>
-    <p class="tsq-sub">The breath and sound at first light. Disciplined exercise. Reading at evening. A story at night. It worked for thousands of years.</p>
-    <a class="btn gold" href="/begin/" data-offer="banner-top-begin">Begin free <span class="arrow" aria-hidden="true">→</span></a>
-  </div>
-  <div class="tsq-board">
-    <div class="tsq-row one" aria-hidden="true"><div class="tsq-track"><span>Meditation with sound</span><i>✦</i><span>Reading</span><i>✦</i><span>Disciplined exercise</span><i>✦</i><span>Good food</span><i>✦</i><span>A purpose</span><i>✦</i><span>A good relationship with stress</span><i>✦</i><span>Honor and the teachings</span><i>✦</i><span>Stories to pass on</span><i>✦</i><span>A ritual to the day</span><i>✦</i><span>And to the prayer</span><i>✦</i><span>Ways that worked for thousands of years</span><i>✦</i><span>Meditation with sound</span><i>✦</i><span>Reading</span><i>✦</i><span>Disciplined exercise</span><i>✦</i><span>Good food</span><i>✦</i><span>A purpose</span><i>✦</i><span>A good relationship with stress</span><i>✦</i><span>Honor and the teachings</span><i>✦</i><span>Stories to pass on</span><i>✦</i><span>A ritual to the day</span><i>✦</i><span>And to the prayer</span><i>✦</i><span>Ways that worked for thousands of years</span><i>✦</i></div></div>
-    <div class="tsq-row two" aria-hidden="true"><div class="tsq-track"><span>“Sit. Eat first. Then we’ll talk.” <em>Ona, Stone Breath</em></span><i>·</i><span>“Excuses are for losers.” <em>Ugnė, Stone Breath</em></span><i>·</i><span>“We kept the cargo and we lost the carry.” <em>The Far Messengers</em></span><i>·</i><span>“I am going to be insufferable about it.” “Be less.” <em>Te Rangi and Aoi, The Council Fire</em></span><i>·</i><span>“The dawn is walking the land. Don’t let it find you asleep.” <em>Stone Breath</em></span><i>·</i><span>“I’ve had eighty-six years to practice.” <em>Ona, Stone Breath</em></span><i>·</i><span>“Nobody leaves this house hungry.” <em>Stone Breath</em></span><i>·</i><span>“There is room. There is always room.” <em>The Council Fire</em></span><i>·</i><span>“Sit. Eat first. Then we’ll talk.” <em>Ona, Stone Breath</em></span><i>·</i><span>“Excuses are for losers.” <em>Ugnė, Stone Breath</em></span><i>·</i><span>“We kept the cargo and we lost the carry.” <em>The Far Messengers</em></span><i>·</i><span>“I am going to be insufferable about it.” “Be less.” <em>Te Rangi and Aoi, The Council Fire</em></span><i>·</i><span>“The dawn is walking the land. Don’t let it find you asleep.” <em>Stone Breath</em></span><i>·</i><span>“I’ve had eighty-six years to practice.” <em>Ona, Stone Breath</em></span><i>·</i><span>“Nobody leaves this house hungry.” <em>Stone Breath</em></span><i>·</i><span>“There is room. There is always room.” <em>The Council Fire</em></span><i>·</i></div></div>
-    <div class="tsq-row three" aria-hidden="true"><div class="tsq-track"><span lang="ja">いにしえの技術を、現代（いま）の暮らしへ。</span><i>✦</i><span lang="lt">Senovės technologija šiuolaikiniam gyvenimui.</span><i>✦</i><span lang="ja">足りないのは、努力ではありません。</span><i>✦</i><span lang="lt">Tau trūksta ne pastangų.</span><i>✦</i><span lang="ja">まず、ひとつの道具を。</span><i>✦</i><span lang="lt">Pradėk nuo vieno įrankio.</span><i>✦</i><span lang="ja">石を選ぶ。水に感謝する。</span><i>✦</i><span lang="lt">Pasirink savo akmenį. Padėkok vandeniui.</span><i>✦</i><span lang="lt">Išgyventi. Prisiminti. Perduoti.</span><i>✦</i><span lang="ja">いにしえの技術を、現代（いま）の暮らしへ。</span><i>✦</i><span lang="lt">Senovės technologija šiuolaikiniam gyvenimui.</span><i>✦</i><span lang="ja">足りないのは、努力ではありません。</span><i>✦</i><span lang="lt">Tau trūksta ne pastangų.</span><i>✦</i><span lang="ja">まず、ひとつの道具を。</span><i>✦</i><span lang="lt">Pradėk nuo vieno įrankio.</span><i>✦</i><span lang="ja">石を選ぶ。水に感謝する。</span><i>✦</i><span lang="lt">Pasirink savo akmenį. Padėkok vandeniui.</span><i>✦</i><span lang="lt">Išgyventi. Prisiminti. Perduoti.</span><i>✦</i></div></div>
-  </div>
-  <p class="tsq-credit">Photograph: Nicolas Vollmer, <a href="https://commons.wikimedia.org/wiki/File:Vue_sur_Central_Park_depuis_le_sommet_du_Rockfeller_Center_(8902580642).jpg" rel="noopener">Wikimedia Commons</a>, CC BY 2.0</p>
-</div>
 
 <!-- ===== SECOND ON THE PAGE (12/2 Tony: "the welcome film with the picture of the app .. both are 2nd"): the welcome film (v3, real scenes) and the app video ===== -->
 <section class="app-front" id="welcome-film" aria-label="The welcome film and the Ancestral Peaks app">
@@ -1535,12 +1600,38 @@ window.seek = async t => { await AP.seekPage(t, { hold: 4, end: 46 }); return tr
 (function () {
   function wake() {
     try {
+      var bb = document.getElementById('bbFilm'); if (bb && bb.paused && bb._want !== false) { var q = bb.play(); if (q && q.catch) q.catch(function () {}); }
       Array.prototype.forEach.call(document.querySelectorAll('#film .shot'), function (s) {
         var v = s._v; if (v && s._on && v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
       });
     } catch (e) {}
   }
   ['touchend', 'click', 'keydown'].forEach(function (n) { addEventListener(n, wake, { capture: true, passive: true }); });
+})();
+
+/* 12/10/2026: THE OPENING IS THE BILLBOARD. The waterfall runs on the lit screen (the wide cut on a wide screen), it rests while the
+   screen is out of sight, and the pages of the billboard turn by themselves every six seconds. If a phone holds the film still, the
+   picture of the water still drifts, the pages still turn and the lights still run; a tap starts the film. */
+(function () {
+  var v = document.getElementById('bbFilm'), pages = document.querySelectorAll('#bbPages .bb-page'), dots = document.querySelectorAll('.bb-dots i');
+  if (v) {
+    var wide = false; try { wide = matchMedia('(min-aspect-ratio: 1/1)').matches; } catch (e) {}
+    if (wide) v.poster = v.getAttribute('data-pl');
+    v.muted = true; v.defaultMuted = true; v.src = v.getAttribute(wide ? 'data-l' : 'data-p');
+    var go = function () { v._want = true; try { v.playbackRate = 0.8; } catch (e) {} var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) go(); else { v._want = false; v.pause(); } }); }, { threshold: 0.05 }).observe(v);
+    else go();
+    document.addEventListener('visibilitychange', function () { if (!document.hidden && v._want) go(); });
+  }
+  if (pages.length > 1) {
+    var i = 0;
+    setInterval(function () {
+      if (document.hidden) return;
+      pages[i].classList.remove('on'); if (dots[i]) dots[i].classList.remove('on');
+      i = (i + 1) % pages.length;
+      pages[i].classList.add('on'); if (dots[i]) dots[i].classList.add('on');
+    }, 6000);
+  }
 })();
 </script>
 </body>

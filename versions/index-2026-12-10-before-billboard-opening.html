@@ -1,0 +1,1546 @@
+<!doctype html>
+<html lang="en" data-root="">
+<head>
+<!-- THE NEW HOME (12/9/2026, Tony: "beautiful home page redesign and better pitch.. lets go with it .. again lets not lose a thing"). The home as it was: /versions/index-2026-12-09-before-new-home.html -->
+<link rel="preload" as="image" href="/media/opening/waterfall-l.jpg" media="(min-width:900px)">
+<link rel="preload" as="image" href="/media/opening/waterfall-p.jpg" media="(max-width:899px)">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>We are the far messengers now · Ancestral Peaks</title>
+<meta name="description" content="For the one who is settled and wants tools to cross hard ground, to do even more, and to make a difference for the generations to come. A morning practice by the water.">
+<link rel="stylesheet" href="/shared/site.css?v=1208p">
+<style>
+/* ===== HOME PAGE, 11/26. Shorter, with one promise and one button on the first screen. The night, the gold, the mark and
+   the opening film stay. The pictures are people carrying and being carried: the relay, the keepers after a long night,
+   the dawn run, the stone passed hand to hand, the circle of lamps. The quoted lines are word for word from the books. ===== */
+html,body{background:var(--night)}
+body{color:#F2EEE8}
+section{position:relative}
+.h-in{max-width:1320px;margin:0 auto;padding-inline:var(--gutter)}
+.h-sec{padding-block:clamp(48px,5vw,72px)}
+.h-sec h2{font-size:clamp(2.2rem,4.6vw,4.2rem);line-height:1;color:#fff}
+.h-sec .p{margin-top:1rem;max-width:36rem;color:rgba(255,255,255,.8);line-height:1.55}
+.q{font-family:var(--display);font-weight:600;font-size:clamp(1.35rem,1.05rem + 1.3vw,2.1rem);line-height:1.16;letter-spacing:-.018em;color:#fff;text-wrap:balance}
+.q.big{font-weight:800;font-size:clamp(2.1rem,4.4vw,4rem);line-height:1;letter-spacing:-.028em}
+.src{margin-top:.8rem;font-size:.9rem;font-weight:600;color:var(--gold)}
+.btn.gold{background:var(--gold);color:var(--night);font-weight:700}
+.btn.gold:hover{background:#E2BB58}
+.btn.line{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.42)}
+.btn.line:hover{background:rgba(255,255,255,.1)}
+.wk-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}   /* 12/5 Tony: "Its needs to be in the first area" */
+.tl{color:#fff;font-weight:600;text-decoration:none;border-bottom:1.5px solid var(--gold);padding-bottom:2px}
+.tl:hover{color:var(--gold)}
+[id]{scroll-margin-top:calc(var(--bar-h) + 8px)}
+
+/* ---------- the opening: the film, his headline, one promise, one button ---------- */
+.arrive{min-height:100svh;display:flex;align-items:flex-end;background:var(--night);color:#fff;overflow:hidden;isolation:isolate}
+.arrive .film{position:absolute;inset:0;z-index:0;overflow:hidden;background:var(--night)}
+.arrive .film .shot{position:absolute;inset:0;opacity:0;transform-origin:50% 50%;will-change:opacity,transform}
+.arrive .film .shot:first-child{opacity:1}
+.arrive .film .shot>img,.arrive .film .shot>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%);background:var(--night)}
+.arrive .film .shade{position:absolute;inset:0;z-index:7;pointer-events:none;background:linear-gradient(90deg,rgba(16,11,13,.86) 0%,rgba(16,11,13,.6) 30%,rgba(16,11,13,.12) 58%,rgba(16,11,13,0) 74%),linear-gradient(180deg,rgba(16,11,13,.5) 0%,rgba(16,11,13,0) 22%,rgba(16,11,13,0) 52%,rgba(16,11,13,.92) 100%)}
+.arrive .copy{position:relative;z-index:3;width:100%;padding:calc(var(--bar-h) + 40px) var(--gutter) clamp(96px,13vh,140px)}
+.arrive h1{font-size:clamp(3rem,7.6vw,7.4rem);max-width:11ch;letter-spacing:-.035em;line-height:.92}
+.arrive .lede{margin-top:1.4rem;max-width:35rem;font-size:clamp(1.08rem,1rem + .5vw,1.32rem);line-height:1.45;color:rgba(255,255,255,.92)}
+.arrive .acts{display:flex;flex-wrap:wrap;gap:1rem 1.6rem;margin-top:1.7rem;align-items:center}
+.arrive .acts .btn{padding:1.1em 2em;font-size:1.08rem}
+.arrive .watch{display:inline-flex;align-items:center;gap:.7em;color:#fff;font-weight:600;text-decoration:none}
+.arrive .watch i{width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(255,255,255,.6);display:grid;place-items:center}
+.arrive .watch svg{width:14px;height:14px;fill:#fff;margin-left:2px}
+.arrive .watch:hover i{border-color:var(--gold)}
+.arrive .fine{margin-top:1rem;font-size:.92rem;color:rgba(255,255,255,.7)}
+
+/* ---------- the carry, and the welcome film ---------- */
+.carry .h-in{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.3fr);gap:clamp(28px,5vw,80px);align-items:center}
+.carry .p{font-size:1.08rem}
+.carry .wf-stage{border-radius:16px;box-shadow:0 40px 90px -30px rgba(0,0,0,.9);-webkit-mask-image:none}
+.carry .wf-go .lb{font-weight:600;letter-spacing:0}
+.carry .wf-cap{margin-top:.9rem;font-size:.95rem;color:rgba(255,255,255,.7)}
+.carry .wf-cap b{color:#fff;font-weight:600}
+
+/* ---------- if you are tired: the keepers at the end of a long night ---------- */
+.tired{padding-bottom:clamp(40px,5vw,72px)}
+.tired .pair{display:grid;grid-template-columns:1.25fr 1fr;gap:6px;height:clamp(240px,40vh,360px)}
+.tired .pair>*{position:relative;overflow:hidden;height:100%}
+.tired .pair img,.tired .pair video{width:100%;height:100%;object-fit:cover}
+.tired .pair picture img{object-position:62% 30%}
+.tired .words{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.3fr);gap:clamp(20px,5vw,80px);align-items:start;padding-top:clamp(28px,4vw,56px)}
+.tired .words .q+.p{margin-top:.7rem}
+.tired .words .p{max-width:40rem;font-size:1.1rem;color:rgba(255,255,255,.86)}
+
+/* ---------- The Mountain Within ---------- */
+.mwin{padding-top:clamp(40px,5vw,72px)}
+.mwin .head{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.3fr);gap:1rem clamp(20px,5vw,80px);align-items:end;margin-bottom:clamp(22px,3vw,36px)}
+.mwin .kick,.flight .kick{margin:0 0 .7rem;font-weight:600;font-size:1rem;color:var(--gold)}
+.mwin .head .p{margin:0}
+.mwin .covers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.2vw,18px)}
+.mwin .cover{position:relative;isolation:isolate;display:block;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:#1a1512;color:#fff;text-decoration:none}
+.mwin .cover img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.mwin .cover::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(16,11,13,.72) 0%,rgba(16,11,13,0) 30%,rgba(16,11,13,.1) 48%,rgba(16,11,13,.92) 100%)}
+.mwin .cover:hover img{transform:scale(1.05)}
+.mwin .part,.mwin .dur{position:absolute;top:14px;font-size:.86rem;font-weight:600;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.mwin .part{left:16px;color:#F0CF7A}
+.mwin .dur{right:16px;color:rgba(255,255,255,.92)}
+.mwin .t{position:absolute;left:16px;right:16px;bottom:16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.3rem 1rem;align-items:end}
+.mwin .t b{font-family:var(--display);font-weight:800;font-size:clamp(1.3rem,2vw,1.9rem);line-height:1;letter-spacing:-.02em}
+.mwin .t .sub{grid-column:1;font-size:.92rem;line-height:1.35;color:rgba(255,255,255,.86)}
+.mwin .go{grid-column:2;grid-row:1 / span 2;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--night)}
+.mwin .go svg{width:18px;height:18px;fill:currentColor;margin-left:2px}
+.mwin .foot{display:flex;flex-wrap:wrap;gap:.9rem 1.6rem;align-items:center;padding-top:clamp(18px,2.2vw,28px)}
+.mwin .help{flex:1 1 26rem;margin:0;font-size:.86rem;line-height:1.5;color:rgba(255,255,255,.66)}
+.mwin .help a{color:inherit}
+
+/* ---------- First Light: the dawn run ---------- */
+.flight{isolation:isolate;overflow:hidden;color:#fff}
+.flight .bg{position:absolute;inset:0;z-index:-1}
+.flight .bg .ap-loop{width:100%;height:100%;background:var(--night)}
+.flight .bg .ap-loop video,.flight .bg .ap-loop img{object-position:20% 40%}
+.flight .bg::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(16,11,13,1) 0%,rgba(16,11,13,.25) 22%,rgba(16,11,13,.2) 60%,rgba(16,11,13,1) 100%),linear-gradient(90deg,rgba(16,11,13,.88) 0%,rgba(16,11,13,.6) 34%,rgba(16,11,13,0) 62%)}
+.flight .fl-wrap{display:grid;grid-template-columns:minmax(0,46rem);gap:clamp(18px,2vw,26px);padding-block:clamp(80px,8vw,116px) clamp(48px,5vw,72px)}
+.flight h2{font-size:clamp(2.4rem,4.6vw,4.2rem);margin-top:1.1rem}
+.flight .lede{margin:1rem 0 0;max-width:32rem;font-size:clamp(1.05rem,1rem + .4vw,1.24rem);line-height:1.45;color:rgba(255,255,255,.92)}
+.flight .card{background:rgba(16,11,13,.82);border:1px solid rgba(255,255,255,.16);border-top:2px solid var(--gold);border-radius:16px;padding:clamp(14px,1.4vw,20px)}
+.fl-form{display:grid;grid-template-columns:1fr 1.2fr auto;gap:10px 12px;align-items:end}
+.fl-form>p{grid-column:1 / -1}
+.fl-form[hidden],.fl-done[hidden]{display:none}
+.fl-form label{display:grid;gap:6px;font-size:.88rem;font-weight:600}
+.fl-form input:not(.hp){height:52px;width:100%;border-radius:12px;border:1.5px solid rgba(255,255,255,.3);background:rgba(255,255,255,.96);color:var(--ink);padding:0 14px;font:500 1rem var(--text)}
+.fl-form .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.fl-form .btn{justify-content:center;min-height:52px}
+.fl-form .err:empty{display:none}
+.fl-form .err{margin:0;font-size:.9rem;color:#F3B28A}
+.fl-form .fine{margin:0;font-size:.85rem;line-height:1.45;color:rgba(255,255,255,.74)}
+.fl-done{font-size:1.05rem}
+.fl-done b{display:block;margin-bottom:.4rem;font-family:var(--display);font-size:clamp(1.4rem,1.1rem + 1vw,1.9rem);letter-spacing:-.02em}
+.fl-done a{color:inherit}
+.fl-done .stone{margin:14px 0 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.9)}
+
+/* ---------- the breath: the stone passed hand to hand, and the ring ---------- */
+.breath .h-in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.breath .hand{border-radius:16px;overflow:hidden;aspect-ratio:16/9}
+.breath .hand .ap-loop{width:100%;height:100%}
+.breath .cap{margin-top:1.1rem;max-width:40rem}
+.breath .cap .q{font-size:clamp(1.1rem,1rem + .5vw,1.4rem);font-weight:500;line-height:1.3}
+.breath .do{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,2.4vw,36px);align-items:center;margin-top:1.6rem}
+.breath .ringbox{width:clamp(170px,17vw,240px)}
+.breath .ap-ring svg{filter:none}
+.breath .ap-ring svg>circle:nth-of-type(1){stroke:rgba(255,255,255,.16)}
+.breath .ap-ring svg>circle:nth-of-type(2),.breath .ap-ring svg>circle:nth-of-type(3){stroke:#E3BE62}
+.breath .ap-ring .word{font-size:74px}.breath .ap-ring .count{font-size:40px}
+.breath .count4{font-family:var(--display);font-weight:700;font-size:clamp(1.15rem,1rem + .6vw,1.5rem);line-height:1.2;color:#fff}
+.breath .do .btn{margin-top:1rem}
+.breath .done{margin-top:.8rem;min-height:1.4em;font-size:.95rem;color:var(--gold)}
+
+/* ---------- the Listening Room ---------- */
+.listen .head{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.3fr);gap:1rem clamp(20px,5vw,80px);align-items:end;margin-bottom:clamp(24px,3vw,40px)}
+.listen .head .p{margin:0;max-width:40rem}
+.listen .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.2vw,18px)}
+.listen .three a{position:relative;isolation:isolate;display:block;aspect-ratio:5/4;border-radius:14px;overflow:hidden;color:#fff;text-decoration:none;background:#1a1512}
+.listen .three img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.listen .three a::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(16,11,13,0) 40%,rgba(16,11,13,.9) 100%)}
+.listen .three a:hover img{transform:scale(1.05)}
+.listen .three .t{position:absolute;left:18px;right:18px;bottom:16px}
+.listen .three b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,3vw,2.8rem);line-height:1;letter-spacing:-.025em}
+.listen .three .t span{display:block;margin-top:.35rem;color:rgba(255,255,255,.86)}
+.listen .hear{display:grid;grid-template-columns:1fr 1fr auto;gap:clamp(10px,1.2vw,18px);align-items:center;margin-top:clamp(10px,1.2vw,18px)}
+.listen .ap-player{background:#1B1517;-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid rgba(255,255,255,.1)}
+/* 11/26 (Tony: "This section is tacky ... subpar"): two picture cards to begin with, one play button each, no sales lines */
+.listen .hear2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.2vw,18px);margin-top:clamp(10px,1.2vw,18px)}
+.listen .sess{position:relative;isolation:isolate;aspect-ratio:16/9;border-radius:14px;overflow:hidden;color:#fff;background:#1a1512}
+.listen .sess img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.listen .sess::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(16,11,13,.05) 30%,rgba(16,11,13,.88) 100%)}
+.listen .sess:hover img{transform:scale(1.04)}
+.listen .sess .t{position:absolute;left:20px;right:96px;bottom:18px}
+.listen .sess .k{display:block;font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+.listen .sess b{display:block;margin-top:.3rem;font-family:var(--display);font-weight:800;font-size:clamp(1.5rem,2.4vw,2.2rem);line-height:1.02;letter-spacing:-.02em}
+.listen .sess .t>span:last-child{display:block;margin-top:.35rem;color:rgba(255,255,255,.84);font-size:.98rem;line-height:1.4}
+.listen .sess .go{position:absolute;right:18px;bottom:18px;width:62px;height:62px;border-radius:50%;border:0;padding:0;cursor:pointer;background:var(--gold,#D1A63C);color:#1b1410;display:grid;place-items:center;box-shadow:0 10px 30px -10px rgba(0,0,0,.7);transition:transform .2s ease}
+.listen .sess .go:hover{transform:scale(1.06)}
+.listen .sess .go svg{width:26px;height:26px;fill:currentColor;grid-area:1/1}
+.listen .sess .go .ic-pause{display:none}
+.listen .sess.playing .go .ic-play{display:none}.listen .sess.playing .go .ic-pause{display:block}
+.listen .sess .go .ring{grid-area:1/1;position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(#fff calc(var(--p,0) * 1turn),rgba(255,255,255,.18) 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));opacity:0;transition:opacity .3s}
+.listen .sess.playing .go .ring,.listen .sess.paused .go .ring{opacity:1}
+.listen .hear-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-top:clamp(14px,1.6vw,22px)}
+.listen .hear-foot .note{margin:0;color:rgba(255,255,255,.7);font-size:.98rem}
+html.is-member .listen .mem-hide{display:none}
+
+/* ---------- Eight Weeks: the carriers of every people ---------- */
+.weeks .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem clamp(20px,5vw,80px);align-items:end;margin-bottom:clamp(24px,3vw,40px)}
+.weeks .head .p{margin:0}
+.weeks .strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.2vw,18px)}
+.weeks .week{display:block;color:#fff;text-decoration:none}
+.weeks .week picture{display:block;aspect-ratio:3/2;border-radius:14px;overflow:hidden;background:#1a1512}
+.weeks .week img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.weeks .week:hover img{transform:scale(1.05)}
+.weeks .week .t{padding:.9rem .2rem 0}
+.weeks .week small{display:block;font-size:.88rem;font-weight:600;color:var(--gold)}
+.weeks .week h3{margin-top:.3rem;font-size:clamp(1.2rem,1.8vw,1.6rem);line-height:1.04}
+.weeks .week p{margin-top:.4rem;font-size:.9rem;line-height:1.35;color:rgba(255,255,255,.84)}
+.weeks .rest{display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;justify-content:space-between;margin-top:clamp(18px,2.2vw,28px)}
+.weeks .rest p{max-width:46rem;color:rgba(255,255,255,.78)}
+
+/* ---------- the books: the circle of lamps ---------- */
+.books{isolation:isolate;overflow:hidden;min-height:min(700px,82vh);display:flex;align-items:flex-end}
+.books>.h-in{width:100%}
+.books .bg{position:absolute;inset:0;z-index:-1}
+.books .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 52%}
+.books .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,11,13,1) 0%,rgba(16,11,13,.2) 20%,rgba(16,11,13,.15) 50%,rgba(16,11,13,1) 100%),linear-gradient(90deg,rgba(16,11,13,.72) 0%,rgba(16,11,13,.2) 46%,rgba(16,11,13,.5) 100%)}
+.books .h-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:end;padding-block:clamp(90px,10vw,150px) clamp(56px,7vw,100px)}
+.books .p{color:rgba(255,255,255,.9)}
+.books .shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,24px)}
+.books .book{display:block;color:#fff;text-decoration:none}
+.books .book img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:6px;box-shadow:0 30px 60px -20px rgba(0,0,0,.9);transition:transform .5s ease}
+.books .book:hover img{transform:translateY(-6px)}
+.books .book h3{margin-top:.9rem;font-size:1.15rem}
+.books .book small{display:block;margin-top:.25rem;font-size:.88rem;color:rgba(255,255,255,.72)}
+
+/* ---------- joining: there is room ---------- */
+.join{isolation:isolate;overflow:hidden}
+.join .bg{position:absolute;inset:0 0 auto 0;height:min(760px,90%);z-index:-1}
+.join .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.join .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,11,13,1) 0%,rgba(16,11,13,.3) 22%,rgba(16,11,13,.55) 58%,rgba(16,11,13,1) 100%)}
+.join .head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:1rem clamp(20px,5vw,80px);align-items:end;padding-top:clamp(40px,5vw,70px);margin-bottom:clamp(20px,2.4vw,30px)}
+.join .head .p{margin:0;color:rgba(255,255,255,.88)}
+.join .founding-block{display:none;margin:0 0 clamp(14px,1.6vw,20px);padding:clamp(16px,2vw,24px) clamp(18px,2.4vw,28px);border-radius:16px;background:var(--gold);color:var(--night);text-decoration:none}
+html.founding-open .join .founding-block{display:block}
+.join .founding-block b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(1.3rem,1.1rem + 1vw,1.9rem);line-height:1.05;letter-spacing:-.02em}
+.join .founding-block span{display:block;margin-top:.5rem;max-width:52rem;line-height:1.45}
+.join .founding-block i{display:inline-block;margin-top:.7rem;font-style:normal;font-weight:700;border-bottom:1.5px solid currentColor}
+.join .doors{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(14px,1.6vw,20px);align-items:stretch}
+.join .door{background:rgba(22,17,19,.94);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:clamp(18px,2vw,28px);display:flex;flex-direction:column;align-items:flex-start;gap:.75rem}
+.join .door.main{border-top:2px solid var(--gold)}
+.join .door h3{font-size:clamp(1.4rem,2.2vw,2rem);color:#fff}
+.join .door p{color:rgba(255,255,255,.82);font-size:.98rem;line-height:1.45}
+.join .door .price b{color:#fff}
+.join .door .yearly{color:#fff;font-weight:600;text-decoration:none;border-bottom:1.5px solid var(--gold);padding-bottom:2px}
+.join .door .cancel,.join .door .more{font-size:.88rem;color:rgba(255,255,255,.66)}
+.join .door .cancel b{color:rgba(255,255,255,.9)}
+.join .door a:not(.btn){color:#fff}
+.join .door.main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:.75rem clamp(18px,2.4vw,36px);align-items:start}
+.join .door.main>h3,.join .door.main>p:not(.cancel):not(.more),.join .door.main>a{grid-column:1;justify-self:start}
+.join .door.main>.cancel{grid-column:2;grid-row:1 / span 4}
+.join .door.main>.more{grid-column:2}
+.join .after{display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;justify-content:space-between;margin-top:clamp(18px,2.2vw,28px)}
+.join .after .fine{color:rgba(255,255,255,.7)}
+
+/* ---------- in Lithuanian and in Japanese; and the other rooms, one line ---------- */
+.tongues{border-top:1px solid rgba(255,255,255,.1);padding-block:clamp(36px,4.4vw,60px)}
+.tongues .h-in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,2fr);gap:clamp(20px,4vw,60px);align-items:start}
+.tongues .q{font-size:clamp(1.2rem,1rem + .8vw,1.6rem)}
+.tongues .links{display:grid;gap:.6rem;margin-top:1rem;justify-items:start}
+.tongues .films{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tongues .wf.playing{grid-column:1 / -1;order:-1}
+.tongues .wf-stage{border-radius:10px;box-shadow:none;-webkit-mask-image:none}
+.tongues .wf-go{display:flex;align-items:flex-end;justify-content:flex-start;gap:8px;padding:10px}
+.tongues .wf-go .pl{width:38px;height:38px;animation:none}
+.tongues .wf-go .pl svg{width:15px;height:15px;margin-left:2px}
+.tongues .wf-go .lb{position:static;margin-bottom:9px;font-size:.84rem;font-weight:600;letter-spacing:0}
+.tongues .credit{grid-column:1 / -1;font-size:.74rem;line-height:1.45;color:rgba(255,255,255,.45)}
+.tongues .h-in.also{display:block;margin-top:clamp(22px,2.6vw,34px)}
+.also p{color:rgba(255,255,255,.72)}
+.also a{color:#fff;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4)}
+.also a:hover{border-color:var(--gold);color:var(--gold)}
+
+/* ---------- the close: enough, and the line ---------- */
+.enough{isolation:isolate;overflow:hidden;text-align:center;padding-block:clamp(60px,6vw,88px)}
+.enough .bg{position:absolute;inset:0;z-index:-1}
+.enough .bg .ap-loop{width:100%;height:100%;background:var(--night)}
+.enough .bg::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(16,11,13,1) 0%,rgba(16,11,13,.7) 30%,rgba(16,11,13,.76) 70%,rgba(16,11,13,1) 100%)}
+.enough .q.big{max-width:16ch;margin-inline:auto}
+.enough .lineage{margin-top:clamp(22px,2.6vw,36px);font-family:var(--display);font-weight:600;font-size:clamp(1.05rem,1rem + .8vw,1.6rem);color:rgba(255,255,255,.9)}
+.enough .lineage b{color:var(--gold);font-weight:800}
+.enough .p{margin:.8rem auto 0;font-size:.98rem;color:rgba(255,255,255,.86)}
+.enough .acts{margin-top:1.8rem}
+.enough .acts .btn{padding:1.1em 2em;font-size:1.08rem}
+
+/* ---------- phones ---------- */
+@media (max-width:900px){
+  .carry .h-in,.tired .words,.mwin .head,.breath .h-in,.listen .head,.weeks .head,.books .h-in,.join .head,.join .doors,.tongues .h-in{grid-template-columns:1fr}
+  .arrive .film .shade{background:linear-gradient(180deg,rgba(16,11,13,.5) 0%,rgba(16,11,13,0) 20%,rgba(16,11,13,.1) 40%,rgba(16,11,13,.94) 82%)}
+  .arrive .copy{padding-bottom:150px}
+  .join .door.main{display:flex}
+  .tired .pair{grid-template-columns:1fr;height:auto}
+  .tired .pair>*{aspect-ratio:16/10}
+  .tired .pair>.ap-loop{display:none}
+  .mwin .covers,.listen .three,.weeks .strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter);margin-inline:calc(var(--gutter) * -1);padding-inline:var(--gutter);padding-bottom:6px;scrollbar-width:none}
+  .mwin .covers::-webkit-scrollbar,.listen .three::-webkit-scrollbar,.weeks .strip::-webkit-scrollbar{display:none}
+  .mwin .cover,.listen .three a{flex:0 0 78vw;scroll-snap-align:start}
+  .weeks .week{flex:0 0 62vw;scroll-snap-align:start}
+  .listen .hear{grid-template-columns:1fr}
+  .listen .hear .btn{justify-self:start}
+  .listen .hear2{grid-template-columns:1fr}
+  .listen .sess{aspect-ratio:4/3}
+  .listen .sess .t{right:88px}
+  .breath .do{grid-template-columns:1fr}
+  .breath .ringbox{width:170px}
+  .books .h-in{padding-top:clamp(180px,48vw,300px)}
+  .tongues .films{grid-template-columns:1fr 1fr}
+  .flight .fl-wrap{padding-top:clamp(200px,56vw,320px)}
+  .flight .bg .ap-loop video,.flight .bg .ap-loop img{object-position:62% 40%}
+  .fl-form{grid-template-columns:1fr}
+  .fl-form>*{grid-column:1}
+  .weeks .week p{display:block}
+  .flight .bg::after{background:linear-gradient(180deg,rgba(16,11,13,1) 0%,rgba(16,11,13,.1) 14%,rgba(16,11,13,.2) 30%,rgba(16,11,13,.96) 52%,rgba(16,11,13,1) 100%)}
+  .flight .bg .ap-loop{height:62%}
+}
+@media (prefers-reduced-motion:reduce){.mwin .cover img,.listen .three img,.weeks .week img{transition:none}}
+
+/* ---------- THE GREETING (live 11/26, Tony: "Yes and save the other version too"): the welcome line, the question, the gift, the card, the invitation ---------- */
+.arrive .hello{margin:0 0 .9rem;max-width:22ch;font-family:var(--display);font-weight:700;font-size:clamp(1.3rem,1.05rem + 1.3vw,2.1rem);line-height:1.12;letter-spacing:-.015em;color:#F3D488;text-shadow:0 1px 14px rgba(0,0,0,.7)}
+.arrive .fine{color:rgba(255,255,255,.86)}
+/* 11/26 (the whole-site check): on a laptop screen under about 860 px tall the opening ran taller than the screen, so
+   "Come in" sat under the quick links or below the fold; the heading eases down with the height and the buttons clear the bar */
+@media (min-width:901px){html.has-thumb .arrive .copy{padding-bottom:max(clamp(96px,13vh,140px),128px)}}
+@media (min-width:901px) and (max-height:860px){
+  .arrive .copy{padding-top:calc(var(--bar-h) + 18px)}
+  .arrive h1{font-size:clamp(3rem,min(7.6vw,10.4vh),7.4rem)}
+  .arrive .hello{margin-bottom:.6rem;font-size:clamp(1.3rem,1.05rem + 1vw,1.75rem)}
+  .arrive .lede{margin-top:1rem}
+  .arrive .acts{margin-top:1.2rem}
+}
+.cross{padding-top:clamp(40px,5vw,72px)}
+.cross .head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:1rem clamp(20px,5vw,80px);align-items:end;margin-bottom:clamp(20px,2.6vw,34px)}
+.cross .head .p{margin:0}
+.cross .kick,.pocket .kick{margin:0 0 .7rem;font-weight:600;font-size:1rem;color:var(--gold)}
+.cross .kick span,.cross .host span{color:rgba(255,255,255,.72);font-weight:500;margin-left:.4em;white-space:nowrap}
+.gift .g.words-first>div:first-child{order:2}
+.ways{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.way{min-height:64px;padding:.7rem 1rem;border-radius:14px;border:1.5px solid rgba(255,255,255,.3);background:rgba(255,255,255,.05);color:#fff;font-family:var(--display);font-weight:600;font-size:clamp(1.02rem,.95rem + .35vw,1.25rem);line-height:1.15;letter-spacing:-.01em;text-align:left;transition:background .2s,border-color .2s,color .2s}
+.way:hover{border-color:var(--gold);background:rgba(255,255,255,.1)}
+.way[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--night)}
+.cross .host{margin-top:clamp(18px,2.2vw,28px);font-size:.98rem;color:rgba(255,255,255,.9)}
+
+.gift{margin-top:clamp(14px,1.6vw,22px);background:#1B1517;border:1px solid rgba(255,255,255,.14);border-top:2px solid var(--gold);border-radius:16px;padding:clamp(14px,2vw,28px);outline:0}
+.gift[hidden]{display:none}
+.gift .g{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(18px,3vw,44px);align-items:center}
+.gift .tag{margin:0;font-size:.9rem;font-weight:600;color:var(--gold)}
+.gift h3{margin-top:.5rem;font-size:clamp(1.6rem,1.2rem + 1.6vw,2.5rem);line-height:1.02;color:#fff}
+.gift .d{margin-top:.8rem;color:rgba(255,255,255,.86);line-height:1.5}
+.gift .q{margin-top:1.2rem;padding-top:1.1rem;border-top:1px solid rgba(255,255,255,.16);font-size:clamp(1.1rem,1rem + .5vw,1.4rem);font-weight:600;line-height:1.25}
+.gift .src{margin-top:.5rem}
+.gift .help{margin-top:1rem;font-size:.86rem;line-height:1.5;color:rgba(255,255,255,.72)}
+.gift .help a{color:inherit}
+.gift .shut{margin-top:1.2rem;background:none;border:0;padding:.5rem 0;color:#fff;font-weight:600;border-bottom:1.5px solid rgba(255,255,255,.4)}
+.gift .shut:hover{border-color:var(--gold);color:var(--gold)}
+.gift .stage{position:relative;border-radius:12px;overflow:hidden;background:#000;aspect-ratio:16/9}
+.gift .stage video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+.gift .stage .big{position:absolute;inset:0;margin:auto;width:76px;height:76px;border-radius:50%;border:0;background:var(--gold);color:var(--night);display:grid;place-items:center;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+.gift .stage .big svg{width:28px;height:28px;fill:currentColor;margin-left:4px}
+.gift .stage.on .big{display:none}
+.gift .ap-player{background:#100B0D;border:1px solid rgba(255,255,255,.12);color:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
+.gift .ap-player .vis{background:rgba(255,255,255,.05)}
+.gift .ap-player .meter{background:rgba(255,255,255,.18)}
+.gift .ap-player .play{background:var(--gold);color:var(--night)}
+.gift .ap-player .meter i{background:var(--gold)}
+.gift .still{border-radius:12px;overflow:hidden;aspect-ratio:16/9;margin-bottom:12px}
+.gift .still img{width:100%;height:100%;object-fit:cover}
+.gift .ringwrap{display:grid;justify-items:center;gap:.4rem;padding:clamp(6px,1.4vw,18px) 0}
+.gift .ringbox{width:min(300px,70vw)}
+.gift .ap-ring svg{filter:none}
+.gift .ap-ring svg>circle:nth-of-type(1){stroke:rgba(255,255,255,.16)}
+.gift .ap-ring svg>circle:nth-of-type(2),.gift .ap-ring svg>circle:nth-of-type(3){stroke:#E3BE62}
+.gift .ap-ring .word{font-size:74px}.gift .ap-ring .count{font-size:40px}
+.gift .count4{font-family:var(--display);font-weight:700;font-size:1.15rem;color:#fff;text-align:center}
+.gift .said{min-height:1.4em;font-size:.95rem;color:var(--gold);text-align:center}
+.gift .five{display:grid;gap:8px}
+.gift .five input{height:50px;width:100%;border-radius:12px;border:1.5px solid rgba(255,255,255,.3);background:rgba(255,255,255,.96);color:var(--ink);padding:0 14px;font:500 1rem var(--text)}
+.gift .five .row{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;align-items:center;margin-top:.4rem}
+.gift .five .clear{background:none;border:0;color:rgba(255,255,255,.8);text-decoration:underline}
+.gift .kept{margin-top:.8rem;color:var(--gold);min-height:1.4em}
+.gift .small{margin-top:.5rem;font-size:.85rem;color:rgba(255,255,255,.72)}
+
+.pocket .h-in{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
+.pocket .pic{display:block;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.16);box-shadow:0 40px 80px -30px rgba(0,0,0,.9);aspect-ratio:9/16}
+.pocket .pic img{width:100%;height:100%;object-fit:cover}
+.pocket .q{margin-top:1.2rem;max-width:26ch}
+.pocket .acts{margin-top:1.5rem}
+.pocket .acts .btn{padding:1.05em 1.9em;font-size:1.05rem}
+.pocket .how{margin-top:.8rem;font-size:.9rem;color:rgba(255,255,255,.76)}
+
+.walk{border-top:1px solid rgba(255,255,255,.1)}
+.walk[hidden]{display:none}
+.walk .h-in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(22px,5vw,80px);align-items:center}
+.walk h2{margin-top:1.3rem;font-size:clamp(2rem,3.6vw,3.3rem)}
+.walk .card{background:#1B1517;border:1px solid rgba(255,255,255,.16);border-top:2px solid var(--gold);border-radius:16px;padding:clamp(16px,1.8vw,24px)}
+.walk .fl-form{grid-template-columns:1fr}
+.walk .fl-form>*{grid-column:1}
+.walk .fl-form .no{margin:0}
+.walk .fl-form .no button{background:none;border:0;padding:.4rem 0;color:rgba(255,255,255,.86);text-decoration:underline;font-size:.95rem}
+.walk .gone{color:rgba(255,255,255,.9);font-size:1.05rem}
+@media (max-width:900px){
+  .cross .head,.gift .g,.walk .h-in{grid-template-columns:1fr}
+  .ways{grid-template-columns:1fr 1fr}
+  .way{min-height:60px}
+  .pocket .h-in{grid-template-columns:1fr;justify-items:start}
+  .pocket .pic{width:min(260px,70vw)}
+  .gift .stage.tall{aspect-ratio:9/16;height:min(56svh,480px);margin-inline:auto}
+}
+@media (prefers-reduced-motion:reduce){.way{transition:none}}
+</style>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#100B0D">
+<link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/app/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Peaks">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script src="/app/pwa.js?v=1126t" defer></script>
+<link rel="canonical" href="https://ancestralpeaks.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ancestral Peaks">
+<meta property="og:title" content="Ancestral Peaks">
+<meta property="og:description" content="For the one who is settled and wants tools to cross hard ground, to do even more, and to make a difference for the generations to come. A morning practice by the water.">
+<meta property="og:url" content="https://ancestralpeaks.com/">
+<meta property="og:image" content="https://ancestralpeaks.com/media/world/share-home-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- 11/26/2026: the home page made shorter and stronger, on Tony's word ("how can we make this stronger"). The dark look he
+     chose stays: the night and the gold, the mountain mark, the bar of icons, the opening film, his headline. The first
+     screen now has one promise and one main button. The path, the day, the readings for work, the mosaic and the two
+     language sections are folded into single lines or left to their own pages. The page before this one is kept whole in
+     versions/index-2026-11-26-before-shorter-home.html. No per-frame script writes to the page, nothing is pinned, and
+     the smooth-scroll script is no longer loaded here. -->
+<!-- search and sharing (12/4/2026) -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://ancestralpeaks.com/#website",
+   "url": "https://ancestralpeaks.com/",
+   "name": "Ancestral Peaks",
+   "inLanguage": "en",
+   "publisher": {
+    "@id": "https://ancestralpeaks.com/#organization"
+   }
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://ancestralpeaks.com/#organization",
+   "name": "Ancestral Peaks",
+   "url": "https://ancestralpeaks.com/",
+   "logo": "https://ancestralpeaks.com/app/icon-512.png",
+   "founder": {
+    "@id": "https://ancestralwatch.com/author/#tony"
+   },
+   "description": "Guided sessions, the Eight Weeks, readings from the books, and the monthly Council."
+  },
+  {
+   "@type": "Person",
+   "@id": "https://ancestralwatch.com/author/#tony",
+   "name": "Tony Skrelūnas",
+   "alternateName": "Tony Skrelunas",
+   "url": "https://ancestralwatch.com/author/",
+   "image": "https://ancestralwatch.com/assets/img/tony-author.jpg",
+   "jobTitle": "Author",
+   "description": "Diné and Lithuanian writer of the novels of The Ancestral Watch. MBA, and PhD candidate in human performance and resilience. Founder of TribeAwaken.",
+   "sameAs": [
+    "https://tribeawaken.com/tony/",
+    "https://books2read.com/ap/8Z7qkP/Tony-Skrelunas"
+   ]
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://tribeawaken.com/#organization",
+   "name": "TribeAwaken",
+   "url": "https://tribeawaken.com/",
+   "founder": {
+    "@id": "https://ancestralwatch.com/author/#tony"
+   }
+  }
+ ]
+}
+</script>
+<style>
+/* THE SAMPLE HOME, 12/9: the new band, the list in the membership door, the second ask */
+.arrive .inside-line{margin-top:.9rem;max-width:35rem;font-size:clamp(1rem,.95rem + .3vw,1.14rem);line-height:1.45;color:rgba(255,255,255,.9);text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.arrive .inside-line b{color:#F3D488;font-weight:700}
+.af-film .wf-line{margin-top:.7rem;font-family:var(--display);font-weight:600;font-size:clamp(1.05rem,1rem + .4vw,1.3rem);line-height:1.25;color:#fff;text-wrap:balance}
+.af-film .wf-line span{display:block;margin-top:.3rem;font:600 .82rem/1.3 "Hanken Grotesk",Arial,sans-serif;color:var(--gold)}
+
+/* ---- what is inside ---- */
+.inside{background:linear-gradient(180deg,#100B0D 0%,#17100f 38%,#100B0D 100%);position:relative;overflow:hidden}
+.inside .ins-head{max-width:46rem}
+.inside .eyebrow{font:700 .74rem/1.3 "Hanken Grotesk",Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0 0 .8rem}
+.inside .epi{margin-top:1.1rem;font-size:clamp(1.15rem,1rem + .7vw,1.6rem)}
+.inside .ins-head .src{margin-top:.5rem}
+.inside .know{margin-top:.8rem;max-width:36rem;font-size:.9rem;line-height:1.5;color:rgba(255,255,255,.62)}
+.inside .lamps{display:block;width:min(100%,560px);height:auto;margin:0 0 1.4rem -6px;overflow:visible}
+.inside .lamps .trail{fill:none;stroke:rgba(243,212,136,.22);stroke-width:2;stroke-dasharray:2 9;stroke-linecap:round}
+.inside .lamps .lamp{fill:#F6DC97;filter:drop-shadow(0 0 5px rgba(246,206,120,.95))}
+.inside .lamps .win{fill:#F6C56B;animation:insGlow 3.6s ease-in-out infinite}
+.inside .lamps .house{fill:none;stroke:rgba(255,255,255,.5);stroke-width:2;stroke-linejoin:round}
+.inside .lamps .smoke{fill:none;stroke:rgba(255,255,255,.34);stroke-width:2;stroke-linecap:round;animation:insSmoke 5s ease-in-out infinite}
+.inside .lamps .hill{fill:rgba(255,255,255,.04)}
+@keyframes insGlow{0%,100%{opacity:.75}50%{opacity:1}}
+@keyframes insSmoke{0%{opacity:0;transform:translateY(4px)}40%{opacity:.8}100%{opacity:0;transform:translateY(-9px)}}
+
+.inside .rooms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,22px);margin-top:clamp(26px,3vw,44px)}
+@media (max-width:1100px){.inside .rooms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.inside .rooms{grid-template-columns:1fr;gap:18px}}
+.room{display:flex;flex-direction:column;background:rgba(26,20,21,.96);border:1px solid rgba(255,255,255,.12);border-radius:18px;overflow:hidden}
+.room .pic{position:relative;display:block;aspect-ratio:16/9;background:#1a1512;overflow:hidden}
+.room .pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.room:hover .pic img{transform:scale(1.05)}
+.room .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,11,13,0) 45%,rgba(26,20,21,.96) 100%);pointer-events:none}
+.room .pic.covers{display:flex;gap:10px;align-items:flex-end;justify-content:center;padding:16px 16px 0;background:radial-gradient(120% 120% at 50% 0%,#3a2a22 0%,#1a1512 70%)}
+.room .pic.covers a{flex:1 1 0;max-width:30%;display:block;border-radius:4px 4px 0 0;overflow:hidden;box-shadow:0 12px 28px rgba(0,0,0,.6);transform:translateY(8px);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.room .pic.covers a:hover{transform:translateY(0)}
+.room .pic.covers img{height:auto;aspect-ratio:2/3;object-fit:cover}
+.room .rb{display:flex;flex-direction:column;gap:.6rem;padding:0 clamp(16px,1.6vw,22px) clamp(18px,1.8vw,24px);margin-top:-34px;position:relative}
+.room .pic.covers+.rb{margin-top:-14px}
+.room h3{font-size:clamp(1.35rem,1.1rem + .9vw,1.7rem);line-height:1.05;margin-top:.5rem}
+.room h3 a{color:#fff;text-decoration:none}
+.room .what{color:rgba(255,255,255,.8);font-size:.97rem;line-height:1.5}
+.room .tags{list-style:none;margin:.1rem 0 0;padding:0;display:grid;gap:.32rem;font-size:.86rem;line-height:1.4;color:rgba(255,255,255,.74)}
+.room .tags li{padding-left:1.05em;position:relative}
+.room .tags li::before{content:"";position:absolute;left:0;top:.5em;width:.46em;height:.46em;border-radius:50%;background:rgba(255,255,255,.4)}
+.room .tags li.free::before{background:#8FBF8A}
+.room .tags li.name::before{background:#F3D488}
+.room .tags li.mem::before{background:var(--gold)}
+.room .tags li.buy::before{background:#D9825F}
+.room .tags b{color:#fff;font-weight:700}
+.room .go{margin-top:auto;padding-top:.5rem;display:flex;flex-wrap:wrap;gap:.5rem 1.1rem}
+.room .go a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1.5px solid var(--gold);padding-bottom:2px}
+.room .go a span{display:inline-block;transition:transform .25s}
+.room .go a:hover span{transform:translateX(4px)}
+
+/* the host: a face you can tap, and what they say */
+.host{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:end}
+.host .face{position:relative;width:76px;height:76px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 8px 16px rgba(0,0,0,.6))}
+.host .face svg,.host .face img{display:block;width:76px;height:76px;border-radius:50%;animation:insBob 6s ease-in-out infinite;transform-origin:50% 90%}
+.host .face img{object-fit:cover;border:2.5px solid #efe6d2;background:#15110e}
+.room:nth-child(2n) .host .face svg,.room:nth-child(2n) .host .face img{animation-delay:-2.1s}
+.room:nth-child(3n) .host .face svg,.room:nth-child(3n) .host .face img{animation-delay:-4s}
+.host .face i{position:absolute;right:-3px;bottom:-1px;width:24px;height:24px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 0 rgba(209,166,60,.6);animation:insTap 2.8s ease-out infinite}
+.host .face i::before{content:"";position:absolute;inset:6px 7px 9px;border-radius:9px 9px 9px 2px;background:#100B0D}
+.host .face:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.host .blink{transform-box:fill-box;transform-origin:50% 50%;animation:insBlink 5.6s infinite}
+.room:nth-child(2n) .host .blink{animation-delay:-1.7s}.room:nth-child(3n) .host .blink{animation-delay:-3.3s}
+.host .steam{fill:none;stroke:#f6efe2;stroke-width:2.4;stroke-linecap:round;animation:insSmoke 3.4s ease-in-out infinite}
+.host .tw{animation:insTw 3.2s ease-in-out infinite}.host .tw.t1{animation-delay:-1.1s}.host .tw.t2{animation-delay:-2.2s}
+.host .rock{transform-box:fill-box;transform-origin:50% 100%;animation:insRock 5s ease-in-out infinite}
+.host .onair{animation:insOnAir 2.4s ease-in-out infinite}
+.host .ember{animation:insEmber 1.9s ease-in-out infinite}
+.host .flick{transform-box:fill-box;transform-origin:50% 100%;animation:insFlick 1.3s ease-in-out infinite}
+@keyframes insTw{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes insRock{0%,100%{transform:rotate(-2.5deg) translateY(0)}50%{transform:rotate(2.5deg) translateY(-1.5px)}}
+@keyframes insOnAir{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes insEmber{0%,100%{opacity:.95}40%{opacity:.55}70%{opacity:.8}}
+@keyframes insFlick{0%,100%{transform:scale(1,1)}35%{transform:scale(.94,1.07)}70%{transform:scale(1.05,.95)}}
+.host .steam.s2{animation-delay:-1.1s}.host .steam.s3{animation-delay:-2.2s}
+.host .bubble{position:relative;background:#F7F0E1;color:#231a14;border-radius:16px 16px 16px 4px;padding:.7rem .85rem .6rem;min-height:76px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 10px 24px rgba(0,0,0,.45)}
+.host .tease{font-family:var(--display);font-weight:650;font-size:1.02rem;line-height:1.22;letter-spacing:-.01em;color:#231a14;text-wrap:pretty}
+.host .from{margin-top:.25rem;font:700 .7rem/1.3 "Hanken Grotesk",Arial,sans-serif;letter-spacing:.04em;color:#8a5a12}
+.host .who{margin-top:.3rem;font-size:.78rem;line-height:1.3;color:#6b5a4c}
+.host .who b{color:#231a14}
+.host.pop .bubble{animation:insPop .42s cubic-bezier(.3,1.5,.5,1)}
+.host.pop .face svg,.host.pop .face img{animation:insNod .5s ease}
+@keyframes insBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(-2deg)}}
+@keyframes insBlink{0%,95.5%,100%{transform:scaleY(1)}97.5%{transform:scaleY(.08)}}
+@keyframes insTap{0%{box-shadow:0 0 0 0 rgba(209,166,60,.6)}70%,100%{box-shadow:0 0 0 11px rgba(209,166,60,0)}}
+@keyframes insPop{0%{transform:scale(.94)}60%{transform:scale(1.03)}100%{transform:scale(1)}}
+@keyframes insNod{0%,100%{transform:rotate(0)}30%{transform:rotate(-7deg)}65%{transform:rotate(5deg)}}
+.inside .also{margin-top:clamp(20px,2.4vw,32px);color:rgba(255,255,255,.72);font-size:.95rem;line-height:1.6}
+.inside .also a{color:#fff;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4)}
+
+/* the whole list in the membership door */
+.join .door .opens{list-style:none;margin:.1rem 0 .2rem;padding:0;display:grid;gap:.42rem;width:100%}
+.join .door .opens li{position:relative;padding-left:1.5em;color:rgba(255,255,255,.84);font-size:.95rem;line-height:1.42}
+.join .door .opens li::before{content:"";position:absolute;left:.1em;top:.34em;width:.62em;height:.34em;border-left:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(-45deg)}
+.join .door .opens b{color:#fff}
+
+/* the second ask */
+.again{background:#100B0D;text-align:center;border-top:1px solid rgba(255,255,255,.08)}
+.again .h-in{max-width:44rem}
+.again .p{margin-inline:auto}
+.again .p b{color:#fff}
+.again .acts{margin-top:1.5rem;display:flex;flex-wrap:wrap;gap:.9rem 1.2rem;justify-content:center}
+
+
+/* ---- 12/10: the intent, laid out as a day ---- */
+.ritual{background:linear-gradient(180deg,#100B0D 0%,#15100f 100%)}
+.ritual .eyebrow{font:700 .74rem/1.3 "Hanken Grotesk",Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0 0 .8rem}
+.ritual .p{max-width:42rem}
+.ritual .sky{margin:clamp(22px,3vw,36px) 0 0;height:70px;border-radius:14px 14px 0 0;background:linear-gradient(90deg,#3a2a1c 0%,#b9853a 14%,#5f8fb0 38%,#5f8fb0 58%,#b0603a 76%,#1a1f3a 90%,#0b1022 100%);overflow:hidden}
+.ritual .sky svg{display:block;width:100%;height:100%}
+.ritual .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid rgba(255,255,255,.12);border-top:0;border-radius:0 0 14px 14px;overflow:hidden}
+.ritual .steps li{padding:clamp(16px,1.6vw,22px);background:rgba(26,20,21,.96);border-left:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;gap:.5rem}
+.ritual .steps li:first-child{border-left:0}
+.ritual .steps b{font-family:var(--display);font-weight:800;font-size:1.25rem;letter-spacing:-.01em;color:#fff}
+.ritual .steps p{margin:0;color:rgba(255,255,255,.8);font-size:.95rem;line-height:1.5}
+.ritual .steps span{margin-top:auto;padding-top:.4rem;display:flex;flex-wrap:wrap;gap:.35rem .9rem}
+.ritual .steps a{color:#fff;font-weight:600;font-size:.88rem;text-decoration:none;border-bottom:1.5px solid var(--gold);padding-bottom:1px}
+.ritual .why{margin-top:clamp(18px,2vw,26px);font-family:var(--display);font-weight:600;font-size:clamp(1.15rem,1rem + .7vw,1.55rem);line-height:1.22;color:#fff;max-width:36rem;text-wrap:balance}
+@media (max-width:900px){.ritual .steps{grid-template-columns:repeat(2,minmax(0,1fr))}.ritual .steps li:nth-child(3){border-left:0}.ritual .steps li:nth-child(n+3){border-top:1px solid rgba(255,255,255,.1)}}
+@media (max-width:560px){.ritual .steps{grid-template-columns:1fr}.ritual .steps li{border-left:0}.ritual .steps li+li{border-top:1px solid rgba(255,255,255,.1)}}
+
+/* ---- 12/10: the lit banner under the opening, on a misty evening skyline ---- */
+.tsq{position:relative;z-index:2;height:clamp(480px,54vw,640px);overflow:hidden;background:#0b1422}
+.tsq-copy{position:absolute;left:var(--gutter,18px);right:var(--gutter,18px);top:clamp(92px,17%,130px);max-width:44rem;z-index:2}
+.tsq-head{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(1.75rem,1.1rem + 3.1vw,3.5rem);line-height:1.02;letter-spacing:-.025em;color:#fff;text-shadow:0 2px 22px rgba(0,0,0,.75);text-wrap:balance}
+.tsq-head span{color:#F6DC97}
+.tsq-sub{margin:.8rem 0 0;max-width:34rem;font-size:clamp(1rem,.95rem + .35vw,1.2rem);line-height:1.45;color:rgba(255,255,255,.92);text-shadow:0 1px 12px rgba(0,0,0,.8)}
+.tsq-copy .btn{margin-top:1.1rem;padding:.95em 1.7em;font-size:1.05rem}
+@media (max-width:600px){.tsq-sub{display:none}.tsq-copy .btn{margin-top:.9rem}}
+.tsq-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.tsq-haze{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(9,16,28,.42) 0%,rgba(150,168,186,.16) 46%,rgba(7,6,10,.5) 100%)}
+.tsq-haze::before{content:"";position:absolute;left:-30%;right:-30%;top:30%;height:34%;background:radial-gradient(60% 100% at 30% 50%,rgba(200,212,224,.34),transparent 70%),radial-gradient(50% 100% at 75% 50%,rgba(200,212,224,.26),transparent 70%);filter:blur(6px);animation:tsqDrift 46s ease-in-out infinite alternate}
+.tsq-city{position:absolute;left:var(--gutter,18px);top:14px;margin:0;font:700 .74rem/1 "Hanken Grotesk",Arial,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.86);text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.tsq-credit{position:absolute;right:10px;bottom:4px;margin:0;z-index:2;font-size:.62rem;line-height:1.2;color:rgba(255,255,255,.62);text-shadow:0 1px 4px #000}
+.tsq-credit a{color:inherit}
+.tsq-sign{position:absolute;left:50%;top:9%;transform:translateX(-50%);font-family:var(--display);font-weight:800;font-size:clamp(1.05rem,.8rem + 1.6vw,1.9rem);letter-spacing:.22em;text-transform:uppercase;white-space:nowrap;color:#fbe9bd;text-shadow:0 0 6px #f6ce78,0 0 22px rgba(246,206,120,.85),0 0 46px rgba(226,87,43,.55);animation:tsqNeon 6s ease-in-out infinite}
+.tsq-board{position:absolute;left:0;right:0;bottom:22px;background:rgba(7,6,10,.9);border-top:2px solid rgba(243,212,136,.65);border-bottom:2px solid rgba(243,212,136,.65);box-shadow:0 0 34px rgba(246,206,120,.4),0 0 50px rgba(209,166,60,.2) inset}
+.tsq-board::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(0,0,0,.55) 1px,transparent 1.4px);background-size:4px 4px;mix-blend-mode:multiply;opacity:.55}
+@keyframes tsqWin{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes tsqDrift{from{transform:translateX(-90px)}to{transform:translateX(90px)}}
+@keyframes tsqNeon{0%,100%{opacity:1}47%{opacity:1}50%{opacity:.82}53%{opacity:1}}
+.tsq-row{overflow:hidden;white-space:nowrap}
+.tsq-track{display:inline-flex;align-items:center;will-change:transform;animation:tsqRun 46s linear infinite}
+.tsq-row.two .tsq-track{animation-duration:64s;animation-direction:reverse}
+.tsq:hover .tsq-track,.tsq:active .tsq-track{animation-play-state:paused}
+.tsq-row.one{padding:.5rem 0 .3rem}
+.tsq-row.one span{font-family:var(--display);font-weight:800;font-size:clamp(1.3rem,1rem + 2vw,2.5rem);letter-spacing:.02em;text-transform:uppercase;color:#F6DC97;text-shadow:0 0 14px rgba(246,206,120,.75),0 0 2px rgba(255,255,255,.6)}
+.tsq-row.one i{font-style:normal;margin:0 1.1rem;color:#E2572B;font-size:1.2rem;text-shadow:0 0 10px rgba(226,87,43,.9)}
+.tsq-row.two{padding:.3rem 0 .5rem;border-top:1px solid rgba(255,255,255,.08)}
+.tsq-row.two span{font-weight:600;font-size:clamp(.98rem,.9rem + .5vw,1.2rem);color:#fff;text-shadow:0 0 10px rgba(255,255,255,.35)}
+.tsq-row.two em{font-style:normal;font-weight:500;font-size:.8em;color:rgba(243,212,136,.85);margin-left:.4em}
+.tsq-row.two i{font-style:normal;margin:0 1.2rem;color:#D1A63C}
+.tsq-row.three{padding:.28rem 0 .42rem;border-top:1px solid rgba(255,255,255,.08)}
+.tsq-row.three .tsq-track{animation-duration:80s}
+.tsq-row.three span{font-weight:600;font-size:clamp(.92rem,.86rem + .4vw,1.1rem);color:#F6DC97;text-shadow:0 0 10px rgba(246,206,120,.5)}
+.tsq-row.three span[lang="ja"]{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif;letter-spacing:.04em}
+.tsq-row.three i{font-style:normal;margin:0 1.1rem;color:#E2572B;font-size:.8rem}
+.tsq-row.two{padding-bottom:.3rem}
+@keyframes tsqRun{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* 12/10/2026, Tony, with a picture from his phone: "Weird dark area". Since the welcome line and the Inside line were added the opening
+   runs taller than a phone screen, so the 150 px kept clear for the floating menu showed as an empty dark band under "Rest first".
+   On phones the opening now ends just under its last line and the welcome film follows at once. */
+@media (max-width:900px) and (max-height:900px){html .arrive .copy{padding-bottom:30px}}
+</style>
+</head>
+<body>
+
+<header data-ap-nav data-active="/" data-menu-image="/media/oakcreek-rim-1000.jpg"></header>
+
+<!-- ===== THE OPENING: the film (the headlamps of mile 95 first), his headline, one promise, one button ===== -->
+<section class="arrive" id="top" data-scene="creek" data-scene-label="Peaks Opening, an original score">
+  <div class="film" id="film" aria-hidden="true">
+    <!-- 12/9, Tony: "the mountain with the headlamps right out.. it doesnt evoke anything": living water opens the page, then his own hand with the stone; the headlamps of mile 95 stay, seventh -->
+    <div class="shot" data-dur="8" data-p="/media/opening/waterfall-p.mp4" data-l="/media/opening/waterfall-l.mp4" data-pp="/media/opening/waterfall-p.jpg" data-pl="/media/opening/waterfall-l.jpg"></div>
+    <div class="shot" data-dur="9" data-sp="/media/img/hand-stone-1400.jpg" data-sl="/media/img/hand-stone-1400.jpg" style="--pos:50% 44%"></div>
+    <div class="shot" data-dur="12" data-p="/media/opening/creek-p.mp4" data-l="/media/opening/creek-l.mp4" data-pp="/media/opening/creek-p.jpg" data-pl="/media/opening/creek-l.jpg"></div>
+    <div class="shot" data-dur="10" data-sp="/media/opening/morning-p.jpg" data-sl="/media/opening/morning-l.jpg" style="--pos:50% 36%"></div>
+    <div class="shot" data-dur="5" data-p="/media/opening/pebbles-p.mp4" data-l="/media/opening/pebbles-l.mp4" data-pp="/media/opening/pebbles-p.jpg" data-pl="/media/opening/pebbles-l.jpg"></div>
+    <div class="shot" data-dur="10" data-sp="/media/opening/trail-p.jpg" data-sl="/media/opening/trail-l.jpg" style="--pos:50% 42%"></div>
+    <div class="shot" data-dur="12" data-sp="/media/opening/alps-p.jpg?v=1126" data-sl="/media/opening/alps-l.jpg?v=1126" style="--pos:50% 50%"></div>
+    <div class="shot" data-dur="5" data-p="/media/opening/rapids-p.mp4" data-l="/media/opening/rapids-l.mp4" data-pp="/media/opening/rapids-p.jpg" data-pl="/media/opening/rapids-l.jpg"></div>
+    <div class="shot" data-dur="10" data-sp="/media/opening/sunset-p.jpg" data-sl="/media/opening/sunset-l.jpg" style="--pos:50% 40%"></div>
+    <div class="shade"></div>
+  </div>
+
+  <div class="copy">
+    <p class="hello reveal">Welcome. We are so happy you made the journey.</p>
+    <h1 data-words="90">We are the far messengers now.</h1>
+    <p class="lede reveal d2">Not a hero. A person who was carried, who is now carrying, for people they will not meet. This is the practice that keeps a carrier whole: a stone in the hand, a counted breath, and a story each morning.</p>
+    <p class="inside-line reveal d2">A way to live the day that worked for thousands of years: meditation with sound, reading, disciplined exercise, good food, a purpose, and stories to pass on.</p>
+    <div class="acts reveal d3">
+      <a class="btn gold" href="#inside">Come in</a>
+      <a class="btn line wk-btn" href="/workouts/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12.5h4l2.5-6 4.5 11 2.5-5h5.5"/></svg>Workouts</a>
+      <a class="watch" href="#welcome-film"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i>Watch the welcome</a>
+    </div>
+    <p class="fine reveal d4">Rest first. Then come in free for three months.</p>
+  </div>
+</section>
+
+<script type="application/json" id="tsqCities">[{"city":"New York","img":"city-new-york.jpg","pos":"50% 38%","alt":"Central Park and the lights of Manhattan at dusk, seen from high above","credit":"Photograph: Nicolas Vollmer, \u003ca href=\"https://commons.wikimedia.org/wiki/File:Vue_sur_Central_Park_depuis_le_sommet_du_Rockfeller_Center_(8902580642).jpg\" rel=\"noopener\">Wikimedia Commons\u003c/a>, CC BY 2.0"},{"city":"Tokyo","img":"city-tokyo.jpg","pos":"58% 50%","alt":"Towers and a curving bridge over the water in Tokyo at twilight","credit":"Photograph: xegxef, \u003ca href=\"https://commons.wikimedia.org/wiki/File:Illuminated_buildings_at_twilight_in_Minato-ku,_Tokyo,_view_from_Rainbow_Bridge_(2016-12-10_by_xegxef_@Pixabay_2086645).jpg\" rel=\"noopener\">Wikimedia Commons\u003c/a>, CC0"},{"city":"Vilnius","img":"city-vilnius.jpg","pos":"72% 42%","alt":"The rooftops and church towers of the old town of Vilnius under an evening sky","credit":"Photograph: Julia Karnavusha, \u003ca href=\"https://unsplash.com/photos/a-city-with-many-buildings-HdofToH0dQg\" rel=\"noopener\">Unsplash\u003c/a>"}]</script>
+
+<!-- ===== A LIT BANNER (12/10 sample): New York ===== -->
+<div class="tsq" data-slot="0" role="region" aria-label="What Ancestral Peaks is: Meditation with sound, Reading, Disciplined exercise, Good food, A purpose, A good relationship with stress, Honor and the teachings, Stories to pass on, A ritual to the day, And to the prayer, Ways that worked for thousands of years">
+  <img class="tsq-photo" src="/home-sample/img/city-new-york.jpg" alt="Central Park and the lights of Manhattan at dusk, seen from high above" loading="eager" decoding="async" style="object-position:50% 38%">
+  <div class="tsq-haze" aria-hidden="true"></div>
+  <p class="tsq-city" aria-hidden="true">New York</p>
+  <div class="tsq-sign" aria-hidden="true">Ancestral Peaks</div>
+  <div class="tsq-copy">
+    <p class="tsq-head">Everything that steadies a person, tied together in one day.</p>
+    <p class="tsq-sub">The breath and sound at first light. Disciplined exercise. Reading at evening. A story at night. It worked for thousands of years.</p>
+    <a class="btn gold" href="/begin/" data-offer="banner-top-begin">Begin free <span class="arrow" aria-hidden="true">→</span></a>
+  </div>
+  <div class="tsq-board">
+    <div class="tsq-row one" aria-hidden="true"><div class="tsq-track"><span>Meditation with sound</span><i>✦</i><span>Reading</span><i>✦</i><span>Disciplined exercise</span><i>✦</i><span>Good food</span><i>✦</i><span>A purpose</span><i>✦</i><span>A good relationship with stress</span><i>✦</i><span>Honor and the teachings</span><i>✦</i><span>Stories to pass on</span><i>✦</i><span>A ritual to the day</span><i>✦</i><span>And to the prayer</span><i>✦</i><span>Ways that worked for thousands of years</span><i>✦</i><span>Meditation with sound</span><i>✦</i><span>Reading</span><i>✦</i><span>Disciplined exercise</span><i>✦</i><span>Good food</span><i>✦</i><span>A purpose</span><i>✦</i><span>A good relationship with stress</span><i>✦</i><span>Honor and the teachings</span><i>✦</i><span>Stories to pass on</span><i>✦</i><span>A ritual to the day</span><i>✦</i><span>And to the prayer</span><i>✦</i><span>Ways that worked for thousands of years</span><i>✦</i></div></div>
+    <div class="tsq-row two" aria-hidden="true"><div class="tsq-track"><span>“Sit. Eat first. Then we’ll talk.” <em>Ona, Stone Breath</em></span><i>·</i><span>“Excuses are for losers.” <em>Ugnė, Stone Breath</em></span><i>·</i><span>“We kept the cargo and we lost the carry.” <em>The Far Messengers</em></span><i>·</i><span>“I am going to be insufferable about it.” “Be less.” <em>Te Rangi and Aoi, The Council Fire</em></span><i>·</i><span>“The dawn is walking the land. Don’t let it find you asleep.” <em>Stone Breath</em></span><i>·</i><span>“I’ve had eighty-six years to practice.” <em>Ona, Stone Breath</em></span><i>·</i><span>“Nobody leaves this house hungry.” <em>Stone Breath</em></span><i>·</i><span>“There is room. There is always room.” <em>The Council Fire</em></span><i>·</i><span>“Sit. Eat first. Then we’ll talk.” <em>Ona, Stone Breath</em></span><i>·</i><span>“Excuses are for losers.” <em>Ugnė, Stone Breath</em></span><i>·</i><span>“We kept the cargo and we lost the carry.” <em>The Far Messengers</em></span><i>·</i><span>“I am going to be insufferable about it.” “Be less.” <em>Te Rangi and Aoi, The Council Fire</em></span><i>·</i><span>“The dawn is walking the land. Don’t let it find you asleep.” <em>Stone Breath</em></span><i>·</i><span>“I’ve had eighty-six years to practice.” <em>Ona, Stone Breath</em></span><i>·</i><span>“Nobody leaves this house hungry.” <em>Stone Breath</em></span><i>·</i><span>“There is room. There is always room.” <em>The Council Fire</em></span><i>·</i></div></div>
+    <div class="tsq-row three" aria-hidden="true"><div class="tsq-track"><span lang="ja">いにしえの技術を、現代（いま）の暮らしへ。</span><i>✦</i><span lang="lt">Senovės technologija šiuolaikiniam gyvenimui.</span><i>✦</i><span lang="ja">足りないのは、努力ではありません。</span><i>✦</i><span lang="lt">Tau trūksta ne pastangų.</span><i>✦</i><span lang="ja">まず、ひとつの道具を。</span><i>✦</i><span lang="lt">Pradėk nuo vieno įrankio.</span><i>✦</i><span lang="ja">石を選ぶ。水に感謝する。</span><i>✦</i><span lang="lt">Pasirink savo akmenį. Padėkok vandeniui.</span><i>✦</i><span lang="lt">Išgyventi. Prisiminti. Perduoti.</span><i>✦</i><span lang="ja">いにしえの技術を、現代（いま）の暮らしへ。</span><i>✦</i><span lang="lt">Senovės technologija šiuolaikiniam gyvenimui.</span><i>✦</i><span lang="ja">足りないのは、努力ではありません。</span><i>✦</i><span lang="lt">Tau trūksta ne pastangų.</span><i>✦</i><span lang="ja">まず、ひとつの道具を。</span><i>✦</i><span lang="lt">Pradėk nuo vieno įrankio.</span><i>✦</i><span lang="ja">石を選ぶ。水に感謝する。</span><i>✦</i><span lang="lt">Pasirink savo akmenį. Padėkok vandeniui.</span><i>✦</i><span lang="lt">Išgyventi. Prisiminti. Perduoti.</span><i>✦</i></div></div>
+  </div>
+  <p class="tsq-credit">Photograph: Nicolas Vollmer, <a href="https://commons.wikimedia.org/wiki/File:Vue_sur_Central_Park_depuis_le_sommet_du_Rockfeller_Center_(8902580642).jpg" rel="noopener">Wikimedia Commons</a>, CC BY 2.0</p>
+</div>
+
+<!-- ===== SECOND ON THE PAGE (12/2 Tony: "the welcome film with the picture of the app .. both are 2nd"): the welcome film (v3, real scenes) and the app video ===== -->
+<section class="app-front" id="welcome-film" aria-label="The welcome film and the Ancestral Peaks app">
+  <div class="af-in">
+    <div class="af-film">
+      <div class="wf" data-page="/welcome/" data-tall="https://members.ancestralpeaks.com/p/site/media/welcome/welcome-crossings-v3-real-1280x720.mp4" data-wide="https://members.ancestralpeaks.com/p/site/media/welcome/welcome-crossings-v3-real-1600x900.mp4" data-poster-tall="/media/welcome/welcome-crossings-poster-720x1280.jpg" data-poster-wide="/media/welcome/welcome-crossings-poster-1920x1080.jpg">
+        <div class="wf-stage">
+          <img src="/media/welcome/welcome-crossings-poster-1920x1080.jpg" alt="Headlamps climbing a mountain trail in the Swiss Alps at night" loading="lazy" decoding="async">
+          <button class="wf-go" type="button" aria-label="Play the welcome film, three minutes"><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="lb">Watch the welcome, 3 min</span></button>
+        </div>
+      </div>
+      <p class="wf-cap"><b>Watch the welcome.</b> Three minutes: the crossings we all make, and what is inside Ancestral Peaks for each one.</p>
+      <p class="wf-line">“The headlamps held the circle. They walked him home.” <span>Stone Breath, mile 95</span></p>
+    </div>
+    <figure class="af-vid"><div class="ap-loop" data-src="/media/home/app-how-it-works-clean-540x960.mp4" data-poster="/media/home/app-how-it-works-poster.jpg" role="img" aria-label="How the Ancestral Peaks app works"></div></figure>
+  </div>
+</section>
+<style>
+.app-front{background:#100B0D;padding:40px 16px 18px}
+.af-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:clamp(24px,4vw,56px);align-items:center}
+.af-film .wf-stage{border-radius:16px;box-shadow:0 40px 90px -30px rgba(0,0,0,.9);-webkit-mask-image:none}
+.af-film .wf-go .lb{font-weight:600;letter-spacing:0}
+.af-film .wf-cap{margin-top:.9rem;font-size:.95rem;color:rgba(255,255,255,.7)}
+.af-film .wf-cap b{color:#fff;font-weight:600}
+.af-vid{margin:0;width:270px;border-radius:22px;overflow:hidden;aspect-ratio:9/16;box-shadow:0 28px 70px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.12)}
+.af-vid{position:relative}.af-vid .ap-loop{position:absolute;inset:0}
+.carry-q .h-in{grid-template-columns:1fr;max-width:46rem;text-align:center}
+@media (max-width:760px){.af-in{grid-template-columns:1fr;gap:26px}.af-vid{width:250px;max-width:72vw;margin:0 auto}}
+</style>
+
+<!-- ===== THE INTENT (12/10 sample): what this place is for, laid out as a day ===== -->
+<section class="ritual h-sec" id="ritual" aria-label="What Ancestral Peaks is for">
+  <div class="h-in">
+    <p class="eyebrow reveal">What this place is for</p>
+    <h2 class="reveal">A ritual to the day, and to the prayer.</h2>
+    <p class="p reveal">Every people on earth kept one: a way to begin, to work, to come in at evening and to lie down, so that a person could carry a great deal and arrive whole. It worked for thousands of years. This is that way, kept for now.</p>
+    <div class="sky reveal" aria-hidden="true"><svg viewBox="0 0 800 70" preserveAspectRatio="none"><path id="ritArc" d="M10 62 Q400 -42 790 62" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.5" stroke-dasharray="2 8" stroke-linecap="round" vector-effect="non-scaling-stroke"/><circle r="7" fill="#F6DC97"><animateMotion dur="28s" repeatCount="indefinite"><mpath href="#ritArc"/></animateMotion></circle></svg></div>
+    <ol class="steps">
+      <li class="reveal"><b>First light</b><p>The breath, the stone, and a few minutes of sound and stillness before the day begins. A prayer, in your own people’s words.</p><span><a href="#first-light">First Light</a><a href="/journey-west/">Meditation, Sound and Breath</a></span></li>
+      <li class="reveal d1"><b>The day’s work</b><p>Disciplined exercise, good food, and a purpose to carry. A good relationship with stress: learned, practiced, and then trusted.</p><span><a href="/workouts/">Workouts</a><a href="/weeks/">The Eight Weeks</a><a href="/heal-the-healer/">Heal the Healer</a></span></li>
+      <li class="reveal d2"><b>Evening</b><p>Reading, the films, and a game at the table with people who tease you. Honor and the teachings, learned the way they always were: from each other.</p><span><a href="/reading/">The Reading Room</a><a href="/films/">Films</a><a href="/play/">Games</a></span></li>
+      <li class="reveal d3"><b>Night</b><p>A story told slowly, the way the elders told them, and the day set down. Then rest.</p><span><a href="/play/fireside/">Stories by the fire</a><a href="/listen/">The Listening Room</a></span></li>
+    </ol>
+    <p class="why reveal">And under all of it, the reason: stories to pass on, so that what we know is carried on.</p>
+  </div>
+</section>
+
+<!-- ===== WHAT IS INSIDE (12/9 sample): every room on one screen, each kept by someone from the books, who teases you in ===== -->
+<section class="inside h-sec" id="inside" aria-label="What is inside Ancestral Peaks">
+  <div class="h-in">
+    <div class="ins-head">
+      <svg class="lamps" viewBox="0 0 560 150" role="img" aria-label="A line of headlamps climbing a dark hill toward a house with a lit window"><path id="insTrail" class="trail" d="M6 132 C 86 134 120 112 196 108 S 296 96 352 78 S 430 54 486 50"/><circle class="lamp" r="4"><animateMotion dur="15.6s" begin="-0.0s" repeatCount="indefinite"><mpath href="#insTrail"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.07;0.9;1" dur="15.6s" begin="-0.0s" repeatCount="indefinite"/></circle><circle class="lamp" r="3.4"><animateMotion dur="15.6s" begin="-2.6s" repeatCount="indefinite"><mpath href="#insTrail"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.07;0.9;1" dur="15.6s" begin="-2.6s" repeatCount="indefinite"/></circle><circle class="lamp" r="4"><animateMotion dur="15.6s" begin="-5.2s" repeatCount="indefinite"><mpath href="#insTrail"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.07;0.9;1" dur="15.6s" begin="-5.2s" repeatCount="indefinite"/></circle><circle class="lamp" r="3.4"><animateMotion dur="15.6s" begin="-7.8s" repeatCount="indefinite"><mpath href="#insTrail"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.07;0.9;1" dur="15.6s" begin="-7.8s" repeatCount="indefinite"/></circle><circle class="lamp" r="4"><animateMotion dur="15.6s" begin="-10.4s" repeatCount="indefinite"><mpath href="#insTrail"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.07;0.9;1" dur="15.6s" begin="-10.4s" repeatCount="indefinite"/></circle><circle class="lamp" r="3.4"><animateMotion dur="15.6s" begin="-13.0s" repeatCount="indefinite"><mpath href="#insTrail"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.07;0.9;1" dur="15.6s" begin="-13.0s" repeatCount="indefinite"/></circle><path class="smoke" d="M523 14q-5-5 0-9"/><path class="house" d="M494 50V30l18-13 18 13v20z"/><rect class="win" x="506" y="34" width="12" height="11" rx="1.5"/><path class="house" d="M520 21v-7h5v10"/></svg>
+      <p class="eyebrow reveal">What is inside</p>
+      <h2 class="reveal">The house is full. Come in and meet everybody.</h2>
+      <p class="q epi reveal">“Masan used to say the ancestors love laughter. It’s the sound of balance.”</p>
+      <p class="src reveal">Stone Breath, chapter 16</p>
+      <p class="p reveal">The people of the three books keep the rooms here. They tease. Where they come from, that is how you know you are family.</p>
+      <p class="know reveal">Nalu, Ona, Rasa, Freya and the rest are people from Stone Breath, The Far Messengers and The Council Fire. Tap one and they say more. A line that names a book is printed in that book. The others they said for this page.</p>
+    </div>
+    <div class="rooms">
+      <article class="room reveal"><a class="pic" href="/journey-west/" tabindex="-1" aria-hidden="true"><img src="/media/img/sedona-sunset-1100.jpg" alt="" loading="lazy" decoding="async"></a><div class="rb"><div class="host" data-lines="[{&quot;t&quot;:&quot;Close your eyes. I will watch the swell. One of us should.&quot;},{&quot;t&quot;:&quot;You have been steering all day. Put the paddle down.&quot;},{&quot;t&quot;:&quot;“He found me drunk and winning.”&quot;,&quot;src&quot;:&quot;The Far Messengers, “Before the First Stroke”&quot;}]"><button class="face" type="button" aria-label="Another word from Nalu"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" class="portrait" role="img" aria-label="A voyaging canoe under the stars"><defs><clipPath id="clip-canoe-1"><circle cx="60" cy="60" r="57"/></clipPath></defs><circle cx="60" cy="60" r="59" fill="#15110e"/><g clip-path="url(#clip-canoe-1)"><rect width="120" height="120" fill="#12233f"/><g fill="#f3e6b0"><circle class="tw" cx="18" cy="18" r="1.5"/><circle class="tw t1" cx="36" cy="30" r="1.2"/><circle class="tw t2" cx="98" cy="14" r="1.6"/><circle class="tw" cx="106" cy="38" r="1.2"/><circle class="tw t1" cx="84" cy="24" r="1.2"/><circle class="tw t2" cx="12" cy="46" r="1.2"/><circle class="tw" cx="60" cy="10" r="1.3"/><circle class="tw t1" cx="74" cy="40" r="1.2"/><circle class="tw t2" cx="30" cy="54" r="1.2"/></g><path d="M0 82q15-7 30 0t30 0 30 0 30 0v38H0z" fill="#1c3b63"/><g class="rock"><path d="M57 80V30" stroke="#caa26a" stroke-width="2.4" stroke-linecap="round"/><path d="M59 32q30 8 34 40l-34 4z" fill="#efe3c6" stroke="#caa26a" stroke-width="1.2"/><path d="M59 44q18 6 26 26M59 58q12 4 20 16" fill="none" stroke="#caa26a" stroke-width=".9"/><path d="M16 80q44 12 88 0l-7 9q-37 9-74 0z" fill="#4a3220" stroke="#2f1f13" stroke-width="1"/><path d="M26 76h56" stroke="#caa26a" stroke-width="2.2" stroke-linecap="round"/><g fill="#1b1512"><circle cx="38" cy="70" r="3"/><path d="M34 80q4-9 8 0z"/><circle cx="72" cy="70" r="3"/><path d="M68 80q4-9 8 0z"/></g></g><path d="M0 94q15-6 30 0t30 0 30 0 30 0v26H0z" fill="#17304f"/><path d="M8 100q8-3 16 0M52 104q8-3 16 0M92 99q8-3 16 0" fill="none" stroke="#3a618f" stroke-width="1.4" stroke-linecap="round"/></g><circle cx="60" cy="60" r="57" fill="none" stroke="#efe6d2" stroke-width="2.5"/></svg><i aria-hidden="true"></i></button><div class="bubble"><p class="tease">Close your eyes. I will watch the swell. One of us should.</p><p class="from" hidden></p><p class="who"><b>Nalu</b> the navigator, from The Far Messengers</p></div></div><h3><a href="/journey-west/">Meditation, Sound and Breath</a></h3><p class="what">Guided meditations, sound baths and the breath, with Freya and Nalu. At the heart of it, the Journey West: fourteen stations, walked with your eyes closed.</p><ul class="tags"><li class="free"><b>Free now:</b> the stone breath and three more</li><li class="name"><b>With your name:</b> four more sessions</li><li class="mem"><b>Members:</b> every road, in full</li></ul><p class="go"><a href="/journey-west/">Go in <span aria-hidden="true">→</span></a></p></div></article>
+      <article class="room reveal d1"><a class="pic" href="/workouts/" tabindex="-1" aria-hidden="true"><img src="/media/home/relay-path-900.jpg" alt="" loading="lazy" decoding="async"></a><div class="rb"><div class="host" data-lines="[{&quot;t&quot;:&quot;I ran a hundred miles through the night. You can do the short one.&quot;},{&quot;t&quot;:&quot;Ugnė has a saying for this room. “Excuses are for losers.”&quot;,&quot;src&quot;:&quot;Stone Breath, chapter 10&quot;},{&quot;t&quot;:&quot;“I have waited less time for coffee. I was less patient.”&quot;,&quot;src&quot;:&quot;Stone Breath, chapter 5&quot;}]"><button class="face" type="button" aria-label="Another word from Tonas"><img src="/home-sample/img/tonas.jpg" alt="Tonas" width="76" height="76" loading="lazy" decoding="async"><i aria-hidden="true"></i></button><div class="bubble"><p class="tease">I ran a hundred miles through the night. You can do the short one.</p><p class="from" hidden></p><p class="who"><b>Tonas</b> who runs the hundred miles in Stone Breath</p></div></div><h3><a href="/workouts/">Workouts</a></h3><p class="what">The Push and the whole workouts: music made for the feet and a coach on the beat. Coached, or music only.</p><ul class="tags"><li class="name"><b>With your name:</b> fifteen workouts, five minutes to thirty-five</li><li class="mem"><b>Members:</b> all thirty, up to a full hour</li></ul><p class="go"><a href="/workouts/">Go in <span aria-hidden="true">→</span></a></p></div></article>
+      <article class="room reveal d2"><a class="pic" href="/listen/" tabindex="-1" aria-hidden="true"><img src="/media/img/fire-circle-800.jpg" alt="" loading="lazy" decoding="async"></a><div class="rb"><div class="host" data-lines="[{&quot;t&quot;:&quot;Seventeen sessions and ten voice notes. I timed them. It is a habit.&quot;},{&quot;t&quot;:&quot;“My guest also declined the studio, which I am beginning to think is a pattern with these two.”&quot;,&quot;src&quot;:&quot;The Far Messengers, “Before the First Stroke”&quot;},{&quot;t&quot;:&quot;Headphones on. I will do the talking. For once nobody minds.&quot;}]"><button class="face" type="button" aria-label="Another word from Freya"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" class="portrait" role="img" aria-label="A studio microphone with the red light on"><defs><clipPath id="clip-mic-2"><circle cx="60" cy="60" r="57"/></clipPath></defs><circle cx="60" cy="60" r="59" fill="#15110e"/><g clip-path="url(#clip-mic-2)"><rect width="120" height="120" fill="#3a2440"/><path d="M0 92h120v28H0z" fill="#2b1a30"/><circle cx="94" cy="26" r="13" fill="#5a1f1a"/><circle class="onair" cx="94" cy="26" r="8.500" fill="#ff5a3c"/><path d="M60 84v18M44 104h32" stroke="#d9d4c4" stroke-width="4" stroke-linecap="round"/><path d="M38 52c0 16 9 26 22 26s22-10 22-26" fill="none" stroke="#d9d4c4" stroke-width="3" stroke-linecap="round"/><rect x="46" y="18" width="28" height="50" rx="14" fill="#e7e2d3" stroke="#b9b3a2" stroke-width="1.4"/><g stroke="#8d8778" stroke-width="1.3"><path d="M48 30h24M47 37h26M47 44h26M48 51h24M51 58h18"/><path d="M60 20v46" opacity=".5"/></g><rect x="46" y="60" width="28" height="5" fill="#c6341d"/></g><circle cx="60" cy="60" r="57" fill="none" stroke="#efe6d2" stroke-width="2.5"/></svg><i aria-hidden="true"></i></button><div class="bubble"><p class="tease">Seventeen sessions and ten voice notes. I timed them. It is a habit.</p><p class="from" hidden></p><p class="who"><b>Freya</b> the radio host, from The Far Messengers</p></div></div><h3><a href="/listen/">The Listening Room</a></h3><p class="what">Sessions from two minutes to forty-three, told as story over water, wind, ocean, desert or fire.</p><ul class="tags"><li class="free"><b>Free:</b> Morning Water, eleven minutes</li><li class="name"><b>With your name:</b> three sessions and three voice notes</li><li class="mem"><b>Members:</b> all seventeen sessions and ten voice notes</li></ul><p class="go"><a href="/listen/">Go in <span aria-hidden="true">→</span></a></p></div></article>
+      <article class="room reveal"><span class="pic covers"><a href="/stone-breath/"><img src="/media/img/cover-stone-breath-cover-600.jpg" alt="Stone Breath" loading="lazy" decoding="async"></a><a href="/far-messengers/"><img src="/media/img/cover-far-messengers-cover-600.jpg" alt="The Far Messengers" loading="lazy" decoding="async"></a><a href="/council-fire/"><img src="/media/img/cover-council-fire-cover-600.jpg" alt="The Council Fire" loading="lazy" decoding="async"></a></span><div class="rb"><div class="host" data-lines="[{&quot;t&quot;:&quot;Three books. I am in the first one. I come off well.&quot;},{&quot;t&quot;:&quot;“You mentioned it. Also, Rytis told me. Also, the whole village knows. You’re not subtle.”&quot;,&quot;src&quot;:&quot;Stone Breath, chapter 8&quot;},{&quot;t&quot;:&quot;“I still have to kick your butt on a basketball court. Or a trail run. Take your pick.”&quot;,&quot;src&quot;:&quot;Stone Breath, chapter 5&quot;}]"><button class="face" type="button" aria-label="Another word from Austėja"><img src="/home-sample/img/austeja.jpg" alt="Austėja" width="76" height="76" loading="lazy" decoding="async"><i aria-hidden="true"></i></button><div class="bubble"><p class="tease">Three books. I am in the first one. I come off well.</p><p class="from" hidden></p><p class="who"><b>Austėja</b> from Stone Breath</p></div></div><h3><a href="/books/">Three books, read aloud</a></h3><p class="what">The Immersive Editions: each whole book read to you, the words lighting as they are read. Stone Breath comes as twenty-two days, one tool each day.</p><ul class="tags"><li class="mem"><b>Members:</b> the Stone Breath edition is yours</li><li class="buy"><b>Their own editions:</b> The Far Messengers and The Council Fire</li></ul><p class="go"><a href="/stone-breath/">Stone Breath <span aria-hidden="true">→</span></a><a href="/far-messengers/">The Far Messengers <span aria-hidden="true">→</span></a><a href="/council-fire/">The Council Fire <span aria-hidden="true">→</span></a></p></div></article>
+      <article class="room reveal d1"><a class="pic" href="/play/" tabindex="-1" aria-hidden="true"><img src="/media/img/fire-moon-800.jpg" alt="" loading="lazy" decoding="async"></a><div class="rb"><div class="host" data-lines="[{&quot;t&quot;:&quot;“I’ve had eighty-six years to practice.”&quot;,&quot;src&quot;:&quot;Stone Breath, chapter 17&quot;},{&quot;t&quot;:&quot;You may deal. I will win.&quot;},{&quot;t&quot;:&quot;“Sit. Eat first. Then we’ll talk.”&quot;,&quot;src&quot;:&quot;Stone Breath, chapter 3&quot;}]"><button class="face" type="button" aria-label="Another word from Ona"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" class="portrait" role="img" aria-label="A wooden bowl of shelled peas, and a cane"><defs><clipPath id="clip-peas-3"><circle cx="60" cy="60" r="57"/></clipPath></defs><circle cx="60" cy="60" r="59" fill="#15110e"/><g clip-path="url(#clip-peas-3)"><rect width="120" height="120" fill="#7a4a2a"/><rect x="14" y="10" width="34" height="30" fill="#f1d9a0" stroke="#efe6d2" stroke-width="2.4"/><path d="M31 10v30M14 25h34" stroke="#efe6d2" stroke-width="1.6"/><path d="M0 84h120v36H0z" fill="#e9dfc8"/><path d="M0 84h120" stroke="#c9bd9f" stroke-width="2"/><path d="M96 14c7 0 10 5 10 10" fill="none" stroke="#3b2a1c" stroke-width="5.5" stroke-linecap="round"/><path d="M96 14v100" stroke="#3b2a1c" stroke-width="5.5" stroke-linecap="round"/><path d="M30 74h60c0 18-12 28-30 28S30 92 30 74z" fill="#a8743a" stroke="#7a5124" stroke-width="1.4"/><ellipse cx="60" cy="74" rx="30" ry="7" fill="#8a5c2a" stroke="#7a5124" stroke-width="1.4"/><circle cx="44" cy="71" r="4.2" fill="#7fb04f" stroke="#4f7d2c" stroke-width=".8"/><circle cx="42.8" cy="69.7" r="1.1" fill="#b9de8c"/><circle cx="52" cy="68" r="4.2" fill="#7fb04f" stroke="#4f7d2c" stroke-width=".8"/><circle cx="50.8" cy="66.7" r="1.1" fill="#b9de8c"/><circle cx="60" cy="70" r="4.2" fill="#7fb04f" stroke="#4f7d2c" stroke-width=".8"/><circle cx="58.8" cy="68.7" r="1.1" fill="#b9de8c"/><circle cx="68" cy="67" r="4.2" fill="#7fb04f" stroke="#4f7d2c" stroke-width=".8"/><circle cx="66.8" cy="65.7" r="1.1" fill="#b9de8c"/><circle cx="76" cy="71" r="4.2" fill="#7fb04f" stroke="#4f7d2c" stroke-width=".8"/><circle cx="74.8" cy="69.7" r="1.1" fill="#b9de8c"/><circle cx="48" cy="76" r="4.2" fill="#7fb04f" stroke="#4f7d2c" stroke-width=".8"/><circle cx="46.8" cy="74.7" r="1.1" fill="#b9de8c"/><circle cx="57" cy="75" r="4.2" fill="#7fb04f" stroke="#4f7d2c" stroke-width=".8"/><circle cx="55.8" cy="73.7" r="1.1" fill="#b9de8c"/><circle cx="66" cy="75" r="4.2" fill="#7fb04f" stroke="#4f7d2c" stroke-width=".8"/><circle cx="64.8" cy="73.7" r="1.1" fill="#b9de8c"/><circle cx="73" cy="77" r="4.2" fill="#7fb04f" stroke="#4f7d2c" stroke-width=".8"/><circle cx="71.8" cy="75.7" r="1.1" fill="#b9de8c"/><circle cx="62" cy="64" r="4.2" fill="#7fb04f" stroke="#4f7d2c" stroke-width=".8"/><circle cx="60.8" cy="62.7" r="1.1" fill="#b9de8c"/><path d="M36 86q24 8 48 0" fill="none" stroke="#c99555" stroke-width="1.4" stroke-linecap="round"/><g><path d="M12 100q10-8 22-2-10 8-22 2z" fill="#6c9f3f" stroke="#4f7d2c" stroke-width=".9"/><path d="M16 99q7-3 14-.5" fill="none" stroke="#4f7d2c" stroke-width=".8"/><path d="M20 110q11-6 22 0-11 6-22 0z" fill="#7fb04f" stroke="#4f7d2c" stroke-width=".9"/><circle cx="27" cy="110" r="2" fill="#b9de8c"/><circle cx="33" cy="110" r="2" fill="#b9de8c"/></g></g><circle cx="60" cy="60" r="57" fill="none" stroke="#efe6d2" stroke-width="2.5"/></svg><i aria-hidden="true"></i></button><div class="bubble"><p class="tease">“I’ve had eighty-six years to practice.”</p><p class="from">Stone Breath, chapter 17</p><p class="who"><b>Ona</b> eighty-six, from Stone Breath</p></div></div><h3><a href="/play/">Games and Fireside Stories</a></h3><p class="what">Card tables from three peoples, Navajo 10, Koi-Koi and a Lithuanian evening, with the family teasing you as you play. And The Crossing, Open Water, and four stories by the fire.</p><ul class="tags"><li class="free"><b>Free:</b> The Crossing, Open Water and the fireside stories</li><li class="mem"><b>Members:</b> the three family tables</li></ul><p class="go"><a href="/play/">Go in <span aria-hidden="true">→</span></a></p></div></article>
+      <article class="room reveal d2"><a class="pic" href="/heal-the-healer/" tabindex="-1" aria-hidden="true"><img src="/media/home/nurse-900.jpg" alt="" loading="lazy" decoding="async" style="object-position:70% 30%"></a><div class="rb"><div class="host" data-lines="[{&quot;t&quot;:&quot;“My grandmother would have fed him.”&quot;,&quot;src&quot;:&quot;The Far Messengers, “Day Five”&quot;},{&quot;t&quot;:&quot;You have fed everyone today. Sit. This cup is yours.&quot;},{&quot;t&quot;:&quot;“At twenty-six I could not sit in a chair.”&quot;,&quot;src&quot;:&quot;The Far Messengers, “Hold Your Line”&quot;}]"><button class="face" type="button" aria-label="Another word from Rasa"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" class="portrait" role="img" aria-label="A glass of tea beside a wood stove"><defs><clipPath id="clip-tea-4"><circle cx="60" cy="60" r="57"/></clipPath></defs><circle cx="60" cy="60" r="59" fill="#15110e"/><g clip-path="url(#clip-tea-4)"><rect width="120" height="120" fill="#5a3a1f"/><g stroke="#3e2712" stroke-width="2"><path d="M0 24h120M0 48h120M0 72h120"/></g><path d="M0 90h120v30H0z" fill="#3a2413"/><rect x="8" y="34" width="34" height="58" rx="3" fill="#2b2420" stroke="#15110e" stroke-width="1.4"/><rect x="14" y="56" width="22" height="18" rx="2" fill="#5a1f10"/><rect class="ember" x="14" y="56" width="22" height="18" rx="2" fill="#f08a2c"/><path d="M14 65h22M25 56v18" stroke="#2b2420" stroke-width="1.6"/><rect x="20" y="6" width="9" height="30" fill="#2b2420"/><path class="steam" d="M65 52q-5-7 0-13t0-13" fill="none" stroke="#f6efe2" stroke-width="2.2" stroke-linecap="round"/><path class="steam s2" d="M74 52q-5-7 0-13t0-13" fill="none" stroke="#f6efe2" stroke-width="2.2" stroke-linecap="round"/><path class="steam s3" d="M83 52q-5-7 0-13t0-13" fill="none" stroke="#f6efe2" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="74" cy="98" rx="27" ry="5.500" fill="#efe7d3" stroke="#c9bd9f" stroke-width="1.2"/><path d="M58 60h32l-3 34q-13 4-26 0z" fill="#f4efe2" fill-opacity=".35" stroke="#efe7d3" stroke-width="1.8"/><path d="M59.500 68h29l-2.300 25q-12 3.500-24.400 0z" fill="#b8642a"/><ellipse cx="74" cy="68" rx="14.500" ry="2.600" fill="#d08a45"/><path d="M90 68q11 1 10 10t-12 9" fill="none" stroke="#efe7d3" stroke-width="2.4" stroke-linecap="round"/></g><circle cx="60" cy="60" r="57" fill="none" stroke="#efe6d2" stroke-width="2.5"/></svg><i aria-hidden="true"></i></button><div class="bubble"><p class="tease">“My grandmother would have fed him.”</p><p class="from">The Far Messengers, “Day Five”</p><p class="who"><b>Rasa</b> the song keeper, from The Far Messengers</p></div></div><h3><a href="/heal-the-healer/">Heal the Healer</a></h3><p class="what">For the people who carry others, and are tired. Six short guides for one day, from the dawn to basecamp at night.</p><ul class="tags"><li class="name"><b>With your name:</b> Peak State, the dawn guide, in full</li><li class="mem"><b>Members:</b> all six guides, in two voices</li></ul><p class="go"><a href="/heal-the-healer/">Go in <span aria-hidden="true">→</span></a></p></div></article>
+      <article class="room reveal"><a class="pic" href="/weeks/" tabindex="-1" aria-hidden="true"><img src="/media/home/week1-ridge-first-light-900.jpg" alt="" loading="lazy" decoding="async"></a><div class="rb"><div class="host" data-lines="[{&quot;t&quot;:&quot;Eight weeks, one training a week. I am writing down who finishes.&quot;},{&quot;t&quot;:&quot;Week one is a stone in your hand. You can manage a stone.&quot;},{&quot;t&quot;:&quot;“Käthe sent me the pump drawings in March,” she announced on the third night, to nobody. “Unasked. Twice.”&quot;,&quot;src&quot;:&quot;The Council Fire, chapter 11&quot;}]"><button class="face" type="button" aria-label="Another word from Illary"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" class="portrait" role="img" aria-label="A small carved stone llama on an open notebook"><defs><clipPath id="clip-llama-5"><circle cx="60" cy="60" r="57"/></clipPath></defs><circle cx="60" cy="60" r="59" fill="#15110e"/><g clip-path="url(#clip-llama-5)"><rect width="120" height="120" fill="#8fb3c9"/><path d="M0 60l26-30 20 18 24-34 22 26 28-20v100H0z" fill="#6f8f5a"/><path d="M58 30l12-16 10 12-8 2-5-5-4 8z" fill="#f4f1e8"/><g fill="none" stroke="#567245" stroke-width="2"><path d="M0 72q60-10 120 0M0 84q60-10 120 0"/></g><path d="M0 92h120v28H0z" fill="#5c3620"/><path d="M22 78l38 6 38-6v30l-38 6-38-6z" fill="#f4efe2" stroke="#c9bd9f" stroke-width="1.4"/><path d="M60 84v30" stroke="#c9bd9f" stroke-width="1.6"/><g stroke="#8a7d68" stroke-width="1.1" stroke-linecap="round"><path d="M28 87l26 4M28 93l26 4M28 99l20 3M66 91l26-4M66 97l26-4M66 103l18-3"/></g><g fill="#8d8a84" stroke="#5f5c57" stroke-width="1.2" stroke-linejoin="round"><path d="M50 74V58q-7-2-7-10V36l4-5 2 5h4l2-5 3 5v13h20q7 0 7 8v17h-6V63H62v11h-6V63h-0z"/></g><circle cx="48.500" cy="41" r="1.200" fill="#2b2420"/><g fill="#e2a829" stroke="#9a5f10" stroke-width=".6"><ellipse cx="96" cy="72" rx="2.600" ry="1.800"/><ellipse cx="102" cy="76" rx="2.600" ry="1.800"/><ellipse cx="94" cy="78" rx="2.600" ry="1.800"/></g></g><circle cx="60" cy="60" r="57" fill="none" stroke="#efe6d2" stroke-width="2.5"/></svg><i aria-hidden="true"></i></button><div class="bubble"><p class="tease">Eight weeks, one training a week. I am writing down who finishes.</p><p class="from" hidden></p><p class="who"><b>Illary</b> who walks her seeds up the mountain in The Council Fire</p></div></div><h3><a href="/weeks/">The Eight Weeks</a></h3><p class="what">One training a week, in the order every tradition used: settle the carrier, build one house, find the ridge under your weather, and the hand-off.</p><ul class="tags"><li class="mem"><b>Members:</b> all eight weeks, each with its session</li></ul><p class="go"><a href="/weeks/">Go in <span aria-hidden="true">→</span></a></p></div></article>
+      <article class="room reveal d1"><a class="pic" href="/films/" tabindex="-1" aria-hidden="true"><img src="/films/media/poster-hand-stone-1920.jpg" alt="" loading="lazy" decoding="async"></a><div class="rb"><div class="host" data-lines="[{&quot;t&quot;:&quot;“I am going to be insufferable about it.” “Be less.”&quot;,&quot;src&quot;:&quot;The Council Fire, chapter 12&quot;},{&quot;t&quot;:&quot;We are in the film. One of us has mentioned it.&quot;}]"><button class="face" type="button" aria-label="Another word from Te Rangi and Aoi"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" class="portrait" role="img" aria-label="The council fire, with twelve lights around it"><defs><clipPath id="clip-fire-6"><circle cx="60" cy="60" r="57"/></clipPath></defs><circle cx="60" cy="60" r="59" fill="#15110e"/><g clip-path="url(#clip-fire-6)"><rect width="120" height="120" fill="#1a1216"/><path d="M0 92h120v28H0z" fill="#120c0e"/><circle class="tw" cx="104.0" cy="66.0" r="2.6" fill="#f3d488"/><circle class="tw t1" cx="98.1" cy="83.0" r="2.6" fill="#f3d488"/><circle class="tw t2" cx="82.0" cy="95.4" r="2.6" fill="#f3d488"/><circle class="tw" cx="60.0" cy="100.0" r="2.6" fill="#f3d488"/><circle class="tw t1" cx="38.0" cy="95.4" r="2.6" fill="#f3d488"/><circle class="tw t2" cx="21.9" cy="83.0" r="2.6" fill="#f3d488"/><circle class="tw" cx="16.0" cy="66.0" r="2.6" fill="#f3d488"/><circle class="tw t1" cx="21.9" cy="49.0" r="2.6" fill="#f3d488"/><circle class="tw t2" cx="38.0" cy="36.6" r="2.6" fill="#f3d488"/><circle class="tw" cx="60.0" cy="32.0" r="2.6" fill="#f3d488"/><circle class="tw t1" cx="82.0" cy="36.6" r="2.6" fill="#f3d488"/><circle class="tw t2" cx="98.1" cy="49.0" r="2.6" fill="#f3d488"/><g class="flick"><path d="M60 30c10 12 18 20 18 32a18 18 0 01-36 0c0-8 5-13 8-20 2 6 4 8 6 8 2-6 2-12 4-20z" fill="#e2572b"/><path d="M60 46c6 8 10 12 10 19a10 10 0 01-20 0c0-5 3-8 5-12 1 3 2 4 3 4 1-3 1-7 2-11z" fill="#f6b93b"/></g><path d="M38 84l44-9M38 75l44 9" stroke="#4a3220" stroke-width="6" stroke-linecap="round"/></g><circle cx="60" cy="60" r="57" fill="none" stroke="#efe6d2" stroke-width="2.5"/></svg><i aria-hidden="true"></i></button><div class="bubble"><p class="tease">“I am going to be insufferable about it.” “Be less.”</p><p class="from">The Council Fire, chapter 12</p><p class="who"><b>Te Rangi and Aoi</b> two of the twelve keepers, from The Council Fire</p></div></div><h3><a href="/films/">Films from the books</a></h3><p class="what">The Council Fire, 26 minutes. Stone Breath, 30. They Were the Vessel, 10. And The Mountain Within: three short films for hard days.</p><ul class="tags"><li class="free"><b>Free:</b> a minute of each, and The Mountain Within whole</li><li class="mem"><b>Members:</b> the whole films</li></ul><p class="go"><a href="/films/">The films <span aria-hidden="true">→</span></a><a href="/mountain-within/">The Mountain Within <span aria-hidden="true">→</span></a></p></div></article>
+      <article class="room reveal d2"><a class="pic" href="/reading/" tabindex="-1" aria-hidden="true"><img src="/media/img/elder-hands-braiding-900.jpg" alt="" loading="lazy" decoding="async"></a><div class="rb"><div class="host" data-lines="[{&quot;t&quot;:&quot;The research is in here. I checked the numbers. Twice.&quot;},{&quot;t&quot;:&quot;“I am trying to eat,” said Käthe.&quot;,&quot;src&quot;:&quot;The Council Fire, chapter 11&quot;}]"><button class="face" type="button" aria-label="Another word from Käthe"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" class="portrait" role="img" aria-label="A lump of coal on a pump drawing"><defs><clipPath id="clip-coal-7"><circle cx="60" cy="60" r="57"/></clipPath></defs><circle cx="60" cy="60" r="59" fill="#15110e"/><g clip-path="url(#clip-coal-7)"><rect width="120" height="120" fill="#1f4f7a"/><g stroke="#3f72a0" stroke-width=".8"><path d="M0 20h120M0 40h120M0 60h120M0 80h120M0 100h120M20 0v120M40 0v120M60 0v120M80 0v120M100 0v120"/></g><g fill="none" stroke="#dfeaf3" stroke-width="1.8" stroke-linecap="round"><circle cx="40" cy="42" r="16"/><path d="M40 26v32M24 42h32M56 42h30v-18M86 42v40H60"/><circle cx="40" cy="42" r="4"/><path d="M14 92h30M14 98h20"/></g><path d="M56 78l14-12 18 4 10 14-6 16-24 4-14-10z" fill="#17171a" stroke="#000" stroke-width="1"/><path d="M70 66l8 14 20 4M78 80l-8 18M56 78l22 2" fill="none" stroke="#3a3a40" stroke-width="1.4"/><path d="M72 70l5 8" stroke="#8d8d96" stroke-width="2" stroke-linecap="round"/></g><circle cx="60" cy="60" r="57" fill="none" stroke="#efe6d2" stroke-width="2.5"/></svg><i aria-hidden="true"></i></button><div class="bubble"><p class="tease">The research is in here. I checked the numbers. Twice.</p><p class="from" hidden></p><p class="who"><b>Käthe</b> who keeps the water down in a coal valley, in The Council Fire</p></div></div><h3><a href="/reading/">The Reading Room</a></h3><p class="what">His published pieces, and the science and research of the far messengers.</p><ul class="tags"><li class="free"><b>Free:</b> his published pieces</li><li class="mem"><b>Members:</b> the science and the research, in full</li></ul><p class="go"><a href="/reading/">Go in <span aria-hidden="true">→</span></a></p></div></article>
+    </div>
+    <p class="also reveal">Also in the house: <a href="#crossing">one thing set in your hands for what you are crossing</a>, <a href="#first-light">First Light, each weekday morning</a>, <a href="/practice/">the stone breath over the creek</a>, <a href="/work/">readings for your work</a>, <a href="/gift/">a year to give</a>.</p>
+  </div>
+</section>
+
+<!-- ===== THE CARRY, AND THE WELCOME FILM (the film loads only when pressed) ===== -->
+<section class="carry h-sec carry-q">
+  <div class="h-in">
+    <div>
+      <p class="q big reveal">We kept the cargo and we lost the carry.</p>
+      <p class="p reveal">We have more knowledge than any generation in history and we are losing the human capacity to receive it, hold it, and hand it on.</p>
+      <p class="src reveal">From The Far Messengers</p>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ===== THE GREETING (live 11/26, Tony: "Yes and save the other version too"). Welcome first; then one question, and one whole thing set in the guest's hands for it,
+     with no name and no email; then a gift light enough to carry; and only then, as they leave, the invitation. ===== -->
+<section class="cross h-sec" id="crossing">
+  <div class="h-in">
+    <div class="head">
+      <div>
+        <p class="kick">“Nobody leaves this house hungry.” <span>Stone Breath</span></p>
+        <h2 id="crossH">What are you crossing right now?</h2>
+      </div>
+      <p class="p">Choose one, and we will set one thing in your hands for it. It is whole, and it is free. Your answer stays on this device.</p>
+    </div>
+    <div class="ways" role="group" aria-labelledby="crossH">
+      <button type="button" class="way" data-way="sea" aria-pressed="false">A hard sea</button>
+      <button type="button" class="way" data-way="desert" aria-pressed="false">A desert</button>
+      <button type="button" class="way" data-way="mountain" aria-pressed="false">A mountain</button>
+      <button type="button" class="way" data-way="day" aria-pressed="false">A hard day</button>
+      <button type="button" class="way" data-way="journey" aria-pressed="false">A long journey</button>
+      <button type="button" class="way" data-way="race" aria-pressed="false">A race</button>
+      <button type="button" class="way" data-way="workout" aria-pressed="false">A workout</button>
+      <button type="button" class="way" data-way="caring" aria-pressed="false">Someone you are caring for</button>
+    </div>
+    <div class="gift" id="gift" hidden tabindex="-1" aria-live="polite"></div>
+    <p class="host">“You really pay attention in the visit.” <span>Masan, in Stone Breath</span></p>
+  </div>
+</section>
+
+
+
+<!-- ===== WALK WITH THEM AS THEY LEAVE: the invitation. It stays closed until the guest has finished or closed a gift,
+     or has scrolled toward the end of the page. It is part of the page, never laid over it. ===== -->
+<section class="walk h-sec" id="walk" hidden>
+  <div class="h-in">
+    <div>
+      <p class="q">Some of the people walk with you as you leave.</p>
+      <p class="src">From “Gifts Light Enough to Carry”</p>
+      <h2><span id="walkWhen">Come back tomorrow morning.</span> We will have First Light ready.</h2>
+      <p class="p">Two minutes before the phone, before the plans: a short practice in your inbox at 5:30 in the morning, Arizona time, Monday to Friday. Your first name and email also open about a quarter of every room for three months. Nothing to pay.</p>
+    </div>
+    <div class="card" id="walkOffer">
+      <form class="fl-form" data-source="peaks-home-welcome" novalidate>
+        <label><span>First name</span><input name="name" autocomplete="given-name" required></label>
+        <label><span>Email</span><input name="email" type="email" inputmode="email" autocomplete="email" required></label>
+        <input class="hp" name="botcheck" type="checkbox" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn gold" type="submit">Keep a place for me</button>
+        <p class="err" aria-live="polite"></p>
+        <p class="fine">Free every weekday through December 11. After that it comes each weekday to members, and each Monday and Wednesday to everyone else. Reply “stop” to any letter and it stops.</p>
+        <p class="no"><button type="button" id="walkNo">Not today</button></p>
+      </form>
+      <div class="fl-done" hidden aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ===== IF YOU ARE TIRED: the keepers at the end of a long night; his words from the opening of The Far Messengers ===== -->
+<section class="tired">
+  <div class="pair">
+    <picture><source type="image/webp" srcset="/media/home/nurse-900.webp 900w, /media/home/nurse-1600.webp 1600w" sizes="(max-width:900px) 100vw, 56vw"><img src="/media/home/nurse-1600.jpg" srcset="/media/home/nurse-900.jpg 900w, /media/home/nurse-1600.jpg 1600w" sizes="(max-width:900px) 100vw, 56vw" alt="A nurse at a hospital window at dawn, after the night" loading="lazy" decoding="async"></picture>
+    <div class="ap-loop" data-src="/media/home/firefighter-720.mp4" data-poster="/media/home/firefighter-poster.jpg" role="img" aria-label="A firefighter at dawn after a long night, one long breath out"></div>
+  </div>
+  <div class="h-in words">
+    <h2 class="q big reveal">If you are tired.</h2>
+    <div>
+      <p class="q reveal">It did not make you weak. It made you unable.</p>
+      <p class="p reveal">You do not make the calm out there. You spend what you already stored. Which means the day to begin is an ordinary one, when nothing is wrong. Possibly today.</p>
+      <p class="src reveal">From The Far Messengers</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== THE MOUNTAIN WITHIN: the three short films for hard days; the words are the film page's own; the help lines stay ===== -->
+<section class="mwin h-sec" id="mountain-within" data-scene="dawn" data-scene-label="first light">
+  <div class="h-in">
+    <div class="head">
+      <div><p class="kick">Three short films for hard days</p><h2 class="reveal">The Mountain Within.</h2></div>
+      <p class="p reveal">For the one far from home, under gray skies, or in a hard season. Each opens where the last one ended. Free to watch, with captions in English, Español, 日本語 and Lietuvių.</p>
+    </div>
+    <div class="covers">
+      <a class="cover" href="/mountain-within/leaving-home/"><img src="/mountain-within/media/poster-1-wide-1200.jpg" alt="A young man walks a mountain meadow at sunrise, his hand on the grass" loading="lazy" decoding="async"><span class="part">Part One</span><span class="dur">3 min 26 s</span><div class="t"><b>Leaving Home</b><span class="sub">Take a piece of the mountain with you.</span><span class="go" aria-label="Watch Part One"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></div></a>
+      <a class="cover" href="/mountain-within/the-hard-day/"><img src="/mountain-within/media/poster-2-wide-1200.jpg" alt="A hiker on a ridge as a storm rolls in" loading="lazy" decoding="async"><span class="part">Part Two</span><span class="dur">4 min 13 s</span><div class="t"><b>The Hard Day</b><span class="sub">Keep the stone close. Five rounds, counted with you.</span><span class="go" aria-label="Watch Part Two"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></div></a>
+      <a class="cover" href="/mountain-within/a-good-relationship-with-stress/"><img src="/mountain-within/media/poster-3-wide-1200.jpg" alt="A man pulls up his hood as the rain begins on a mountain trail" loading="lazy" decoding="async"><span class="part">Part Three</span><span class="dur">3 min 20 s</span><div class="t"><b>A Good Relationship With Stress</b><span class="sub">In an unpredictable future. Look up. Name it. Dress for it. And go.</span><span class="go" aria-label="Watch Part Three"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></div></a>
+    </div>
+    <div class="foot">
+      <a class="btn line" href="/mountain-within/">The three films</a>
+      <p class="help">If today is heavy: in the United States and Canada, call or text 988. In the United Kingdom and Ireland, call Samaritans on 116 123. Anywhere else, <a href="https://findahelpline.com" target="_blank" rel="noopener">findahelpline.com</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FIRST LIGHT: the dawn run behind it; the morning letter and its sign-up (js/peaks-capture.js, like every sign-up) ===== -->
+<section class="flight" id="first-light" data-scene="dawn" data-scene-label="first light">
+  <div class="bg"><div class="ap-loop" data-src="/media/home/first-light-dawn-valley-720.mp4" data-poster="/media/home/first-light-dawn-valley-poster.jpg" role="img" aria-label="First light moving over misty mountain valleys"></div></div>
+  <div class="h-in fl-wrap">
+    <div>
+      <p class="q reveal">The dawn is walking the land. Don’t let it find you asleep.</p>
+      <p class="src reveal">From Stone Breath</p>
+      <h2 class="reveal">Begin with First Light.</h2>
+      <p class="lede reveal">Two minutes before the phone, before the plans. A short practice in your inbox at 5:30 in the morning, Arizona time, Monday to Friday.</p>
+    </div>
+    <div class="card reveal" id="flOffer">
+      <form class="fl-form" data-source="peaks-home-first-light" novalidate>
+        <label><span>First name</span><input name="name" autocomplete="given-name" required></label>
+        <label><span>Email</span><input name="email" type="email" inputmode="email" autocomplete="email" required></label>
+        <input class="hp" name="botcheck" type="checkbox" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn earth" type="submit">Send me First Light</button>
+        <p class="err" aria-live="polite"></p>
+        <p class="fine">Free every weekday through December 11. After that it comes each weekday to members, and each Monday and Wednesday to everyone else. Reply “stop” to any letter and it stops.</p>
+      </form>
+      <div class="fl-done" hidden aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== A LIT BANNER (12/10 sample): Tokyo ===== -->
+<div class="tsq" data-slot="1" role="region" aria-label="What is inside Ancestral Peaks">
+  <img class="tsq-photo" src="/home-sample/img/city-tokyo.jpg" alt="Towers and a curving bridge over the water in Tokyo at twilight" loading="lazy" decoding="async" style="object-position:58% 50%">
+  <div class="tsq-haze" aria-hidden="true"></div>
+  <p class="tsq-city" aria-hidden="true">Tokyo</p>
+  
+  <div class="tsq-copy">
+    <p class="tsq-head">Every room in the house. <span class="for-new">$24 a month.</span><span class="for-yearly">$29 for the year, kept for the first members.</span></p>
+    <p class="tsq-sub">Thirty workouts, twenty-two meditations, three books read aloud, and a family that teases you at the card table.</p>
+    <a class="btn gold" href="#join" data-offer="banner-middle-membership">See the membership <span class="arrow" aria-hidden="true">→</span></a>
+  </div>
+  <div class="tsq-board">
+    <div class="tsq-row one" aria-hidden="true"><div class="tsq-track"><span>Thirty workouts</span><i>✦</i><span>Twenty-two meditations</span><i>✦</i><span>Three books read aloud</span><i>✦</i><span>Five games</span><i>✦</i><span>Seventeen sessions by the fire</span><i>✦</i><span>First Light every weekday</span><i>✦</i><span>Every room in the house</span><i>✦</i><span>Thirty workouts</span><i>✦</i><span>Twenty-two meditations</span><i>✦</i><span>Three books read aloud</span><i>✦</i><span>Five games</span><i>✦</i><span>Seventeen sessions by the fire</span><i>✦</i><span>First Light every weekday</span><i>✦</i><span>Every room in the house</span><i>✦</i></div></div>
+    <div class="tsq-row two" aria-hidden="true"><div class="tsq-track"><span>Close your eyes. I will watch the swell. One of us should. <em>Nalu</em></span><i>·</i><span>I ran a hundred miles through the night. You can do the short one. <em>Tonas</em></span><i>·</i><span>Seventeen sessions and ten voice notes. I timed them. It is a habit. <em>Freya</em></span><i>·</i><span>Three books. I am in the first one. I come off well. <em>Austėja</em></span><i>·</i><span>You may deal. I will win. <em>Ona</em></span><i>·</i><span>You have fed everyone today. Sit. This cup is yours. <em>Rasa</em></span><i>·</i><span>Eight weeks, one training a week. I am writing down who finishes. <em>Illary</em></span><i>·</i><span>We are in the film. One of us has mentioned it. <em>Te Rangi and Aoi</em></span><i>·</i><span>The research is in here. I checked the numbers. Twice. <em>Käthe</em></span><i>·</i><span>Close your eyes. I will watch the swell. One of us should. <em>Nalu</em></span><i>·</i><span>I ran a hundred miles through the night. You can do the short one. <em>Tonas</em></span><i>·</i><span>Seventeen sessions and ten voice notes. I timed them. It is a habit. <em>Freya</em></span><i>·</i><span>Three books. I am in the first one. I come off well. <em>Austėja</em></span><i>·</i><span>You may deal. I will win. <em>Ona</em></span><i>·</i><span>You have fed everyone today. Sit. This cup is yours. <em>Rasa</em></span><i>·</i><span>Eight weeks, one training a week. I am writing down who finishes. <em>Illary</em></span><i>·</i><span>We are in the film. One of us has mentioned it. <em>Te Rangi and Aoi</em></span><i>·</i><span>The research is in here. I checked the numbers. Twice. <em>Käthe</em></span><i>·</i></div></div>
+    <div class="tsq-row three" aria-hidden="true"><div class="tsq-track"><span lang="ja">いにしえの技術を、現代（いま）の暮らしへ。</span><i>✦</i><span lang="lt">Senovės technologija šiuolaikiniam gyvenimui.</span><i>✦</i><span lang="ja">足りないのは、努力ではありません。</span><i>✦</i><span lang="lt">Tau trūksta ne pastangų.</span><i>✦</i><span lang="ja">まず、ひとつの道具を。</span><i>✦</i><span lang="lt">Pradėk nuo vieno įrankio.</span><i>✦</i><span lang="ja">石を選ぶ。水に感謝する。</span><i>✦</i><span lang="lt">Pasirink savo akmenį. Padėkok vandeniui.</span><i>✦</i><span lang="lt">Išgyventi. Prisiminti. Perduoti.</span><i>✦</i><span lang="ja">いにしえの技術を、現代（いま）の暮らしへ。</span><i>✦</i><span lang="lt">Senovės technologija šiuolaikiniam gyvenimui.</span><i>✦</i><span lang="ja">足りないのは、努力ではありません。</span><i>✦</i><span lang="lt">Tau trūksta ne pastangų.</span><i>✦</i><span lang="ja">まず、ひとつの道具を。</span><i>✦</i><span lang="lt">Pradėk nuo vieno įrankio.</span><i>✦</i><span lang="ja">石を選ぶ。水に感謝する。</span><i>✦</i><span lang="lt">Pasirink savo akmenį. Padėkok vandeniui.</span><i>✦</i><span lang="lt">Išgyventi. Prisiminti. Perduoti.</span><i>✦</i></div></div>
+  </div>
+  <p class="tsq-credit">Photograph: xegxef, <a href="https://commons.wikimedia.org/wiki/File:Illuminated_buildings_at_twilight_in_Minato-ku,_Tokyo,_view_from_Rainbow_Bridge_(2016-12-10_by_xegxef_@Pixabay_2086645).jpg" rel="noopener">Wikimedia Commons</a>, CC0</p>
+</div>
+
+<!-- ===== JOIN: the founding season and the two doors. Prices, plans, links and wording as they stood. ===== -->
+<section class="join h-sec" id="join" data-scene="creek" data-scene-label="the water over the pebbles">
+  <div class="bg"><picture><source type="image/webp" srcset="/media/home/elden-headlamps-900.webp 900w, /media/home/elden-headlamps-1600.webp 1600w" sizes="100vw"><img src="/media/home/elden-headlamps-1600.jpg" srcset="/media/home/elden-headlamps-900.jpg 900w, /media/home/elden-headlamps-1600.jpg 1600w" sizes="100vw" alt="The lamps of climbers strung up Mount Fuji at blue hour" loading="lazy" decoding="async"></picture></div>
+  <div class="h-in">
+    <div class="head">
+      <div>
+        <p class="q reveal">The fire was never meant to be carried alone.</p>
+        <h2 class="reveal" style="margin-top:1rem">There is room. There is always room.</h2>
+      </div>
+      <p class="p reveal">The membership is the companion to the books. Inside are the far messenger writings, the films, the sessions, short and long, the writings from the books, and first word of the workshops at Rancho La Puerta and 1440.</p>
+    </div>
+    <!-- the founding season (11/25, from the business plan): shown only from November 27 to December 31, like the line at the top -->
+    <a class="founding-block" href="/founding/"><b>The founding season is open through December 31.</b><span class="for-new">Join in these weeks and you are a founding member: a live founding circle with Tony in January, and your first name on the founding page if you wish.</span><span class="for-yearly">Join in these weeks and you are a founding member: a live founding circle with Tony in January, your first name on the founding page if you wish, and the $29 price for as long as you stay.</span><i>What founding members receive</i></a>
+    <div class="doors">
+      <div class="door reveal">
+        <h3>Bought a book? Your first month is free.</h3>
+        <p>Any of the three. The last page of your book carries a word; type it in and the first month is yours; after that, the whole year is $29.</p>
+        <a class="btn line" href="/reader/" data-offer="book-reader">Come in with the book</a>
+      </div>
+      <div class="door main reveal d1">
+        <h3>Become a member.</h3>
+        <p>Membership keeps this work going and carries it to the ones who come after. It opens every session and voice note in the Listening Room in full, the Eight Weeks, the films and the readings from the books.</p>
+        <p>Every room in the house, in full:</p>
+        <ul class="opens"><li><b>The Listening Room, whole:</b> seventeen guided sessions and ten voice notes.</li><li><b>Meditation, Sound and Breath:</b> every road and every session.</li><li><b>The Workouts, all thirty:</b> the long Pushes, up to a full hour, and the whole workouts.</li><li><b>The Eight Weeks:</b> one training a week, each with its session.</li><li><b>Heal the Healer:</b> all six guides, in two voices.</li><li><b>The films from the books, whole:</b> The Council Fire, Stone Breath and They Were the Vessel.</li><li><b>The Stone Breath Immersive Edition:</b> the whole book read aloud in twenty-two days. It is $29 on its own.</li><li><b>The family game tables:</b> Navajo 10, Koi-Koi and the Lithuanian evening.</li><li><b>The Reading Room:</b> the science and the research, in full.</li><li><b>First Light:</b> every weekday morning.</li></ul>
+        <p class="price for-new"><b>$24 a month.</b> About a quarter of every room is free for three months when you leave your name and email.</p>
+        <a class="btn gold for-new" href="https://payhip.com/order?link=6bM8i&amp;pricing_plan=w9B3LOlbGR" data-offer="member-month">Join for $24 a month</a>
+        <p class="yearly-note for-yearly">As one of the first members, the year at $29 is yours through January 30.</p>
+        <p class="price for-yearly"><b>$29 for a full year.</b> Or $39 for the first year with the Stone Breath ebook, then $29 a year. About a quarter of every room is free for three months when you leave your name and email.</p>
+        <a class="btn gold for-yearly" href="https://payhip.com/order?link=6bM8i&amp;pricing_plan=2VGJlDZgzD" data-offer="member-year-book">Join for $39, with Stone Breath</a>
+        <a class="yearly for-yearly" href="https://payhip.com/order?link=6bM8i&amp;pricing_plan=QyBbmZq5zD" data-offer="member-year">Or $29 for the year alone</a>
+        <p class="cancel"><b>Safe to join, easy to leave.</b> Your card is handled by Stripe inside Payhip's secure checkout and never reaches us. Cancel anytime, on your own, from your account: Settings, then Subscriptions. No email to write, no one to call. You keep the whole of it until the end of the time you have paid for. There are no refunds.</p>
+        <p class="more"><a href="/join/">Everything the membership opens</a>. To give a year to someone, <a href="/gift/">this is the gift</a>.</p>
+      </div>
+    </div>
+    <div class="after">
+      <button class="ap-say dark reveal" data-src="/media/say/bw-thank.mp3" data-who="Before we start" data-text="Thank you for taking this journey. Thank you for still being here. You are beautiful. You are strong."></button>
+      <p class="fine reveal">Either door opens the same room.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== THE BREATH: the stone passed hand to hand, and the ring. One minute, here. ===== -->
+<section class="breath h-sec" id="breath">
+  <div class="h-in">
+    <div>
+      <div class="hand reveal"><img src="/media/img/hand-stone-1400.jpg" srcset="/media/img/hand-stone-800.jpg 800w, /media/img/hand-stone-1400.jpg 1400w" sizes="(max-width:760px) 100vw, 45vw" alt="Tony Skrelūnas’s open hand holding one smooth stone, a waterfall behind" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+      <div class="cap reveal">
+        <p class="q">The breath is about a tenth of it. The other nine tenths is an old woman who has known you since you were four, who is not impressed by you, who will feed you and then tell you the truth about yourself.</p>
+        <p class="src">From The Far Messengers</p>
+      </div>
+    </div>
+    <div>
+      <h2 class="reveal">The stone in the hand, the counted breath.</h2>
+      <p class="p reveal">It was handed down by elders who never once called it a practice. Three rounds take one minute. Try it here, now, on an ordinary day.</p>
+      <div class="do reveal">
+        <div class="ringbox"><div id="ring" aria-live="polite"></div></div>
+        <div>
+          <p class="count4">Four in. Hold four.<br>Six out. Hold four.</p>
+          <button class="btn line" id="beginBreath" type="button">Begin one minute</button>
+          <p class="done" id="done" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== THE LISTENING ROOM, with Move, Drive and Rest ===== -->
+<section class="listen h-sec on-dark" id="listen" data-scene="hearth" data-scene-label="the fire">
+  <div class="h-in">
+    <div class="head">
+      <div><h2 class="reveal">The Listening Room.</h2></div>
+      <div>
+        <p class="q reveal">A list of rules is forgotten by morning. A story plants itself and grows for a lifetime.</p>
+        <p class="p reveal" style="margin-top:.8rem">Sessions from two minutes to forty-three, told as story over water, wind, ocean, desert or fire.</p>
+      </div>
+    </div>
+    <div class="three reveal">
+      <a href="/listen/move/"><picture><source type="image/webp" srcset="/media/home/relay-path-900.webp"><img src="/media/home/relay-path-900.jpg" alt="A runner on a gravel path through golden grass" loading="lazy" decoding="async"></picture><span class="t"><b>Move</b><span>A workout, a run, a walk</span></span></a>
+      <a href="/listen/drive/"><img src="/media/img/sand-road-800.jpg" alt="A sand road through open country" loading="lazy" decoding="async"><span class="t"><b>Drive</b><span>Eyes open, on the road</span></span></a>
+      <a href="/listen/rest/"><picture><source type="image/webp" srcset="/media/home/beach-900.webp"><img src="/media/home/beach-900.jpg" alt="The Peaks at dusk across still water" loading="lazy" decoding="async"></picture><span class="t"><b>Rest</b><span>Unwinding, and the night</span></span></a>
+    </div>
+    <div class="hear2">
+      <article class="sess" data-id="week1-settle-yourself-first" data-preview="/media/previews/week1-settle-yourself-first-30s.mp3" data-whole="/media/audio/week1-settle-yourself-first.mp3">
+        <img src="/media/home/week1-ridge-first-light-900.jpg" alt="Walkers climbing a mountain ridge at first light" loading="lazy" decoding="async">
+        <button class="go" type="button" aria-label="Play Settle yourself first"><i class="ring" aria-hidden="true"></i><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+        <div class="t"><span class="k">Week one · 6 min</span><b>Settle yourself first</b><span>The runner on Big Mountain and the stone breath.</span></div>
+      </article>
+      <article class="sess" data-id="the-far-messengers-of-time" data-preview="/media/previews/the-far-messengers-of-time-30s.mp3">
+        <picture><source type="image/webp" srcset="/media/home/voyage-900.webp"><img src="/media/home/voyage-900.jpg" alt="A voyaging canoe on open water" loading="lazy" decoding="async"></picture>
+        <button class="go" type="button" aria-label="Play The far messengers of time"><i class="ring" aria-hidden="true"></i><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+        <div class="t"><span class="k">The longest crossing · 6 min</span><b>The far messengers of time</b><span>The grandmother gap, the songlines, the book carriers.</span></div>
+      </article>
+    </div>
+    <div class="hear-foot">
+      <p class="note">The opening plays here. <span class="mem-hide">Members hear every session whole.</span></p>
+      <a class="btn light" href="/listen/">The whole Listening Room <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EIGHT WEEKS: the carriers every people raised ===== -->
+<section class="weeks h-sec" id="weeks" data-scene="ocean" data-scene-label="the Pacific, the navigator's week">
+  <div class="h-in">
+    <div class="head">
+      <div>
+        <h2 class="reveal">Eight weeks. The way they actually trained.</h2>
+      </div>
+      <div>
+        <p class="q reveal">Anyone can leave with it. Arriving with it is the work.</p>
+        <p class="src reveal">Masan, in Stone Breath</p>
+        <p class="p reveal">One training a week, in the order every tradition used. Every people on earth raised someone to carry what mattered across hard ground, and arrive whole, and hand it over well.</p>
+      </div>
+    </div>
+    <div class="strip">
+      <a class="week" href="/weeks/"><picture><img src="/media/home/weeks-ridge-above-clouds-900.jpg" alt="Walkers on a mountain ridge above a sea of clouds" loading="lazy" decoding="async"></picture><div class="t"><small>Week one, with Tonas</small><h3>The runner’s protocol.</h3><p>Settle the carrier first.</p></div></a>
+      <a class="week" href="/weeks/"><picture><source type="image/webp" srcset="/media/home/voyage-900.webp"><img src="/media/home/voyage-900.jpg" alt="A voyaging canoe under sail on the open Pacific at dawn" loading="lazy" decoding="async"></picture><div class="t"><small>Week two, with Nalu</small><h3>Build one house.</h3><p>Steer by the house, not the star that climbs out of reach.</p></div></a>
+      <a class="week" href="/weeks/"><picture><source type="image/webp" srcset="/media/home/desert-900.webp"><img src="/media/home/desert-900.jpg" alt="A walker alone on a high dune crest, his footprints along the ridge behind him" loading="lazy" decoding="async"></picture><div class="t"><small>Week three, with Satoshi</small><h3>Find the ridge under your weather.</h3><p>What the storm took, and what stayed true underneath it.</p></div></a>
+      <a class="week" href="/weeks/"><picture><source type="image/webp" srcset="/media/home/andes-900.webp"><img src="/media/home/andes-900.jpg" alt="Two relay runners leave a stone waystation above the clouds" loading="lazy" decoding="async"></picture><div class="t"><small>Week six, with Illary</small><h3>The hand-off.</h3><p>Nobody carries the whole way.</p></div></a>
+    </div>
+    <div class="rest reveal">
+      <p>And between them: build one songline, map your acoustic horizon, carry one thing across, and say the names out loud.</p>
+      <a class="btn light" href="/weeks/">The eight weeks, each with its session</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HEAL THE HEALER (live 11/26, Tony: "Yes make it live") ===== -->
+<section class="healer h-sec" id="heal-the-healer">
+  <div class="h-in">
+    <h2>Heal the Healer.</h2>
+    <p class="p">If you have been holding something alone for a long time and you are tired, and nobody has fed you in years: come for that one. Six short guides for the day, in two voices, for the people who carry others.</p>
+    <a class="btn line" href="/heal-the-healer/">Heal the Healer</a>
+  </div>
+</section>
+
+<!-- ===== THE BOOKS: the Swiss Alps and the headlamps of mile 95 behind them ===== -->
+<style>
+/* 12/2 Tony: "need better descriptions": the hooks and paragraphs he approved for TribeAwaken (live 12/1), now under each book here */
+.books .book .bk-n{display:block;margin-top:1rem;font:700 .66rem/1.3 "Hanken Grotesk",Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold,#D1A63C)}
+.books .book h3{margin-top:.35rem}
+.books .book .bk-h{margin:.45rem 0 0;font-weight:600;font-size:1rem;line-height:1.4;color:#fff}
+.books .book .bk-p{margin:.6rem 0 0;font-size:.92rem;line-height:1.6;color:rgba(255,255,255,.74)}
+@media (max-width:760px){
+ .books .shelf{grid-template-columns:1fr;gap:28px}
+ .books .book{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;align-items:start}
+ .books .book .bk-n{margin-top:0}
+ .books .book .bk-h{font-size:.98rem}
+ .books .book .bk-p{font-size:.9rem}
+}
+</style>
+<section class="books" id="books" data-scene="hearth" data-scene-label="the fire">
+  <div class="bg"><picture><source type="image/webp" srcset="/media/world/alps-headlamps-1100.webp 1100w, /media/world/alps-headlamps-1600.webp 1600w" sizes="100vw"><img src="/media/world/alps-headlamps-1600.jpg" srcset="/media/world/alps-headlamps-1100.jpg 1100w, /media/world/alps-headlamps-1600.jpg 1600w" sizes="100vw" alt="The Swiss Alps before dawn, the headlamps of mile 95" loading="lazy" decoding="async"></picture></div>
+  <div class="h-in">
+    <div>
+      <p class="q big reveal">They weren’t angels. They were witnesses.</p>
+      <p class="p reveal">The headlamps held the circle. They walked him home.</p>
+      <p class="src reveal">From Stone Breath, mile 95</p>
+      <p class="p reveal" style="margin-top:1.6rem">Ancestral Peaks is the companion to the books. Each book opens a door here. <a class="tl" href="/books/">The books, and what each one opens here</a></p>
+      <p class="p reveal" style="margin-top:1rem"><a class="tl" href="/stone-breath/listen/">Stone Breath: hear the whole book</a></p>
+      <p class="p reveal" style="margin-top:.6rem"><a class="tl" href="/far-messengers/">The Far Messengers: hear the whole book</a></p>
+      <p class="p reveal" style="margin-top:.6rem"><a class="tl" href="/council-fire/">The Council Fire: hear the whole book</a></p>
+      <div class="reveal" style="margin-top:1.6rem;border:1px solid rgba(255,255,255,.4);padding:16px 18px;max-width:32rem">
+        <p style="margin:0 0 6px;font:700 .68rem/1.4 'Hanken Grotesk',Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;opacity:.75">Now in stores</p>
+        <p class="p" style="margin:0 0 10px">The books are at Barnes &amp; Noble, Apple Books, Kobo and more.</p>
+        <p class="p" style="margin:0;line-height:1.9"><a class="tl" href="https://www.barnesandnoble.com/w/stone-breath-tony-skrelunas/1151575743?ean=2940196934322">Stone Breath at Barnes &amp; Noble</a><br><a class="tl" href="https://www.barnesandnoble.com/w/the-council-fire-tony-skrelunas/1152151487">The Council Fire at Barnes &amp; Noble</a><br><a class="tl" href="https://www.barnesandnoble.com/w/the-far-messengers-tony-skrelunas/1152151559">The Far Messengers at Barnes &amp; Noble</a></p>
+      </div>
+    </div>
+    <div class="shelf reveal">
+      <a class="book" href="/books/"><img src="/media/cover-stone-breath-cover-600.jpg?v=1122" alt="Stone Breath, book one" loading="lazy" decoding="async"><div class="bk-t"><span class="bk-n">Book one</span><h3>Stone Breath</h3><p class="bk-h">A grandfather’s book of songs, a village in the forest, a hundred miles through the night.</p><p class="bk-p">His grandfather is gone, and in a garage in Oregon his book of the old songs is waiting. Tonas Yazzie, Diné and Lithuanian, carries it to a village in the Lithuanian forest. Austėja sees him before he sees her. Ona, eighty-six, sings the old songs. “Sing with me.” “I don’t sing.” “That is not what I asked.” Then a hundred miles through the Swiss Alps. Wolves at mile 55. Headlamps at mile 95.</p></div></a>
+      <a class="book" href="/books/"><img src="/media/cover-council-fire-cover-600.jpg" alt="The Council Fire, book three" loading="lazy" decoding="async"><div class="bk-t"><span class="bk-n">Book three</span><h3>The Council Fire</h3><p class="bk-h">Twelve keepers on six continents. The cities go dark. Their windows stay lit.</p><p class="bk-p">The storms stop being storms. In a German coal valley, Käthe keeps down water that must be pumped forever. In the Andes, Illary walks her seeds up the mountain ahead of the heat. Their grandparents’ letters find them. At the solstice, on a Lithuanian hill, the twelve sit down at one fire. A descendant, seven generations down, tells it. They wrote it as a warning, for their own time, and as a map, for mine.</p></div></a>
+      <a class="book" href="/books/"><img src="/media/cover-far-messengers-cover-600.jpg" alt="The Far Messengers, book four" loading="lazy" decoding="async"><div class="bk-t"><span class="bk-n">Book four</span><h3>The Far Messengers</h3><p class="bk-h">The big planes have mostly stopped. They asked who could carry.</p><p class="bk-p">The islands send four people across the Pacific in one hull. Nalu reads the swell with his back. On the fourteenth night, Rasa’s voice comes in over the radio from half the earth away. They have never met. On the sixteenth day the wind dies. A storm cracks a piece of bronze the size of a thumb, of a kind not manufactured anywhere on earth anymore. Ahead waits a valley in Switzerland where the ice used to be. Nobody said last. Everybody worked like it.</p></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- 12/2 Tony: "move what ever this is down": the card, moved down from third -->
+<!-- ===== A GIFT LIGHT ENOUGH TO CARRY: the breath on a card for the phone ===== -->
+<section class="pocket h-sec" id="card">
+  <div class="h-in">
+    <a class="pic" href="/media/welcome/the-stone-breath-peaks.png" data-save aria-label="Save the card: the stone breath"><img src="/media/welcome/the-stone-breath-peaks-540.jpg" width="540" height="960" alt="A card for your phone. The stone breath: in four, hold four, out six, hold four. Three rounds, one minute. Behind it, the San Francisco Peaks in Arizona above the pines." loading="lazy" decoding="async"></a>
+    <div>
+      <p class="kick">A gift for the road</p>
+      <h2>Light enough to carry.</h2>
+      <p class="q">They make you gifts. They make you food. They make you things that are light, that you can carry.</p>
+      <p class="src">From “Gifts Light Enough to Carry”</p>
+      <p class="p">This one is the breath: in four, hold four, out six, hold four. Three rounds, one minute. Keep it on your phone for the next hard hour, or hand it to someone who needs it tonight.</p>
+      <div class="acts">
+        <a class="btn gold" href="/media/welcome/the-stone-breath-peaks.png" download="the-stone-breath-ancestral-peaks.png" data-save>Save the card</a>
+      </div>
+      <p class="how" id="saveHow">It saves as a picture. Nothing to sign.</p>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ===== A LIT BANNER (12/10 sample): Vilnius ===== -->
+<div class="tsq" data-slot="2" role="region" aria-label="Survive. Remember. Pass on.">
+  <img class="tsq-photo" src="/home-sample/img/city-vilnius.jpg" alt="The rooftops and church towers of the old town of Vilnius under an evening sky" loading="lazy" decoding="async" style="object-position:72% 42%">
+  <div class="tsq-haze" aria-hidden="true"></div>
+  <p class="tsq-city" aria-hidden="true">Vilnius</p>
+  
+  <div class="tsq-copy">
+    <p class="tsq-head">Survive. Remember. Pass on.</p>
+    <p class="tsq-sub">Stories to pass on, so that what we know is carried on.</p>
+    <a class="btn gold" href="/begin/" data-offer="banner-bottom-begin">Begin free <span class="arrow" aria-hidden="true">→</span></a>
+  </div>
+  <div class="tsq-board">
+    <div class="tsq-row one" aria-hidden="true"><div class="tsq-track"><span>Išgyventi</span><i>✦</i><span>Prisiminti</span><i>✦</i><span>Perduoti</span><i>✦</i><span>Survive</span><i>✦</i><span>Remember</span><i>✦</i><span>Pass on</span><i>✦</i><span>Išgyventi</span><i>✦</i><span>Prisiminti</span><i>✦</i><span>Perduoti</span><i>✦</i><span>Survive</span><i>✦</i><span>Remember</span><i>✦</i><span>Pass on</span><i>✦</i></div></div>
+    <div class="tsq-row two" aria-hidden="true"><div class="tsq-track"><span>“The forest remembers. The letters remember. Now you remember too.” <em>Ona, Stone Breath</em></span><i>·</i><span>“Sit. Eat first. Then we’ll talk.” <em>Ona, Stone Breath</em></span><i>·</i><span>“Because you cannot censor the weather.” <em>Ona, Stone Breath</em></span><i>·</i><span>“Tomorrow I will give a little more, and trouble a little less.” <em>Ona, Stone Breath</em></span><i>·</i><span>“The ledger is clean. The morning is new.” <em>Ona, Stone Breath</em></span><i>·</i><span>“The forest remembers. The letters remember. Now you remember too.” <em>Ona, Stone Breath</em></span><i>·</i><span>“Sit. Eat first. Then we’ll talk.” <em>Ona, Stone Breath</em></span><i>·</i><span>“Because you cannot censor the weather.” <em>Ona, Stone Breath</em></span><i>·</i><span>“Tomorrow I will give a little more, and trouble a little less.” <em>Ona, Stone Breath</em></span><i>·</i><span>“The ledger is clean. The morning is new.” <em>Ona, Stone Breath</em></span><i>·</i></div></div>
+    <div class="tsq-row three" aria-hidden="true"><div class="tsq-track"><span lang="ja">いにしえの技術を、現代（いま）の暮らしへ。</span><i>✦</i><span lang="lt">Senovės technologija šiuolaikiniam gyvenimui.</span><i>✦</i><span lang="ja">足りないのは、努力ではありません。</span><i>✦</i><span lang="lt">Tau trūksta ne pastangų.</span><i>✦</i><span lang="ja">まず、ひとつの道具を。</span><i>✦</i><span lang="lt">Pradėk nuo vieno įrankio.</span><i>✦</i><span lang="ja">石を選ぶ。水に感謝する。</span><i>✦</i><span lang="lt">Pasirink savo akmenį. Padėkok vandeniui.</span><i>✦</i><span lang="lt">Išgyventi. Prisiminti. Perduoti.</span><i>✦</i><span lang="ja">いにしえの技術を、現代（いま）の暮らしへ。</span><i>✦</i><span lang="lt">Senovės technologija šiuolaikiniam gyvenimui.</span><i>✦</i><span lang="ja">足りないのは、努力ではありません。</span><i>✦</i><span lang="lt">Tau trūksta ne pastangų.</span><i>✦</i><span lang="ja">まず、ひとつの道具を。</span><i>✦</i><span lang="lt">Pradėk nuo vieno įrankio.</span><i>✦</i><span lang="ja">石を選ぶ。水に感謝する。</span><i>✦</i><span lang="lt">Pasirink savo akmenį. Padėkok vandeniui.</span><i>✦</i><span lang="lt">Išgyventi. Prisiminti. Perduoti.</span><i>✦</i></div></div>
+  </div>
+  <p class="tsq-credit">Photograph: Julia Karnavusha, <a href="https://unsplash.com/photos/a-city-with-many-buildings-HdofToH0dQg" rel="noopener">Unsplash</a></p>
+</div>
+
+<!-- ===== IN LITHUANIAN AND IN JAPANESE, one row (Tony 11/21: "Yes, add it" / "and lithuanian"). Films load only when pressed. ===== -->
+<section class="tongues" id="lithuanian">
+  <div class="h-in">
+    <div>
+      <p class="q" lang="lt">Išgyventi. Prisiminti. Perduoti.</p>
+      <p class="p" style="margin-top:.5rem">Survive. Remember. Pass on. The same practice, in Lithuanian and in Japanese.</p>
+      <div class="links">
+        <a class="tl" href="https://ancestralwatch.com/lt/" lang="lt">Istorijos ir esė lietuviškai</a>
+        <a class="tl" id="japanese" href="https://ancestralwatch.com/ja/read/" lang="ja">五つの章を、無料で</a>
+      </div>
+    </div>
+    <div class="films">
+      <div class="wf" lang="lt" data-hls="https://members.ancestralpeaks.com/p/films/lt-akmens-kvepavimas/master.m3u8" data-page="/watch/?f=lt-akmens-kvepavimas" data-wide="https://members.ancestralpeaks.com/p/site/media/lt/akmens-kvepavimas-1280x720.mp4" data-poster-wide="https://members.ancestralpeaks.com/p/films/lt-akmens-kvepavimas/poster-1920.webp"><div class="wf-stage"><img src="https://members.ancestralpeaks.com/p/films/lt-akmens-kvepavimas/poster-1920.webp" alt="Akmens kvėpavimas. Trys ratai su akmeniu delne" loading="lazy" decoding="async"><button class="wf-go" type="button" aria-label="Žiūrėti filmą „Akmens kvėpavimas“, 4 min."><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="lb">4:07</span></button></div></div>
+      <div class="wf" lang="lt" data-hls="https://members.ancestralpeaks.com/p/films/lt-rasa/master.m3u8" data-page="/watch/?f=lt-rasa" data-wide="https://members.ancestralpeaks.com/p/site/media/lt/rasa-1280x720.mp4" data-poster-wide="https://members.ancestralpeaks.com/p/films/lt-rasa/poster-1920.webp"><div class="wf-stage"><img src="https://members.ancestralpeaks.com/p/films/lt-rasa/poster-1920.webp" alt="Rasa. Ką neša dainų saugotoja" loading="lazy" decoding="async"><button class="wf-go" type="button" aria-label="Žiūrėti filmą „Rasa“, 4 min."><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="lb">4:12</span></button></div></div>
+      <div class="wf" lang="lt" data-hls="https://members.ancestralpeaks.com/p/films/lt-ka-zino-lietuva/master.m3u8" data-page="/watch/?f=lt-ka-zino-lietuva" data-wide="https://members.ancestralpeaks.com/p/site/media/lt/ka-zino-lietuva-1280x720.mp4" data-poster-wide="https://members.ancestralpeaks.com/p/films/lt-ka-zino-lietuva/poster-1920.webp"><div class="wf-stage"><img src="https://members.ancestralpeaks.com/p/films/lt-ka-zino-lietuva/poster-1920.webp" alt="Ką žino Lietuva. Apie tautą, kuri mokėjo sugrįžti" loading="lazy" decoding="async"><button class="wf-go" type="button" aria-label="Žiūrėti filmą „Ką žino Lietuva“, 4 min."><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="lb">4:21</span></button></div></div>
+      <div class="wf" lang="ja" data-hls="https://members.ancestralpeaks.com/p/films/under-the-lamplight-ja/master.m3u8" data-page="https://ancestralwatch.com/ja/read/" data-wide="https://ancestralwatch.com/assets/video/under-the-lamplight-ja.mp4" data-poster-wide="https://members.ancestralpeaks.com/p/films/under-the-lamplight-ja/poster-1920.webp"><div class="wf-stage"><img src="https://members.ancestralpeaks.com/p/films/under-the-lamplight-ja/poster-1920.webp" alt="ランプの灯りのもとで" loading="lazy" decoding="async"><button class="wf-go" type="button" aria-label="映画『ランプの灯りのもとで』を観る、4分19秒"><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="lb">4分19秒</span></button></div></div>
+      <p class="credit">Photographs in the Lithuanian films: Tony Skrelūnas; Wikimedia Commons: Aidas U. and VietovesLt (CC BY 3.0), Wojsyl (CC BY-SA 3.0), Scotch Mist and Bcecilija (CC BY-SA 4.0), Saulius Gruodis, Lithuanian State Central Archives (CC BY 4.0), Haragayato (CC BY-SA 4.0), others public domain or CC0; Unsplash. In the Japanese film: the author’s own and original scenes made for the film; Wikimedia Commons (stone lantern by Chi King, CC BY 3.0; others CC0 or public domain); Unsplash.</p>
+    </div>
+  </div>
+  <div class="h-in also"><p>Also here: <a href="/practice/">the practice room</a>, <a href="/reading/">the Reading Room</a>, <a href="/play/">games and fireside stories</a>, <a href="/work/">readings for your work</a>, <a href="/listen/#free">Morning Water, eleven minutes, open to everyone</a>, and <a href="/gift/">a year to give</a>.</p></div>
+</section>
+
+<div id="walkLate"></div>
+
+<!-- ===== THE SECOND ASK (12/9 sample): one line and one button, for the ones who read to the end ===== -->
+<section class="again h-sec" aria-label="The membership, once more">
+  <div class="h-in">
+    <p class="q reveal">“Mama said you would need home.”</p>
+    <p class="src reveal">Ugnė, at mile 95. Stone Breath</p>
+    <p class="p reveal for-new">Every room in the house, open in full, for <b>$24 a month</b>.</p>
+    <p class="p reveal for-yearly">As one of the first members, every room in the house is yours for <b>$29 for a full year</b>, through January 30.</p>
+    <p class="acts reveal"><a class="btn gold" href="#join">See the membership</a><a class="btn line" href="/begin/">Begin free</a></p>
+  </div>
+</section>
+
+<!-- ===== THE CLOSE: enough, and the line ===== -->
+<section class="enough" data-scene="dawn" data-scene-label="first light">
+  <div class="bg"><div class="ap-loop" data-src="/media/home/relay-720.mp4" data-poster="/media/home/relay-poster.jpg" role="img" aria-label="On a stone path above the clouds, an older woman hands the knotted cord to a younger one"></div></div>
+  <div class="h-in">
+    <p class="q big reveal">He had been enough all along. He had just forgotten.</p>
+    <p class="src reveal">From Stone Breath</p>
+    <p class="lineage reveal">Keh Yazh → Masan → Ada → Tony → <b>You</b></p>
+    <p class="p reveal">The line, from The Far Messengers: carried here by people who will never read it.</p>
+    <div class="acts reveal"><a class="btn gold" href="/begin/" data-begin>Begin free</a></div>
+  </div>
+</section>
+
+<footer data-ap-foot></footer>
+
+<!-- 12/9/2026, Tony: "it never asked me for even a free membership to explore.. its supposed to come on", "we cant have people just roam my site": the sign-up wall is on for this page too (it was switched off here) -->
+<script>window.__render = location.hash === '#render'; window.__flat = location.hash === '#flat'; document.documentElement.dataset.noinit = '1';</script>
+<script src="/shared/site.js?v=1208p"></script>
+<script>
+(function(){
+const $ = s => document.querySelector(s), $$ = s => Array.from(document.querySelectorAll(s));
+// Peaks Opening: the original score for this page, looped; it plays only when the visitor turns the sound on
+AP.sound.register('creek', document.createElement('audio').canPlayType('audio/mp4; codecs="mp4a.40.2"') ? '/media/sound/peaks-opening.m4a' : '/media/sound/peaks-opening.mp3');
+AP.init();
+
+/* ---------- the opening film: his clips and photographs graded to one look, long crossfades, a slow drift, at most two films running at once ---------- */
+const film = (function(){
+  const host = $('#film'); if (!host) return null;
+  const shots = $$('.shot', host), wide = matchMedia('(min-aspect-ratio: 1/1)').matches;
+  const FADE = 3.2, RATE = 0.65, ZOOM = 0.07, ease = x => x * x * (3 - 2 * x);
+  shots.forEach((s, i) => {
+    if (s.dataset.sp) { const im = document.createElement('img'); im.alt = ''; im.decoding = 'async'; s.dataset.src = wide ? s.dataset.sl : s.dataset.sp; if (i === 0) { im.setAttribute('fetchpriority', 'high'); im.src = s.dataset.src; } s.appendChild(im); s._im = im; return; }   // the photographs load a few seconds before they are needed; only the first comes with the page
+    const v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', ''); v.preload = 'none'; v.disableRemotePlayback = true;
+    v.poster = wide ? s.dataset.pl : s.dataset.pp; s.dataset.src = wide ? s.dataset.l : s.dataset.p; v.defaultPlaybackRate = RATE;
+    s.appendChild(v); s._v = v; s._on = false;
+  });
+  const durs = shots.map(s => Number(s.dataset.dur) || 9), starts = []; let acc = 0; durs.forEach(d => { starts.push(acc); acc += d; }); const DUR = acc;
+  let running = false, t0 = 0, raf = 0, pausedAt = 0;
+  function turn(s, on){
+    const v = s._v; if (!v || s._on === on) return; s._on = on;
+    if (on) { if (!v.getAttribute('src')) { v.src = s.dataset.src; v.load(); } else { try { v.currentTime = 0; } catch (e) {} } v.playbackRate = RATE; if (!AP.render) v.play().catch(() => {}); }
+    else v.pause();
+  }
+  function seek(t){
+    const tt = ((t % DUR) + DUR) % DUR;
+    shots.forEach((s, i) => {
+      const a = starts[i], b = a + durs[i]; let o = 0, local = 0;
+      const since = tt - (a - FADE);
+      if (s._im && since >= -5 && tt < b && !s._im.getAttribute('src')) s._im.src = s.dataset.src;
+      if (since >= 0 && tt < b) { o = since < FADE ? ease(since / FADE) : 1; local = since / (durs[i] + FADE); }
+      if (i === 0 && tt >= DUR - FADE) { o = ease((tt - (DUR - FADE)) / FADE); local = (tt - (DUR - FADE)) / (durs[0] + FADE); }
+      s.style.opacity = o.toFixed(3);
+      s.style.zIndex = o > 0 ? (i === 0 && tt >= DUR - FADE ? 6 : 2 + (i % 4)) : 1;
+      s.style.transform = (o > 0 && !AP.calm) ? `scale(${(1 + ZOOM * local).toFixed(4)}) translate(${((i % 2 ? 1 : -1) * 1.1 * local).toFixed(3)}%, ${(-0.7 * local).toFixed(3)}%)` : '';
+      if (s._v) turn(s, o > 0);
+    });
+    return tt;
+  }
+  function loop(now){ seek((now - t0) / 1000); raf = requestAnimationFrame(loop); }
+  const api = { DUR, seek, shots,
+    start(){ if (running) return; if (!AP.motion) { seek(0); return; } running = true; t0 = performance.now() - pausedAt * 1000; raf = requestAnimationFrame(loop); },
+    stop(){ if (!running) return; running = false; pausedAt = ((performance.now() - t0) / 1000) % DUR; cancelAnimationFrame(raf); shots.forEach(s => { if (s._v) { s._v.pause(); s._on = false; } }); } };
+  // the film only runs while the opening is on screen and the tab is visible
+  if ('IntersectionObserver' in window && !AP.render) new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? api.start() : api.stop()), { threshold: 0.02 }).observe(host);
+  else api.start();
+  document.addEventListener('visibilitychange', () => { if (document.hidden) api.stop(); else if (!AP.render) { const r = host.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) api.start(); } });
+  if (AP.render) { shots.forEach(s => { if (s._v) { s._v.preload = 'auto'; s._v.src = s.dataset.src; } }); seek(0); }
+  AP.registerSeek(t => { seek(t); });
+  return api;
+})();
+
+
+/* ---------- Begin free: the same free-quarter sign-up every page uses (AP.gate), opened at once ---------- */
+const read = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
+$$('[data-begin]').forEach(b => {
+  if (read('ap.free')) { b.textContent = 'Open the Listening Room'; b.href = '/listen/'; const f = $('.arrive .fine'); if (f) f.hidden = true; return; }
+  if (read('ap.free.ended')) { b.textContent = 'See the membership'; b.href = '/join/'; return; }
+  b.addEventListener('click', e => {
+    if (read('ap.free')) { b.href = '/listen/'; return; }
+    if (AP.gateOpen) { e.preventDefault(); AP.gateOpen(); }
+  });
+});
+
+/* ---------- the breath ring: it draws only while it is on screen, and counts three rounds when asked ---------- */
+(function(){
+  const host = $('#ring'), btn = $('#beginBreath'), done = $('#done'); if (!host) return;
+  const KEY = 'ap.path';
+  const load = () => read(KEY) || {};
+  function record(){ const o = load(), today = new Date().toISOString().slice(0, 10); o.sittings = (o.sittings || 0) + 1; o.first = o.first || new Date().toISOString(); o.days = o.days || []; if (!o.days.includes(today)) o.days.push(today); o.days = o.days.slice(-90); try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} return o.sittings; }
+  const ring = AP.breathRing(host, { rounds: 3, legend: false, tones: true,
+    onStart(){ done.textContent = ''; btn.textContent = 'Breathing…'; btn.disabled = true; },
+    onFinish(){ const n = record(); done.textContent = n === 1 ? 'That was your first sitting. Did your shoulders drop?' : 'That was sitting ' + n + '. Did your shoulders drop?'; btn.textContent = 'Sit again'; btn.disabled = false; if (!seen) ring.stop(); } });
+  let seen = false; ring.stop(); ring.seek(0, false);
+  if ('IntersectionObserver' in window && AP.motion) new IntersectionObserver(es => es.forEach(e => { seen = e.isIntersecting; if (seen) ring.rest(); else if (!ring.active) ring.stop(); }), { threshold: 0.05 }).observe(host);
+  btn.addEventListener('click', () => { ring.rest(); ring.start(); });
+})();
+
+/* ---------- render mode: window.DURATION + window.seek(t) for the frame renderer ---------- */
+window.DURATION = 50;
+window.seek = async t => { await AP.seekPage(t, { hold: 4, end: 46 }); return true; };
+})();
+</script>
+<script>
+/* FIRST LIGHT sign-up (11/25): the same road as every sign-up on the site. It marks this device as joined (ap.free), then
+   sends through js/peaks-capture.js: the members list behind the welcome letter and First Light, and the team's email. */
+(function(){
+  var box = document.getElementById('flOffer'); if (!box) return;
+  var form = box.querySelector('form'), done = box.querySelector('.fl-done'), err = form.querySelector('.err');
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function show(html){ form.hidden = true; done.innerHTML = html; done.hidden = false; }
+  var j = null; try { j = JSON.parse(localStorage.getItem('ap.free') || 'null'); } catch (e) {}
+  if (j && !j.pass) show('<b>You are in' + (j.name ? ', ' + esc(j.name) : '') + '.</b>First Light comes each weekday morning at 5:30. <a href="/first-light/">Open this morning’s</a>.');
+  function capture(){ return new Promise(function(res){ if (window.PeaksCapture) return res(window.PeaksCapture);
+    var sc = document.createElement('script'); sc.src = '/js/peaks-capture.js?v=1125c'; sc.onload = function(){ res(window.PeaksCapture || null); }; sc.onerror = function(){ res(null); }; document.head.appendChild(sc); }); }
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = form.name.value.trim(), email = form.email.value.trim();
+    if (!name) { err.textContent = 'Your first name, please.'; form.name.focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = 'That email does not look complete.'; form.email.focus(); return; }
+    var btn = form.querySelector('button[type=submit]'); btn.disabled = true; err.textContent = '';
+    var first = name.split(' ')[0].slice(0, 40), bot = form.botcheck.checked;
+    try { localStorage.setItem('ap.free', JSON.stringify({ name: first, at: Date.now() })); } catch (e2) {}
+    capture().then(function(C){ return (C && !bot) ? C.send({ name: name, email: email, source: form.dataset.source, subject: 'Ancestral Peaks — a new sign-up' }) : null; })
+      .catch(function(){}).then(function(){
+        show('<b>It is on its way, ' + esc(first) + '.</b>A welcome letter comes first. First Light comes the next weekday morning at 5:30.<p class="stone">Tonight, choose one small stone and set it where you will see it when you wake. That is the first step of the practice.</p>');
+        var g = document.querySelector('.ap-gate'); if (g) { g.remove(); document.documentElement.classList.remove('gated'); }
+      });
+  });
+})();
+</script>
+<script>
+/* THE GREETING (live 11/26, Tony: "Yes and save the other version too"). One question; the answer opens, in place, one whole free thing for that crossing. Nothing here
+   asks for a name. The answer is kept on this device only (ap.crossing) and is never sent, not even with a sign-up.
+   The invitation opens only after the guest has finished or closed a gift, or has scrolled toward the end of the page.
+   It is a part of the page, never laid over it. No scroll listeners: two observers, and nothing runs per frame. */
+(function(){
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var store = { get: function(k){ try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } },
+                set: function(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+                del: function(k){ try { localStorage.removeItem(k); } catch (e) {} } };
+  var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var small = matchMedia('(max-width: 700px)').matches;
+  var HELP = 'If tonight is heavy: in the United States and Canada, call or text 988. In the United Kingdom and Ireland, call Samaritans on 116 123. Anywhere else, <a href="https://findahelpline.com" target="_blank" rel="noopener">findahelpline.com</a>.';
+  var MW = '/mountain-within/';
+
+  /* the eight gifts: each one is whole and open to everyone on Peaks today, with no sign-up */
+  var HQ = 'https://members.ancestralpeaks.com/p/films/';   // 11/26 top quality: each film in 1080p, 720p and 480p from Hostinger; the copies named below stay as the fallback
+  var GIFTS = {
+    sea: { kind: 'ring', rounds: 5, tag: 'A practice · five rounds, ninety seconds', title: 'The stone breath.',
+      d: 'When the water will not hold still, hold something that does. A small stone in your hand, or whatever is there. In four, hold four, out six, hold four. Five rounds, counted with you.',
+      q: 'You do not make the calm out there. You spend what you already stored.', src: 'From The Far Messengers' },
+    desert: { kind: 'audio', file: '/media/audio/morning-water.mp3', dur: 690, img: '/media/img/flagstaff-waterfall-photo-1200.jpg', alt: 'Water coming down over dark rock',
+      tag: 'A session to hear · 11 minutes', title: 'Morning Water.',
+      d: 'For the dry stretch. Bring your own water with you and hold a small stone. The stone breath is counted with you, then three minutes of water, strings and flute to sit in.',
+      q: 'They still know how to make a living in the desert, in the mountains, in the canyons.', src: 'From “Gifts Light Enough to Carry”' },
+    mountain: { kind: 'film', hls: HQ + 'mountain-within-3-wide/master.m3u8', hlsTall: HQ + 'mountain-within-3-tall/master.m3u8', wide: MW + 'https://members.ancestralpeaks.com/p/site/mountain-within/films/mountain-within-3-1280x720.mp4', tall: MW + 'https://members.ancestralpeaks.com/p/site/mountain-within/films/mountain-within-3-540x960.mp4', poster: MW + 'media/poster-3-wide-1200.jpg', posterTall: MW + 'media/poster-3-phone-1080.jpg',
+      tag: 'A film · 3 min 20 s', title: 'A Good Relationship With Stress.',
+      d: 'The Mountain Within, Part Three. In an unpredictable future: look up, name it, dress for it, and go.',
+      q: 'The mountains didn’t reward status. They responded only to presence.', src: 'From Stone Breath' },
+    day: { kind: 'film', hls: HQ + 'mountain-within-2-wide/master.m3u8', hlsTall: HQ + 'mountain-within-2-tall/master.m3u8', wide: MW + 'https://members.ancestralpeaks.com/p/site/mountain-within/films/mountain-within-2-1280x720.mp4', tall: MW + 'https://members.ancestralpeaks.com/p/site/mountain-within/films/mountain-within-2-540x960.mp4', poster: MW + 'media/poster-2-wide-1200.jpg', posterTall: MW + 'media/poster-2-phone-1080.jpg',
+      tag: 'A film · 4 min 13 s', title: 'The Hard Day.',
+      d: 'The Mountain Within, Part Two. For the message you did not want, the exam, the meeting, the news from home. Keep the stone close: five rounds of the breath, counted on the screen with you.',
+      q: 'A hard day is weather. It is not a verdict.', src: 'From the film', help: true },
+    journey: { kind: 'film', hls: HQ + 'mountain-within-1-wide/master.m3u8', hlsTall: HQ + 'mountain-within-1-tall/master.m3u8', wide: MW + 'https://members.ancestralpeaks.com/p/site/mountain-within/films/mountain-within-1-1280x720.mp4', tall: MW + 'https://members.ancestralpeaks.com/p/site/mountain-within/films/mountain-within-1-540x960.mp4', poster: MW + 'media/poster-1-wide-1200.jpg', posterTall: MW + 'media/poster-1-phone-1080.jpg',
+      tag: 'A film · 3 min 26 s', title: 'Leaving Home.',
+      d: 'The Mountain Within, Part One. For the one far from home, or on the way there: take a piece of the mountain with you.',
+      q: 'You are not leaving your sacred ground. You are learning to carry it.', src: 'From Stone Breath' },
+    race: { kind: 'film', hls: HQ + 'week1-settle-yourself-first/master.m3u8', hlsTall: HQ + 'week1-settle-yourself-first/master.m3u8', wide: 'https://members.ancestralpeaks.com/p/site/films/media/week1-settle-yourself-first-1280x720-crf32-2026-11-05.mp4', tall: 'https://members.ancestralpeaks.com/p/site/films/media/week1-settle-yourself-first-768x432-phone-2026-11-04.mp4', poster: '/films/media/poster-hand-stone-1200.jpg', posterTall: '/films/media/poster-hand-stone-1200.jpg', flat: true,
+      tag: 'A film · 6 min 21 s', title: 'Settle yourself first.',
+      d: 'Week one, as a film. The runner on Big Mountain who ran east toward the sunrise every morning, a small smooth river stone in his hand. It ends in the counted breath, for the night before or the start line.',
+      q: 'The races themselves were spiritual things.', src: 'From “Gifts Light Enough to Carry”' },
+    workout: { kind: 'ring', rounds: 3, tag: 'A practice · three rounds, one minute', title: 'The counted breath, before you start.',
+      d: 'Standing still, before the work begins. In four, hold four, out six, hold four. Three rounds, then go. Once you are moving, hold nothing; let the breath run free.',
+      q: 'Clean lungs. Strong legs. A fair mind.', src: 'From the film Settle yourself first' },
+    caring: { kind: 'five', tag: 'From Heal the Healer · for the ones who carry others', title: 'Your five at mile 95.',
+      d: 'In Stone Breath, a man is ninety-five miles into a hundred, before dawn, barely upright. Then the lamps fall in around him: one in front, two on the sides, one behind. Bakers and teachers and grandmothers. They walked him home. You are carrying someone tonight. Who carries you?',
+      q: 'It did not make you weak. It made you unable.', src: 'From The Far Messengers', help: true }
+  };
+
+  var box = $('#gift'), ways = Array.prototype.slice.call(document.querySelectorAll('.way')), built = {}, open = null, started = false;
+  if (!box) return;
+
+  function quiet(){ // stop whatever the open gift is doing
+    if (!open || !built[open]) return; var b = built[open];
+    if (b.video) { try { b.video.pause(); } catch (e) {} }
+    if (b.player) { try { b.player.pause(); } catch (e) {} }
+    if (b.ring) { try { b.ring.stop(); } catch (e) {} if (b.reset) b.reset(); }
+  }
+  function duck(on){ try { if (on && AP.current && AP.current.pause) AP.current.pause(); if (AP.sound && AP.sound.duck) AP.sound.duck(on); } catch (e) {} }
+
+  function build(id){
+    var g = GIFTS[id], el = document.createElement('div'), b = { el: el }; el.className = 'g' + (g.kind === 'five' ? ' words-first' : '');
+    var media = document.createElement('div'), words = document.createElement('div');
+    words.innerHTML = '<p class="tag">' + esc(g.tag) + ' · whole, and free</p><h3>' + esc(g.title) + '</h3><p class="d">' + esc(g.d) + '</p>' +
+      '<p class="q">' + esc(g.q) + '</p><p class="src">' + esc(g.src) + '</p>' + (g.help ? '<p class="help">' + HELP + '</p>' : '') +
+      '<button class="shut" type="button">Close</button>';
+    words.querySelector('.shut').addEventListener('click', function(){ shut(true); });
+
+    if (g.kind === 'film') {
+      var tall = small && !g.flat, st = document.createElement('div'); st.className = 'stage' + (tall ? ' tall' : '');
+      var v = document.createElement('video'); v.controls = false; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'none';
+      v.poster = tall ? g.posterTall : g.poster; v.dataset.src = small ? g.tall : g.wide; v.setAttribute('aria-label', g.title);
+      var big = document.createElement('button'); big.type = 'button'; big.className = 'big'; big.setAttribute('aria-label', 'Play ' + g.title);
+      big.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+      big.addEventListener('click', function(){ if (!v._ready) { var h = small ? g.hlsTall : g.hls; v._ready = (window.APHQ && h) ? APHQ.attach(v, h, v.dataset.src) : (v.src = v.dataset.src, Promise.resolve()); } v.controls = true; st.classList.add('on'); v._ready.then(function(){ var p = v.play(); if (p && p.catch) p.catch(function(){}); }); });
+      v.addEventListener('play', function(){ started = true; duck(true); });
+      v.addEventListener('pause', function(){ duck(false); });
+      v.addEventListener('ended', function(){ duck(false); fed(); });
+      st.appendChild(v); st.appendChild(big); media.appendChild(st); b.video = v;
+    } else if (g.kind === 'audio') {
+      media.innerHTML = '<div class="still"><img src="' + g.img + '" alt="' + esc(g.alt) + '" loading="lazy" decoding="async"></div>' +
+        '<div class="ap-player" data-src="' + g.file + '" data-title="Morning Water" data-sub="Open to everyone. No name, no email." data-visual="ripples" data-duration="' + g.dur + '" data-color="#D1A63C" data-env="/media/env/morning-water.env.json"></div>';
+      var mk = function(){ if (b.player) return; try { if (window.PEAKS_ENV && PEAKS_ENV['morning-water']) { window.AP_ENV = window.AP_ENV || {}; AP_ENV['morning-water'] = PEAKS_ENV['morning-water']; } } catch (e) {} b.player = AP.player(media.querySelector('.ap-player'));
+        b.player.audio.addEventListener('play', function(){ started = true; });
+        b.player.audio.addEventListener('ended', fed); };
+      // the picture of the sound (a small file beside the session) comes first, so the water moves with the voice
+      var sc = document.createElement('script'); sc.src = '/media/env/morning-water.env.js'; sc.onload = mk; sc.onerror = mk; document.head.appendChild(sc);
+    } else if (g.kind === 'ring') {
+      var word = g.rounds === 5 ? 'five rounds' : 'one minute';
+      media.innerHTML = '<div class="ringwrap"><div class="ringbox"><div class="ringhost" aria-live="polite"></div></div><p class="count4">Four in. Hold four. Six out. Hold four.</p>' +
+        '<button class="btn gold" type="button">Begin ' + word + '</button><p class="said" aria-live="polite"></p></div>';
+      var btn = media.querySelector('.btn'), said = media.querySelector('.said');
+      b.reset = function(){ btn.textContent = 'Begin ' + word; btn.disabled = false; };
+      b.ring = AP.breathRing(media.querySelector('.ringhost'), { rounds: g.rounds, legend: false, tones: true,
+        onStart: function(){ started = true; said.textContent = ''; btn.textContent = 'Breathing…'; btn.disabled = true; },
+        onFinish: function(){ said.textContent = 'Did your shoulders drop?'; btn.textContent = 'Once more'; btn.disabled = false; b.ring.stop(); fed(); } });
+      b.ring.stop(); b.ring.seek(0, false);
+      btn.addEventListener('click', function(){ b.ring.rest(); b.ring.start(); });
+    } else if (g.kind === 'five') {
+      var KEY = 'ap.hth.five';   // the same place Heal the Healer keeps them, so they are there when the guest opens that page
+      media.innerHTML = '<p class="q" style="margin:0 0 1rem;padding:0;border:0">Write down the names of five people who would show up for you at mile 95 of the hardest thing you ever do. If you cannot name five, that is information. Start showing up for others first.</p>' +
+        '<p class="src" style="margin:-.4rem 0 1rem">The Headlamp Circle, from Stone Breath</p>' +
+        '<form class="five" aria-label="Your five first names">' + [1, 2, 3, 4, 5].map(function(n){ return '<input type="text" maxlength="30" autocomplete="off" aria-label="First name ' + n + '" placeholder="A first name">'; }).join('') +
+        '<div class="row"><button class="btn gold" type="submit">Keep my five</button><button type="button" class="clear" hidden>Clear them</button></div></form>' +
+        '<p class="kept" role="status"></p><p class="small">The names stay on this device only. They are never sent to us or to anyone else.</p>';
+      var form = media.querySelector('form'), ins = Array.prototype.slice.call(form.querySelectorAll('input')), kept = media.querySelector('.kept'), clr = form.querySelector('.clear');
+      var show = function(){ var raw = store.get(KEY), names = (Array.isArray(raw) ? raw : []).map(function(n){ return String(n).trim().slice(0, 30); }).filter(Boolean).slice(0, 5);
+        ins.forEach(function(x, i){ x.value = names[i] || ''; }); clr.hidden = !names.length;
+        kept.textContent = names.length ? 'Kept. When the dark hour comes, let one of them carry a corner of it.' : ''; return names.length; };
+      form.addEventListener('submit', function(e){ e.preventDefault(); store.set(KEY, ins.map(function(x){ return x.value.trim().replace(/\s+/g, ' ').slice(0, 30); }).filter(Boolean)); if (show()) { started = true; fed(); } });
+      form.addEventListener('input', function(){ started = true; });
+      clr.addEventListener('click', function(){ store.del(KEY); show(); });
+      show();
+    }
+    if (g.kind === 'five') media.appendChild(words.querySelector('.shut'));   // the names come last here, so the way out sits under them
+    el.appendChild(media); el.appendChild(words);
+    return (built[id] = b);
+  }
+
+  function choose(id, silent){
+    if (!GIFTS[id]) return;
+    if (open === id && !silent) { box.scrollIntoView({ block: 'nearest', behavior: 'auto' }); return; }
+    quiet(); open = id;
+    ways.forEach(function(w){ w.setAttribute('aria-pressed', String(w.dataset.way === id)); });
+    var b = built[id] || build(id);
+    while (box.firstChild) box.removeChild(box.firstChild);
+    box.appendChild(b.el); box.hidden = false;
+    if (b.ring) { b.ring.seek(0, false); }
+    if (!silent) { store.set('ap.crossing', { way: id, at: Date.now() }); try { box.focus({ preventScroll: true }); } catch (e) {} box.scrollIntoView({ block: 'nearest', behavior: 'auto' }); }
+  }
+  function shut(byGuest){
+    quiet(); box.hidden = true; open = null;
+    ways.forEach(function(w){ w.setAttribute('aria-pressed', 'false'); });
+    if (byGuest) fed();
+  }
+  ways.forEach(function(w){ w.addEventListener('click', function(){ choose(w.dataset.way); }); });
+  var last = store.get('ap.crossing'); if (last && GIFTS[last.way]) choose(last.way, true);   // a returning guest finds it where they left it; nothing plays
+
+  /* ---------- the invitation: after they are fed ---------- */
+  var walk = $('#walk'), late = $('#walkLate');
+  function playing(){ try { if (AP.current && AP.current.audio && !AP.current.audio.paused) return true; return Array.prototype.some.call(document.querySelectorAll('video,audio'), function(m){ return !m.paused && !m.ended && !m.muted; }); } catch (e) { return false; } }
+  function fed(){ store.set('ap.fed', 1); invite(false); }
+  function invite(atEnd){
+    if (!walk || !walk.hidden) return;
+    if (atEnd && late) late.parentNode.insertBefore(walk, late);   // moved while it is still below the screen, so nothing jumps
+    walk.hidden = false;
+  }
+  if (walk) {
+    if (store.get('ap.fed')) invite(false);
+    if (false && late && 'IntersectionObserver' in window) {   /* the sample: First Light is asked once, in its own section */
+      // toward the end of the page. If something is being heard just then, it waits for the quiet, and it only ever opens below the screen
+      var near = false, tryLate = function(){ if (!near || !walk.hidden || playing()) return; if (late.getBoundingClientRect().top < innerHeight) return; invite(true); };
+      var io = new IntersectionObserver(function(es){ es.forEach(function(e){ near = e.isIntersecting; tryLate(); }); }, { rootMargin: '0px 0px 900px 0px' });
+      io.observe(late);
+      document.addEventListener('pause', function(){ setTimeout(tryLate, 400); }, true);
+    }
+    // the next First Light morning, by the Arizona calendar (Monday to Friday)
+    try { var day = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Phoenix', weekday: 'short' }).format(new Date()), when = $('#walkWhen');
+      if (when && (day === 'Fri' || day === 'Sat')) when.textContent = 'Come back Monday morning.'; } catch (e) {}
+
+    /* the sign-up itself: the same road as every sign-up on Peaks (ap.free on this device, then js/peaks-capture.js) */
+    var offer = $('#walkOffer'), form = offer.querySelector('form'), done = offer.querySelector('.fl-done'), err = form.querySelector('.err');
+    var show = function(html){ form.hidden = true; done.innerHTML = html; done.hidden = false; };
+    var j = store.get('ap.free');
+    if (j && !j.pass) show('<b>You are in' + (j.name ? ', ' + esc(j.name) : '') + '.</b>First Light comes each weekday morning at 5:30. <a href="/first-light/">Open this morning’s</a>.');
+    var capture = function(){ return new Promise(function(res){ if (window.PeaksCapture) return res(window.PeaksCapture);
+      var sc = document.createElement('script'); sc.src = '/js/peaks-capture.js?v=1125c'; sc.onload = function(){ res(window.PeaksCapture || null); }; sc.onerror = function(){ res(null); }; document.head.appendChild(sc); }); };
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var name = form.name.value.trim(), email = form.email.value.trim();
+      if (!name) { err.textContent = 'Your first name, please.'; form.name.focus(); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = 'That email does not look complete.'; form.email.focus(); return; }
+      var btn = form.querySelector('button[type=submit]'); btn.disabled = true; err.textContent = '';
+      var first = name.split(' ')[0].slice(0, 40), bot = form.botcheck.checked;
+      store.set('ap.free', { name: first, at: Date.now() });
+      capture().then(function(C){ return (C && !bot) ? C.send({ name: name, email: email, source: form.dataset.source, subject: 'Ancestral Peaks — a new sign-up' }) : null; })
+        .catch(function(){}).then(function(){
+          show('<b>There is a place for you, ' + esc(first) + '.</b>A welcome letter comes first. First Light comes the next weekday morning at 5:30.<p class="stone">Tonight, choose one small stone and set it where you will see it when you wake. That is the first step of the practice.</p>');
+          var other = document.querySelector('#flOffer form'), od = document.querySelector('#flOffer .fl-done');   // the First Light form lower on the page does not ask again
+          if (other && od) { other.hidden = true; od.innerHTML = '<b>You are in, ' + esc(first) + '.</b>First Light comes each weekday morning at 5:30.'; od.hidden = false; }
+        });
+    });
+    $('#walkNo').addEventListener('click', function(){ offer.innerHTML = '<p class="gone">Then go well, and carry it home. The door stays open.</p>'; });
+  }
+
+  /* ---------- the card: it saves as a picture; on an iPhone it opens so it can be kept in Photos ---------- */
+  var ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (ios) { Array.prototype.forEach.call(document.querySelectorAll('[data-save]'), function(a){ a.removeAttribute('download'); a.target = '_blank'; a.rel = 'noopener'; });
+    var how = $('#saveHow'); if (how) how.textContent = 'On an iPhone the card opens on its own. Touch and hold it, then choose Save to Photos.'; }
+  else { var pic = $('.pocket .pic'); if (pic) pic.setAttribute('download', 'the-stone-breath-ancestral-peaks.png'); }
+})();
+</script>
+<script src="/shared/media-guard.js?v=1" defer></script>
+<script src="/js/peaks-hq.js?v=1126r" defer></script>
+<script src="/js/peaks-members.js?v=1126s" defer></script>
+<script>
+/* 11/26: the two session cards on the home. One tap plays; a member hears the whole session, anyone else the opening. */
+(function(){
+  var a = null, cur = null;
+  function stop(){ if (a) a.pause(); if (cur) { cur.classList.remove('playing'); cur.classList.add('paused'); } try { if (window.AP && AP.sound) AP.sound.duck(false); } catch (e) {} }
+  addEventListener('ap:play', function(e){ if (e.detail && e.detail.el && cur && e.detail.el !== cur) stop(); });
+  document.querySelectorAll('.listen .sess').forEach(function(card){
+    var btn = card.querySelector('.go');
+    btn.addEventListener('click', function(){
+      if (cur === card && a && !a.paused) { stop(); return; }
+      if (cur !== card) {
+        stop(); if (cur) cur.classList.remove('paused'), cur.style.removeProperty('--p');
+        var M = window.PeaksMembers, whole = M && M.on ? ((M.src && M.src(card.dataset.id)) || card.dataset.whole || null) : null;
+        a = new Audio(whole || card.dataset.preview); a.preload = 'auto'; cur = card;
+        a.addEventListener('timeupdate', function(){ var d = a.duration || 30; card.style.setProperty('--p', Math.min(1, a.currentTime / d).toFixed(3)); });
+        a.addEventListener('ended', function(){ card.classList.remove('playing', 'paused'); card.style.removeProperty('--p'); try { AP.sound.duck(false); } catch (e) {} });
+      }
+      try { if (window.AP && AP.current && AP.current.pause) AP.current.pause(); } catch (e) {}
+      a.play().then(function(){ card.classList.add('playing'); card.classList.remove('paused'); try { AP.sound.duck(true); dispatchEvent(new CustomEvent('ap:play', { detail: { el: card } })); } catch (e) {} }).catch(function(){});
+    });
+  });
+})();
+</script>
+<script src="/js/peaks-welcome.js?v=1126t" defer></script>
+<script>
+/* THE SAMPLE HOME, 12/9: tap a host and they say something else. Nothing here plays sound. */
+(function () {
+  var hosts = document.querySelectorAll('.inside .host');
+  Array.prototype.forEach.call(hosts, function (h) {
+    var lines; try { lines = JSON.parse(h.getAttribute('data-lines') || '[]'); } catch (e) { lines = []; }
+    var face = h.querySelector('.face'), tease = h.querySelector('.tease'), from = h.querySelector('.from'), i = 0;
+    if (!face || !tease || lines.length < 2) { var dot = face && face.querySelector('i'); if (dot) dot.hidden = true; return; }
+    face.addEventListener('click', function () {
+      i = (i + 1) % lines.length;
+      tease.textContent = lines[i].t;
+      if (from) { from.textContent = lines[i].src || ''; from.hidden = !lines[i].src; }
+      h.classList.remove('pop'); void h.offsetWidth; h.classList.add('pop');
+    });
+  });
+})();
+
+/* 12/10: the cities behind the lit banners take turns, one step each day by the Arizona calendar. Without this script the page
+   still shows the first arrangement. */
+(function () {
+  var data = document.getElementById('tsqCities'), banners = document.querySelectorAll('.tsq[data-slot]'); if (!data || !banners.length) return;
+  var C; try { C = JSON.parse(data.textContent); } catch (e) { return; } if (!C || !C.length) return;
+  var day = Math.floor((Date.now() - 7 * 3600000) / 86400000);
+  Array.prototype.forEach.call(banners, function (b) {
+    var c = C[(Number(b.getAttribute('data-slot')) + day) % C.length], img = b.querySelector('.tsq-photo'), name = b.querySelector('.tsq-city'), cr = b.querySelector('.tsq-credit');
+    if (!c || !img) return; var src = '/home-sample/img/' + c.img;
+    if (img.getAttribute('src') !== src) img.setAttribute('src', src);
+    img.setAttribute('alt', c.alt); img.style.objectPosition = c.pos; if (name) name.textContent = c.city; if (cr) cr.innerHTML = c.credit;
+  });
+})();
+
+/* 12/10/2026, Tony: "Movement and sound. Always." A phone in Low Power Mode holds the opening's films still (the waterfall, the creek).
+   A tap anywhere starts whichever of them should be moving at that moment. */
+(function () {
+  function wake() {
+    try {
+      Array.prototype.forEach.call(document.querySelectorAll('#film .shot'), function (s) {
+        var v = s._v; if (v && s._on && v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      });
+    } catch (e) {}
+  }
+  ['touchend', 'click', 'keydown'].forEach(function (n) { addEventListener(n, wake, { capture: true, passive: true }); });
+})();
+</script>
+</body>
+</html>

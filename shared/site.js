@@ -398,7 +398,8 @@ AP.loop = function(el){
     seek(t){ return seekVideo(v, t); } };
   v.addEventListener('playing', () => el.classList.add('playing'));
   if (AP.render) { api.load(); v.pause(); el.classList.add('playing'); }
-  else if (AP.prefersReduced) { /* poster only */ }
+  // 12/10/2026, Tony: "Movement and sound. Always.", "especially the animated phone and water falls": the looping clips (the animated
+  // phone among them) run on every phone, also one set to reduce motion. The line that held them to their poster is gone.
   else if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) api.play(); else api.pause(); }), { rootMargin: '25% 0px 25% 0px', threshold: 0.01 });
     io.observe(el);
@@ -956,6 +957,10 @@ AP.init = function(root){
   // remembered sound preference: start on the first gesture
   // 11/10 (Tony): sound starts only when the visitor presses the button, never by itself on a later tap.
   // The old line, kept: try { if (localStorage.getItem('ap.sound') === '1' && AP.motion) AP.onFirstGesture(() => { if (!AP.sound._started) AP.sound.start(); }); } catch (e) {}
+  // 12/10/2026, Tony: "Movement and sound. Always.", "add in the animations.. all and the sounds", "for phone". A visitor who turned the sound
+  // on before gets it back on their first touch of the page (a phone never lets sound start before a touch). Someone who never chose
+  // sound still hears nothing until they press Sound on.
+  try { if (localStorage.getItem('ap.sound') === '1' && AP.motion) AP.onFirstGesture(() => { if (!AP.sound._started) AP.sound.start(); }); } catch (e) {}
   dispatchEvent(new CustomEvent('ap:ready'));
 };
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => { if (!html.dataset.noinit) AP.init(); });
