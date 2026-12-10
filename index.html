@@ -757,6 +757,15 @@ html.founding-open .join .founding-block{display:block}
 /* a little tighter on phones so Begin free sits clear above the floating menu; on short phones the second line of each turning proposition rests */
 @media (max-width:900px){.bb .bb-top{font-size:clamp(1.8rem,7.6vw,2.4rem)}.bb .bb-pages{margin-top:.6rem;padding-top:.5rem}.bb .bb-acts{margin-top:.55rem}.bb .bb-acts .btn{padding:.72em 1.25em}.bb .bb-offer{margin-top:.45rem}}
 @media (max-width:900px) and (max-height:600px){.bb .bb-s{display:none}}
+
+/* 12/10 4:25 pm, Tony: "the banner needs to get going .. it takes awhile.. the visitor wont wait for it" (and earlier, of the lights:
+   "this needs to run right when you see it"). The lines of lights on the top banner run about twice as fast, and on a touch screen a tap
+   no longer leaves them standing still (the pause is for a mouse pointer only). */
+.bb .tsq-track{animation-duration:24s}
+.bb .tsq-row.two .tsq-track{animation-duration:34s}
+.bb .tsq-row.three .tsq-track{animation-duration:42s}
+@media (hover:none){.tsq:hover .tsq-track,.tsq:active .tsq-track{animation-play-state:running}}
+.bb .bb-page{transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1)}
 </style>
 </head>
 <body>
@@ -1737,7 +1746,7 @@ window.seek = async t => { await AP.seekPage(t, { hold: 4, end: 46 }); return tr
   if (C) setTimeout(function () { layer((k + 1) % C.length); }, 1500);
   if (pages.length > 1 || C) {
     var i = 0;
-    setInterval(function () {
+    var turn = function () {
       if (document.hidden) return;
       if (pages.length > 1) {
         pages[i].classList.remove('on'); if (dots[i]) dots[i].classList.remove('on');
@@ -1745,7 +1754,10 @@ window.seek = async t => { await AP.seekPage(t, { hold: 4, end: 46 }); return tr
         pages[i].classList.add('on'); if (dots[i]) dots[i].classList.add('on');
       }
       if (C) { if (city((k + 1) % C.length)) layer((k + 1) % C.length); }
-    }, 7000);   /* 12/10 4 pm: seven seconds a turn, now that each turn has two lines */
+    };
+    /* 12/10 4:25 pm, Tony: "the banner needs to get going .. it takes awhile.. the visitor wont wait for it". The first turn comes two and a
+       half seconds after the page opens, and then one every four and a half seconds. */
+    setTimeout(function () { turn(); setInterval(turn, 4500); }, 2500);
   }
 })();
 
