@@ -72,7 +72,7 @@
   var big = window.matchMedia('(min-width: 1100px)').matches;
   var v = document.getElementById('v'), go = document.getElementById('go');
   v.poster = 'https://members.ancestralpeaks.com/p/films/welcome-crossings-v2/poster-1920.webp';
-  var mp4 = big ? '../media/welcome/welcome-crossings-v3-real-1600x900.mp4' : '../media/welcome/welcome-crossings-v3-real-1280x720.mp4';
+  var mp4 = big ? 'https://members.ancestralpeaks.com/p/site/media/welcome/welcome-crossings-v3-real-1600x900.mp4' : 'https://members.ancestralpeaks.com/p/site/media/welcome/welcome-crossings-v3-real-1280x720.mp4';
   var ready = (v.src = mp4, Promise.resolve());   // 12/2: the new welcome film (real scenes), Tony's yes
   function playing(){ go.hidden = true; v.controls = true; }
   go.addEventListener('click', function(){ playing(); ready.then(function(){ var p = v.play(); if (p && p.catch) p.catch(function(){ go.hidden = false; }); }); });
