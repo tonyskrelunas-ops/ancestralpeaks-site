@@ -584,6 +584,40 @@ html.founding-open .join .founding-block{display:block}
 .ritual .why{margin-top:clamp(18px,2vw,26px);font-family:var(--display);font-weight:600;font-size:clamp(1.15rem,1rem + .7vw,1.55rem);line-height:1.22;color:#fff;max-width:36rem;text-wrap:balance}
 @media (max-width:900px){.ritual .steps{grid-template-columns:repeat(2,minmax(0,1fr))}.ritual .steps li:nth-child(3){border-left:0}.ritual .steps li:nth-child(n+3){border-top:1px solid rgba(255,255,255,.1)}}
 @media (max-width:560px){.ritual .steps{grid-template-columns:1fr}.ritual .steps li{border-left:0}.ritual .steps li+li{border-top:1px solid rgba(255,255,255,.1)}}
+
+/* ---- 12/10: the lit banner under the opening, on a misty evening skyline ---- */
+.tsq{position:relative;z-index:2;height:clamp(480px,54vw,640px);overflow:hidden;background:#0b1422}
+.tsq-copy{position:absolute;left:var(--gutter,18px);right:var(--gutter,18px);top:clamp(92px,17%,130px);max-width:44rem;z-index:2}
+.tsq-head{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(1.75rem,1.1rem + 3.1vw,3.5rem);line-height:1.02;letter-spacing:-.025em;color:#fff;text-shadow:0 2px 22px rgba(0,0,0,.75);text-wrap:balance}
+.tsq-head span{color:#F6DC97}
+.tsq-sub{margin:.8rem 0 0;max-width:34rem;font-size:clamp(1rem,.95rem + .35vw,1.2rem);line-height:1.45;color:rgba(255,255,255,.92);text-shadow:0 1px 12px rgba(0,0,0,.8)}
+.tsq-copy .btn{margin-top:1.1rem;padding:.95em 1.7em;font-size:1.05rem}
+@media (max-width:600px){.tsq-sub{display:none}.tsq-copy .btn{margin-top:.9rem}}
+.tsq-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.tsq-haze{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(9,16,28,.42) 0%,rgba(150,168,186,.16) 46%,rgba(7,6,10,.5) 100%)}
+.tsq-haze::before{content:"";position:absolute;left:-30%;right:-30%;top:30%;height:34%;background:radial-gradient(60% 100% at 30% 50%,rgba(200,212,224,.34),transparent 70%),radial-gradient(50% 100% at 75% 50%,rgba(200,212,224,.26),transparent 70%);filter:blur(6px);animation:tsqDrift 46s ease-in-out infinite alternate}
+.tsq-city{position:absolute;left:var(--gutter,18px);top:14px;margin:0;font:700 .74rem/1 "Hanken Grotesk",Arial,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.86);text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.tsq-credit{position:absolute;right:10px;bottom:4px;margin:0;z-index:2;font-size:.62rem;line-height:1.2;color:rgba(255,255,255,.62);text-shadow:0 1px 4px #000}
+.tsq-credit a{color:inherit}
+.tsq-sign{position:absolute;left:50%;top:9%;transform:translateX(-50%);font-family:var(--display);font-weight:800;font-size:clamp(1.05rem,.8rem + 1.6vw,1.9rem);letter-spacing:.22em;text-transform:uppercase;white-space:nowrap;color:#fbe9bd;text-shadow:0 0 6px #f6ce78,0 0 22px rgba(246,206,120,.85),0 0 46px rgba(226,87,43,.55);animation:tsqNeon 6s ease-in-out infinite}
+.tsq-board{position:absolute;left:0;right:0;bottom:22px;background:rgba(7,6,10,.9);border-top:2px solid rgba(243,212,136,.65);border-bottom:2px solid rgba(243,212,136,.65);box-shadow:0 0 34px rgba(246,206,120,.4),0 0 50px rgba(209,166,60,.2) inset}
+.tsq-board::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(0,0,0,.55) 1px,transparent 1.4px);background-size:4px 4px;mix-blend-mode:multiply;opacity:.55}
+@keyframes tsqWin{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes tsqDrift{from{transform:translateX(-90px)}to{transform:translateX(90px)}}
+@keyframes tsqNeon{0%,100%{opacity:1}47%{opacity:1}50%{opacity:.82}53%{opacity:1}}
+.tsq-row{overflow:hidden;white-space:nowrap}
+.tsq-track{display:inline-flex;align-items:center;will-change:transform;animation:tsqRun 46s linear infinite}
+.tsq-row.two .tsq-track{animation-duration:64s;animation-direction:reverse}
+.tsq:hover .tsq-track,.tsq:active .tsq-track{animation-play-state:paused}
+.tsq-row.one{padding:.5rem 0 .3rem}
+.tsq-row.one span{font-family:var(--display);font-weight:800;font-size:clamp(1.3rem,1rem + 2vw,2.5rem);letter-spacing:.02em;text-transform:uppercase;color:#F6DC97;text-shadow:0 0 14px rgba(246,206,120,.75),0 0 2px rgba(255,255,255,.6)}
+.tsq-row.one i{font-style:normal;margin:0 1.1rem;color:#E2572B;font-size:1.2rem;text-shadow:0 0 10px rgba(226,87,43,.9)}
+.tsq-row.two{padding:.3rem 0 .5rem;border-top:1px solid rgba(255,255,255,.08)}
+.tsq-row.two span{font-weight:600;font-size:clamp(.98rem,.9rem + .5vw,1.2rem);color:#fff;text-shadow:0 0 10px rgba(255,255,255,.35)}
+.tsq-row.two em{font-style:normal;font-weight:500;font-size:.8em;color:rgba(243,212,136,.85);margin-left:.4em}
+.tsq-row.two i{font-style:normal;margin:0 1.2rem;color:#D1A63C}
+@keyframes tsqRun{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.tsq-track,.tsq-haze::before,.tsq-sign{animation:none}.tsq-row{overflow-x:auto}}
 </style>
 </head>
 <body>
@@ -619,6 +653,26 @@ html.founding-open .join .founding-block{display:block}
     <p class="fine reveal d4">Rest first. Then come in free for three months.</p>
   </div>
 </section>
+
+<script type="application/json" id="tsqCities">[{"city":"New York","img":"city-new-york.jpg","pos":"50% 38%","alt":"Central Park and the lights of Manhattan at dusk, seen from high above","credit":"Photograph: Nicolas Vollmer, \u003ca href=\"https://commons.wikimedia.org/wiki/File:Vue_sur_Central_Park_depuis_le_sommet_du_Rockfeller_Center_(8902580642).jpg\" rel=\"noopener\">Wikimedia Commons\u003c/a>, CC BY 2.0"},{"city":"Tokyo","img":"city-tokyo.jpg","pos":"58% 50%","alt":"Towers and a curving bridge over the water in Tokyo at twilight","credit":"Photograph: xegxef, \u003ca href=\"https://commons.wikimedia.org/wiki/File:Illuminated_buildings_at_twilight_in_Minato-ku,_Tokyo,_view_from_Rainbow_Bridge_(2016-12-10_by_xegxef_@Pixabay_2086645).jpg\" rel=\"noopener\">Wikimedia Commons\u003c/a>, CC0"},{"city":"Vilnius","img":"city-vilnius.jpg","pos":"72% 42%","alt":"The rooftops and church towers of the old town of Vilnius under an evening sky","credit":"Photograph: Julia Karnavusha, \u003ca href=\"https://unsplash.com/photos/a-city-with-many-buildings-HdofToH0dQg\" rel=\"noopener\">Unsplash\u003c/a>"}]</script>
+
+<!-- ===== A LIT BANNER (12/10 sample): New York ===== -->
+<div class="tsq" data-slot="0" role="region" aria-label="What Ancestral Peaks is: Meditation with sound, Reading, Disciplined exercise, Good food, A purpose, A good relationship with stress, Honor and the teachings, Stories to pass on, A ritual to the day, And to the prayer, Ways that worked for thousands of years">
+  <img class="tsq-photo" src="/home-sample/img/city-new-york.jpg" alt="Central Park and the lights of Manhattan at dusk, seen from high above" loading="eager" decoding="async" style="object-position:50% 38%">
+  <div class="tsq-haze" aria-hidden="true"></div>
+  <p class="tsq-city" aria-hidden="true">New York</p>
+  <div class="tsq-sign" aria-hidden="true">Ancestral Peaks</div>
+  <div class="tsq-copy">
+    <p class="tsq-head">Everything that steadies a person, tied together in one day.</p>
+    <p class="tsq-sub">The breath and sound at first light. Disciplined exercise. Reading at evening. A story at night. It worked for thousands of years.</p>
+    <a class="btn gold" href="/begin/" data-offer="banner-top-begin">Begin free <span class="arrow" aria-hidden="true">→</span></a>
+  </div>
+  <div class="tsq-board">
+    <div class="tsq-row one" aria-hidden="true"><div class="tsq-track"><span>Meditation with sound</span><i>✦</i><span>Reading</span><i>✦</i><span>Disciplined exercise</span><i>✦</i><span>Good food</span><i>✦</i><span>A purpose</span><i>✦</i><span>A good relationship with stress</span><i>✦</i><span>Honor and the teachings</span><i>✦</i><span>Stories to pass on</span><i>✦</i><span>A ritual to the day</span><i>✦</i><span>And to the prayer</span><i>✦</i><span>Ways that worked for thousands of years</span><i>✦</i><span>Meditation with sound</span><i>✦</i><span>Reading</span><i>✦</i><span>Disciplined exercise</span><i>✦</i><span>Good food</span><i>✦</i><span>A purpose</span><i>✦</i><span>A good relationship with stress</span><i>✦</i><span>Honor and the teachings</span><i>✦</i><span>Stories to pass on</span><i>✦</i><span>A ritual to the day</span><i>✦</i><span>And to the prayer</span><i>✦</i><span>Ways that worked for thousands of years</span><i>✦</i></div></div>
+    <div class="tsq-row two" aria-hidden="true"><div class="tsq-track"><span>“Sit. Eat first. Then we’ll talk.” <em>Ona, Stone Breath</em></span><i>·</i><span>“Excuses are for losers.” <em>Ugnė, Stone Breath</em></span><i>·</i><span>“We kept the cargo and we lost the carry.” <em>The Far Messengers</em></span><i>·</i><span>“I am going to be insufferable about it.” “Be less.” <em>Te Rangi and Aoi, The Council Fire</em></span><i>·</i><span>“The dawn is walking the land. Don’t let it find you asleep.” <em>Stone Breath</em></span><i>·</i><span>“I’ve had eighty-six years to practice.” <em>Ona, Stone Breath</em></span><i>·</i><span>“Nobody leaves this house hungry.” <em>Stone Breath</em></span><i>·</i><span>“There is room. There is always room.” <em>The Council Fire</em></span><i>·</i><span>“Sit. Eat first. Then we’ll talk.” <em>Ona, Stone Breath</em></span><i>·</i><span>“Excuses are for losers.” <em>Ugnė, Stone Breath</em></span><i>·</i><span>“We kept the cargo and we lost the carry.” <em>The Far Messengers</em></span><i>·</i><span>“I am going to be insufferable about it.” “Be less.” <em>Te Rangi and Aoi, The Council Fire</em></span><i>·</i><span>“The dawn is walking the land. Don’t let it find you asleep.” <em>Stone Breath</em></span><i>·</i><span>“I’ve had eighty-six years to practice.” <em>Ona, Stone Breath</em></span><i>·</i><span>“Nobody leaves this house hungry.” <em>Stone Breath</em></span><i>·</i><span>“There is room. There is always room.” <em>The Council Fire</em></span><i>·</i></div></div>
+  </div>
+  <p class="tsq-credit">Photograph: Nicolas Vollmer, <a href="https://commons.wikimedia.org/wiki/File:Vue_sur_Central_Park_depuis_le_sommet_du_Rockfeller_Center_(8902580642).jpg" rel="noopener">Wikimedia Commons</a>, CC BY 2.0</p>
+</div>
 
 <!-- ===== SECOND ON THE PAGE (12/2 Tony: "the welcome film with the picture of the app .. both are 2nd"): the welcome film (v3, real scenes) and the app video ===== -->
 <section class="app-front" id="welcome-film" aria-label="The welcome film and the Ancestral Peaks app">
@@ -820,6 +874,24 @@ html.founding-open .join .founding-block{display:block}
   </div>
 </section>
 
+<!-- ===== A LIT BANNER (12/10 sample): Tokyo ===== -->
+<div class="tsq" data-slot="1" role="region" aria-label="What is inside Ancestral Peaks">
+  <img class="tsq-photo" src="/home-sample/img/city-tokyo.jpg" alt="Towers and a curving bridge over the water in Tokyo at twilight" loading="lazy" decoding="async" style="object-position:58% 50%">
+  <div class="tsq-haze" aria-hidden="true"></div>
+  <p class="tsq-city" aria-hidden="true">Tokyo</p>
+  
+  <div class="tsq-copy">
+    <p class="tsq-head">Every room in the house. <span class="for-new">$24 a month.</span><span class="for-yearly">$29 for the year, kept for the first members.</span></p>
+    <p class="tsq-sub">Thirty workouts, twenty-two meditations, three books read aloud, and a family that teases you at the card table.</p>
+    <a class="btn gold" href="#join" data-offer="banner-middle-membership">See the membership <span class="arrow" aria-hidden="true">→</span></a>
+  </div>
+  <div class="tsq-board">
+    <div class="tsq-row one" aria-hidden="true"><div class="tsq-track"><span>Thirty workouts</span><i>✦</i><span>Twenty-two meditations</span><i>✦</i><span>Three books read aloud</span><i>✦</i><span>Five games</span><i>✦</i><span>Seventeen sessions by the fire</span><i>✦</i><span>First Light every weekday</span><i>✦</i><span>Every room in the house</span><i>✦</i><span>Thirty workouts</span><i>✦</i><span>Twenty-two meditations</span><i>✦</i><span>Three books read aloud</span><i>✦</i><span>Five games</span><i>✦</i><span>Seventeen sessions by the fire</span><i>✦</i><span>First Light every weekday</span><i>✦</i><span>Every room in the house</span><i>✦</i></div></div>
+    <div class="tsq-row two" aria-hidden="true"><div class="tsq-track"><span>Close your eyes. I will watch the swell. One of us should. <em>Nalu</em></span><i>·</i><span>I ran a hundred miles through the night. You can do the short one. <em>Tonas</em></span><i>·</i><span>Seventeen sessions and ten voice notes. I timed them. It is a habit. <em>Freya</em></span><i>·</i><span>Three books. I am in the first one. I come off well. <em>Austėja</em></span><i>·</i><span>You may deal. I will win. <em>Ona</em></span><i>·</i><span>You have fed everyone today. Sit. This cup is yours. <em>Rasa</em></span><i>·</i><span>Eight weeks, one training a week. I am writing down who finishes. <em>Illary</em></span><i>·</i><span>We are in the film. One of us has mentioned it. <em>Te Rangi and Aoi</em></span><i>·</i><span>The research is in here. I checked the numbers. Twice. <em>Käthe</em></span><i>·</i><span>Close your eyes. I will watch the swell. One of us should. <em>Nalu</em></span><i>·</i><span>I ran a hundred miles through the night. You can do the short one. <em>Tonas</em></span><i>·</i><span>Seventeen sessions and ten voice notes. I timed them. It is a habit. <em>Freya</em></span><i>·</i><span>Three books. I am in the first one. I come off well. <em>Austėja</em></span><i>·</i><span>You may deal. I will win. <em>Ona</em></span><i>·</i><span>You have fed everyone today. Sit. This cup is yours. <em>Rasa</em></span><i>·</i><span>Eight weeks, one training a week. I am writing down who finishes. <em>Illary</em></span><i>·</i><span>We are in the film. One of us has mentioned it. <em>Te Rangi and Aoi</em></span><i>·</i><span>The research is in here. I checked the numbers. Twice. <em>Käthe</em></span><i>·</i></div></div>
+  </div>
+  <p class="tsq-credit">Photograph: xegxef, <a href="https://commons.wikimedia.org/wiki/File:Illuminated_buildings_at_twilight_in_Minato-ku,_Tokyo,_view_from_Rainbow_Bridge_(2016-12-10_by_xegxef_@Pixabay_2086645).jpg" rel="noopener">Wikimedia Commons</a>, CC0</p>
+</div>
+
 <!-- ===== JOIN: the founding season and the two doors. Prices, plans, links and wording as they stood. ===== -->
 <section class="join h-sec" id="join" data-scene="creek" data-scene-label="the water over the pebbles">
   <div class="bg"><picture><source type="image/webp" srcset="/media/home/elden-headlamps-900.webp 900w, /media/home/elden-headlamps-1600.webp 1600w" sizes="100vw"><img src="/media/home/elden-headlamps-1600.jpg" srcset="/media/home/elden-headlamps-900.jpg 900w, /media/home/elden-headlamps-1600.jpg 1600w" sizes="100vw" alt="The lamps of climbers strung up Mount Fuji at blue hour" loading="lazy" decoding="async"></picture></div>
@@ -1015,6 +1087,24 @@ html.founding-open .join .founding-block{display:block}
 </section>
 
 
+
+<!-- ===== A LIT BANNER (12/10 sample): Vilnius ===== -->
+<div class="tsq" data-slot="2" role="region" aria-label="Survive. Remember. Pass on.">
+  <img class="tsq-photo" src="/home-sample/img/city-vilnius.jpg" alt="The rooftops and church towers of the old town of Vilnius under an evening sky" loading="lazy" decoding="async" style="object-position:72% 42%">
+  <div class="tsq-haze" aria-hidden="true"></div>
+  <p class="tsq-city" aria-hidden="true">Vilnius</p>
+  
+  <div class="tsq-copy">
+    <p class="tsq-head">Survive. Remember. Pass on.</p>
+    <p class="tsq-sub">Stories to pass on, so that what we know is carried on.</p>
+    <a class="btn gold" href="/begin/" data-offer="banner-bottom-begin">Begin free <span class="arrow" aria-hidden="true">→</span></a>
+  </div>
+  <div class="tsq-board">
+    <div class="tsq-row one" aria-hidden="true"><div class="tsq-track"><span>Išgyventi</span><i>✦</i><span>Prisiminti</span><i>✦</i><span>Perduoti</span><i>✦</i><span>Survive</span><i>✦</i><span>Remember</span><i>✦</i><span>Pass on</span><i>✦</i><span>Išgyventi</span><i>✦</i><span>Prisiminti</span><i>✦</i><span>Perduoti</span><i>✦</i><span>Survive</span><i>✦</i><span>Remember</span><i>✦</i><span>Pass on</span><i>✦</i></div></div>
+    <div class="tsq-row two" aria-hidden="true"><div class="tsq-track"><span>“The forest remembers. The letters remember. Now you remember too.” <em>Ona, Stone Breath</em></span><i>·</i><span>“Sit. Eat first. Then we’ll talk.” <em>Ona, Stone Breath</em></span><i>·</i><span>“Because you cannot censor the weather.” <em>Ona, Stone Breath</em></span><i>·</i><span>“Tomorrow I will give a little more, and trouble a little less.” <em>Ona, Stone Breath</em></span><i>·</i><span>“The ledger is clean. The morning is new.” <em>Ona, Stone Breath</em></span><i>·</i><span>“The forest remembers. The letters remember. Now you remember too.” <em>Ona, Stone Breath</em></span><i>·</i><span>“Sit. Eat first. Then we’ll talk.” <em>Ona, Stone Breath</em></span><i>·</i><span>“Because you cannot censor the weather.” <em>Ona, Stone Breath</em></span><i>·</i><span>“Tomorrow I will give a little more, and trouble a little less.” <em>Ona, Stone Breath</em></span><i>·</i><span>“The ledger is clean. The morning is new.” <em>Ona, Stone Breath</em></span><i>·</i></div></div>
+  </div>
+  <p class="tsq-credit">Photograph: Julia Karnavusha, <a href="https://unsplash.com/photos/a-city-with-many-buildings-HdofToH0dQg" rel="noopener">Unsplash</a></p>
+</div>
 
 <!-- ===== IN LITHUANIAN AND IN JAPANESE, one row (Tony 11/21: "Yes, add it" / "and lithuanian"). Films load only when pressed. ===== -->
 <section class="tongues" id="lithuanian">
@@ -1413,6 +1503,20 @@ window.seek = async t => { await AP.seekPage(t, { hold: 4, end: 46 }); return tr
       if (from) { from.textContent = lines[i].src || ''; from.hidden = !lines[i].src; }
       h.classList.remove('pop'); void h.offsetWidth; h.classList.add('pop');
     });
+  });
+})();
+
+/* 12/10: the cities behind the lit banners take turns, one step each day by the Arizona calendar. Without this script the page
+   still shows the first arrangement. */
+(function () {
+  var data = document.getElementById('tsqCities'), banners = document.querySelectorAll('.tsq[data-slot]'); if (!data || !banners.length) return;
+  var C; try { C = JSON.parse(data.textContent); } catch (e) { return; } if (!C || !C.length) return;
+  var day = Math.floor((Date.now() - 7 * 3600000) / 86400000);
+  Array.prototype.forEach.call(banners, function (b) {
+    var c = C[(Number(b.getAttribute('data-slot')) + day) % C.length], img = b.querySelector('.tsq-photo'), name = b.querySelector('.tsq-city'), cr = b.querySelector('.tsq-credit');
+    if (!c || !img) return; var src = '/home-sample/img/' + c.img;
+    if (img.getAttribute('src') !== src) img.setAttribute('src', src);
+    img.setAttribute('alt', c.alt); img.style.objectPosition = c.pos; if (name) name.textContent = c.city; if (cr) cr.innerHTML = c.credit;
   });
 })();
 </script>
