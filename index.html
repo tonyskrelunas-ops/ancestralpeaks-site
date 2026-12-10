@@ -724,19 +724,7 @@ html.founding-open .join .founding-block{display:block}
   .ritual .steps li>span{margin-top:.2rem;padding-top:0}
 }
 
-/* 12/10 3:12 pm, Tony's phone picture of his opening: "Come in" and "Workouts" sat under the floating menu and the sound label, because
-   the words above them had grown. On phones the opening now starts just under the top bar and is set a little tighter, so both buttons
-   are seen on the first screen. Not a word is dropped. */
-@media (max-width:600px){
-  html .arrive{align-items:flex-start}
-  html .arrive .copy{padding-top:calc(var(--bar-h) + 6px)}
-  html .arrive .hello{font-size:1.1rem;margin-bottom:.4rem}
-  html .arrive h1{font-size:2.4rem}
-  html .arrive .lede{margin-top:.7rem;font-size:1rem;line-height:1.4}
-  html .arrive .inside-line{margin-top:.5rem;font-size:.88rem;line-height:1.4}
-  html .arrive .acts{margin-top:.7rem;gap:.6rem .9rem}
-  html .arrive .acts .btn{padding:.85em 1.5em;font-size:1rem}
-}
+/* 12/10 3:35 pm: the tighter opening for phones (5bf2c94) was taken back out on his word ("Go back to what was before the last change today"). */
 </style>
 </head>
 <body>
@@ -744,6 +732,39 @@ html.founding-open .join .founding-block{display:block}
 <header data-ap-nav data-active="/" data-menu-image="/media/oakcreek-rim-1000.jpg"></header>
 
 <!-- ===== THE OPENING: the film (the headlamps of mile 95 first), his headline, one promise, one button ===== -->
+<!-- ===== THE OPENING IS THE BILLBOARD (12/10/2026): the evening cities turning one after another, and on them, in plain words, what this is and how to begin.
+     3:30 pm, Tony: "I'm not sure we need the waterfall at the top as the banner I thought with the rotating pictures of the cities was gonna be at the top",
+     "The pics arent rotating at the top". The waterfall stays where it was, in his opening just below. ===== -->
+<section class="tsq bb" id="open" data-slot="0" data-scene="creek" data-scene-label="Peaks Opening, an original score" aria-label="Ancestral Peaks: what it is, what is inside, and how to begin">
+  <img class="tsq-photo on" src="/home-sample/img/city-new-york.jpg" alt="Central Park and the lights of Manhattan at dusk, seen from high above" fetchpriority="high" decoding="async" style="object-position:50% 38%">
+  <div class="tsq-haze" aria-hidden="true"></div>
+  <div class="bb-in">
+    <p class="tsq-city" aria-hidden="true">New York</p>
+    <div class="bb-screen">
+      <p class="bb-brand" aria-hidden="true">Ancestral Peaks</p>
+      <div class="bb-pages" id="bbPages">
+        <p class="bb-page on">Everything that steadies a person, <span>tied together in one day.</span></p>
+        <p class="bb-page" aria-hidden="true">Meditation with sound. Workouts on the beat. <span>Three books read aloud.</span></p>
+        <p class="bb-page" aria-hidden="true">First light. The day’s work. Evening. <span>Night.</span></p>
+        <p class="bb-page" aria-hidden="true">A ritual to the day, and to the prayer. <span>It worked for thousands of years.</span></p>
+      </div>
+      <div class="bb-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+      <p class="bb-what">Guided meditation and sound, workouts with a coach on the beat, three books read aloud, films, and games at the family table.</p>
+      <p class="bb-offer"><b>Begin free for three months.</b> <span class="for-new">The whole house is $24 a month.</span><span class="for-yearly">The whole house is $29 for the year, kept for the first members.</span></p>
+      <div class="bb-acts">
+        <a class="btn gold" href="/begin/" data-offer="banner-top-begin">Begin free <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="bb-watch" href="#welcome-film" aria-label="Watch the welcome film, three minutes"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i><span class="long">Watch the welcome</span><span class="short">Welcome, 3 min</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="tsq-board">
+    <div class="tsq-row one" aria-hidden="true"><div class="tsq-track"><span>Meditation with sound</span><i>✦</i><span>Reading</span><i>✦</i><span>Disciplined exercise</span><i>✦</i><span>Good food</span><i>✦</i><span>A purpose</span><i>✦</i><span>A good relationship with stress</span><i>✦</i><span>Honor and the teachings</span><i>✦</i><span>Stories to pass on</span><i>✦</i><span>A ritual to the day</span><i>✦</i><span>And to the prayer</span><i>✦</i><span>Ways that worked for thousands of years</span><i>✦</i><span>Meditation with sound</span><i>✦</i><span>Reading</span><i>✦</i><span>Disciplined exercise</span><i>✦</i><span>Good food</span><i>✦</i><span>A purpose</span><i>✦</i><span>A good relationship with stress</span><i>✦</i><span>Honor and the teachings</span><i>✦</i><span>Stories to pass on</span><i>✦</i><span>A ritual to the day</span><i>✦</i><span>And to the prayer</span><i>✦</i><span>Ways that worked for thousands of years</span><i>✦</i></div></div>
+    <div class="tsq-row two" aria-hidden="true"><div class="tsq-track"><span>“Sit. Eat first. Then we’ll talk.” <em>Ona, Stone Breath</em></span><i>·</i><span>“Excuses are for losers.” <em>Ugnė, Stone Breath</em></span><i>·</i><span>“We kept the cargo and we lost the carry.” <em>The Far Messengers</em></span><i>·</i><span>“I am going to be insufferable about it.” “Be less.” <em>Te Rangi and Aoi, The Council Fire</em></span><i>·</i><span>“The dawn is walking the land. Don’t let it find you asleep.” <em>Stone Breath</em></span><i>·</i><span>“I’ve had eighty-six years to practice.” <em>Ona, Stone Breath</em></span><i>·</i><span>“Nobody leaves this house hungry.” <em>Stone Breath</em></span><i>·</i><span>“There is room. There is always room.” <em>The Council Fire</em></span><i>·</i><span>“Sit. Eat first. Then we’ll talk.” <em>Ona, Stone Breath</em></span><i>·</i><span>“Excuses are for losers.” <em>Ugnė, Stone Breath</em></span><i>·</i><span>“We kept the cargo and we lost the carry.” <em>The Far Messengers</em></span><i>·</i><span>“I am going to be insufferable about it.” “Be less.” <em>Te Rangi and Aoi, The Council Fire</em></span><i>·</i><span>“The dawn is walking the land. Don’t let it find you asleep.” <em>Stone Breath</em></span><i>·</i><span>“I’ve had eighty-six years to practice.” <em>Ona, Stone Breath</em></span><i>·</i><span>“Nobody leaves this house hungry.” <em>Stone Breath</em></span><i>·</i><span>“There is room. There is always room.” <em>The Council Fire</em></span><i>·</i></div></div>
+    <div class="tsq-row three" aria-hidden="true"><div class="tsq-track"><span lang="ja">いにしえの技術を、現代（いま）の暮らしへ。</span><i>✦</i><span lang="lt">Senovės technologija šiuolaikiniam gyvenimui.</span><i>✦</i><span lang="ja">足りないのは、努力ではありません。</span><i>✦</i><span lang="lt">Tau trūksta ne pastangų.</span><i>✦</i><span lang="ja">まず、ひとつの道具を。</span><i>✦</i><span lang="lt">Pradėk nuo vieno įrankio.</span><i>✦</i><span lang="ja">石を選ぶ。水に感謝する。</span><i>✦</i><span lang="lt">Pasirink savo akmenį. Padėkok vandeniui.</span><i>✦</i><span lang="lt">Išgyventi. Prisiminti. Perduoti.</span><i>✦</i><span lang="ja">いにしえの技術を、現代（いま）の暮らしへ。</span><i>✦</i><span lang="lt">Senovės technologija šiuolaikiniam gyvenimui.</span><i>✦</i><span lang="ja">足りないのは、努力ではありません。</span><i>✦</i><span lang="lt">Tau trūksta ne pastangų.</span><i>✦</i><span lang="ja">まず、ひとつの道具を。</span><i>✦</i><span lang="lt">Pradėk nuo vieno įrankio.</span><i>✦</i><span lang="ja">石を選ぶ。水に感謝する。</span><i>✦</i><span lang="lt">Pasirink savo akmenį. Padėkok vandeniui.</span><i>✦</i><span lang="lt">Išgyventi. Prisiminti. Perduoti.</span><i>✦</i></div></div>
+  </div>
+  <p class="tsq-credit">Photograph: Nicolas Vollmer, <a href="https://commons.wikimedia.org/wiki/File:Vue_sur_Central_Park_depuis_le_sommet_du_Rockfeller_Center_(8902580642).jpg" rel="noopener">Wikimedia Commons</a>, CC BY 2.0</p>
+</section>
+
 <section class="arrive" id="top" data-scene="creek" data-scene-label="Peaks Opening, an original score">
   <div class="film" id="film" aria-hidden="true">
     <!-- 12/9, Tony: "the mountain with the headlamps right out.. it doesnt evoke anything": living water opens the page, then his own hand with the stone; the headlamps of mile 95 stay, seventh -->
