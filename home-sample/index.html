@@ -381,6 +381,9 @@ html.founding-open .join .founding-block{display:block}
 </style>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#100B0D">
+<link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/app/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -564,6 +567,23 @@ html.founding-open .join .founding-block{display:block}
 @media (prefers-reduced-motion:reduce){
   .host .face svg,.host .face img,.host .blink,.host .face i,.host .steam,.host .tw,.host .rock,.host .onair,.host .ember,.host .flick,.inside .lamps .win,.inside .lamps .smoke,.host.pop .bubble{animation:none!important}
 }
+
+/* ---- 12/10: the intent, laid out as a day ---- */
+.ritual{background:linear-gradient(180deg,#100B0D 0%,#15100f 100%)}
+.ritual .eyebrow{font:700 .74rem/1.3 "Hanken Grotesk",Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0 0 .8rem}
+.ritual .p{max-width:42rem}
+.ritual .sky{margin:clamp(22px,3vw,36px) 0 0;height:70px;border-radius:14px 14px 0 0;background:linear-gradient(90deg,#3a2a1c 0%,#b9853a 14%,#5f8fb0 38%,#5f8fb0 58%,#b0603a 76%,#1a1f3a 90%,#0b1022 100%);overflow:hidden}
+.ritual .sky svg{display:block;width:100%;height:100%}
+.ritual .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid rgba(255,255,255,.12);border-top:0;border-radius:0 0 14px 14px;overflow:hidden}
+.ritual .steps li{padding:clamp(16px,1.6vw,22px);background:rgba(26,20,21,.96);border-left:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;gap:.5rem}
+.ritual .steps li:first-child{border-left:0}
+.ritual .steps b{font-family:var(--display);font-weight:800;font-size:1.25rem;letter-spacing:-.01em;color:#fff}
+.ritual .steps p{margin:0;color:rgba(255,255,255,.8);font-size:.95rem;line-height:1.5}
+.ritual .steps span{margin-top:auto;padding-top:.4rem;display:flex;flex-wrap:wrap;gap:.35rem .9rem}
+.ritual .steps a{color:#fff;font-weight:600;font-size:.88rem;text-decoration:none;border-bottom:1.5px solid var(--gold);padding-bottom:1px}
+.ritual .why{margin-top:clamp(18px,2vw,26px);font-family:var(--display);font-weight:600;font-size:clamp(1.15rem,1rem + .7vw,1.55rem);line-height:1.22;color:#fff;max-width:36rem;text-wrap:balance}
+@media (max-width:900px){.ritual .steps{grid-template-columns:repeat(2,minmax(0,1fr))}.ritual .steps li:nth-child(3){border-left:0}.ritual .steps li:nth-child(n+3){border-top:1px solid rgba(255,255,255,.1)}}
+@media (max-width:560px){.ritual .steps{grid-template-columns:1fr}.ritual .steps li{border-left:0}.ritual .steps li+li{border-top:1px solid rgba(255,255,255,.1)}}
 </style>
 </head>
 <body>
@@ -590,7 +610,7 @@ html.founding-open .join .founding-block{display:block}
     <p class="hello reveal">Welcome. We are so happy you made the journey.</p>
     <h1 data-words="90">We are the far messengers now.</h1>
     <p class="lede reveal d2">Not a hero. A person who was carried, who is now carrying, for people they will not meet. This is the practice that keeps a carrier whole: a stone in the hand, a counted breath, and a story each morning.</p>
-    <p class="inside-line reveal d2"><b>Inside:</b> guided meditations and sound, workouts with a coach on the beat, three books read aloud, films, and the games of a far messenger’s evening.</p>
+    <p class="inside-line reveal d2">A way to live the day that worked for thousands of years: meditation with sound, reading, disciplined exercise, good food, a purpose, and stories to pass on.</p>
     <div class="acts reveal d3">
       <a class="btn gold" href="#inside">Come in</a>
       <a class="btn line wk-btn" href="/workouts/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12.5h4l2.5-6 4.5 11 2.5-5h5.5"/></svg>Workouts</a>
@@ -628,6 +648,23 @@ html.founding-open .join .founding-block{display:block}
 .carry-q .h-in{grid-template-columns:1fr;max-width:46rem;text-align:center}
 @media (max-width:760px){.af-in{grid-template-columns:1fr;gap:26px}.af-vid{width:250px;max-width:72vw;margin:0 auto}}
 </style>
+
+<!-- ===== THE INTENT (12/10 sample): what this place is for, laid out as a day ===== -->
+<section class="ritual h-sec" id="ritual" aria-label="What Ancestral Peaks is for">
+  <div class="h-in">
+    <p class="eyebrow reveal">What this place is for</p>
+    <h2 class="reveal">A ritual to the day, and to the prayer.</h2>
+    <p class="p reveal">Every people on earth kept one: a way to begin, to work, to come in at evening and to lie down, so that a person could carry a great deal and arrive whole. It worked for thousands of years. This is that way, kept for now.</p>
+    <div class="sky reveal" aria-hidden="true"><svg viewBox="0 0 800 70" preserveAspectRatio="none"><path id="ritArc" d="M10 62 Q400 -42 790 62" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.5" stroke-dasharray="2 8" stroke-linecap="round" vector-effect="non-scaling-stroke"/><circle r="7" fill="#F6DC97"><animateMotion dur="28s" repeatCount="indefinite"><mpath href="#ritArc"/></animateMotion></circle></svg></div>
+    <ol class="steps">
+      <li class="reveal"><b>First light</b><p>The breath, the stone, and a few minutes of sound and stillness before the day begins. A prayer, in your own people’s words.</p><span><a href="#first-light">First Light</a><a href="/journey-west/">Meditation, Sound and Breath</a></span></li>
+      <li class="reveal d1"><b>The day’s work</b><p>Disciplined exercise, good food, and a purpose to carry. A good relationship with stress: learned, practiced, and then trusted.</p><span><a href="/workouts/">Workouts</a><a href="/weeks/">The Eight Weeks</a><a href="/heal-the-healer/">Heal the Healer</a></span></li>
+      <li class="reveal d2"><b>Evening</b><p>Reading, the films, and a game at the table with people who tease you. Honor and the teachings, learned the way they always were: from each other.</p><span><a href="/reading/">The Reading Room</a><a href="/films/">Films</a><a href="/play/">Games</a></span></li>
+      <li class="reveal d3"><b>Night</b><p>A story told slowly, the way the elders told them, and the day set down. Then rest.</p><span><a href="/play/fireside/">Stories by the fire</a><a href="/listen/">The Listening Room</a></span></li>
+    </ol>
+    <p class="why reveal">And under all of it, the reason: stories to pass on, so that what we know is carried on.</p>
+  </div>
+</section>
 
 <!-- ===== WHAT IS INSIDE (12/9 sample): every room on one screen, each kept by someone from the books, who teases you in ===== -->
 <section class="inside h-sec" id="inside" aria-label="What is inside Ancestral Peaks">
