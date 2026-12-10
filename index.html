@@ -709,6 +709,20 @@ html.founding-open .join .founding-block{display:block}
 /* phones: the running lights sit just above the floating menu, where they are seen, and the city shows through them */
 @media (max-width:900px){.bb .tsq-board{margin-top:auto;margin-bottom:134px;background:rgba(7,6,10,.52)}.bb-in{flex:0 0 auto}.tsq.bb{min-height:100vh;min-height:100svh}.bb .tsq-credit{bottom:118px}}
 @media (max-width:900px) and (max-height:600px){.bb .tsq-row.three{display:none}}
+
+/* 12/10 3:15 pm, Tony, of the four parts of the day: "This looks lost", "This seems like a real weird set up. There's something missing to
+   this picture." What was missing was people. Each part now carries one of his own photographs already on the site: his hand with the
+   stone, the runner on the path, the elder's hands, the fire. They stand still (no zoom), small beside the words on a phone and across
+   the top of each part on a wide screen. */
+.ritual .steps .ph{display:block;overflow:hidden;background:#0d0a0b}
+.ritual .steps .ph img{display:block;width:100%;height:100%;object-fit:cover}
+@media (min-width:561px){.ritual .steps li{--pd:clamp(16px,1.6vw,22px)}.ritual .steps .ph{margin:calc(-1*var(--pd)) calc(-1*var(--pd)) .5rem;aspect-ratio:4/3}}
+@media (max-width:560px){
+  .ritual .steps li{display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:16px;row-gap:.35rem;align-items:start}
+  .ritual .steps .ph{grid-column:1;grid-row:1/span 3;width:104px;height:132px;border-radius:12px}
+  .ritual .steps li>b,.ritual .steps li>p,.ritual .steps li>span{grid-column:2}
+  .ritual .steps li>span{margin-top:.2rem;padding-top:0}
+}
 </style>
 </head>
 <body>
@@ -784,10 +798,10 @@ html.founding-open .join .founding-block{display:block}
     <p class="p reveal">Every people on earth kept one: a way to begin, to work, to come in at evening and to lie down, so that a person could carry a great deal and arrive whole. It worked for thousands of years. This is that way, kept for now.</p>
     <div class="sky reveal" aria-hidden="true"><svg viewBox="0 0 800 70" preserveAspectRatio="none"><path id="ritArc" d="M10 62 Q400 -42 790 62" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.5" stroke-dasharray="2 8" stroke-linecap="round" vector-effect="non-scaling-stroke"/><circle r="7" fill="#F6DC97"><animateMotion dur="28s" repeatCount="indefinite"><mpath href="#ritArc"/></animateMotion></circle></svg></div>
     <ol class="steps">
-      <li class="reveal"><b>First light</b><p>The breath, the stone, and a few minutes of sound and stillness before the day begins. A prayer, in your own people’s words.</p><span><a href="#first-light">First Light</a><a href="/journey-west/">Meditation, Sound and Breath</a></span></li>
-      <li class="reveal d1"><b>The day’s work</b><p>Disciplined exercise, good food, and a purpose to carry. A good relationship with stress: learned, practiced, and then trusted.</p><span><a href="/workouts/">Workouts</a><a href="/weeks/">The Eight Weeks</a><a href="/heal-the-healer/">Heal the Healer</a></span></li>
-      <li class="reveal d2"><b>Evening</b><p>Reading, the films, and a game at the table with people who tease you. Honor and the teachings, learned the way they always were: from each other.</p><span><a href="/reading/">The Reading Room</a><a href="/films/">Films</a><a href="/play/">Games</a></span></li>
-      <li class="reveal d3"><b>Night</b><p>A story told slowly, the way the elders told them, and the day set down. Then rest.</p><span><a href="/play/fireside/">Stories by the fire</a><a href="/listen/">The Listening Room</a></span></li>
+      <li class="reveal"><i class="ph"><img src="/media/img/hand-stone-800.jpg" alt="A hand holding a small stone beside running water" loading="lazy" decoding="async" style="object-position:50% 30%"></i><b>First light</b><p>The breath, the stone, and a few minutes of sound and stillness before the day begins. A prayer, in your own people’s words.</p><span><a href="#first-light">First Light</a><a href="/journey-west/">Meditation, Sound and Breath</a></span></li>
+      <li class="reveal d1"><i class="ph"><img src="/media/home/relay-path-900.jpg" alt="A runner on a path through golden grass" loading="lazy" decoding="async" style="object-position:50% 45%"></i><b>The day’s work</b><p>Disciplined exercise, good food, and a purpose to carry. A good relationship with stress: learned, practiced, and then trusted.</p><span><a href="/workouts/">Workouts</a><a href="/weeks/">The Eight Weeks</a><a href="/heal-the-healer/">Heal the Healer</a></span></li>
+      <li class="reveal d2"><i class="ph"><img src="/media/img/elder-hands-braiding-900.jpg" alt="An elder’s hands at work, with silver and turquoise rings" loading="lazy" decoding="async" style="object-position:50% 40%"></i><b>Evening</b><p>Reading, the films, and a game at the table with people who tease you. Honor and the teachings, learned the way they always were: from each other.</p><span><a href="/reading/">The Reading Room</a><a href="/films/">Films</a><a href="/play/">Games</a></span></li>
+      <li class="reveal d3"><i class="ph"><img src="/media/img/fire-circle-800.jpg" alt="A fire burning in a circle of earth at night" loading="lazy" decoding="async" style="object-position:50% 45%"></i><b>Night</b><p>A story told slowly, the way the elders told them, and the day set down. Then rest.</p><span><a href="/play/fireside/">Stories by the fire</a><a href="/listen/">The Listening Room</a></span></li>
     </ol>
     <p class="why reveal">And under all of it, the reason: stories to pass on, so that what we know is carried on.</p>
   </div>
