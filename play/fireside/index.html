@@ -66,6 +66,9 @@ main p.fine{color:rgba(255,255,255,.75)}
   main.cx{max-width:none;padding-inline:0;padding-top:6px}
   h1{font-size:3rem}
 }
+/* 12/10: the bedtime stories, under the four teaching stories */
+.night-h{margin:2.2rem 0 .4rem;font-size:1.5rem;line-height:1.1}
+.night-p{margin:0 0 .9rem;opacity:.85}
 </style>
 <!-- search and sharing (12/4/2026) -->
 <meta property="og:type" content="website">
@@ -93,6 +96,9 @@ main p.fine{color:rgba(255,255,255,.75)}
   <p>A cold winter evening in the mountains. Snow outside, the fire lit, the old hogan warm. This is when the stories are told.</p>
   <p id="say" class="fine">Push the button under the fire. Then choose a story, if you want one.</p>
   <ul class="stories" id="stories"></ul>
+  <h2 class="night-h">Ancestral bedtime stories</h2>
+  <p class="night-p">For the end of a long day. A slow story from the books, told the way the elders told them, to help you wind down. Lie back, turn the screen away, and let it go by. You do not need to follow every word.</p>
+  <ul class="stories" id="night"></ul>
   <p class="fine">Teaching stories from the Eight Weeks, told to be passed on. Nothing here describes a ceremony.</p>
 </main>
 
@@ -108,7 +114,10 @@ var STORIES=[
  {id:'memory', src:'audio/the-living-memory.mp3',  t:'The Living Memory',          d:'The families who carried a people’s whole history in the trained mind.', m:'1 minute', free:true},
  {id:'runner', src:'audio/the-runner.mp3',         t:'The Runner on Big Mountain', d:'A great-grandfather, a river stone, and a twenty-mile race.',            m:'3 minutes'},
  {id:'stars',  src:'audio/the-star-houses.mp3',    t:'The Star Houses',            d:'Mau, a voyaging canoe, and 2,500 miles of open ocean.',                  m:'3 minutes'},
- {id:'books',  src:'audio/the-book-carriers.mp3',  t:'The Book Carriers',          d:'Forty years of books carried through the forest at night.',              m:'2 minutes'}
+ {id:'books',  src:'audio/the-book-carriers.mp3',  t:'The Book Carriers',          d:'Forty years of books carried through the forest at night.',              m:'2 minutes'},
+ /* 12/10/2026, Tony: three "ancestral bed time stories" from the books; of Story One: "perfect .... these will go in the story section".
+    Told in the voice the site uses, slowly, with long silences. The file plays from his media server. */
+ {id:'ona',    src:'https://members.ancestralpeaks.com/p/stories/ona-s-kitchen.m4a', t:'Ona’s Kitchen', d:'From Stone Breath. A tired man is fed before he is asked anything. Nothing goes wrong in it.', m:'23 minutes', night:true}
 ];
 function $(s,r){return (r||document).querySelector(s);}
 var CALM=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -132,7 +141,7 @@ document.addEventListener('pointerdown',function(){ if(!scene.classList.contains
 var ICON={play:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.5 L16 10 L6 16.5 Z" fill="currentColor"/></svg>',
           pause:'<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4.5" y="3.5" width="4" height="13" rx="1" fill="currentColor"/><rect x="11.5" y="3.5" width="4" height="13" rx="1" fill="currentColor"/></svg>',
           shut:'<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="9" width="12" height="8" rx="2" fill="currentColor"/><path d="M6.5 9 V6.5 a3.5 3.5 0 0 1 7 0 V9" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>'};
-var list=$('#stories'), say=$('#say'), cur=null, bed=null;
+var list=$('#stories'), night=$('#night'), say=$('#say'), cur=null, bed=null, rest=0;
 var mus=null;
 function fireOn(v){ try{ if(!bed){bed=new Audio(FIRE);bed.loop=true;bed.volume=.5; mus=new Audio(MUSIC);mus.loop=true;mus.volume=.45;} [bed,mus].forEach(function(a){ if(v){var p=a.play(); if(p&&p.catch)p.catch(function(){});} else a.pause(); }); }catch(e){} }
 function duck(on){ if(mus)mus.volume=on?.16:.45; if(bed)bed.volume=on?.26:.5; }   // the fire and the music step back while a story is told, so the voice sits clearly on top
@@ -153,13 +162,15 @@ STORIES.forEach(function(s){
     if(!st.audio){
       st.audio=new Audio(s.src);
       st.audio.addEventListener('timeupdate',function(){ if(st.audio.duration)st.bar.style.width=(st.audio.currentTime/st.audio.duration*100).toFixed(1)+'%'; });
-      st.audio.addEventListener('ended',function(){ setState(st,false); st.bar.style.width='0'; say.textContent=all?'Stay as long as you like. Choose another story.':'Stay as long as you like. The other three stories are for members.'; });
+      st.audio.addEventListener('ended',function(){ setState(st,false); st.bar.style.width='0'; say.textContent=s.night?'The fire will go on a little while, and then rest.':(all?'Stay as long as you like. Choose another story.':'Stay as long as you like. The other three stories are for members.');
+        if(s.night){ clearTimeout(rest); rest=setTimeout(function(){ if(cur&&cur.audio&&!cur.audio.paused)return; var n=0, f=setInterval(function(){ n++; try{ if(bed)bed.volume=Math.max(0,.5*(1-n/30)); if(mus)mus.volume=Math.max(0,.45*(1-n/30)); }catch(e){} if(n>=30){ clearInterval(f); ambient(false); try{ if(bed)bed.volume=.5; if(mus)mus.volume=.45; }catch(e){} } },1000); },150000); }   // a bedtime story: the fire and the music stay about two and a half minutes, then fade over thirty seconds
+      });
       st.audio.addEventListener('error',function(){ setState(st,false); say.textContent='That story would not load. Check your connection and try again.'; });
     }
-    cur=st; if(!ambOn&&!ambOff)ambient(true); setState(st,true); say.textContent='Listening: '+s.t+'.';
+    clearTimeout(rest); cur=st; if(!ambOn&&!ambOff)ambient(true); setState(st,true); say.textContent='Listening: '+s.t+'.';
     var p=st.audio.play(); if(p&&p.catch)p.catch(function(){ setState(st,false); say.textContent='Tap the story once more to start it.'; });
   });
-  list.appendChild(li);
+  (s.night&&night?night:list).appendChild(li);
 });
 document.addEventListener('visibilitychange',function(){
   if(!document.hidden){ sceneOn(); return; }
