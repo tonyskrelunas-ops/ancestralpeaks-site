@@ -769,7 +769,7 @@ html.founding-open .join .founding-block{display:block}
       <p class="wf-cap"><b>Watch the welcome.</b> Three minutes: the crossings we all make, and what is inside Ancestral Peaks for each one.</p>
       <p class="wf-line">“The headlamps held the circle. They walked him home.” <span>Stone Breath, mile 95</span></p>
     </div>
-    <figure class="af-vid"><div class="ap-loop" data-src="/media/home/app-how-it-works-clean-540x960.mp4" data-poster="/media/home/app-how-it-works-poster.jpg" role="img" aria-label="How the Ancestral Peaks app works"></div></figure>
+    <figure class="af-vid"><div class="ap-loop" data-eager="1" data-src="/media/home/app-how-it-works-clean-540x960.mp4" data-poster="/media/home/app-how-it-works-poster.jpg" role="img" aria-label="How the Ancestral Peaks app works"></div></figure>
   </div>
 </section>
 <style>
@@ -1664,6 +1664,15 @@ window.seek = async t => { await AP.seekPage(t, { hold: 4, end: 46 }); return tr
     }, 6000);
   }
 })();
+
+/* 12/10/2026, Tony: "The animation takes time we dont have to start". The opening's first film (the waterfall) is fetched a moment after
+   the page opens, so it runs the instant the opening comes into view instead of starting to load then. */
+setTimeout(function () {
+  try {
+    var s = document.querySelector('#film .shot'), v = s && s._v;
+    if (v && !v.getAttribute('src') && s.dataset.src) { v.preload = 'auto'; v.src = s.dataset.src; v.load(); }
+  } catch (e) {}
+}, 1200);
 </script>
 </body>
 </html>

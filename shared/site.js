@@ -403,6 +403,9 @@ AP.loop = function(el){
   else if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) api.play(); else api.pause(); }), { rootMargin: '25% 0px 25% 0px', threshold: 0.01 });
     io.observe(el);
+    // 12/10/2026, Tony, of the animated phone: "The animation takes time we dont have to start". A clip marked data-eager is fetched a moment
+    // after the page opens, so it is already moving when it comes into view.
+    if (el.dataset.eager) setTimeout(() => { try { v.preload = 'auto'; api.load(); } catch (e) {} }, 900);
   } else api.play();
   el._loop = api; AP.loops.push(api); return api;
 };
