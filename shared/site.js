@@ -389,8 +389,8 @@ AP.loop = function(el){
   el.appendChild(v);
   const api = { el, video: v, loaded: false,
     load(){ if (api.loaded) return; api.loaded = true; v.src = el.dataset.src; v.load(); },
-    play(){ if (!AP.motion && !AP.render) return; api.load(); v.play().then(() => el.classList.add('playing')).catch(() => {}); },
-    pause(){ v.pause(); },
+    play(){ if (!AP.motion && !AP.render) return; api.want = true; api.load(); v.play().then(() => el.classList.add('playing')).catch(() => {}); },
+    pause(){ api.want = false; v.pause(); },
     seek(t){ return seekVideo(v, t); } };
   v.addEventListener('playing', () => el.classList.add('playing'));
   if (AP.render) { api.load(); v.pause(); el.classList.add('playing'); }
@@ -401,6 +401,10 @@ AP.loop = function(el){
   } else api.play();
   el._loop = api; AP.loops.push(api); return api;
 };
+/* 12/10/2026, Tony: "Movement and sound. Always." A phone in Low Power Mode holds every self-playing film still. A tap anywhere on the
+   page starts the ones that should be moving at that moment; nothing else is touched. */
+AP.wake = function(){ try { AP.loops.forEach(a => { if (a.want && a.video.paused) a.play(); }); } catch (e) {} };
+['touchend', 'click', 'keydown'].forEach(n => addEventListener(n, AP.wake, { capture: true, passive: true }));
 function seekVideo(v, t){
   return new Promise(res => {
     if (!v.src || v.readyState < 1) { const once = () => { v.removeEventListener('loadedmetadata', once); seekVideo(v, t).then(res); }; v.addEventListener('loadedmetadata', once); if (!v.src && v.parentElement && v.parentElement.dataset.src) v.src = v.parentElement.dataset.src; setTimeout(res, 1200); return; }

@@ -623,6 +623,11 @@ html.founding-open .join .founding-block{display:block}
 .tsq-row.two{padding-bottom:.3rem}
 @keyframes tsqRun{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.tsq-track,.tsq-haze::before,.tsq-sign{animation:none}.tsq-row{overflow-x:auto}}
+
+/* 12/10/2026, Tony, with a picture from his phone: "Weird dark area". Since the welcome line and the Inside line were added the opening
+   runs taller than a phone screen, so the 150 px kept clear for the floating menu showed as an empty dark band under "Rest first".
+   On phones the opening now ends just under its last line and the welcome film follows at once. */
+@media (max-width:900px) and (max-height:900px){html .arrive .copy{padding-bottom:30px}}
 </style>
 </head>
 <body>
@@ -1526,6 +1531,19 @@ window.seek = async t => { await AP.seekPage(t, { hold: 4, end: 46 }); return tr
     if (img.getAttribute('src') !== src) img.setAttribute('src', src);
     img.setAttribute('alt', c.alt); img.style.objectPosition = c.pos; if (name) name.textContent = c.city; if (cr) cr.innerHTML = c.credit;
   });
+})();
+
+/* 12/10/2026, Tony: "Movement and sound. Always." A phone in Low Power Mode holds the opening's films still (the waterfall, the creek).
+   A tap anywhere starts whichever of them should be moving at that moment. */
+(function () {
+  function wake() {
+    try {
+      Array.prototype.forEach.call(document.querySelectorAll('#film .shot'), function (s) {
+        var v = s._v; if (v && s._on && v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      });
+    } catch (e) {}
+  }
+  ['touchend', 'click', 'keydown'].forEach(function (n) { addEventListener(n, wake, { capture: true, passive: true }); });
 })();
 </script>
 </body>

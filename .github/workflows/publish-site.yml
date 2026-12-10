@@ -1,0 +1,32 @@
+# Publishes the site to GitHub Pages and waits up to 40 minutes for the files to arrive.
+# GitHub's own publish step stops waiting at 10 minutes, which this site's size outgrew on 12/10/2026 (Tony's yes that day).
+# To go back to the old way: repository Settings > Pages > Source > "Deploy from a branch" (launch, / root), and remove this file.
+name: Publish the site
+on:
+  push:
+    branches: [launch]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v4
+        with:
+          timeout: 2400000
