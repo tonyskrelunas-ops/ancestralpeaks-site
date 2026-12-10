@@ -233,9 +233,7 @@ html[data-scene].sound-on .ap-scene-chip{opacity:1;transform:none}
 
 /* ---------- reduced motion ---------- */
 @media (prefers-reduced-motion:reduce){
-  .reveal,[data-words] .w{transition:none;opacity:1;transform:none}
   .kb>img,.kb>video,.kb>.ap-loop>video{transform:none}
-  .ap-sound[aria-pressed="true"] i b{animation:none}
   .ap-menu{transition:none}
 }
 
@@ -342,12 +340,6 @@ html.gated,html.gated body{overflow:hidden}
 @keyframes apPulse{0%{box-shadow:0 0 0 0 rgba(209,166,60,.5)}70%{box-shadow:0 0 0 18px rgba(209,166,60,0)}100%{box-shadow:0 0 0 0 rgba(209,166,60,0)}}
 .ap-thumb::before{content:"";position:absolute;left:14%;right:14%;top:-1px;height:1px;pointer-events:none;background:linear-gradient(90deg,rgba(209,166,60,0),rgba(209,166,60,.9),rgba(209,166,60,0))}
 .ap-thumb a[aria-current="page"] svg{filter:drop-shadow(0 0 6px rgba(209,166,60,.7))}
-@media (prefers-reduced-motion:reduce){
-  .ap-bar .ap-mark svg path{animation:none;stroke-dashoffset:0}
-  .ap-bar .ap-mark svg ellipse{animation:none;opacity:.9}
-  .btn.earth::after,.btn.light::after{display:none}
-  .wf-go .pl{animation:none}
-}
 
 /* ===== 11/25, the business plan of 11/24 =====
    The founding season's line across the top of every page (it shows only from 11/27 to 12/31, see AP.founding in site.js),

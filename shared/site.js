@@ -19,7 +19,11 @@ AP.ease = ease; AP.clamp = clamp; AP.breathe = breathe;
 AP.render = location.hash === '#render' || !!window.__render;   // frame renderer (render.js): deterministic, no smoothing
 AP.flat   = location.hash === '#flat'   || !!window.__flat;     // full-page screenshots: no pinned scenes
 AP.prefersReduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-AP.motion = !AP.render && !AP.prefersReduced;                    // run continuous animation?
+// 12/10/2026, Tony: "Movement and sound. Always." The films and the gentle animations run on every phone, also one set to reduce
+// motion (the waterfall and his animations had stopped on his iPhone). On such a phone only what moves with the scroll or zooms stays still:
+// smooth scrolling, parallax and the opening film's slow drift (AP.calm).
+AP.calm = !AP.render && AP.prefersReduced;
+AP.motion = !AP.render;                                          // run continuous animation?
 AP.fileMode = location.protocol === 'file:';                     // opened from a folder: Web Audio cannot read media elements
 if (AP.render) html.classList.add('render');
 if (AP.flat) html.classList.add('flat');
@@ -341,7 +345,7 @@ AP.lenis = null;
 AP.smooth = function(){
   if (!AP.gsap || !AP.ST) return;
   AP.gsap.registerPlugin(AP.ST);
-  if (window.Lenis && AP.motion && !AP.flat) {
+  if (window.Lenis && AP.motion && !AP.calm && !AP.flat) {
     AP.lenis = new window.Lenis({ lerp: 0.085, smoothWheel: true, wheelMultiplier: 0.9 });
     AP.lenis.on('scroll', AP.ST.update);
     AP.gsap.ticker.add(time => AP.lenis.raf(time * 1000));
@@ -357,7 +361,7 @@ AP.scrollTo = function(target, opts){
 // [data-parallax="0.25"] moves the element against the scroll by that fraction of its parent's travel
 AP.parallax = function(root){
   const els = $$('[data-parallax]', root); if (!els.length) return;
-  if (!AP.gsap || !AP.ST || !AP.motion) return;
+  if (!AP.gsap || !AP.ST || !AP.motion || AP.calm) return;
   els.forEach(el => {
     const p = Number(el.dataset.parallax) || .2, trig = el.closest('[data-parallax-trigger]') || el.parentElement;
     AP.gsap.fromTo(el, { yPercent: -p * 50 }, { yPercent: p * 50, ease: 'none', scrollTrigger: { trigger: trig, start: 'top bottom', end: 'bottom top', scrub: AP.render ? true : 0.6 } });

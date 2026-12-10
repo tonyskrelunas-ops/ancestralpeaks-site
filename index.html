@@ -563,9 +563,6 @@ html.founding-open .join .founding-block{display:block}
 .again .p b{color:#fff}
 .again .acts{margin-top:1.5rem;display:flex;flex-wrap:wrap;gap:.9rem 1.2rem;justify-content:center}
 
-@media (prefers-reduced-motion:reduce){
-  .host .face svg,.host .face img,.host .blink,.host .face i,.host .steam,.host .tw,.host .rock,.host .onair,.host .ember,.host .flick,.inside .lamps .win,.inside .lamps .smoke,.host.pop .bubble{animation:none!important}
-}
 
 /* ---- 12/10: the intent, laid out as a day ---- */
 .ritual{background:linear-gradient(180deg,#100B0D 0%,#15100f 100%)}
@@ -622,7 +619,6 @@ html.founding-open .join .founding-block{display:block}
 .tsq-row.three i{font-style:normal;margin:0 1.1rem;color:#E2572B;font-size:.8rem}
 .tsq-row.two{padding-bottom:.3rem}
 @keyframes tsqRun{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.tsq-track,.tsq-haze::before,.tsq-sign{animation:none}.tsq-row{overflow-x:auto}}
 
 /* 12/10/2026, Tony, with a picture from his phone: "Weird dark area". Since the welcome line and the Inside line were added the opening
    runs taller than a phone screen, so the 150 px kept clear for the floating menu showed as an empty dark band under "Rest first".
@@ -1206,7 +1202,7 @@ const film = (function(){
       if (i === 0 && tt >= DUR - FADE) { o = ease((tt - (DUR - FADE)) / FADE); local = (tt - (DUR - FADE)) / (durs[0] + FADE); }
       s.style.opacity = o.toFixed(3);
       s.style.zIndex = o > 0 ? (i === 0 && tt >= DUR - FADE ? 6 : 2 + (i % 4)) : 1;
-      s.style.transform = o > 0 ? `scale(${(1 + ZOOM * local).toFixed(4)}) translate(${((i % 2 ? 1 : -1) * 1.1 * local).toFixed(3)}%, ${(-0.7 * local).toFixed(3)}%)` : '';
+      s.style.transform = (o > 0 && !AP.calm) ? `scale(${(1 + ZOOM * local).toFixed(4)}) translate(${((i % 2 ? 1 : -1) * 1.1 * local).toFixed(3)}%, ${(-0.7 * local).toFixed(3)}%)` : '';
       if (s._v) turn(s, o > 0);
     });
     return tt;
