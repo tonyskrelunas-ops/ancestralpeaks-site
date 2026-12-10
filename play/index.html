@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Games and fireside stories · Ancestral Peaks</title>
-<meta name="description" content="Five games and four stories told by the fire: three family card tables for members, Navajo 10, Koi-Koi and a Lithuanian evening, and The Crossing and Open Water.">
+<meta name="description" content="Five games, and stories told by the fire: three family card tables for members, Navajo 10, Koi-Koi and a Lithuanian evening, and The Crossing and Open Water.">
 <link rel="stylesheet" href="../shared/vendor/lenis.css?v=1108e">
 <link rel="stylesheet" href="../shared/site.css?v=1126p">
 <link rel="stylesheet" href="../css/pages.css?v=1126t">
@@ -29,6 +29,46 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="1600">
 <meta name="twitter:card" content="summary_large_image">
+<style>
+/* 12/10/2026, Tony: "the story section of the room and fire in the cabin is gone", "here we added more storeis.. all gone",
+   "no in the games, fireside stories .. i thought that was all one room". The fire room lives in this room again: the hogan with
+   its fire, the fire and music, the four teaching stories and the bedtime stories, all played right here. By the Fire
+   (fireside/) stays as it is, for anyone who wants the fire room on its own. */
+.fr{position:relative;background:linear-gradient(180deg,#100B0D 0%,#120A07 45%,#0B0706 100%);color:#fff;padding:clamp(48px,8vw,104px) var(--gutter,20px) clamp(52px,8vw,110px);scroll-margin-top:12px}
+.fr-in{max-width:1160px;margin:0 auto;display:grid;gap:22px}
+.fr-scene{position:relative;border-radius:18px;overflow:hidden;background:#0B0706;aspect-ratio:3/2;transform:translateZ(0);box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.fr-scene .still{display:block;width:100%;height:auto}
+.fr-scene video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s;pointer-events:none}
+.fr-scene video.live{opacity:1}
+.fr-scene .glow{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1.6s;background:radial-gradient(ellipse 60% 45% at 50% 82%,rgba(255,170,80,.16),rgba(255,170,80,0) 70%)}
+.fr.telling .fr-scene .glow{opacity:1}
+.fr-amb{display:flex;align-items:center;justify-content:center;gap:.6em;width:100%;margin-top:12px;min-height:60px;padding:14px 18px;border-radius:999px;border:1.5px solid var(--amber);background:var(--amber);color:#1B120D;font:inherit;font-weight:700;font-size:1.02rem;line-height:1.25;text-align:center;cursor:pointer}
+.fr-amb[aria-pressed="true"]{background:#2E1F14;color:#fff}
+.fr-move{font-weight:600;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin:0 0 .6rem}
+.fr h2{font-size:clamp(2.4rem,1.6rem + 4vw,4.2rem);color:#fff}
+.fr-copy>p{margin-top:.9rem;color:rgba(255,255,255,.88);font-size:clamp(1.02rem,.98rem + .3vw,1.15rem);line-height:1.5;max-width:36rem}
+.fr-copy>p.fr-say{color:var(--amber);font-size:1rem}
+.fr h3{margin:2.2rem 0 .2rem;font-size:clamp(1.45rem,1.2rem + 1vw,1.9rem);line-height:1.1;color:#fff}
+.fr-copy>p.fr-night{margin-top:.5rem;opacity:.9}
+.fr-copy>p.fr-fine{font-size:.9rem;color:rgba(255,255,255,.7);line-height:1.45;margin-top:1.4rem}
+.fr-copy>p.fr-fine a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1.5px solid var(--amber);white-space:nowrap}
+.fr-list{list-style:none;padding:0;margin:1.1rem 0 0;display:flex;flex-direction:column;gap:10px;max-width:40rem}
+.fr-list button{width:100%;display:flex;align-items:center;gap:14px;text-align:left;background:#2E1F14;border:1.5px solid #6B4A2E;border-radius:18px;padding:16px;color:#fff;min-height:84px;font:inherit;cursor:pointer;transition:background .25s,border-color .25s}
+.fr-list button:hover{background:#3A2819;border-color:var(--amber)}
+.fr-list .dot{flex:0 0 46px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--amber);color:#1B120D}
+.fr-list .dot svg{width:18px;height:18px}
+.fr-list .t{display:block;flex:1;min-width:0}
+.fr-list b{display:block;font-family:var(--display);font-weight:800;font-size:1.3rem;letter-spacing:-.02em;line-height:1.1}
+.fr-list .d{display:block;font-size:.98rem;line-height:1.35;color:rgba(255,255,255,.9);margin-top:4px}
+.fr-list small{display:inline-block;margin-top:6px;font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--amber)}
+.fr-list .bar{display:block;height:4px;border-radius:2px;background:rgba(255,255,255,.22);margin-top:8px;overflow:hidden}
+.fr-list .bar i{display:block;height:100%;width:0;background:var(--amber)}
+.fr-list li.on button{border-color:var(--amber);background:#4A3418}
+@media (min-width:900px){
+  .fr-in{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);column-gap:clamp(32px,4vw,64px);align-items:start}
+  .fr-view{position:sticky;top:calc(var(--bar-h,72px) + 20px)}
+}
+</style>
 </head>
 <body>
 <header data-ap-nav data-active="/play/" data-menu-image="../media/img/oakcreek-rim-1000.jpg"></header>
@@ -47,8 +87,36 @@
       <p class="lede">Rest and fun are important, most of all for someone carrying very important knowledge. A Far Messenger made time for both. The games here run on two tracks: games for a winter eve or a summer gathering, and games that teach, show and test the skills of the desert crossers and the ocean voyagers.</p>
       <div class="acts">
         <a class="btn light" href="crossing/">Play The Crossing <span class="arrow">&rarr;</span></a>
-        <a class="btn ghost" href="fireside/">Come in by the fire</a>
+        <a class="btn ghost" href="#fire">Come in by the fire</a>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- BY THE FIRE, in this room (12/10/2026, Tony: "i thought that was all one room"). The same hogan, fire, music and stories as fireside/. -->
+<section class="fr" id="fire" data-scene="hearth" data-scene-label="the fire" aria-labelledby="fr-h">
+  <div class="fr-in">
+    <div class="fr-view">
+      <div class="fr-scene"><img class="still" src="fireside/scene-poster.jpg" width="1200" height="800" alt="Inside a log hogan at night. A fire burns in the middle of the floor, and stars show through the smoke hole in the roof." loading="lazy" decoding="async"><video id="fr-scene" src="fireside/scene.mp4" poster="fireside/scene-poster.jpg" width="1200" height="800" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video><div class="glow" aria-hidden="true"></div></div>
+      <button type="button" class="fr-amb" id="fr-amb" aria-pressed="false">Push for a crackling fire and music on a winter eve</button>
+    </div>
+    <div class="fr-copy">
+      <p class="fr-move">Come in. Sit down.</p>
+      <h2 id="fr-h">By the Fire</h2>
+      <p>A cold winter evening in the mountains. Snow outside, the fire lit, the old hogan warm. This is when the stories are told.</p>
+      <p class="fr-say" id="fr-say" aria-live="polite">Push the button under the fire. Then choose a story, if you want one.</p>
+      <ul class="fr-list" id="fr-stories">
+      <li data-src="fireside/audio/the-living-memory.mp3"><button type="button" aria-pressed="false"><span class="dot"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.5 L16 10 L6 16.5 Z" fill="currentColor"/></svg></span><span class="t"><b>The Living Memory</b><span class="d">The families who carried a people&rsquo;s whole history in the trained mind.</span><small>1 minute &middot; free</small><span class="bar"><i></i></span></span></button></li>
+      <li data-src="fireside/audio/the-runner.mp3"><button type="button" aria-pressed="false"><span class="dot"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.5 L16 10 L6 16.5 Z" fill="currentColor"/></svg></span><span class="t"><b>The Runner on Big Mountain</b><span class="d">A great-grandfather, a river stone, and a twenty-mile race.</span><small>3 minutes</small><span class="bar"><i></i></span></span></button></li>
+      <li data-src="fireside/audio/the-star-houses.mp3"><button type="button" aria-pressed="false"><span class="dot"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.5 L16 10 L6 16.5 Z" fill="currentColor"/></svg></span><span class="t"><b>The Star Houses</b><span class="d">Mau, a voyaging canoe, and 2,500 miles of open ocean.</span><small>3 minutes</small><span class="bar"><i></i></span></span></button></li>
+      <li data-src="fireside/audio/the-book-carriers.mp3"><button type="button" aria-pressed="false"><span class="dot"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.5 L16 10 L6 16.5 Z" fill="currentColor"/></svg></span><span class="t"><b>The Book Carriers</b><span class="d">Forty years of books carried through the forest at night.</span><small>2 minutes</small><span class="bar"><i></i></span></span></button></li>
+      </ul>
+      <h3>Ancestral bedtime stories</h3>
+      <p class="fr-night">For the end of a long day. A slow story from the books, told the way the elders told them, to help you wind down. Lie back, turn the screen away, and let it go by. You do not need to follow every word.</p>
+      <ul class="fr-list" id="fr-night">
+      <li data-src="https://members.ancestralpeaks.com/p/stories/ona-s-kitchen.m4a" data-night="1"><button type="button" aria-pressed="false"><span class="dot"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.5 L16 10 L6 16.5 Z" fill="currentColor"/></svg></span><span class="t"><b>Ona&rsquo;s Kitchen</b><span class="d">From Stone Breath. A tired man is fed before he is asked anything. Nothing goes wrong in it.</span><small>23 minutes</small><span class="bar"><i></i></span></span></button></li>
+      </ul>
+      <p class="fr-fine">Teaching stories from the Eight Weeks, told to be passed on. Nothing here describes a ceremony. <a href="fireside/">Sit in the fire room on its own &rarr;</a></p>
     </div>
   </div>
 </section>
@@ -76,7 +144,7 @@
     <div class="doors reveal">
       <a class="door" href="crossing/"><img src="../media/img/cover-council-fire-900.jpg" alt=""><div><b>The Crossing</b><span>A five-minute game. It follows &ldquo;A Crossing to Play&rdquo; in The Council Fire, and it ends at the fire.</span></div><span class="arrow">&rarr;</span></a>
       <a class="door" href="open-water/"><img src="../media/img/cover-far-messengers-900.jpg" alt=""><div><b>Open Water</b><span>A star and ocean navigation game in six scenes, from The Far Messengers.</span></div><span class="arrow">&rarr;</span></a>
-      <a class="door" href="fireside/"><img src="../media/fire-circle-800.jpg" alt=""><div><b>By the Fire</b><span>A real flame, the sound of the fire, soft music, and four stories to choose.</span></div><span class="arrow">&rarr;</span></a>
+      <a class="door" href="fireside/"><img src="../media/fire-circle-800.jpg" alt=""><div><b>By the Fire</b><span>A real flame, the sound of the fire, soft music, four stories and a bedtime story.</span></div><span class="arrow">&rarr;</span></a>
     </div>
     <p class="reveal">We spent significant time and research bringing together games that have lived for generations, and will go on living seven generations out and more. We are studying every side of Far Messenger lifeways, and more games are on the way.</p>
   </div>
@@ -90,6 +158,73 @@
 <script src="../shared/site.js?v=1127a"></script>
 <script src="../js/pages.js?v=1108e"></script>
 
+<script>
+/* BY THE FIRE, in this room (12/10/2026). The stories, the fire and the music are the ones in fireside/; nothing new was recorded.
+   "Movement and sound. Always.": the fire film runs on every phone; a first touch starts it on a phone that held it back. */
+(function(){
+'use strict';
+var room=document.getElementById('fire'); if(!room)return;
+var $=function(s,r){return (r||document).querySelector(s);};
+var scene=$('#fr-scene'), say=$('#fr-say'), amb=$('#fr-amb');
+var ICON={play:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.5 L16 10 L6 16.5 Z" fill="currentColor"/></svg>',
+          pause:'<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4.5" y="3.5" width="4" height="13" rx="1" fill="currentColor"/><rect x="11.5" y="3.5" width="4" height="13" rx="1" fill="currentColor"/></svg>'};
+/* the room's film */
+var seen=false;
+function sceneOn(){ if(document.hidden||!scene)return; try{ var p=scene.play(); if(p&&p.catch)p.catch(function(){}); }catch(e){} }
+if(scene){
+  scene.addEventListener('playing',function(){ scene.classList.add('live'); });
+  scene.addEventListener('error',function(){ scene.classList.remove('live'); });
+  if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ es.forEach(function(e){ seen=e.isIntersecting; if(seen)sceneOn(); }); },{rootMargin:'200px 0px'}).observe(room); } else { seen=true; }
+  sceneOn();
+  document.addEventListener('pointerdown',function(){ if(!scene.classList.contains('live'))sceneOn(); },{passive:true});
+}
+/* the fire and the music */
+var bed=null, mus=null, ambOn=false, ambOff=false, cur=null, rest=0;
+function fireOn(v){ try{ if(!bed){ bed=new Audio('fireside/audio/fire.mp3'); bed.loop=true; bed.volume=.5; mus=new Audio('fireside/audio/music.mp3'); mus.loop=true; mus.volume=.45; }
+  [bed,mus].forEach(function(a){ if(v){ var p=a.play(); if(p&&p.catch)p.catch(function(){}); } else a.pause(); }); }catch(e){} }
+function duck(on){ if(mus)mus.volume=on?.16:.45; if(bed)bed.volume=on?.26:.5; }   // the fire and the music step back while a story is told
+function quietSite(){ try{ if(window.AP&&AP.sound&&AP.sound.on)AP.sound.stop(); }catch(e){} }   // one fire at a time: the page's own sound layer rests
+function ambient(v){ ambOn=v; if(v)quietSite(); fireOn(v); amb.setAttribute('aria-pressed',String(v)); amb.textContent=v?'The fire and the music are on. Push to quiet them.':'Push for a crackling fire and music on a winter eve'; }
+amb.addEventListener('click',function(){ ambOff=ambOn; ambient(!ambOn); sceneOn(); });
+/* the stories */
+function setState(st,on){ duck(on); st.li.classList.toggle('on',on); st.dot.innerHTML=on?ICON.pause:ICON.play; st.btn.setAttribute('aria-pressed',String(on)); room.classList.toggle('telling',on); }
+function stop(){ if(cur&&cur.audio){ try{cur.audio.pause();}catch(e){} setState(cur,false); } }
+Array.prototype.forEach.call(room.querySelectorAll('.fr-list li'),function(li){
+  var btn=$('button',li), name=$('b',li).textContent, night=li.getAttribute('data-night')==='1';
+  var st={li:li,btn:btn,dot:$('.dot',li),bar:$('.bar i',li),audio:null};
+  btn.addEventListener('click',function(){
+    if(cur===st&&st.audio&&!st.audio.paused){ st.audio.pause(); setState(st,false); say.textContent='Paused. Tap again to go on.'; return; }
+    if(cur&&cur!==st)stop();
+    if(!st.audio){
+      st.audio=new Audio(li.getAttribute('data-src')); st.audio.preload='auto';
+      st.audio.addEventListener('timeupdate',function(){ if(st.audio.duration)st.bar.style.width=(st.audio.currentTime/st.audio.duration*100).toFixed(1)+'%'; });
+      st.audio.addEventListener('ended',function(){ setState(st,false); st.bar.style.width='0';
+        say.textContent=night?'The fire will go on a little while, and then rest.':'Stay as long as you like. Choose another story.';
+        if(night){ clearTimeout(rest); rest=setTimeout(function(){ if(cur&&cur.audio&&!cur.audio.paused)return; var n=0, f=setInterval(function(){ n++; try{ if(bed)bed.volume=Math.max(0,.5*(1-n/30)); if(mus)mus.volume=Math.max(0,.45*(1-n/30)); }catch(e){} if(n>=30){ clearInterval(f); ambient(false); try{ if(bed)bed.volume=.5; if(mus)mus.volume=.45; }catch(e){} } },1000); },150000); }   // after a bedtime story the fire burns on, then fades out
+      });
+      st.audio.addEventListener('error',function(){ setState(st,false); say.textContent='That story would not load. Check your connection and try again.'; });
+    }
+    clearTimeout(rest); cur=st; quietSite(); if(!ambOn&&!ambOff)ambient(true); setState(st,true); say.textContent='Listening: '+name+'.'; sceneOn();
+    var p=st.audio.play(); if(p&&p.catch)p.catch(function(){ setState(st,false); say.textContent='Tap the story once more to start it.'; });
+  });
+});
+/* the opening's "Come in by the fire" glides down to the fire */
+Array.prototype.forEach.call(document.querySelectorAll('a[href="#fire"]'),function(a){ a.addEventListener('click',function(e){
+  e.preventDefault(); var inner=$('.fr-in',room), hb=0;
+  try{ var h=document.querySelector('[data-ap-nav]'); if(h)hb=Math.max(0,h.getBoundingClientRect().bottom); }catch(x){}
+  var y=Math.max(0,inner.getBoundingClientRect().top+(window.scrollY||window.pageYOffset)-hb-14);   // the whole hogan shows, just under the top bar
+  if(window.AP&&AP.lenis)AP.lenis.scrollTo(y,{duration:1.4}); else window.scrollTo({top:y,behavior:'smooth'});
+  try{history.replaceState(null,'','#fire');}catch(x){}
+}); });
+/* a story that is playing is never stopped when the screen turns away; the fire and the film rest */
+document.addEventListener('visibilitychange',function(){
+  if(!document.hidden){ if(seen)sceneOn(); return; }
+  try{ if(scene)scene.pause(); }catch(e){}
+  if(cur&&cur.audio&&!cur.audio.paused)return;
+  if(ambOn)ambient(false);
+});
+})();
+</script>
 <script src="../shared/media-guard.js?v=1" defer></script>
 <script src="/js/peaks-hosts.js?v=1209" defer></script>   <!-- 12/9: a host from the books, as on the home page -->
 </body>

@@ -122,9 +122,11 @@ AP.pages = [
   { href: '/mountain-within/', label: 'The Mountain Within', n: '', group: 'Read and watch', bar: false, ic: 'mountain', desc: 'Three short films for hard days' },
   { href: '/books/',    label: 'The Books',                n: '08', group: 'Read and watch', bar: true, ic: 'books', desc: 'The tools and deeper stories of the novels' },
   { href: '/stone-breath/', label: 'Stone Breath · Immersive Edition', n: '', group: 'Read and watch', bar: true, short: 'Stone Breath Edition', ic: 'edition', desc: 'The book as twenty-two days, read aloud' },   // 12/2 Tony: "stone breath and far messenger interactives should also be on"
-  { href: '/far-messengers/', label: 'The Far Messengers · Immersive Edition', n: '', group: 'Read and watch', bar: true, short: 'Far Messengers Edition', ic: 'edition', desc: 'The whole book, read by a cast of voices' },
-  { href: '/council-fire/', label: 'The Council Fire · Immersive Edition', n: '', group: 'Read and watch', bar: true, short: 'Council Fire Edition', ic: 'edition', desc: 'The whole book, read by a cast of voices' },   // 12/3 Tony: "lets put council fire on the website too"
-  { href: '/play/',     label: 'Games & Fireside Stories', n: '07', group: 'Gather',       bar: true,  ic: 'play',     desc: 'Five games and four stories by the fire' },
+  // 12/10/2026, Tony: "other than stone breath the other immersieves have to buy thoruhg ancestral watch.. those other two shouldnt be on the menu ..
+  // even though they are on the site they are purchased and activated through ancestralwatch". Their pages stay; they leave the bar, the menu and the footer.
+  { href: '/far-messengers/', label: 'The Far Messengers · Immersive Edition', n: '', group: 'Read and watch', bar: false, menu: false, short: 'Far Messengers Edition', ic: 'edition', desc: 'The whole book, read by a cast of voices' },
+  { href: '/council-fire/', label: 'The Council Fire · Immersive Edition', n: '', group: 'Read and watch', bar: false, menu: false, short: 'Council Fire Edition', ic: 'edition', desc: 'The whole book, read by a cast of voices' },   // 12/3 Tony: "lets put council fire on the website too"
+  { href: '/play/',     label: 'Games & Fireside Stories', n: '07', group: 'Gather',       bar: true,  ic: 'play',     desc: 'Five games, and stories by the fire' },
   { href: '/work/',     label: 'For Your Work',            n: '09', group: 'Gather',       bar: true,  ic: 'work',     desc: 'For teams, companies and boards' }
 ];
 /* the icons for the menu tiles and the floating bar (12/2) */
@@ -187,7 +189,7 @@ AP.nav = function(host, opts){
   const eds = barPages.filter(p => p.ic === 'edition');
   let edsDone = false;
   const links = barPages.map(p => {
-    if (p.ic === 'edition') {
+    if (p.ic === 'edition' && eds.length > 1) {   // 12/10: with one edition on the bar it is a plain link, not an item that opens
       if (edsDone) return '';
       edsDone = true;
       const on = eds.some(e => e.href === opts.active);
@@ -285,7 +287,7 @@ AP.footer = function(host, opts){
   opts = Object.assign({ tag: 'A place to practice. The companion to the books.' }, opts || {});
   host.classList.add('ap-foot');
   host.innerHTML = `<div class="row"><div><b>${AP.markSVG}Ancestral Peaks</b><p class="tag">${opts.tag}</p></div>
-    <nav aria-label="Pages">${AP.pages.map(p => `<a href="${AP.href(p.href)}">${p.label}</a>`).join('')}<a href="${AP.BEGIN}">Begin</a><a href="${AP.href('/member/')}">Members: sign in</a></nav></div>
+    <nav aria-label="Pages">${AP.pages.filter(p => p.menu !== false).map(p => `<a href="${AP.href(p.href)}">${p.label}</a>`).join('')}<a href="${AP.BEGIN}">Begin</a><a href="${AP.href('/member/')}">Members: sign in</a></nav></div>
     <p class="maker">Created by Tony Skrel&#363;nas, MBA, PhD candidate in human performance and resilience, and author of the <a href="https://ancestralwatch.com">Ancestral Watch</a> novels.</p>
     <div class="fine"><span>© 2026 Ancestral Peaks</span><span>The practice, one calm session at a time.</span></div>`;
   return host;
