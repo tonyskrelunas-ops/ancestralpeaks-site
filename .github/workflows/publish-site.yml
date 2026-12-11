@@ -1,5 +1,9 @@
 # Publishes the site to GitHub Pages and waits up to 40 minutes for the files to arrive.
 # GitHub's own publish step stops waiting at 10 minutes, which this site's size outgrew on 12/10/2026 (Tony's yes that day).
+# 12/11/2026: actions/deploy-pages caps its own wait at 10 minutes whatever is asked of it ("timeout value is greater than the
+# allowed maximum") and then CANCELS the publish; that morning three publishes in a row were cancelled at 10 minutes while
+# GitHub was still copying the files. The last step now starts the publish itself through GitHub's Pages API and waits up to
+# 40 minutes, and never cancels it. The step before 12/11 is in the comment at the bottom.
 # To go back to the old way: repository Settings > Pages > Source > "Deploy from a branch" (launch, / root), and remove this file.
 name: Publish the site
 on:
@@ -10,6 +14,7 @@ permissions:
   contents: read
   pages: write
   id-token: write
+  actions: read
 concurrency:
   group: pages
   cancel-in-progress: false
@@ -27,6 +32,33 @@ jobs:
         with:
           path: .
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/github-script@v7
         with:
-          timeout: 2400000
+          script: |
+            const { owner, repo } = context.repo;
+            const arts = await github.request('GET /repos/{owner}/{repo}/actions/runs/{run_id}/artifacts', { owner, repo, run_id: context.runId, name: 'github-pages', per_page: 10 });
+            const art = (arts.data.artifacts || []).find(a => a.name === 'github-pages');
+            if (!art) { core.setFailed('No github-pages artifact in this run.'); return; }
+            const oidc = await core.getIDToken();
+            const made = await github.request('POST /repos/{owner}/{repo}/pages/deployments', { owner, repo, artifact_id: art.id, pages_build_version: context.sha, oidc_token: oidc });
+            const d = made.data || {};
+            const id = d.id || (d.status_url ? String(d.status_url).split('/').pop() : context.sha);
+            if (d.page_url) core.setOutput('page_url', d.page_url);
+            core.info(`Publish started (artifact ${art.id}, ${Math.round((art.size_in_bytes || 0) / 1048576)} MB). Waiting up to 40 minutes.`);
+            const FAIL = /^(deployment_failed|deployment_perms_error|deployment_content_failed|deployment_cancelled|deployment_lost)$/;
+            const end = Date.now() + 40 * 60000; let last = '', errs = 0;
+            while (Date.now() < end) {
+              await new Promise(r => setTimeout(r, 15000));
+              let s = '';
+              try { s = String(((await github.request('GET /repos/{owner}/{repo}/pages/deployments/{id}', { owner, repo, id })).data || {}).status || ''); errs = 0; }
+              catch (e) { if (++errs >= 20) { core.setFailed('Could not read the publish status: ' + e.message); return; } continue; }
+              if (s !== last) { core.info(`${new Date().toISOString().slice(11, 19)} status: ${s || '(none yet)'}`); last = s; }
+              if (s === 'succeed') { core.info('Published.'); return; }
+              if (FAIL.test(s)) { core.setFailed('GitHub Pages answered: ' + s); return; }
+            }
+            core.setFailed('Still copying after 40 minutes; the publish was left running (not cancelled).');
+# Before 12/11/2026 the last step was:
+#      - id: deployment
+#        uses: actions/deploy-pages@v4
+#        with:
+#          timeout: 2400000
