@@ -97,7 +97,7 @@ main p.fine{color:rgba(255,255,255,.75)}
   <p id="say" class="fine">Push the button under the fire. Then choose a story, if you want one.</p>
   <ul class="stories" id="stories"></ul>
   <h2 class="night-h">Ancestral bedtime stories</h2>
-  <p class="night-p">For the end of a long day. A slow story from the books, told the way the elders told them, to help you wind down. Lie back, turn the screen away, and let it go by. You do not need to follow every word.</p>
+  <p class="night-p">For the end of a long day. Three slow stories from the books, told the way the elders told them, to help you wind down. Lie back, turn the screen away, and let it go by. You do not need to follow every word.</p>
   <ul class="stories" id="night"></ul>
   <p class="fine">Teaching stories from the Eight Weeks, told to be passed on. Nothing here describes a ceremony.</p>
 </main>
@@ -117,7 +117,11 @@ var STORIES=[
  {id:'books',  src:'audio/the-book-carriers.mp3',  t:'The Book Carriers',          d:'Forty years of books carried through the forest at night.',              m:'2 minutes'},
  /* 12/10/2026, Tony: three "ancestral bed time stories" from the books; of Story One: "perfect .... these will go in the story section".
     Told in the voice the site uses, slowly, with long silences. The file plays from his media server. */
- {id:'ona',    src:'https://members.ancestralpeaks.com/p/stories/ona-s-kitchen.m4a', t:'Ona’s Kitchen', d:'From Stone Breath. A tired man is fed before he is asked anything. Nothing goes wrong in it.', m:'23 minutes', night:true}
+ /* 12/10/2026, Tony: "there are supposed to be 3 bedtime stories", "make them world class", "make sure you use freya voice and ona voice".
+    Freya (the Far Messengers cast voice he chose) and Ona (an elder's voice), the voices only: the room's fire and music are the background. The first Ona's Kitchen file stays on the server. */
+ {id:'ona',    src:'https://members.ancestralpeaks.com/p/stories/ona-s-kitchen-v2.m4a', t:'Ona’s Kitchen', d:'From Stone Breath. A tired man is fed before he is asked anything. Nothing goes wrong in it.', m:'23 minutes · told by Freya, with Ona', night:true},
+ {id:'still',  src:'https://members.ancestralpeaks.com/p/stories/the-still-night-v1.m4a', t:'The Still Night', d:'From The Far Messengers. A boat, four people, and a night when the wind stopped and nobody minded.', m:'17 minutes · told by Freya', night:true},
+ {id:'hill',   src:'https://members.ancestralpeaks.com/p/stories/the-solstice-hill-v1.m4a', t:'The Solstice Hill', d:'From The Council Fire. A song that takes three people, a fire on a hill, and a stranger handed a crown.', m:'16 minutes · told by Ona', night:true}
 ];
 function $(s,r){return (r||document).querySelector(s);}
 var CALM=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;

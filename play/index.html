@@ -50,6 +50,7 @@
 .fr-copy>p.fr-say{color:var(--amber);font-size:1rem}
 .fr h3{margin:2.2rem 0 .2rem;font-size:clamp(1.45rem,1.2rem + 1vw,1.9rem);line-height:1.1;color:#fff}
 .fr-copy>p.fr-night{margin-top:.5rem;opacity:.9}
+#bedtime{scroll-margin-top:calc(var(--bar-h,72px) + 24px)}   /* the menu's Sleep door lands here (12/10) */
 .fr-copy>p.fr-fine{font-size:.9rem;color:rgba(255,255,255,.7);line-height:1.45;margin-top:1.4rem}
 .fr-copy>p.fr-fine a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1.5px solid var(--amber);white-space:nowrap}
 .fr-list{list-style:none;padding:0;margin:1.1rem 0 0;display:flex;flex-direction:column;gap:10px;max-width:40rem}
@@ -111,10 +112,12 @@
       <li data-src="fireside/audio/the-star-houses.mp3"><button type="button" aria-pressed="false"><span class="dot"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.5 L16 10 L6 16.5 Z" fill="currentColor"/></svg></span><span class="t"><b>The Star Houses</b><span class="d">Mau, a voyaging canoe, and 2,500 miles of open ocean.</span><small>3 minutes</small><span class="bar"><i></i></span></span></button></li>
       <li data-src="fireside/audio/the-book-carriers.mp3"><button type="button" aria-pressed="false"><span class="dot"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.5 L16 10 L6 16.5 Z" fill="currentColor"/></svg></span><span class="t"><b>The Book Carriers</b><span class="d">Forty years of books carried through the forest at night.</span><small>2 minutes</small><span class="bar"><i></i></span></span></button></li>
       </ul>
-      <h3>Ancestral bedtime stories</h3>
-      <p class="fr-night">For the end of a long day. A slow story from the books, told the way the elders told them, to help you wind down. Lie back, turn the screen away, and let it go by. You do not need to follow every word.</p>
+      <h3 id="bedtime">Ancestral bedtime stories</h3>
+      <p class="fr-night">For the end of a long day. Three slow stories from the books, told the way the elders told them, to help you wind down. Lie back, turn the screen away, and let it go by. You do not need to follow every word.</p>
       <ul class="fr-list" id="fr-night">
-      <li data-src="https://members.ancestralpeaks.com/p/stories/ona-s-kitchen.m4a" data-night="1"><button type="button" aria-pressed="false"><span class="dot"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.5 L16 10 L6 16.5 Z" fill="currentColor"/></svg></span><span class="t"><b>Ona&rsquo;s Kitchen</b><span class="d">From Stone Breath. A tired man is fed before he is asked anything. Nothing goes wrong in it.</span><small>23 minutes</small><span class="bar"><i></i></span></span></button></li>
+      <li data-src="https://members.ancestralpeaks.com/p/stories/ona-s-kitchen-v2.m4a" data-night="1"><button type="button" aria-pressed="false"><span class="dot"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.5 L16 10 L6 16.5 Z" fill="currentColor"/></svg></span><span class="t"><b>Ona&rsquo;s Kitchen</b><span class="d">From Stone Breath. A tired man is fed before he is asked anything. Nothing goes wrong in it.</span><small>23 minutes &middot; told by Freya, with Ona</small><span class="bar"><i></i></span></span></button></li>
+      <li data-src="https://members.ancestralpeaks.com/p/stories/the-still-night-v1.m4a" data-night="1"><button type="button" aria-pressed="false"><span class="dot"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.5 L16 10 L6 16.5 Z" fill="currentColor"/></svg></span><span class="t"><b>The Still Night</b><span class="d">From The Far Messengers. A boat, four people, and a night when the wind stopped and nobody minded.</span><small>17 minutes &middot; told by Freya</small><span class="bar"><i></i></span></span></button></li>
+      <li data-src="https://members.ancestralpeaks.com/p/stories/the-solstice-hill-v1.m4a" data-night="1"><button type="button" aria-pressed="false"><span class="dot"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.5 L16 10 L6 16.5 Z" fill="currentColor"/></svg></span><span class="t"><b>The Solstice Hill</b><span class="d">From The Council Fire. A song that takes three people, a fire on a hill, and a stranger handed a crown.</span><small>16 minutes &middot; told by Ona</small><span class="bar"><i></i></span></span></button></li>
       </ul>
       <p class="fr-fine">Teaching stories from the Eight Weeks, told to be passed on. Nothing here describes a ceremony. <a href="fireside/">Sit in the fire room on its own &rarr;</a></p>
     </div>
@@ -144,7 +147,7 @@
     <div class="doors reveal">
       <a class="door" href="crossing/"><img src="../media/img/cover-council-fire-900.jpg" alt=""><div><b>The Crossing</b><span>A five-minute game. It follows &ldquo;A Crossing to Play&rdquo; in The Council Fire, and it ends at the fire.</span></div><span class="arrow">&rarr;</span></a>
       <a class="door" href="open-water/"><img src="../media/img/cover-far-messengers-900.jpg" alt=""><div><b>Open Water</b><span>A star and ocean navigation game in six scenes, from The Far Messengers.</span></div><span class="arrow">&rarr;</span></a>
-      <a class="door" href="fireside/"><img src="../media/fire-circle-800.jpg" alt=""><div><b>By the Fire</b><span>A real flame, the sound of the fire, soft music, four stories and a bedtime story.</span></div><span class="arrow">&rarr;</span></a>
+      <a class="door" href="fireside/"><img src="../media/fire-circle-800.jpg" alt=""><div><b>By the Fire</b><span>A real flame, the sound of the fire, soft music, four stories and three bedtime stories.</span></div><span class="arrow">&rarr;</span></a>
     </div>
     <p class="reveal">We spent significant time and research bringing together games that have lived for generations, and will go on living seven generations out and more. We are studying every side of Far Messenger lifeways, and more games are on the way.</p>
   </div>
