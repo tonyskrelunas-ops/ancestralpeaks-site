@@ -367,14 +367,16 @@
    "art": "./img/eagle-flight.jpg",
    "status": "ready",
    "guided": true,
-   "src": "media/eagle-journey.mp4",
+   "src": "",
    "length": 638.46,
    "words": "words/eagle-journey.json",
    "peaks": {
-    "src": "media/eagle-journey.mp4",
+    "src": "",
+    "sealed": "eagle-journey",
     "length": 638.46,
     "whole": true,
-    "signup": true,
+    "members": true,
+    "until129": true,
     "note": "",
     "words": "words/eagle-journey.json"
    }
@@ -393,11 +395,12 @@
    "art": "./img/sound/sess-long-flight-1200.jpg",
    "status": "ready",
    "guided": true,
-   "src": "media/long-flight.mp4",
+   "src": "",
    "length": 1195.46,
    "words": "words/long-flight.json",
    "peaks": {
-    "src": "media/long-flight.mp4",
+    "src": "",
+    "sealed": "long-flight",
     "length": 1195.46,
     "whole": true,
     "members": true, "until129": true,
@@ -420,7 +423,7 @@
    "art": "corn-sunset-900.jpg",
    "line": "Six rounds on the drum, a line to each: what you care for cares for you back.",
    "length": 554.01,
-   "src": "media/grateful-for-what-is.mp4",
+   "src": "",
    "stations": [
     {
      "n": "I",
@@ -497,10 +500,12 @@
    ],
    "words": "words/grateful-for-what-is.json",
    "peaks": {
-    "src": "media/grateful-for-what-is.mp4",
+    "src": "",
+    "sealed": "grateful-for-what-is",
     "length": 554.01,
     "whole": true,
-    "signup": true,
+    "members": true,
+    "until129": true,
     "note": "",
     "words": "words/grateful-for-what-is.json"
    }
@@ -548,15 +553,17 @@
    "art": "meadow-trail-walker-1600.jpg",
    "line": "Freya counts the breath to your steps, four in and six out, with a soft hand drum on each count and a river over stones far below. Any path will do: a street, a park, a trail.",
    "length": 613.67,
-   "src": "media/walk-stone-breath.mp4",
+   "src": "",
    "words": "words/walk-stone-breath.json",
    "moving": true,
    "only": "peaks",
    "peaks": {
-    "src": "media/walk-stone-breath.mp4",
+    "src": "",
+    "sealed": "walk-stone-breath",
     "length": 613.67,
     "whole": true,
-    "signup": true,
+    "members": true,
+    "until129": true,
     "note": "",
     "words": "words/walk-stone-breath.json"
    }
@@ -741,11 +748,12 @@
    "art": "fire-moon-800.jpg",
    "status": "ready",
    "guided": true,
-   "src": "media/embers-and-stars.mp4",
+   "src": "",
    "length": 588.14,
    "words": "words/embers-and-stars.json",
    "peaks": {
-    "src": "media/embers-and-stars.mp4",
+    "src": "",
+    "sealed": "embers-and-stars",
     "length": 588.14,
     "whole": true,
     "members": true, "until129": true,
@@ -769,11 +777,12 @@
    "only": "peaks",
    "status": "ready",
    "guided": true,
-   "src": "media/place-japan.mp4",
+   "src": "",
    "length": 911.47,
    "words": "words/place-japan.json",
    "peaks": {
-    "src": "media/place-japan.mp4",
+    "src": "",
+    "sealed": "place-japan",
     "length": 911.47,
     "whole": true,
     "members": true, "until129": true,
@@ -1053,7 +1062,7 @@
    "art": "peaks-lake-sunset-1000.jpg",
    "line": "A small fire, the long breath out, the visit, and the night. Nalu, slow, for the end of the day.",
    "length": 762.26,
-   "src": "media/the-long-exhale.mp4",
+   "src": "",
    "stations": [
     {
      "n": "I",
@@ -1114,7 +1123,8 @@
    ],
    "words": "words/the-long-exhale.json",
    "peaks": {
-    "src": "media/the-long-exhale.mp4",
+    "src": "",
+    "sealed": "the-long-exhale",
     "length": 762.26,
     "whole": true,
     "members": true, "until129": true,

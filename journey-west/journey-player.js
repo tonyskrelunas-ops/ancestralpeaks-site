@@ -31,7 +31,9 @@
   // 12/9 (Tony: "meditations to 1/4 too"): four sessions that opened with the sign-up are members' sessions now (peaks.until129).
   // They stay open on a device that joined free before the change, and on the early adopters' three-month pass: those were promised eight.
   var CUT129 = Date.UTC(2026, 11, 9, 17, 30);
-  var early = JP.early = function () { var f = stored('ap.free'), m = stored('ap.member'); return !!((f && f.at && f.at < CUT129) || (m && m.plan === 'Half')); };
+  // 12/11 (Tony: "most of the key meditations, sound, for paying"): the members' sessions that play from the page now play from a private folder,
+  // sealed for a member's key, so only the three-month pass keeps its eight (a device that joined free before 12/9 holds no key).
+  var early = JP.early = function () { var m = stored('ap.member'); return !!(m && m.plan === 'Half'); };
   JP.level = function () { return member() ? 'member' : joined() ? 'joined' : ended() ? 'ended' : 'visitor'; };
   function levelClasses() {
     var c = document.documentElement.classList, l = JP.level();
@@ -80,7 +82,7 @@
       if (q.free) {
         q.parts = [{ src: k.src, start: 0, length: k.length }]; q.total = k.length; q.words = k.words || null;
       } else if (q.whole) {
-        q.parts = [{ src: full.src, lib: q.signup ? null : q.lib, start: 0, length: full.length }]; q.total = full.length; q.words = full.words || null; q.length = full.length;
+        q.parts = [{ src: full.src, lib: q.signup ? null : q.lib, sealed: k.sealed || null, start: 0, length: full.length }]; q.total = full.length; q.words = full.words || null; q.length = full.length;
       } else if (q.taste) {
         q.parts = [{ src: k.src, start: 0, length: k.length }]; q.total = k.length; q.words = k.words || null;
         if (full) q.length = full.length;
@@ -97,9 +99,30 @@
     q.ready = p.status === 'ready' && (q.parts.length > 0 || !!q.locked);
     return q;
   }
-  /* the file to play: a members' piece from the members' library (a signed link), else the page's own file */
+  /* 12/11/2026 (Tony: "once folks see this they will attempt to copy"): seven sessions play from a private folder on the members' server.
+     Their addresses are sealed here and open with a key made from a members' folder that only the members' service hands to a member's
+     device (the three-month pass included). The friend link and an edition reader stay at the door. */
+  var SEALED = 'UvAyYvlWshq//rip60kfcZzdrpcJcA/2jlu5mC3FXVfMMCjT4Ovw7tHt81GlcEl0eSY4hBJa+bvV0JtbwCVUYA1EnExnCtJYPoKhrEPaY2nR2OogeOFhxv+tGjl6xg52cWNnVf75Bvg703gigpDhVi8W+CNhOhB8TOmQFntArOLArTfepIssxegsBP1p3+iio7Ab3VClHFphrrUDpF7ovyNmSFOtUdI98WoqVz+Hdsnk4ZiCdM4SGuF3Z+PHAIIywfwmiAMIJpeN2TLCHKlx5wPpIFFqMEcpqhL12eIX8wJhWf1Pz8wPKo4FOAPAMzUoyYrteENsYMgPByOHO6N6PorHmMCJ/e1F2hSayfLq9IMfTS9ZjLo3Fnq1a4cVLvkzjsVYCDztzUrfECLbwu4mQ6g0b4kHQFJ4C5S4tMMkwxbXdQqX4PYTCMXsi2JU9yJhIyAwTYxQMK/i/BVJdxvVpMPVSDf7RMxoG6eRqJMpU9VAdwOiUGs1LZWDAzTKpMKSABQix6+8w/Crh8LzmixUznHprIAOdTFyNIv1kAzl/BNNWN7kwtvYyKm0fQa8EvVlsVGd1kzhmEABbXc2Y2SBdX6Eh+sbFoImPMP5/8HVyGHGhtuNbxnPo+cqq6aJ+yL+K8hLnPrOJi4o+zvORBE635oDfcfjK7Kh256tjcTcJ+OsCfTQOmwcwU+L/wQT4nJAnH89SzWGuos84MQuvHzQsYjmlNbBguReODVzzZ9yNjVvAkZFK3iR0KuOTUeh5wQlkcdgDo1uWb5hYZeYF/jhhMaP1T37iBawO3QGBoqQHSvx0bm/oxDMgP/BBOrYns0n5Rn9smJ/rw6wLdmu31fGJw1cYPEtiHJxo2bPa8ALZBjLxL+0fs3RRG6KP7bP8Jlq5hXSFrRxGsncc2kaW2GBwG1uajMTSklFWAvqT5EvHiwdYl3UwwgJkou+Rp+wwZzLtcd/tyNjFn4CkHPapuPbdDyxrmCEvxvlVpPpjMbx/v9dSMLGnJ+ydaXZZ0ivWzr+GyLFMmlaY1K7HlZm9a8U6fKUCE/uPxn19FVr6DuIWyEMxXfSX+7xxZimBGdN3a7ogUairPC6Iz932FCYSUO00Nt1tqglek8aQ98g2VhhtklsnMOYm5dsuHhoH02Uc6pZeDRCRPaikLNfm7zX2LKci/KVV2E8tn+I3aG0LEA=', sealedMap = null, sealing = null;
+  function unseal() {
+    if (sealedMap) return Promise.resolve(sealedMap);
+    if (sealing) return sealing;
+    var M = window.PeaksMembers, me = stored('ap.member'), plan = String((me && me.plan) || '');
+    if (!me || !me.s || /^third$/i.test(plan) || /edition/i.test(plan) || !window.crypto || !crypto.subtle || !window.TextEncoder) return Promise.resolve(null);
+    var link = function () { var c = stored('ap.member.urls'); return (c && c.urls && c.urls['workout-the-push']) || ''; };
+    sealing = Promise.resolve(link() || (M && M.refresh ? M.refresh().then(link) : '')).then(function (u) {
+      var m = /\/a\/([0-9a-f]{16,64})\//.exec(String(u || '')); if (!m) throw 0;
+      return crypto.subtle.digest('SHA-256', new TextEncoder().encode('ap-rooms-v1|' + m[1]));
+    }).then(function (h) { return crypto.subtle.importKey('raw', h, 'AES-GCM', false, ['decrypt']); })
+    .then(function (k) { var b = atob(SEALED), d = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) d[i] = b.charCodeAt(i); return crypto.subtle.decrypt({ name: 'AES-GCM', iv: d.subarray(0, 12) }, k, d.subarray(12)); })
+    .then(function (buf) { sealedMap = JSON.parse(new TextDecoder().decode(buf)); return sealedMap; })
+    .catch(function () { sealing = null; return null; });
+    return sealing;
+  }
+  JP.unseal = unseal;
+  /* the file to play: a sealed session from the private folder; a members' piece from the members' library (a signed link); else the page's own file */
   function source(part) {
     var M = window.PeaksMembers;
+    if (part.sealed) return unseal().then(function (m) { return (m && m[part.sealed]) || ''; });
     if (part.lib && M && M.on && M.get) return M.get(part.lib).then(function (u) { return u || url(part.src); }, function () { return url(part.src); });
     return Promise.resolve(url(part.src));
   }
@@ -418,7 +441,7 @@
     R.book.innerHTML = '<p class="jp-quiet">Free with your first name and email.</p>' +
       '<p class="jp-quiet2">' + esc(p.line || '') + '</p>' +
       '<p class="jp-door"><button type="button" class="jp-join" data-jp-signup="' + esc(p.id) + '"><span>Open it free</span> <span aria-hidden="true">→</span></button></p>' +
-      '<p class="jp-quiet2">Four sessions open this way, free for three months. Already a member? <a href="' + esc(cfg.signin || '../member/') + '">Sign in once on this device</a> and every session plays right here.</p>';
+      '<p class="jp-quiet2">One session opens this way, free for three months. Already a member? <a href="' + esc(cfg.signin || '../member/') + '">Sign in once on this device</a> and every session plays right here.</p>';
     document.dispatchEvent(new CustomEvent('jp:door'));
     if (open) sheet(p, opener);
   }
@@ -466,7 +489,7 @@
         '<span class="jw-sheet__what"><b class="jw-sheet__title"></b><small class="jw-sheet__sub"></small></span></div>' +
       '<p class="jw-sheet__k">Free with sign-up</p>' +
       '<h2 id="jwSheetH">This one is free with your name.</h2>' +
-      '<p id="jwSheetP">Your first name and email, and it begins now. Four sessions open with it, free for three months, and First Light comes each weekday morning.</p>' +
+      '<p id="jwSheetP">Your first name and email, and it begins now. One session opens with it, free for three months, and First Light comes each weekday morning.</p>' +
       '<div class="jw-sheet__fields">' +
         '<label><span>First name</span><input name="name" autocomplete="given-name" required></label>' +
         '<label><span>Email</span><input name="email" type="email" inputmode="email" autocomplete="email" required></label>' +
@@ -499,7 +522,7 @@
         closeSheet(true);
         JP.play(id, 0);
         toReader();
-        toast('You are in, ' + first + '. Four sessions are open on this device.');
+        toast('You are in, ' + first + '. One session is open on this device.');
       });
     });
     return S;

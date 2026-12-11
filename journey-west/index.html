@@ -539,7 +539,7 @@
     <div class="ms-head ms-head--center">
       <p class="ms-kick">How it opens</p>
       <h2 id="lv-h"><span class="ms-for-all">Three ways in.</span><span class="ms-for-member">Yours, in full.</span></h2>
-      <p class="ms-lede ms-for-all">Begin free, right now. Leave your name and four more sessions open. Or walk every road as a member.</p>
+      <p class="ms-lede ms-for-all">Begin free, right now. Leave your name and one more session opens. Or walk every road as a member.</p>
     </div>
     <div class="ms-levels">
       <article class="ms-level is-free" aria-labelledby="lv1">
@@ -551,22 +551,22 @@
       </article>
       <article class="ms-level is-signup" aria-labelledby="lv2">
         <p class="ms-level__k"><i class="ms-dot" aria-hidden="true"></i>Free with sign-up</p>
-        <h3 id="lv2">Four more, with your name.</h3>
+        <h3 id="lv2">One more, with your name.</h3>
         <p class="ms-level__p">A taste of every room. First name and email; nothing to pay.</p>
-        <ul class="ms-ticks"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>The Eagle Journey</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Grateful for What Is</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>The Stone Breath Walk</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Before the Big Moment</span></li></ul>
+        <ul class="ms-ticks"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Before the Big Moment</span></li></ul>
         <form class="ms-join fl-form" data-source="peaks-journey-west-levels" novalidate>
           <div class="ms-join__fields">
             <label><span>First name</span><input name="name" autocomplete="given-name" required></label>
             <label><span>Email</span><input name="email" type="email" inputmode="email" autocomplete="email" required></label>
           </div>
           <input class="hp" name="botcheck" type="checkbox" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button class="btn earth" type="submit">Open the four <span class="arrow" aria-hidden="true">→</span></button>
+          <button class="btn earth" type="submit">Open it <span class="arrow" aria-hidden="true">→</span></button>
           <p class="err" aria-live="polite"></p>
           <p class="fine">Free for three months, with First Light each weekday morning.</p>
         </form>
         <div class="ms-joined">
-          <p class="ms-level__done"><b>You are in<span data-jw-name></span>.</b> The four are open on this device.</p>
-          <button class="btn earth" type="button" data-jp-play="eagle-journey" data-jp-scroll="1">Begin with the Eagle Journey <span class="arrow" aria-hidden="true">→</span></button>
+          <p class="ms-level__done"><b>You are in<span data-jw-name></span>.</b> Before the Big Moment is open on this device.</p>
+          <button class="btn earth" type="button" data-jp-play="before-the-big-moment" data-jp-scroll="1">Begin with Before the Big Moment <span class="arrow" aria-hidden="true">→</span></button>
         </div>
         <div class="ms-ended-note">
           <p class="ms-level__done"><b>Your three free months have ended.</b> What is free for everyone stays open, and the whole of it is <span class="for-new">$24 a month</span><span class="for-yearly">$29 for a full year</span>.</p>
@@ -727,12 +727,12 @@
 <script src="../shared/vendor/lenis.min.js?v=1108e"></script>
 <script src="../shared/site.js?v=1208p"></script>
 <script src="../js/peaks-members.js?v=1126s"></script>
-<script src="journey-player.js?v=1209q"></script>
+<script src="journey-player.js?v=1211r"></script>
 <script src="sound.js?v=1204d"></script>
 <script>
   // the reader: every piece of the three rooms. Members hear the whole of each (js/peaks-members.js); everyone hears the free
   // ones; a device that has joined free (ap.free) hears the sign-up sessions (12/4: seven; 12/7: eight, with The Long Flight).
-  JP.start({ site: 'peaks', data: 'journey.json?v=1209q', artBase: '../media/img/', first: 'journey-west', topGap: 120,
+  JP.start({ site: 'peaks', data: 'journey.json?v=1211r', artBase: '../media/img/', first: 'journey-west', topGap: 120,
              join: '#members', signin: '../member/' });
 
   // the sound room (12/3): today's session, each of the eight in turn, one a day; the clips; the message for the day
@@ -773,7 +773,7 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       JP.join(form, form.dataset.source, function (first) {
-        JP.toast('You are in, ' + first + '. The four are open on this device.');
+        JP.toast('You are in, ' + first + '. Before the Big Moment is open on this device.');
         var go = document.querySelector('.ms-joined .btn'); if (go) setTimeout(function () { try { go.focus({ preventScroll: true }); } catch (x) {} }, 60);
       });
     });

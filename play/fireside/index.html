@@ -102,6 +102,7 @@ main p.fine{color:rgba(255,255,255,.75)}
   <p class="fine">Teaching stories from the Eight Weeks, told to be passed on. Nothing here describes a ceremony.</p>
 </main>
 
+<script src="/js/peaks-members.js?v=1211a"></script>
 <script>
 /* BY THE FIRE. The four stories are cut from Tony's own recordings for the Eight Weeks, in the voice the site uses.
    Nothing new was written. The room is one short film built from Tony's own fire, with its light on the logs baked in.
@@ -112,30 +113,30 @@ var FIRE='audio/fire.mp3';   // a wood fire in a small log room with winter wind
 var MUSIC='audio/music.mp3'; // composed for this room: a recorded string ensemble held low and a solo flute, 72 seconds, looped
 var MUSICS=[MUSIC,'audio/music-bowls.mp3','audio/music-flute.mp3','audio/music-rain.mp3'];   // 12/10: four pieces in turn (see nextMusic)
 var STORIES=[
- {id:'memory', src:'audio/the-living-memory.mp3',  t:'The Living Memory',          d:'The families who carried a people’s whole history in the trained mind.', m:'1 minute', free:true},
- {id:'runner', src:'audio/the-runner.mp3',         t:'The Runner on Big Mountain', d:'A great-grandfather, a river stone, and a twenty-mile race.',            m:'3 minutes'},
- {id:'stars',  src:'audio/the-star-houses.mp3',    t:'The Star Houses',            d:'Mau, a voyaging canoe, and 2,500 miles of open ocean.',                  m:'3 minutes'},
- {id:'books',  src:'audio/the-book-carriers.mp3',  t:'The Book Carriers',          d:'Forty years of books carried through the forest at night.',              m:'2 minutes'},
+ {id:'memory', src:'', sealed:'memory',  t:'The Living Memory',          d:'The families who carried a people’s whole history in the trained mind.', m:'1 minute'},
+ {id:'runner', src:'', sealed:'runner',         t:'The Runner on Big Mountain', d:'A great-grandfather, a river stone, and a twenty-mile race.',            m:'3 minutes'},
+ {id:'stars',  src:'', sealed:'stars',    t:'The Star Houses',            d:'Mau, a voyaging canoe, and 2,500 miles of open ocean.',                  m:'3 minutes'},
+ {id:'books',  src:'', sealed:'books',  t:'The Book Carriers',          d:'Forty years of books carried through the forest at night.',              m:'2 minutes'},
  /* 12/10/2026, Tony: three "ancestral bed time stories" from the books; of Story One: "perfect .... these will go in the story section".
     Told in the voice the site uses, slowly, with long silences. The file plays from his media server. */
  /* 12/10/2026, Tony: "there are supposed to be 3 bedtime stories", "make them world class", "make sure you use freya voice and ona voice".
     Freya (the Far Messengers cast voice he chose) and Ona (an elder's voice), the voices only: the room's fire and music are the background. The first Ona's Kitchen file stays on the server. */
- {id:'ona',    src:'https://members.ancestralpeaks.com/p/stories/ona-s-kitchen-with-music-v1.m4a', t:'Ona’s Kitchen', d:'From Stone Breath. A tired man is fed before he is asked anything. Nothing goes wrong in it.', m:'18 minutes · told by Freya, with Ona', night:true},
- {id:'still',  src:'https://members.ancestralpeaks.com/p/stories/the-still-night-with-music-v1.m4a', t:'The Still Night', d:'From The Far Messengers. A boat, four people, and a night when the wind stopped and nobody minded.', m:'14 minutes · told by Freya', night:true},
- {id:'hill',   src:'https://members.ancestralpeaks.com/p/stories/the-solstice-hill-with-music-v1.m4a', t:'The Solstice Hill', d:'From The Council Fire. A song that takes three people, a fire on a hill, and a stranger handed a crown.', m:'14 minutes · told by Ona', night:true},
+ {id:'ona',    free:true, src:'https://members.ancestralpeaks.com/p/stories/ona-s-kitchen-with-music-v1.m4a', t:'Ona’s Kitchen', d:'From Stone Breath. A tired man is fed before he is asked anything. Nothing goes wrong in it.', m:'18 minutes · told by Freya, with Ona', night:true},
+ {id:'still',  src:'', sealed:'still', t:'The Still Night', d:'From The Far Messengers. A boat, four people, and a night when the wind stopped and nobody minded.', m:'14 minutes · told by Freya', night:true},
+ {id:'hill',   src:'', sealed:'hill', t:'The Solstice Hill', d:'From The Council Fire. A song that takes three people, a fire on a hill, and a stranger handed a crown.', m:'14 minutes · told by Ona', night:true},
  /* 12/10/2026, Tony: one bedtime story in Lithuanian and one in Japanese, under the three English ones */
- {id:'ona-lt', src:'https://members.ancestralpeaks.com/p/stories/onos-virtuve.m4a', t:'Onos virtuvė', d:'Pavargęs keleivis užsuka į senos Onos virtuvę miško gale, kur pirma pavalgydina, o tik paskui klausia, ir randa skrynelę senelio laiškų.', m:'25 minutes · Ona’s Kitchen, in Lithuanian', night:true, lang:'lt'},
- {id:'hill-lt', src:'https://members.ancestralpeaks.com/p/stories/saulegrizos-kalva.m4a', t:'Saulėgrįžos kalva', d:'Ugnė moko mergaites senos trijų balsų dainos, o ilgiausią metų dieną visas miestelis kopia į kalvą prie laužo, kur vietos atsiranda ir nepažįstamajam.', m:'18 minutes · The Solstice Hill, in Lithuanian', night:true, lang:'lt'},
- {id:'still-ja', src:'https://members.ancestralpeaks.com/p/stories/nagi-no-yoru.m4a', t:'凪の夜', d:'四人を乗せて太平洋をわたる舟の上で、ある朝、風がやみ、誰もそれを気にしなかった夜の物語。', m:'24 minutes · The Still Night, in Japanese', night:true, lang:'ja'},
- {id:'hill-ja', src:'https://members.ancestralpeaks.com/p/stories/geshi-no-oka.m4a', t:'夏至の丘', d:'いちばん長い日に丘で火をかこむ町の人びとと、三人いなければ歌えない歌、そして夜明けまえに丘をのぼってきた見知らぬ若者のお話。', m:'21 minutes · The Solstice Hill, in Japanese', night:true, lang:'ja'}
+ {id:'ona-lt', src:'', sealed:'ona-lt', t:'Onos virtuvė', d:'Pavargęs keleivis užsuka į senos Onos virtuvę miško gale, kur pirma pavalgydina, o tik paskui klausia, ir randa skrynelę senelio laiškų.', m:'25 minutes · Ona’s Kitchen, in Lithuanian', night:true, lang:'lt'},
+ {id:'hill-lt', src:'', sealed:'hill-lt', t:'Saulėgrįžos kalva', d:'Ugnė moko mergaites senos trijų balsų dainos, o ilgiausią metų dieną visas miestelis kopia į kalvą prie laužo, kur vietos atsiranda ir nepažįstamajam.', m:'18 minutes · The Solstice Hill, in Lithuanian', night:true, lang:'lt'},
+ {id:'still-ja', src:'', sealed:'still-ja', t:'凪の夜', d:'四人を乗せて太平洋をわたる舟の上で、ある朝、風がやみ、誰もそれを気にしなかった夜の物語。', m:'24 minutes · The Still Night, in Japanese', night:true, lang:'ja'},
+ {id:'hill-ja', src:'', sealed:'hill-ja', t:'夏至の丘', d:'いちばん長い日に丘で火をかこむ町の人びとと、三人いなければ歌えない歌、そして夜明けまえに丘をのぼってきた見知らぬ若者のお話。', m:'21 minutes · The Solstice Hill, in Japanese', night:true, lang:'ja'}
 ];
 function $(s,r){return (r||document).querySelector(s);}
 var CALM=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* Tony's rule (2026-11-10): one game and one story are free (The Short Crossing, The Living Memory); the rest are for members.
    For now the three longer stories open when a full game is finished. Real member checking still has to be tied to the site's membership. */
-var all=true;   // 11/10: all four stories free for now (Tony). The original line: var all=/[?&]open=all\b/.test(location.search)||window.FIRE_ALL===true;   // FIRE_ALL is set in the members' single-file copy
-try{ if(all)localStorage.setItem('peaks-fire-all','1'); else all=localStorage.getItem('peaks-fire-all')==='1'; }catch(e){}
+var all=false;   // 12/11/2026 Tony: "games and stories are for paying", "other than the one story" (Ona's Kitchen). Was: var all=true;   // 11/10: all four stories free for now (Tony). The original line: var all=/[?&]open=all\b/.test(location.search)||window.FIRE_ALL===true;   // FIRE_ALL is set in the members' single-file copy
+try{ localStorage.removeItem('peaks-fire-all'); }catch(e){}   // 12/11: an old 'all open' mark opens nothing now
 var from=(location.search.match(/[?&]from=([a-z-]+)/)||[])[1];
 if(from==='open-water'){$('#back').setAttribute('href','../open-water/');} else if(from==='crossing'){$('#back').setAttribute('href','../crossing/?full');}
 
@@ -151,7 +152,21 @@ document.addEventListener('pointerdown',function(){ if(!scene.classList.contains
 var ICON={play:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.5 L16 10 L6 16.5 Z" fill="currentColor"/></svg>',
           pause:'<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4.5" y="3.5" width="4" height="13" rx="1" fill="currentColor"/><rect x="11.5" y="3.5" width="4" height="13" rx="1" fill="currentColor"/></svg>',
           shut:'<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="9" width="12" height="8" rx="2" fill="currentColor"/><path d="M6.5 9 V6.5 a3.5 3.5 0 0 1 7 0 V9" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>'};
-var list=$('#stories'), night=$('#night'), say=$('#say'), cur=null, bed=null, rest=0;
+var list=$('#stories'), night=$('#night'), say=$('#say'), cur=null, bed=null, rest=0, STS=[];
+/* 12/11/2026 (Tony: "once folks see this they will attempt to copy"): every story but Ona's Kitchen plays from a private folder on the members'
+   server. The addresses are sealed here and open with a key made from a members' folder that only a paying member's device is given. */
+var SEALED='fzxGf11SeVfSDrZTx2gEIG1jUeyV1Ki04Jr6FfaCnXfwMz/6Czx3EVGe4jtel0HkFV7Ov2lCyFAX6Bw4FUb1+pnw7pMtG1TfFMYSY3CJ0vq1zkv4Ax+hhw4BTQwvRqQr3TFWAia9OaY42k6jJRVXVRLWHHd5TF9f79IGLlVnE4BXICn0NgEZim2CkdAeg9ZnxTtGo2cFTuEb5mG296H7WwxpDiApHbya2VEKs/4RQg1d9RpbW0I4HHnV3w8qBGYqgU0brao/A1GaETMfOqHvHZYKEdX78lm4l4M4MCQP8T9kjEB2bRuz8vkvVQwDue1GNSshBuks4A8ImHSRJ3KUk7fzx/DGgno39Aj4YcM7UP3yIFajh6DU8KFMz2jZmblGY5buDihzyj+5csrDGaFxmI8XoefLCNiorVd3cKstDlnlasmzkiuz7Iy6654Vn9vkxOdF8L+xti272zLOkNjjQU96shCKsB+GqDiTANr0Htna0QfHyPRNjyjUBSiGlswp6aaTU0TM4zygsLzxnGqisKMf/I+ZuOQz4jT7wxG8/zycBOwdzZLPMdBaSmD4a+nnHmAieRXyUv240FbwsfYuDSjplh8R0gQs1J2AXhxeCnCSqzvEkHsodvKASH8fUwmyPoUwL0nWY3kE1eFE8w+S8IUngAmXpPZzsxnlkv/tUZizQDT9ZFzQed0iOOdo2y/TWIPXBPy+Q6k9z21vVfjf4olNZlVoEPjytxyL22qZKu7RzBVehfLEJ1Ov0/5WUj6Z1wQASLgKLe/N+I7cgD80RSZCnwroor6cVlkyA4T2VfvTZpBbKSmO7+/37IkgOH8sCSPczcrB1O+hSMVUBVQ8vOntLPja9IFvgQw+WmkmUKO4C1kwjq3Cpv1d65061T8JKp8ycgbkniS/TXZdYTS5sMqr6zyG0d/fjiGIm8UpIhIN2Gu72IF9Z44QoXT3un3fVfoOw1Aqkf4bNo874XxPWuP5r8VJhBvPXjEqgqJAR372hzF65B9r+E1vlKdKkupMDs+P7YxSuHIS+0tyqcL8+sBeknVwrFDAf0aGi2jLZsInrsSYtrPk5Xl0ZEyKXqUHa/eAOJWVArhr6rmGHhhD2dhwln80un7+3tzVwyCWWig3ICJ01M3kYZ1Iq3uwlvwQt1Sha8vWQ50WcgeMa2kZzPBFac/R7tqZIbJ2X89sF5FpUsoyOQs6ynw3WvNGmVYCSEglvGOXH0GHQAzSe/fLrKtmgXRhUW+l+OE2ROL7PlZPsoAU8cTtv/DKrhRIKexc5vVKByoz5CMPJ4WPT/QIl4CjrMk874tLM8ubEyJy6nR/n5VWJLh+Ssd/nB2MqtdWFA5pP/RhsvlV/M1qs+nD2eulkB0Ie5yBlQpVPMXxLqUnPtAsxAklhmJakiXPbHl7BXPVD7Hemb72rXqPOc0BxNcWCso9pdndXQUz6JwoQNoS/42xlWqGHvhaDFtOIYpXurWWSO7BKDT4d676EpMz6Tiuwqs4usDjWxdOBPG28kA7xVAD8gbCnLCPk+u00ONUrLtaJm+LWNw=';
+function isOpen(s){ return !!(s.free||s.unlocked); }
+function unseal(){
+  var me=null,c=null; try{ me=JSON.parse(localStorage.getItem('ap.member')||'null'); c=JSON.parse(localStorage.getItem('ap.member.urls')||'null'); }catch(e){}
+  var plan=String((me&&me.plan)||''); if(!me||!me.s||/^(half|third)$/i.test(plan)||/edition/i.test(plan)||!window.crypto||!crypto.subtle||!window.TextEncoder) return Promise.resolve(null);
+  var M=window.PeaksMembers, link=function(){ var cc=null; try{ cc=JSON.parse(localStorage.getItem('ap.member.urls')||'null'); }catch(e){} return (cc&&cc.urls&&cc.urls['jw-journey-west'])||''; };
+  return Promise.resolve(link()||(M&&M.refresh?M.refresh().then(link):'')).then(function(u){ var m=/\/a\/([0-9a-f]{16,64})\//.exec(String(u||'')); if(!m) throw 0;
+    return crypto.subtle.digest('SHA-256', new TextEncoder().encode('ap-rooms-v1|'+m[1])); })
+  .then(function(h){ return crypto.subtle.importKey('raw', h, 'AES-GCM', false, ['decrypt']); })
+  .then(function(k){ var b=atob(SEALED), d=new Uint8Array(b.length); for(var i=0;i<b.length;i++) d[i]=b.charCodeAt(i); return crypto.subtle.decrypt({name:'AES-GCM', iv:d.subarray(0,12)}, k, d.subarray(12)); })
+  .then(function(buf){ return JSON.parse(new TextDecoder().decode(buf)); }).catch(function(){ return null; });
+}
 var mus=null;
 /* 12/10/2026, Tony: "we can't always have the same background music". Four pieces take turns: the strings and flute, then bowls by the fire, the flute calls, rain and chimes (made from recorded instruments only, no drones, no voices). Each push on brings the next; the place is kept on this device. */
 function nextMusic(list){ var i=0; try{ i=(+localStorage.getItem('fire.music')||0)%list.length; localStorage.setItem('fire.music',String((i+1)%list.length)); }catch(e){ i=Math.floor(Math.random()*list.length); } return list[i]; }
@@ -163,12 +178,12 @@ amb.addEventListener('click',function(){ ambOff=ambOn; ambient(!ambOn); if(ambOn
 function setState(st,on){ duck(on); st.li.classList.toggle('on',on); st.dot.innerHTML=on?ICON.pause:ICON.play; st.btn.setAttribute('aria-pressed',String(on)); document.body.classList.toggle('telling',on); telling=on?1:0; }
 function stop(){ if(cur){ try{cur.audio.pause();}catch(e){} setState(cur,false); } }
 STORIES.forEach(function(s){
-  var open=s.free||all, li=document.createElement('li'); if(!open)li.className='shut'; if(s.lang){ li.lang=s.lang; }
+  var open=isOpen(s), li=document.createElement('li'); if(!open)li.className='shut'; if(s.lang){ li.lang=s.lang; }
   li.innerHTML='<button type="button" aria-pressed="false"><span class="dot">'+(open?ICON.play:ICON.shut)+'</span><span><b></b><span></span><small></small><span class="bar"><i></i></span></span></button>';
   var btn=$('button',li); $('b',li).textContent=s.t; $('span span',li).textContent=s.d; $('small',li).textContent=open?s.m+(s.free?' · free':''):s.m+' · for members'; if(s.lang)$('small',li).lang='en';
-  var st={li:li,btn:btn,dot:$('.dot',li),bar:$('.bar i',li),audio:null,s:s};
+  var st={li:li,btn:btn,dot:$('.dot',li),bar:$('.bar i',li),audio:null,s:s}; STS.push(st);
   btn.addEventListener('click',function(){
-    if(!open){ say.textContent='“'+s.t+'” is for members. The Living Memory is free, and open now.'; return; }
+    if(!isOpen(s)){ say.innerHTML='“'+s.t+'” is for members. <a href="/join/">See the membership</a>. Ona’s Kitchen is free, and open now.'; return; }
     if(cur===st&&!st.audio.paused){ st.audio.pause(); setState(st,false); say.textContent='Paused. Tap again to go on.'; return; }
     if(cur&&cur!==st)stop();
     if(!st.audio){
@@ -185,6 +200,9 @@ STORIES.forEach(function(s){
   });
   (s.night&&night?night:list).appendChild(li);
 });
+/* a paying member's device: the sealed stories open in place */
+unseal().then(function(map){ if(!map) return; STS.forEach(function(st){ var s=st.s; if(!s.sealed||!map[s.sealed]) return; s.src=map[s.sealed]; s.unlocked=true;
+  st.li.classList.remove('shut'); st.dot.innerHTML=ICON.play; $('small',st.li).textContent=s.m; }); });
 document.addEventListener('visibilitychange',function(){
   if(!document.hidden){ sceneOn(); return; }
   try{ scene.pause(); }catch(e){}                                   // the picture rests while the page is away
