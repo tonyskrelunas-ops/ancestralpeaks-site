@@ -160,15 +160,15 @@ AP.icons = {
    A member (signed up or signed in on this device): a welcome by name, the room they were last in, the six doors, every room,
    and their membership at the foot. Nothing leaves the menu; every room keeps its address. */
 AP.needs = [
-  // 12/10/2026, about 8:10 pm, Tony: "Add grounding, laughter elders family as one button.. under which the games will sit.. its gonna be
-  // one of the early menu buttons". The first door, the full width of the menu; it opens the games and the stories by the fire.
-  { href: '/play/',                t: 'Grounding, laughter, elders, family', d: 'The games, and stories by the fire', ic: 'play', wide: true },
   { href: '/journey-west/',        t: 'Steady',                d: 'Calm the body, clear the head',                  ic: 'journey' },
   { href: '/workouts/',            t: 'Move',                  d: 'The Push and whole workouts, 5 to 60 minutes',   ic: 'workout' },
   { href: '/heal-the-healer/#summit', t: 'Before the big moment', d: 'Settle in minutes, before the room that matters', ic: 'mountain' },
   { href: '/play/#bedtime',        t: 'Sleep',                 d: 'Bedtime stories, told by the fire',              ic: 'moon' },
   { href: '/heal-the-healer/',     t: 'Carry others',          d: 'For the ones who look after everyone',          ic: 'heart' },
-  { href: '/weeks/',               t: 'Train the old way',     d: 'Eight weeks, one training a week',               ic: 'weeks' }
+  { href: '/weeks/',               t: 'Train the old way',     d: 'Eight weeks, one training a week',               ic: 'weeks' },
+  // 12/10/2026, about 8:10 pm, Tony: "Add grounding, laughter elders family as one button.. under which the games will sit.. its gonna be
+  // one of the early menu buttons"; then "Can u put at bottom": the last door, the full width; it opens the games and the stories by the fire.
+  { href: '/play/',                t: 'Grounding, laughter, elders, family', d: 'The games, and stories by the fire', ic: 'play', wide: true }
 ];
 AP.who = function(){
   try {
