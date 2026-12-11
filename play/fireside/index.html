@@ -171,7 +171,8 @@ STORIES.forEach(function(s){
       });
       st.audio.addEventListener('error',function(){ setState(st,false); say.textContent='That story would not load. Check your connection and try again.'; });
     }
-    clearTimeout(rest); cur=st; setState(st,true);   // 12/10/2026, Tony: "It's up to the listener if they want the Hogan fire going for the stories": a story never starts the fire and the music; the push does say.textContent='Listening: '+s.t+'.';
+    // 12/10/2026, Tony: "It's up to the listener if they want the Hogan fire going for the stories": a story never starts the fire and the music; the push does
+    clearTimeout(rest); cur=st; setState(st,true); say.textContent='Listening: '+s.t+'.';
     var p=st.audio.play(); if(p&&p.catch)p.catch(function(){ setState(st,false); say.textContent='Tap the story once more to start it.'; });
   });
   (s.night&&night?night:list).appendChild(li);
