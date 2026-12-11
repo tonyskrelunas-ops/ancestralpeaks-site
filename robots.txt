@@ -8,6 +8,7 @@ Disallow: /family/
 Disallow: /friends/
 Disallow: /three-months/
 Disallow: /for-a-friend/
+Disallow: /one-month/
 Disallow: /review/
 Disallow: /member/
 Disallow: /reader/
