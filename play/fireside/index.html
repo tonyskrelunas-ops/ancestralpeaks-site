@@ -122,7 +122,10 @@ var STORIES=[
     Freya (the Far Messengers cast voice he chose) and Ona (an elder's voice), the voices only: the room's fire and music are the background. The first Ona's Kitchen file stays on the server. */
  {id:'ona',    src:'https://members.ancestralpeaks.com/p/stories/ona-s-kitchen-v2.m4a', t:'Ona’s Kitchen', d:'From Stone Breath. A tired man is fed before he is asked anything. Nothing goes wrong in it.', m:'23 minutes · told by Freya, with Ona', night:true},
  {id:'still',  src:'https://members.ancestralpeaks.com/p/stories/the-still-night-v1.m4a', t:'The Still Night', d:'From The Far Messengers. A boat, four people, and a night when the wind stopped and nobody minded.', m:'17 minutes · told by Freya', night:true},
- {id:'hill',   src:'https://members.ancestralpeaks.com/p/stories/the-solstice-hill-v1.m4a', t:'The Solstice Hill', d:'From The Council Fire. A song that takes three people, a fire on a hill, and a stranger handed a crown.', m:'16 minutes · told by Ona', night:true}
+ {id:'hill',   src:'https://members.ancestralpeaks.com/p/stories/the-solstice-hill-v1.m4a', t:'The Solstice Hill', d:'From The Council Fire. A song that takes three people, a fire on a hill, and a stranger handed a crown.', m:'16 minutes · told by Ona', night:true},
+ /* 12/10/2026, Tony: one bedtime story in Lithuanian and one in Japanese, under the three English ones */
+ {id:'hill-lt', src:'https://members.ancestralpeaks.com/p/stories/saulegrizos-kalva.m4a', t:'Saulėgrįžos kalva', d:'Ugnė moko mergaites senos trijų balsų dainos, o ilgiausią metų dieną visas miestelis kopia į kalvą prie laužo, kur vietos atsiranda ir nepažįstamajam.', m:'18 minutes · The Solstice Hill, in Lithuanian', night:true, lang:'lt'},
+ {id:'still-ja', src:'https://members.ancestralpeaks.com/p/stories/nagi-no-yoru.m4a', t:'凪の夜', d:'四人を乗せて太平洋をわたる舟の上で、ある朝、風がやみ、誰もそれを気にしなかった夜の物語。', m:'24 minutes · The Still Night, in Japanese', night:true, lang:'ja'}
 ];
 function $(s,r){return (r||document).querySelector(s);}
 var CALM=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -158,9 +161,9 @@ amb.addEventListener('click',function(){ ambOff=ambOn; ambient(!ambOn); if(ambOn
 function setState(st,on){ duck(on); st.li.classList.toggle('on',on); st.dot.innerHTML=on?ICON.pause:ICON.play; st.btn.setAttribute('aria-pressed',String(on)); document.body.classList.toggle('telling',on); telling=on?1:0; }
 function stop(){ if(cur){ try{cur.audio.pause();}catch(e){} setState(cur,false); } }
 STORIES.forEach(function(s){
-  var open=s.free||all, li=document.createElement('li'); if(!open)li.className='shut';
+  var open=s.free||all, li=document.createElement('li'); if(!open)li.className='shut'; if(s.lang){ li.lang=s.lang; }
   li.innerHTML='<button type="button" aria-pressed="false"><span class="dot">'+(open?ICON.play:ICON.shut)+'</span><span><b></b><span></span><small></small><span class="bar"><i></i></span></span></button>';
-  var btn=$('button',li); $('b',li).textContent=s.t; $('span span',li).textContent=s.d; $('small',li).textContent=open?s.m+(s.free?' · free':''):s.m+' · for members';
+  var btn=$('button',li); $('b',li).textContent=s.t; $('span span',li).textContent=s.d; $('small',li).textContent=open?s.m+(s.free?' · free':''):s.m+' · for members'; if(s.lang)$('small',li).lang='en';
   var st={li:li,btn:btn,dot:$('.dot',li),bar:$('.bar i',li),audio:null,s:s};
   btn.addEventListener('click',function(){
     if(!open){ say.textContent='“'+s.t+'” is for members. The Living Memory is free, and open now.'; return; }
