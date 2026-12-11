@@ -36,6 +36,26 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<style>
+/* 12/10/2026: the road at a glance */
+.ov-road{background:#120d0e;color:#fff;padding:clamp(38px,6vw,68px) clamp(16px,4vw,40px)}
+.ov-road__in{max-width:1180px;margin:0 auto}
+.ov-road h2{margin:0;font-size:clamp(2rem,1.4rem + 2.6vw,3.2rem);color:#fff}
+.ov-road__sub{margin:.5rem 0 1.3rem;color:rgba(255,255,255,.78);font-size:1.05rem}
+.ov-road__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ov-step{position:relative;display:flex;flex-direction:column;gap:4px;padding:16px 16px 15px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-top:3px solid var(--wk);color:#fff;text-decoration:none;transition:transform .3s ease,background .3s ease}
+.ov-step:hover{transform:translateY(-3px);background:rgba(255,255,255,.09)}
+.ov-step .n{font-family:var(--display);font-weight:800;font-size:2rem;line-height:1;color:var(--wk)}
+.ov-step b{font-family:var(--display);font-weight:800;font-size:1.12rem;line-height:1.15}
+.ov-step .s{font-size:.92rem;line-height:1.35;color:rgba(255,255,255,.82)}
+.ov-step small{margin-top:auto;padding-top:6px;font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.ov-week{scroll-margin-top:calc(var(--bar-h,72px) + 12px)}
+@media (max-width:899px){
+  .ov-road__grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-inline:-16px;padding:2px 16px 8px}
+  .ov-road__grid::-webkit-scrollbar{display:none}
+  .ov-step{flex:0 0 64%;scroll-snap-align:start}
+}
+</style>
 </head>
 <body>
 
@@ -66,6 +86,24 @@
   <div class="where"><i></i>Every scene is our own footage</div>
 </section>
 <div class="pk-band"><div class="pk-host" data-host="illary"></div></div>
+<!-- 12/10/2026, Tony: "organize the rest of the rooms", "a better way for someone to see the choices and know what they are fast .. think of a ceo".
+     The whole road at a glance: the eight weeks in order, each with its colour, its step and its place; a tap goes to that week. -->
+<section class="ov-road" id="road" aria-labelledby="road-h">
+  <div class="ov-road__in">
+    <h2 id="road-h">The road at a glance.</h2>
+    <p class="ov-road__sub">Eight trainings, one a week, in order. Tap a week to go straight to it.</p>
+    <div class="ov-road__grid">
+      <a class="ov-step" href="#week-1" style="--wk:#D1A63C"><span class="n">1</span><b>The Runner's Protocol</b><span class="s">Settle the carrier first</span><small>first light on the high desert</small></a>
+      <a class="ov-step" href="#week-2" style="--wk:#5C8BD0"><span class="n">2</span><b>Build One House</b><span class="s">Find the invariant</span><small>the Pacific</small></a>
+      <a class="ov-step" href="#week-3" style="--wk:#D9A84C"><span class="n">3</span><b>Find the Ridge Under Your Weather</b><span class="s">Find the invariant</span><small>wind over sand</small></a>
+      <a class="ov-step" href="#week-4" style="--wk:#44665A"><span class="n">4</span><b>Build One Songline</b><span class="s">Encode for a degraded operator</span><small>water stepping down the fields</small></a>
+      <a class="ov-step" href="#week-5" style="--wk:#7FA68A"><span class="n">5</span><b>Map Your Acoustic Horizon</b><span class="s">Cross-check</span><small>the forest floor</small></a>
+      <a class="ov-step" href="#week-6" style="--wk:#C9D6E2"><span class="n">6</span><b>The Hand-Off</b><span class="s">Split the distance</span><small>the mountain</small></a>
+      <a class="ov-step" href="#week-7" style="--wk:#F0A24A"><span class="n">7</span><b>Carry One Thing Across</b><span class="s">Bring it back and put it where it will be found</span><small>the hearth</small></a>
+      <a class="ov-step" href="#week-8" style="--wk:#D1A63C"><span class="n">8</span><b>Say the Names Out Loud</b><span class="s">Attach it to something that recurs</span><small>the fire circle</small></a>
+    </div>
+  </div>
+</section>
 
 <!-- BEFORE WEEK ONE -->
 <section class="ov-before" id="before" data-scene="creek" data-scene-label="the creek">
