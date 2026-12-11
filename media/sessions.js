@@ -134,7 +134,7 @@ window.PEAKS_SESSIONS = {
     }
   ],
   "notes": [
-    { "id": "note-11-go-running-early", "title": "Go running early", "sub": "A grandmother's teaching", "dur": 56, "bed": "dawn", "img": "red-trail-walker-800", "free": true, "full": "notes/note-11-go-running-early.mp3" },
+    { "id": "note-11-go-running-early", "title": "Go running early", "sub": "A grandmother's teaching", "dur": 56, "bed": "dawn", "img": "ls-go-running-early-1000", "free": true, "full": "notes/note-11-go-running-early.mp3" },
     { "id": "note-18-you-have-to-be-in-state", "title": "You have to be in state", "sub": "Settle yourself first", "dur": 79, "bed": "dawn", "img": "ls-in-state-1000" },
     { "id": "note-21-he-knew-by-his-pelvic-bone", "title": "He knew by his pelvic bone", "sub": "Know what you steer by", "dur": 49, "bed": "ocean", "img": "ls-pelvic-bone-1000" },
     { "id": "note-22-blindfolded-in-the-hull", "title": "Blindfolded in the hull", "sub": "Know what you steer by", "dur": 70, "bed": "ocean", "img": "ls-blindfolded-hull-1000" },
