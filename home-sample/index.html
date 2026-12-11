@@ -606,7 +606,11 @@ html.founding-open .join .founding-block{display:block}
 .tsq-row{overflow:hidden;white-space:nowrap}
 .tsq-track{display:inline-flex;align-items:center;will-change:transform;animation:tsqRun 46s linear infinite}
 .tsq-row.two .tsq-track{animation-duration:64s;animation-direction:reverse}
-.tsq:hover .tsq-track,.tsq:active .tsq-track{animation-play-state:paused}
+/* 12/11/2026, Tony: "it took awhile for the banner to get rolling this monring on my laptop.. like 15 seconds". The lights used to stand still
+   whenever a mouse pointer rested anywhere on a banner, and the top banner fills the whole first screen of a laptop. Now a line of lights
+   pauses only while the pointer is on that very line, and on the top banner the lights never stop. */
+.tsq-row:hover .tsq-track{animation-play-state:paused}
+.bb .tsq-row:hover .tsq-track{animation-play-state:running}
 .tsq-row.one{padding:.5rem 0 .3rem}
 .tsq-row.one span{font-family:var(--display);font-weight:800;font-size:clamp(1.3rem,1rem + 2vw,2.5rem);letter-spacing:.02em;text-transform:uppercase;color:#F6DC97;text-shadow:0 0 14px rgba(246,206,120,.75),0 0 2px rgba(255,255,255,.6)}
 .tsq-row.one i{font-style:normal;margin:0 1.1rem;color:#E2572B;font-size:1.2rem;text-shadow:0 0 10px rgba(226,87,43,.9)}
@@ -765,7 +769,7 @@ html.founding-open .join .founding-block{display:block}
 .bb .tsq-track{animation-duration:24s}
 .bb .tsq-row.two .tsq-track{animation-duration:34s}
 .bb .tsq-row.three .tsq-track{animation-duration:42s}
-@media (hover:none){.tsq:hover .tsq-track,.tsq:active .tsq-track{animation-play-state:running}}
+@media (hover:none){.tsq-row:hover .tsq-track{animation-play-state:running}}
 .bb .bb-page{transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1)}
 </style>
 </head>
