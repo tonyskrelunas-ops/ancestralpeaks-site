@@ -85,6 +85,35 @@
 @keyframes wkBeat{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
 .wk-none{margin:1rem 0;color:var(--mute)}
 .wk-note{margin:2.4rem 0 0;padding-top:16px;border-top:1px solid var(--line);color:var(--mute);font-size:.95rem}
+/* 12/10/2026, 6:27 pm: Tony at the gym sent the list as his phone shows it: grey phone players reading 00:00 / 00:00. Each workout now has
+   its own player in the room's colours: a large gold play button, its real length from the start, a bar to drag, and fifteen seconds back
+   or forward. The phone's own player stays underneath (lock screen, resume, members' files); if the script cannot run, it shows as before. */
+.wk audio.wk-skinned{display:none}
+.wk-deck{display:grid;grid-template-columns:58px minmax(0,1fr) 44px 44px;align-items:center;gap:10px;margin:.25rem 0 0;padding:10px 10px 10px 10px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.025));transition:border-color .3s,box-shadow .3s}
+.wk-deck.on{border-color:rgba(209,166,60,.65);box-shadow:0 0 0 1px rgba(209,166,60,.2) inset,0 10px 30px rgba(209,166,60,.08)}
+.wk-go{position:relative;width:58px;height:58px;border-radius:50%;border:0;padding:0;background:var(--gold);color:#100B0D;display:grid;place-items:center;cursor:pointer;transition:transform .18s;box-shadow:0 6px 20px rgba(209,166,60,.28)}
+.wk-go:active{transform:scale(.93)}
+.wk-go svg{width:26px;height:26px;fill:currentColor;grid-area:1/1}
+.wk-go .i-play{margin-left:4px}
+.wk-go .i-pause,.wk-deck.on .wk-go .i-play{display:none}
+.wk-deck.on .wk-go .i-pause{display:block}
+.wk-spin{position:absolute;inset:-5px;border-radius:50%;border:2px solid transparent;border-top-color:#fff;opacity:0;transition:opacity .2s;pointer-events:none}
+.wk-deck.wait .wk-spin{opacity:.9;animation:wkSpin .9s linear infinite}
+@keyframes wkSpin{to{transform:rotate(360deg)}}
+.wk-tr{min-width:0}
+.wk-bar{position:relative;height:30px;cursor:pointer;touch-action:pan-y;outline:none}
+.wk-bar::before{content:"";position:absolute;left:0;right:0;top:13px;height:4px;border-radius:2px;background:rgba(255,255,255,.17)}
+.wk-fill{position:absolute;left:0;right:0;top:13px;height:4px;border-radius:2px;background:var(--gold);transform-origin:left center;transform:scaleX(0)}
+.wk-knob{position:absolute;left:0;top:8px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#fff;box-shadow:0 1px 5px rgba(0,0,0,.55)}
+.wk-bar:focus-visible .wk-knob{outline:2px solid var(--gold);outline-offset:2px}
+.wk-times{display:flex;justify-content:space-between;margin-top:-3px;font-size:.84rem;color:var(--mute);font-variant-numeric:tabular-nums}
+.wk-deck.on .wk-at{color:#fff}
+.wk-skip{position:relative;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer;padding:0;transition:border-color .2s,transform .18s}
+.wk-skip:active{transform:scale(.92)}.wk-skip:hover{border-color:var(--gold)}
+.wk-skip svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;grid-area:1/1}
+.wk-skip b{grid-area:1/1;font-size:.6rem;font-weight:700;letter-spacing:-.02em;transform:translateY(1px)}
+@media (max-width:360px){.wk-deck{grid-template-columns:54px minmax(0,1fr) 40px 40px;gap:8px}.wk-go{width:54px;height:54px}.wk-skip{width:40px;height:40px}}
+.wk main{padding-bottom:calc(80px + 120px + env(safe-area-inset-bottom,0px))}   /* the last workout's player stands clear of the floating menu */
 </style>
 </head>
 <body class="store wk">
@@ -303,6 +332,45 @@
       },1500);
     });
   }
+  /* 12/10 at the gym: the player in the room's colours (see the note in the style). */
+  var IC={play:'<svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.8v14.4L18.8 12z"/></svg>',pause:'<svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 5h3.8v14H6.5zM13.7 5h3.8v14h-3.8z"/></svg>',
+    back:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 4.5v5h5"/><path d="M4.2 14.5a8.2 8.2 0 1 0 1.9-8.4L3.5 9.5"/></svg>',fwd:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 4.5v5h-5"/><path d="M19.8 14.5a8.2 8.2 0 1 1-1.9-8.4l2.6 3.4"/></svg>'};
+  function skin(a){
+    var card=a.closest('.wk-card'); if(!card||a.classList.contains('wk-skinned')) return;
+    var name=((card.querySelector('h3')||{}).textContent||'this workout').trim();
+    var L=((card.querySelector('.wk-len')||{}).textContent||'0:00').split(':'), est=(+L[0])*60+(+L[1]||0);
+    var d=document.createElement('div'); d.className='wk-deck';
+    d.innerHTML='<button type="button" class="wk-go">'+IC.play+IC.pause+'<i class="wk-spin"></i></button>'
+      +'<div class="wk-tr"><div class="wk-bar" role="slider" tabindex="0" aria-valuemin="0"><i class="wk-fill"></i><i class="wk-knob"></i></div><div class="wk-times"><span class="wk-at">0:00</span><span class="wk-of"></span></div></div>'
+      +'<button type="button" class="wk-skip" data-s="-15" aria-label="Back fifteen seconds">'+IC.back+'<b>15</b></button>'
+      +'<button type="button" class="wk-skip" data-s="15" aria-label="Forward fifteen seconds">'+IC.fwd+'<b>15</b></button>';
+    var go=d.querySelector('.wk-go'), bar=d.querySelector('.wk-bar'), fill=d.querySelector('.wk-fill'), knob=d.querySelector('.wk-knob'), at=d.querySelector('.wk-at'), of=d.querySelector('.wk-of');
+    go.setAttribute('aria-label','Play '+name); bar.setAttribute('aria-label','Where you are in '+name);
+    var pending=null, drag=false;
+    function dur(){ return (a.duration&&isFinite(a.duration))?a.duration:est; }
+    function paint(t){ var D=dur(), p=D?Math.min(1,Math.max(0,t/D)):0; fill.style.transform='scaleX('+p+')'; knob.style.left=(p*100)+'%'; at.textContent=clock(t); of.textContent=clock(D);
+      bar.setAttribute('aria-valuemax',String(Math.floor(D))); bar.setAttribute('aria-valuenow',String(Math.floor(t))); bar.setAttribute('aria-valuetext',clock(t)+' of '+clock(D)); }
+    function state(){ var on=!a.paused&&!a.ended; d.classList.toggle('on',on); go.setAttribute('aria-label',(on?'Pause ':'Play ')+name); if(!on) d.classList.remove('wait'); }
+    function seek(t){ t=Math.max(0,Math.min(dur()-1,t)); if(a.readyState>=1){ try{ a.currentTime=t; }catch(e){} } else pending=t; paint(t); }
+    function tAt(e){ var r=bar.getBoundingClientRect(); return Math.max(0,Math.min(1,(e.clientX-r.left)/(r.width||1)))*dur(); }
+    go.addEventListener('click',function(){ if(a.paused||a.ended){ d.classList.add('wait'); var p=a.play(); if(p&&p.catch) p.catch(function(){ d.classList.remove('wait'); }); } else a.pause(); });
+    Array.prototype.forEach.call(d.querySelectorAll('.wk-skip'),function(b){ b.addEventListener('click',function(){ var now=a.readyState>=1?a.currentTime:(pending!=null?pending:get(a)); seek(now+(+b.getAttribute('data-s'))); }); });
+    bar.addEventListener('pointerdown',function(e){ drag=true; try{ bar.setPointerCapture(e.pointerId); }catch(x){} paint(tAt(e)); });
+    bar.addEventListener('pointermove',function(e){ if(drag) paint(tAt(e)); });
+    bar.addEventListener('pointerup',function(e){ if(!drag) return; drag=false; seek(tAt(e)); });
+    bar.addEventListener('pointercancel',function(){ drag=false; paint(a.readyState>=1?a.currentTime:(pending||0)); });
+    bar.addEventListener('keydown',function(e){ var k=e.key, now=a.readyState>=1?a.currentTime:(pending||0); if(k==='ArrowRight'||k==='ArrowUp'){ seek(now+15); e.preventDefault(); } else if(k==='ArrowLeft'||k==='ArrowDown'){ seek(now-15); e.preventDefault(); } });
+    a.addEventListener('timeupdate',function(){ if(!drag) paint(a.currentTime); });
+    a.addEventListener('loadedmetadata',function(){ if(pending!=null){ try{ a.currentTime=pending; }catch(e){} pending=null; var r=card.querySelector('.wk-resume'); if(r) r.remove(); } paint(a.currentTime); });
+    a.addEventListener('playing',function(){ d.classList.remove('wait'); state(); });
+    a.addEventListener('waiting',function(){ if(!a.paused) d.classList.add('wait'); });
+    ['play','pause','ended'].forEach(function(n){ a.addEventListener(n,state); });
+    a.addEventListener('ended',function(){ paint(0); });
+    a.addEventListener('error',function(){ d.classList.remove('wait'); });
+    a.parentNode.insertBefore(d,a); a.removeAttribute('controls'); a.controls=false; a.classList.add('wk-skinned');
+    var s=get(a); paint(s>10&&s<est-15?s:0); state();
+  }
+  var wire0=wire; wire=function(a){ wire0(a); try{ skin(a); }catch(e){ a.controls=true; a.classList.remove('wk-skinned'); } };
   [].slice.call(document.querySelectorAll('.wk audio')).forEach(wire); window.wkWire=wire;
 })();
 </script>
