@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="../shared/vendor/lenis.css?v=1108e">
 <link rel="stylesheet" href="../shared/site.css?v=1208p">
 <link rel="stylesheet" href="../css/agent3.css?v=1126t">
-<link rel="stylesheet" href="heal.css?v=1126p">
+<link rel="stylesheet" href="heal.css?v=1210b">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#100B0D">
 <link rel="apple-touch-icon" href="/app/apple-touch-icon.png">
@@ -55,6 +55,9 @@
 <section class="hh-now on-dark" id="now">
   <h2 class="reveal">Where you are in the day.</h2>
   <p class="sub reveal">The hour picks the guide. Each one is short, and each begins with a small stone in the hand.</p>
+  <!-- 12/10/2026, Tony: "so should the heal the healer room" (organized so a visitor sees the choices and knows them fast), "make it look amazing as
+       rooms that you enter". The whole day at a glance, the present hour lit; a tap opens any guide in the card below. -->
+  <div class="hh-strip" id="dayStrip" aria-label="The whole day, six guides"></div>
   <article class="hh-card" id="nowCard" aria-live="polite"></article>
   <div class="hh-room">
     <span>Walking into a room that matters?</span>
@@ -214,7 +217,7 @@
 <script src="../shared/site.js?v=1208p"></script>
 <script src="../js/peaks-capture.js?v=1125c"></script>
 <script src="../js/peaks-members.js?v=1126s"></script>
-<script src="heal.js?v=1210a"></script>
+<script src="heal.js?v=1210b"></script>
 <script>AP.init();</script>
 <script src="../shared/media-guard.js?v=1" defer></script>
 <script src="/js/peaks-hosts.js?v=1209" defer></script>   <!-- 12/9: a host from the books, as on the home page -->

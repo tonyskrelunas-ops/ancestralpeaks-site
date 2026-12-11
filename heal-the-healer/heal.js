@@ -116,7 +116,16 @@ function renderNow(){
     </div>`;
   const hb=$('#hourBtn'), rb=$('#roomBtn');
   if(hb) hb.hidden=nowId===hourId; if(rb) rb.hidden=nowId==='summit';
+  renderStrip();
   watchLoops();
+}
+/* 12/10/2026: the whole day at a glance, above the card: the six guides in the day's order, each with its time of day, minutes and
+   whether it is free; the present hour carries a small lit "now", the open one is gold. A tap opens that guide in the card. */
+function renderStrip(){
+  const host=$('#dayStrip'); if(!host) return;
+  host.innerHTML=PIECES.map(p=>`<button type="button" class="hh-step${p.id===nowId?' on':''}" data-id="${p.id}" aria-pressed="${p.id===nowId}">
+    <span class="w">${esc(p.when)}${p.id===hourId?'<i class="now">now</i>':''}</span><b>${esc(p.name)}</b><span class="m">${esc(mins(p))}${p.free?' &middot; free':''}</span></button>`).join('');
+  const on=host.querySelector('.on'); if(on&&host.scrollWidth>host.clientWidth){ const r=on.offsetLeft-(host.clientWidth-on.offsetWidth)/2; host.scrollTo({left:Math.max(0,r),behavior:'smooth'}); }
 }
 function renderPieces(){
   const host=$('#pieces'); if(!host) return;
@@ -207,6 +216,9 @@ document.addEventListener('input',e=>{
 });
 const roomBtn=$('#roomBtn'), hourBtn=$('#hourBtn');
 if(roomBtn) roomBtn.addEventListener('click',()=>{ stop(); nowId='summit'; renderNow(); });
+const strip=$('#dayStrip');
+if(strip) strip.addEventListener('click',e=>{ const b=e.target.closest('.hh-step'); if(!b||b.dataset.id===nowId) return; stop(); nowId=b.dataset.id; renderNow(); });
+addEventListener('hashchange',()=>{ if(location.hash!=='#summit') return; stop(); nowId='summit'; renderNow(); const nw=$('#now'); if(nw){ const hb=(document.querySelector('[data-ap-nav]')||{getBoundingClientRect:()=>({bottom:0})}).getBoundingClientRect().bottom; scrollTo(0, nw.getBoundingClientRect().top+scrollY-hb-8); } });   // the menu's door, from inside this page
 if(hourBtn) hourBtn.addEventListener('click',()=>{ stop(); nowId=hourId; renderNow(); });
 
 /* ---------- today's line: three lines a day for thirteen days, then round again; one to keep ---------- */

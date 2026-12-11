@@ -177,3 +177,21 @@
 .hh-keeper .quote small{display:block;margin-top:.5rem;font-family:var(--text);font-weight:500;font-size:.88rem;color:var(--ink-2)}
 .hh-keeper .p{margin-top:1rem;font-size:1.1rem;color:var(--ink-2);max-width:34rem}
 @media (max-width:900px){.hh-keeper{grid-template-columns:1fr}.hh-keeper .pic{order:0}}
+
+/* 12/10/2026: the whole day at a glance, above the hour's card (heal.js renderStrip) */
+.hh-strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:1.1rem 0 1.2rem}
+.hh-step{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:11px 12px;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#fff;font:inherit;cursor:pointer;transition:background .25s,border-color .25s,transform .2s}
+.hh-step:hover{background:rgba(255,255,255,.1)}
+.hh-step:active{transform:scale(.97)}
+.hh-step .w{display:flex;align-items:center;gap:6px;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.62)}
+.hh-step b{font-size:1.02rem;line-height:1.15}
+.hh-step .m{font-size:.82rem;color:rgba(255,255,255,.7)}
+.hh-step.on{background:rgba(209,166,60,.16);border-color:#D1A63C}
+.hh-step.on .w,.hh-step.on .m{color:#F3D488}
+.hh-step .now{font-style:normal;font-size:.62rem;letter-spacing:.12em;padding:1px 6px;border-radius:999px;background:#D1A63C;color:#1B120D;animation:hhNow 2.4s ease-in-out infinite}
+@keyframes hhNow{0%,100%{box-shadow:0 0 0 0 rgba(209,166,60,.55)}50%{box-shadow:0 0 0 6px rgba(209,166,60,0)}}
+@media (max-width:899px){
+  .hh-strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-inline:-16px;padding:2px 16px 6px}
+  .hh-strip::-webkit-scrollbar{display:none}
+  .hh-step{flex:0 0 42%;scroll-snap-align:center}
+}
