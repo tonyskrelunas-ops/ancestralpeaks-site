@@ -29,6 +29,24 @@
 <meta property="og:image:width" content="1920">
 <meta property="og:image:height" content="1080">
 <meta name="twitter:card" content="summary_large_image">
+<style>
+/* 12/10/2026: what is in this room, at a glance */
+.fm-inroom{background:#120d0e;color:#fff;padding:clamp(34px,5vw,60px) clamp(16px,4vw,40px)}
+.fm-inroom__in{max-width:1180px;margin:0 auto}
+.fm-inroom h2{margin:0 0 1.1rem;font-size:clamp(2rem,1.4rem + 2.6vw,3.2rem);color:#fff}
+.fm-inroom__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.fm-film{display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:#fff;text-decoration:none;transition:transform .3s ease,border-color .3s ease}
+.fm-film:hover{transform:translateY(-3px);border-color:rgba(209,166,60,.7)}
+.fm-film .pic{display:block;aspect-ratio:16/9;overflow:hidden;background:#000}
+.fm-film .pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 6s ease}
+.fm-film:hover .pic img{transform:scale(1.06)}
+.fm-film .tx{display:flex;flex-direction:column;gap:4px;padding:12px 14px 14px}
+.fm-film small{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#D1A63C}
+.fm-film b{font-family:var(--display);font-weight:800;font-size:1.15rem;line-height:1.15}
+.fm-inroom__more{margin:1.1rem 0 0}.fm-inroom__more a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1.5px solid #D1A63C}
+#theater,#lf-council-fire,#lf-stone-breath,#lf-vessel{scroll-margin-top:calc(var(--bar-h,72px) + 16px)}
+@media (max-width:899px){.fm-inroom__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fm-film b{font-size:1rem}.fm-film .tx{padding:10px 11px 12px}}
+</style>
 </head>
 <body>
 
@@ -65,6 +83,20 @@
   </div>
 </section>
 <div class="pk-band"><div class="pk-host" data-host="keepers"></div></div>
+<!-- 12/10/2026, Tony: "organize the rest of the rooms", "a better way for someone to see the choices and know what they are fast .. think of a ceo".
+     What is in this room, at a glance: the film above and the three films from the books, each one tap from its place; and the short films for hard days. -->
+<section class="fm-inroom" id="in-this-room" aria-labelledby="inroom-h">
+  <div class="fm-inroom__in">
+    <h2 id="inroom-h">In this room.</h2>
+    <div class="fm-inroom__grid">
+      <a class="fm-film" href="#theater"><span class="pic"><img src="media/living-poster-ring-poster.jpg" alt="" loading="lazy" decoding="async"></span><span class="tx"><small>The film above &middot; 6 min &middot; free</small><b>Settle Yourself First</b></span></a>
+      <a class="fm-film" href="#lf-council-fire"><span class="pic"><img src="https://members.ancestralpeaks.com/p/films/council-fire-taste-real/poster-1080.webp" alt="" loading="lazy" decoding="async"></span><span class="tx"><small>From the book &middot; 26 min &middot; a minute free</small><b>The Council Fire</b></span></a>
+      <a class="fm-film" href="#lf-stone-breath"><span class="pic"><img src="media/long/stone-breath-taste-poster.jpg" alt="" loading="lazy" decoding="async"></span><span class="tx"><small>From the book &middot; 30 min &middot; a minute free</small><b>Stone Breath</b></span></a>
+      <a class="fm-film" href="#lf-vessel"><span class="pic"><img src="https://members.ancestralpeaks.com/p/films/they-were-the-vessel-taste-real/poster-1920.webp" alt="" loading="lazy" decoding="async"></span><span class="tx"><small>From the book &middot; 10 min &middot; a minute free</small><b>They Were the Vessel</b></span></a>
+    </div>
+    <p class="fm-inroom__more"><a href="../mountain-within/">The Mountain Within: three short films for hard days <span aria-hidden="true">&rarr;</span></a></p>
+  </div>
+</section>
 
 <nav class="strand" aria-label="This part of the site" data-bar="light"><span>In this part</span><a href="../books/">The books</a><a href="../films/" aria-current="page">The films</a><a href="../mountain-within/">The Mountain Within</a><a href="../work/">For your work</a><a href="../why/">Why it works</a></nav>
 
@@ -98,21 +130,21 @@
     <p class="lfm-lede reveal">Three films from the books. A minute of each is free to watch. Members get the whole films: The Council Fire, 26 minutes; Stone Breath, 30; They Were the Vessel, 10. <a class="for-new" href="https://payhip.com/order?link=6bM8i&amp;pricing_plan=w9B3LOlbGR" data-offer="member-month">Membership, $24 a month <span class="arrow">→</span></a><a class="for-yearly" href="https://payhip.com/order?link=6bM8i&amp;pricing_plan=QyBbmZq5zD" data-offer="member-year">A full year, $29 <span class="arrow">→</span></a></p>
   </div>
   <div class="lfm-row">
-    <article class="lfm-card">
+    <article class="lfm-card" id="lf-council-fire">
       <div class="lfm-media">
         <video playsinline preload="none" data-hls="https://members.ancestralpeaks.com/p/films/council-fire-taste-real/master.m3u8" src="https://members.ancestralpeaks.com/p/site/films/media/long/council-fire-taste-real-720x1280.mp4"></video>
         <button class="lfm-go" type="button" aria-label="Watch a taste of The Council Fire, 1 minute 17 seconds"><img src="https://members.ancestralpeaks.com/p/films/council-fire-taste-real/poster-1080.webp" alt="" loading="lazy"><span class="lfm-pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="lb">A taste, 1:17</span></button>
       </div>
       <div class="lfm-t"><h3>The Council Fire</h3><p>“Before there was an internet, there was a body that could cross a desert with a library inside it.”</p></div>
     </article>
-    <article class="lfm-card">
+    <article class="lfm-card" id="lf-stone-breath">
       <div class="lfm-media">
         <video playsinline preload="none" data-hls="https://members.ancestralpeaks.com/p/films/stone-breath-taste/master.m3u8" src="https://members.ancestralpeaks.com/p/site/films/media/long/stone-breath-taste-1280x720.mp4"></video>
         <button class="lfm-go" type="button" aria-label="Watch a taste of Stone Breath, 1 minute 24 seconds"><img src="media/long/stone-breath-taste-poster.jpg" alt="" loading="lazy"><span class="lfm-pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="lb">A taste, 1:24</span></button>
       </div>
       <div class="lfm-t"><h3>Stone Breath</h3><p>The first book, as a film.</p></div>
     </article>
-    <article class="lfm-card">
+    <article class="lfm-card" id="lf-vessel">
       <div class="lfm-media">
         <video playsinline preload="none" data-hls="https://members.ancestralpeaks.com/p/films/they-were-the-vessel-taste-real/master.m3u8" src="https://members.ancestralpeaks.com/p/site/films/media/long/they-were-the-vessel-taste-real-1280x720.mp4"></video>
         <button class="lfm-go" type="button" aria-label="Watch a taste of They Were the Vessel, 1 minute 6 seconds"><img src="https://members.ancestralpeaks.com/p/films/they-were-the-vessel-taste-real/poster-1920.webp" alt="" loading="lazy"><span class="lfm-pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="lb">A taste, 1:06</span></button>
