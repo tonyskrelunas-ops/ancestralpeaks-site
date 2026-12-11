@@ -28,7 +28,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - id: upload
+        uses: actions/upload-pages-artifact@v3
         with:
           path: .
       - id: deployment
@@ -36,15 +37,14 @@ jobs:
         with:
           script: |
             const { owner, repo } = context.repo;
-            const arts = await github.request('GET /repos/{owner}/{repo}/actions/runs/{run_id}/artifacts', { owner, repo, run_id: context.runId, name: 'github-pages', per_page: 10 });
-            const art = (arts.data.artifacts || []).find(a => a.name === 'github-pages');
-            if (!art) { core.setFailed('No github-pages artifact in this run.'); return; }
+            const art = { id: Number('${{ steps.upload.outputs.artifact_id }}') };   // the upload step's own id (the REST list does not show it while the run is going)
+            if (!art.id) { core.setFailed('The upload step gave no artifact id.'); return; }
             const oidc = await core.getIDToken();
             const made = await github.request('POST /repos/{owner}/{repo}/pages/deployments', { owner, repo, artifact_id: art.id, pages_build_version: context.sha, oidc_token: oidc });
             const d = made.data || {};
             const id = d.id || (d.status_url ? String(d.status_url).split('/').pop() : context.sha);
             if (d.page_url) core.setOutput('page_url', d.page_url);
-            core.info(`Publish started (artifact ${art.id}, ${Math.round((art.size_in_bytes || 0) / 1048576)} MB). Waiting up to 40 minutes.`);
+            core.info(`Publish started (artifact ${art.id}). Waiting up to 40 minutes.`);
             const FAIL = /^(deployment_failed|deployment_perms_error|deployment_content_failed|deployment_cancelled|deployment_lost)$/;
             const end = Date.now() + 40 * 60000; let last = '', errs = 0;
             while (Date.now() < end) {
