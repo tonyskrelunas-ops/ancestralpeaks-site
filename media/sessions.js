@@ -135,15 +135,15 @@ window.PEAKS_SESSIONS = {
   ],
   "notes": [
     { "id": "note-11-go-running-early", "title": "Go running early", "sub": "A grandmother's teaching", "dur": 56, "bed": "dawn", "img": "red-trail-walker-800", "free": true, "full": "notes/note-11-go-running-early.mp3" },
-    { "id": "note-18-you-have-to-be-in-state", "title": "You have to be in state", "sub": "Settle yourself first", "dur": 79, "bed": "dawn", "img": "peaks-snow-800" },
-    { "id": "note-21-he-knew-by-his-pelvic-bone", "title": "He knew by his pelvic bone", "sub": "Know what you steer by", "dur": 49, "bed": "ocean", "img": "pacific-waves-800" },
-    { "id": "note-22-blindfolded-in-the-hull", "title": "Blindfolded in the hull", "sub": "Know what you steer by", "dur": 70, "bed": "ocean", "img": "pacific-torrey-800" },
+    { "id": "note-18-you-have-to-be-in-state", "title": "You have to be in state", "sub": "Settle yourself first", "dur": 79, "bed": "dawn", "img": "ls-in-state-1000" },
+    { "id": "note-21-he-knew-by-his-pelvic-bone", "title": "He knew by his pelvic bone", "sub": "Know what you steer by", "dur": 49, "bed": "ocean", "img": "ls-pelvic-bone-1000" },
+    { "id": "note-22-blindfolded-in-the-hull", "title": "Blindfolded in the hull", "sub": "Know what you steer by", "dur": 70, "bed": "ocean", "img": "ls-blindfolded-hull-1000" },
     { "id": "note-23-under-sixty-beats", "title": "Under sixty beats", "sub": "The breath", "dur": 59, "bed": "creek", "img": "oakcreek-fall-800", "free": true, "full": "notes/note-23-under-sixty-beats.mp3" },
-    { "id": "note-24-the-birds-and-the-cloud", "title": "The birds and the cloud", "sub": "Know what you steer by", "dur": 72, "bed": "ocean", "img": "river-peaks-900" },
+    { "id": "note-24-the-birds-and-the-cloud", "title": "The birds and the cloud", "sub": "Know what you steer by", "dur": 72, "bed": "ocean", "img": "ls-birds-cloud-1000" },
     { "id": "note-27-panic-in-the-desert", "title": "Panic in the desert", "sub": "What holds in a storm", "dur": 60, "bed": "desert", "img": "sedona-bellrock-800" },
-    { "id": "note-34-the-runner-pick-up-a-pebble-run-east", "title": "Pick up a pebble, run east", "sub": "The runner", "dur": 56, "bed": "dawn", "img": "valley-sunset-900", "free": true, "full": "notes/note-34-the-runner-pick-up-a-pebble-run-east.mp3" },
-    { "id": "note-35-the-races-were-spiritual", "title": "The races were spiritual", "sub": "The runner", "dur": 54, "bed": "dawn", "img": "peaks-meadow-evening-800" },
-    { "id": "note-44-look-at-the-positivity", "title": "Look at the positivity", "sub": "What holds in a storm", "dur": 67, "bed": "hearth", "img": "antelope-light-800" }
+    { "id": "note-34-the-runner-pick-up-a-pebble-run-east", "title": "Pick up a pebble, run east", "sub": "The runner", "dur": 56, "bed": "dawn", "img": "ls-pebble-east-1000", "free": true, "full": "notes/note-34-the-runner-pick-up-a-pebble-run-east.mp3" },
+    { "id": "note-35-the-races-were-spiritual", "title": "The races were spiritual", "sub": "The runner", "dur": 54, "bed": "dawn", "img": "ls-races-spiritual-1000" },
+    { "id": "note-44-look-at-the-positivity", "title": "Look at the positivity", "sub": "What holds in a storm", "dur": 67, "bed": "hearth", "img": "ls-positivity-1000" }
   ],
   /* THE COACHING PAGES (11/26): /listen/move/, /listen/drive/, /listen/rest/. Short guides made for each, in the
      narration voice. Same rule as the room: everyone hears 30 seconds (media/previews/<id>-30s.mp3); free: true opens
@@ -153,8 +153,8 @@ window.PEAKS_SESSIONS = {
      files are m4a and go into the membership; Out the Door is the free one). In them the stone breath, with its hold,
      is counted only while walking or standing still, before the work; nothing is held once the effort begins. */
   "guides": [
-    { "id": "move-before-the-first-step", "kind": "New guide", "title": "Before the First Step", "blurb": "Stand tall, widen your view, soften the jaw, and choose how you want to feel when you come back. Then begin slower than you think you should.", "mins": "2 min", "dur": 133, "bed": "dawn", "img": "peaks-trail-1100", "free": true, "full": "guides/move-before-the-first-step.mp3" },
-    { "id": "move-the-steady-middle", "kind": "New guide", "title": "The Steady Middle", "blurb": "For the part where the mind starts to talk. The breath keeps moving, never held, and you check the jaw, the shoulders, the hands and the eyes.", "mins": "3 min", "dur": 176, "bed": "dawn", "img": "meadow-trail-walker-1600" },
+    { "id": "move-before-the-first-step", "kind": "New guide", "title": "Before the First Step", "blurb": "Stand tall, widen your view, soften the jaw, and choose how you want to feel when you come back. Then begin slower than you think you should.", "mins": "2 min", "dur": 133, "bed": "dawn", "img": "ls-first-step-1000", "free": true, "full": "guides/move-before-the-first-step.mp3" },
+    { "id": "move-the-steady-middle", "kind": "New guide", "title": "The Steady Middle", "blurb": "For the part where the mind starts to talk. The breath keeps moving, never held, and you check the jaw, the shoulders, the hands and the eyes.", "mins": "3 min", "dur": 176, "bed": "dawn", "img": "ls-steady-middle-1000" },
     { "id": "move-coming-down", "kind": "New guide", "title": "Coming Down", "blurb": "An easy walk, long breaths out, a look around, and thanks for the legs, the lungs and the time you made.", "mins": "2 min", "dur": 139, "bed": "dawn", "img": "peaks-meadow-evening-800" },
     { "id": "drive-before-you-pull-out", "kind": "New guide", "title": "Before You Pull Out", "blurb": "A minute or two in the parked car, eyes open. Easy hands on the wheel, a wide view, and one question: how do I want to arrive?", "mins": "2 min", "dur": 130, "bed": "desert", "img": "peaks-morning-1000", "free": true, "full": "guides/drive-before-you-pull-out.mp3" },
     { "id": "drive-the-long-road", "kind": "New guide", "title": "The Long Road", "blurb": "For the highway and the commute. Eyes far and wide, easy hands, a tall back, and a way to come back when the mind has left.", "mins": "3 min", "dur": 188, "bed": "desert", "img": "valley-sunset-900" },
