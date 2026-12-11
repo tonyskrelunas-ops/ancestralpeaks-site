@@ -456,3 +456,27 @@ html:not(.yearly-open) .offer2{grid-template-columns:minmax(0,560px)}
 html:not(.yearly-open) .plans{grid-template-columns:minmax(0,1fr)}
 .yearly-note{margin:clamp(14px,2vw,22px) 0 0;font-weight:700;line-height:1.45;max-width:40em}
 .plans .yearly-note{grid-column:1 / -1;margin:0;color:#fff}
+
+/* 12/10/2026, Tony: "organize the menu on what a first time visitor sees and what a member sees" (AP.menuBody in site.js).
+   The menu opens with a welcome (members), the room they were last in (members), then "What do you need today?": six doors
+   with a soft gold edge, each with its one line. Every room follows, grouped as before. Same background, same tiles. */
+.ap-menu nav>.ap-hello,.ap-menu nav>.ap-last,.ap-menu nav>.ap-need,.ap-menu nav>.ap-every{grid-column:1/-1}
+.ap-menu .ap-hello{position:relative;margin:0;font:800 clamp(1.35rem,1.05rem + 1.4vw,2rem)/1.1 var(--display);letter-spacing:-.02em;color:#fff}
+.ap-menu nav .ap-need .grp-h,.ap-menu nav .ap-last .grp-h{font-size:.8rem;letter-spacing:.16em;color:var(--gold,#D1A63C)}
+.ap-menu nav .ap-need .grp-i{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ap-menu nav .ap-last .grp-i{grid-template-columns:minmax(0,1fr)}
+.ap-menu nav a.need{padding:12px;background:rgba(209,166,60,.13);border-color:rgba(209,166,60,.5)}
+.ap-menu nav a.need b{font-size:1.1rem}
+.ap-menu nav a.need small{display:block;color:rgba(255,255,255,.8)}
+.ap-menu nav a.need:hover{background:rgba(209,166,60,.24)}
+.ap-menu nav a.last{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3)}
+.ap-menu nav .ap-every{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.14)}
+.ap-menu nav .ap-every-h{margin:0;font:700 .72rem/1.2 var(--text);letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.ap-menu .foot .ap-mlink{color:rgba(255,255,255,.85);text-decoration:none;font-weight:600;border-bottom:1px solid rgba(255,255,255,.35);padding-bottom:1px}
+@media (min-width:900px){
+  .ap-menu nav{align-content:start}
+  .ap-menu nav .ap-need .grp-i{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ap-menu nav .ap-last .grp-i{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ap-menu nav .ap-every{grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}
+  .ap-menu nav .ap-every-h{grid-column:1/-1}
+}

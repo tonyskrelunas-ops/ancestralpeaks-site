@@ -147,9 +147,57 @@ AP.icons = {
   play: '<svg viewBox="0 0 24 24"><path d="M12 3c1 3.2 4.5 4.7 4.5 9a4.5 4.5 0 0 1-9 0c0-2.3 1.4-3.5 2.2-5 .5 1.5 1.3 2.2 2.3 2.6C12.4 7.5 11.8 5.4 12 3z"/></svg>',
   journey: '<svg viewBox="0 0 24 24"><path d="M2.5 15h19"/><path d="M7 15a5 5 0 0 1 10 0"/><path d="M12 15l-2.5 6M12 15l2.5 6" opacity=".55"/></svg>',
   work: '<svg viewBox="0 0 24 24"><rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5v-2h6v2M3.5 12.5h17"/></svg>',
+  moon: '<svg viewBox="0 0 24 24"><path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z"/></svg>',   // 12/10: Sleep, in the menu
   edition: '<svg viewBox="0 0 24 24"><path d="M3.5 5.8c2.6-1.1 5.2-1.1 8 .9v12.8c-2.8-2-5.4-2-8-.9z"/><path d="M15 9.6c.9.8.9 4 0 4.8M18.2 7.6c1.9 1.9 1.9 6.9 0 8.8"/></svg>',
   menu: '<svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/></svg>'
 };
+/* 12/10/2026, Tony: "as a world class website developer for only the best apps .. organize the menu on what a first time visitor
+   sees and what a member sees". The menu opens with what a person needs, in their words, not with the names of the rooms.
+   A first-time visitor: "What do you need today?", six doors, then every room as before, and the free start at the foot.
+   A member (signed up or signed in on this device): a welcome by name, the room they were last in, the six doors, every room,
+   and their membership at the foot. Nothing leaves the menu; every room keeps its address. */
+AP.needs = [
+  { href: '/journey-west/',        t: 'Steady',                d: 'Calm the body, clear the head',                  ic: 'journey' },
+  { href: '/workouts/',            t: 'Move',                  d: 'The Push and whole workouts, 5 to 60 minutes',   ic: 'workout' },
+  { href: '/heal-the-healer/#summit', t: 'Before the big moment', d: 'Settle in minutes, before the room that matters', ic: 'mountain' },
+  { href: '/play/#bedtime',        t: 'Sleep',                 d: 'Bedtime stories, told by the fire',              ic: 'moon' },
+  { href: '/heal-the-healer/',     t: 'Carry others',          d: 'For the ones who look after everyone',          ic: 'heart' },
+  { href: '/weeks/',               t: 'Train the old way',     d: 'Eight weeks, one training a week',               ic: 'weeks' }
+];
+AP.who = function(){
+  try {
+    const g = k => JSON.parse(localStorage.getItem(k) || 'null'), m = g('ap.member'), f = g('ap.free'), e = g('ap.free.ended');
+    const nm = r => String((r && (r.first || r.name)) || '').trim().split(/\s+/)[0].slice(0, 24);
+    if (m) return { kind: 'member', name: nm(m) || nm(f) };
+    if (f) return { kind: 'free', name: nm(f) };
+    if (e) return { kind: 'ended', name: nm(e) };
+  } catch (x) {}
+  return { kind: 'new', name: '' };
+};
+AP.menuBody = function(opts){
+  const who = AP.who(), known = who.kind !== 'new'; let i = 0;
+  const d = () => `transition-delay:${(.06 + (i++) * .025).toFixed(3)}s`;
+  const tile = (href, label, desc, ic, cls) => `<a href="${AP.href(href)}"${href === opts.active ? ' aria-current="page"' : ''}${cls ? ` class="${cls}"` : ''} style="${d()}"><i>${AP.icons[ic] || ''}</i><span><b>${label}</b>${desc ? `<small>${desc}</small>` : ''}</span></a>`;
+  let out = '';
+  if (known) {
+    out += `<p class="ap-hello">${who.name ? 'Welcome back, ' + AP.esc(who.name) + '.' : 'Welcome back.'}</p>`;
+    let last = null; try { last = JSON.parse(localStorage.getItem('ap.lastRoom') || 'null'); } catch (x) {}
+    const lp = last && AP.pages.find(p => p.href === last.href && p.href !== '/' && p.menu !== false);
+    if (lp && lp.href !== opts.active) out += `<div class="grp ap-last"><p class="grp-h">Pick up where you left off</p><div class="grp-i">${tile(lp.href, lp.label, lp.desc, lp.ic, 'last')}</div></div>`;
+  }
+  out += `<div class="grp ap-need"><p class="grp-h">${known ? 'What do you need today?' : 'What do you need today?'}</p><div class="grp-i">${AP.needs.map(n => tile(n.href, n.t, n.d, n.ic, 'need')).join('')}</div></div>`;
+  const groups = AP.menuGroups().map(g => ({ name: g.name, items: g.items.filter(p => !(known && p.href === '/join/' && who.kind === 'member')) }));
+  if (known) groups.push(groups.shift());   // a member's own rooms come first; "Start here" moves to the end
+  out += `<div class="ap-every"><p class="ap-every-h">${known ? 'All your rooms' : 'Every room inside'}</p>` + groups.map(g => `<div class="grp">${g.name ? `<p class="grp-h">${g.name}</p>` : ''}<div class="grp-i">${g.items.map(p => tile(p.href, p.label, p.desc, p.ic)).join('')}</div></div>`).join('') + `</div>`;
+  return out;
+};
+AP.menuFoot = function(opts){
+  const who = AP.who();
+  if (who.kind === 'member') return `<a class="btn light" href="${AP.href('/member/')}">Your membership <span class="arrow">→</span></a><a class="ap-mlink" href="${AP.href('/gift/')}">Give a Year</a>`;
+  if (who.kind === 'free') return `<a class="btn light" href="${AP.href('/join/')}">Open every room <span class="arrow">→</span></a><a class="ap-mlink" href="${AP.href('/member/')}">Members: sign in</a>`;
+  return `<a class="btn light" href="${opts.begin}">Begin free <span class="arrow">→</span></a><a class="ap-mlink" href="${AP.href('/join/')}">Membership</a><a class="ap-mlink" href="${AP.href('/member/')}">Members: sign in</a>`;
+};
+AP.esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 /* the menu, grouped: Start here / The practice / Explore (Tony, 11/10: "better organize the menu") */
 AP.menuGroups = function(){
   const out = [];
@@ -209,10 +257,12 @@ AP.nav = function(host, opts){
   if (!menu) {
     menu = document.createElement('div'); menu.className = 'ap-menu'; menu.id = 'apMenu'; menu.setAttribute('aria-hidden', 'true'); menu.setAttribute('data-lenis-prevent', '');   // 12/2: the smooth-scroll layer must not hold the menu still
     menu.innerHTML = `${opts.menuImage ? `<div class="bg"><img src="${opts.menuImage}" alt=""></div>` : ''}
-      <nav aria-label="Pages">${(function(){ let i = 0; return AP.menuGroups().map(g => `<div class="grp">${g.name ? `<p class="grp-h">${g.name}</p>` : ''}<div class="grp-i">${g.items.map(p => `<a href="${AP.href(p.href)}"${p.href === opts.active ? ' aria-current="page"' : ''} style="transition-delay:${.06 + (i++) * .025}s"><i>${AP.icons[p.ic] || ''}</i><span><b>${p.label}</b>${p.desc ? `<small>${p.desc}</small>` : ''}</span></a>`).join('')}</div></div>`).join(''); })()}</nav>
-      <div class="foot"><a class="btn light" href="${opts.begin}">Begin <span class="arrow">→</span></a></div>`;
+      <nav aria-label="Pages">${AP.menuBody(opts)}</nav>
+      <div class="foot">${AP.menuFoot(opts)}</div>`;
     document.body.appendChild(menu);
   }
+  // 12/10: the room a member was last in, for "Pick up where you left off" (kept on this device only; saved after the menu is drawn, so it names the room before this one)
+  try { if (opts.active && opts.active !== '/' && AP.pages.some(p => p.href === opts.active && p.menu !== false)) localStorage.setItem('ap.lastRoom', JSON.stringify({ href: opts.active, at: Date.now() })); } catch (x) {}
   const burger = $('.ap-burger', host);
   const setOpen = o => { burger.setAttribute('aria-expanded', String(o)); menu.classList.toggle('open', o); menu.setAttribute('aria-hidden', String(!o)); host.classList.toggle('menu-open', o); if (AP.lenis) { o ? AP.lenis.stop() : AP.lenis.start(); } document.body.style.overflow = o ? 'hidden' : ''; };
   burger.addEventListener('click', () => { setOpen(burger.getAttribute('aria-expanded') !== 'true'); AP.sound.tick(); });

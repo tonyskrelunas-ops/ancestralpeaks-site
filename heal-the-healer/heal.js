@@ -81,7 +81,7 @@ function pieceForHour(d){
   return 'basecamp';
 }
 const hourId=pieceForHour(new Date());
-let nowId=hourId;
+let nowId=location.hash==='#summit'?'summit':hourId;   // 12/10/2026: the menu's "Before the big moment" door (/heal-the-healer/#summit) opens Summit at once
 
 /* ---------- pieces of markup ---------- */
 function pic(p,sizes,eager){
@@ -294,4 +294,5 @@ function paintUnlock(){
 })();
 
 renderNow(); renderPieces(); paintVoice(); paintUnlock();
+if(location.hash==='#summit'){ const nw=$('#now'); if(nw) setTimeout(()=>{ const hb=(document.querySelector('[data-ap-nav]')||{getBoundingClientRect:()=>({bottom:0})}).getBoundingClientRect().bottom; scrollTo(0, nw.getBoundingClientRect().top+scrollY-hb-8); },80); }   // 12/10: Summit in view
 })();
