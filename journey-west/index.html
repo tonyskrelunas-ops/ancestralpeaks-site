@@ -172,6 +172,28 @@
  ]
 }
 </script>
+<style>
+/* 12/10/2026: the room you arrive in, and the four ways in */
+.jw-room img{width:100%;height:100%;object-fit:cover;object-position:50% 55%;transform-origin:50% 45%;animation:jwDrift 40s ease-in-out infinite alternate}
+@keyframes jwDrift{from{transform:scale(1.02)}to{transform:scale(1.12)}}
+.jw-room::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(16,11,13,.94) 4%,rgba(16,11,13,.62) 34%,rgba(16,11,13,.12) 66%,rgba(16,11,13,.3))}
+.ms-ways{background:#140f10;color:#fff;padding:clamp(40px,6vw,72px) var(--padx,20px) clamp(36px,5vw,60px)}
+.ms-ways__in{max-width:1180px;margin:0 auto}
+.ms-ways h2{font-size:clamp(2rem,1.4rem + 2.6vw,3.2rem);color:#fff;margin:0}
+.ms-ways__sub{margin:.5rem 0 1.4rem;color:rgba(255,255,255,.78);font-size:1.05rem}
+.ms-ways__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.ms-way{display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#fff;text-decoration:none;transition:transform .3s ease,border-color .3s ease,background .3s ease}
+.ms-way:hover{transform:translateY(-3px);border-color:rgba(209,166,60,.7);background:rgba(255,255,255,.09)}
+.ms-way__pic{display:block;aspect-ratio:16/10;overflow:hidden}
+.ms-way__pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 6s ease}
+.ms-way:hover .ms-way__pic img{transform:scale(1.06)}
+.ms-way__tx{display:flex;flex-direction:column;gap:5px;padding:14px 15px 16px}
+.ms-way__tx b{font-family:var(--display);font-weight:800;font-size:1.25rem;line-height:1.1}
+.ms-way__tx span{font-size:.95rem;line-height:1.4;color:rgba(255,255,255,.8)}
+.ms-way__tx small{margin-top:4px;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#D1A63C}
+#meditations,#walking,#sessions,#breath-sessions{scroll-margin-top:calc(var(--bar-h,72px) + 20px)}
+@media (max-width:899px){.ms-ways__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ms-way__tx{padding:11px 12px 13px}.ms-way__tx b{font-size:1.08rem}.ms-way__tx span{font-size:.88rem}}
+</style>
 </head>
 <body class="jw">
 
@@ -179,7 +201,10 @@
 
 <!-- ARRIVAL. 12/4 design pass: the same words, the evening land, two ways to begin -->
 <section class="jw-hero on-dark" id="top">
-  <div class="jw-hero__bg"><img src="../media/img/sedona-sunset-2200.jpg" srcset="../media/img/sedona-sunset-1100.jpg 1100w, ../media/img/sedona-sunset-2200.jpg 2200w" sizes="100vw" fetchpriority="high" alt="Red rock country under evening cloud, the land running west to the horizon"></div>
+  <!-- 12/10/2026, Tony: "organize the rest of the rooms", "make it look amazing as rooms that you enter". You arrive in the room itself: a round sound
+       sanctuary of timber and red sandstone in the Arizona high desert at first light, a ring of cushions, the bowls, the gong, the drums and flutes.
+       The red rock photograph that was here is kept in versions/index-2026-12-10-before-the-room.html. -->
+  <div class="jw-hero__bg jw-room"><picture><source media="(max-aspect-ratio: 3/4)" srcset="img/room-tall-1080.jpg"><source media="(max-width: 1200px)" srcset="img/room-wide-1600.jpg"><img src="img/room-wide-2400.jpg" fetchpriority="high" decoding="async" alt="A round sanctuary of timber and red sandstone, a ring of cushions on woven mats, singing bowls, a gong and drums, and a round window onto red rock at sunrise"></picture></div>
   <div class="jw-hero__copy">
     <p class="label">Resilience and Human Performance</p>
     <h1 class="ms-h1">Meditation, Sound and Breath.</h1>
@@ -190,6 +215,21 @@
     </div>
     <p class="jw-safe">Listen only when you can be still. Not while driving.</p>
       <div class="pk-host" data-host="nalu"></div>
+  </div>
+</section>
+
+<!-- 12/10/2026: FOUR WAYS IN. The kinds of session in this room at a glance, each with how many there are and how long they run (counted
+     from the room's own shelves below); one tap goes to its shelf. Nothing moves or leaves the page. -->
+<section class="ms-ways on-dark" id="ways" aria-labelledby="ways-h">
+  <div class="ms-ways__in">
+    <h2 id="ways-h">Four ways in.</h2>
+    <p class="ms-ways__sub">Choose how you want to settle today.</p>
+    <div class="ms-ways__grid">
+      <a class="ms-way" href="#meditations" data-rail="railMed"><span class="ms-way__pic"><img src="../media/img/valley-sunset-900.jpg" alt="" loading="lazy" decoding="async"></span><span class="ms-way__tx"><b>Meditations</b><span>Guided journeys with Freya and Nalu, eyes closed.</span><small data-tally>5 sessions &middot; 9 to 38 min</small></span></a>
+      <a class="ms-way" href="#walking" data-rail="railWalk"><span class="ms-way__pic"><img src="../media/home/week1-ridge-first-light-900.jpg" alt="" loading="lazy" decoding="async"></span><span class="ms-way__tx"><b>Walking</b><span>Meditations to walk with, eyes open.</span><small data-tally>5 sessions &middot; 5 to 15 min</small></span></a>
+      <a class="ms-way" href="#sessions" data-rail="railSound"><span class="ms-way__pic"><img src="img/sound/sess-sound-bath-1200.jpg" alt="" loading="lazy" decoding="async"></span><span class="ms-way__tx"><b>Sound baths and journeys</b><span>Bowls, gongs, drums and flute, in the sound of real places.</span><small data-tally>8 sessions &middot; 10 to 29 min</small></span></a>
+      <a class="ms-way" href="#breath-sessions" data-rail="railBreath"><span class="ms-way__pic"><img src="../media/img/hand-stone-800.jpg" alt="" loading="lazy" decoding="async"></span><span class="ms-way__tx"><b>Breath</b><span>The stone breath, carried where you need it.</span><small data-tally>4 sessions &middot; 3 to 13 min</small></span></a>
+    </div>
   </div>
 </section>
 
@@ -757,6 +797,21 @@
   })();
 </script>
 <script src="../shared/media-guard.js?v=1" defer></script>
+<script>
+/* 12/10/2026: each door counts its shelf: how many sessions, and from how short to how long (the shelves below are the record) */
+(function(){
+  function count(){
+    Array.prototype.forEach.call(document.querySelectorAll('.ms-way[data-rail]'),function(d){
+      var r=document.getElementById(d.getAttribute('data-rail')); if(!r) return;
+      var n=r.querySelectorAll(':scope > li').length, m=[].map.call(r.querySelectorAll('.ms-len'),function(x){ var k=parseInt(x.textContent,10); return isNaN(k)?null:k; }).filter(function(x){ return x!==null; });
+      if(!n||!m.length) return;
+      var lo=Math.min.apply(null,m), hi=Math.max.apply(null,m);
+      d.querySelector('[data-tally]').textContent=n+(n===1?' session':' sessions')+' \u00b7 '+(lo===hi?lo:lo+' to '+hi)+' min';
+    });
+  }
+  count(); addEventListener('load',count);
+})();
+</script>
 <script src="/js/peaks-hosts.js?v=1209" defer></script>   <!-- 12/9: a host from the books, as on the home page -->
 </body>
 </html>
