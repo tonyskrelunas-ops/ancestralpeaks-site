@@ -1,6 +1,8 @@
-// Ancestral Peaks — THE LISTENING ROOM, a store window (rebuilt 2026-11-07).
-// Everyone sees every recording and can play its 30-second preview. Two sessions (free: true in media/sessions.js)
-// open in full on this device after the free sign-up; every other recording shows its preview and the members' door.
+// Ancestral Peaks — THE LISTENING ROOM, a store window (rebuilt 2026-11-07; set out by moment 2026-12-10).
+// Everyone sees every recording and can play its 30-second preview. Morning Water is open to all; three sessions and three
+// voice notes (free: true in media/sessions.js) open in full on this device after the free sign-up; every other recording
+// shows its preview and the members' door. Below the free four, the member sessions stand by the moment a person is in
+// (media/sessions.js "moments"), with chips to show one moment or all, remembered on the device (localStorage['ap.listen.moment']).
 // Built on the shared shell (window.AP) + PeaksField + PeaksVoice + PeaksCapture. Runs BEFORE AP.init (data-noinit),
 // so the rows exist when the shell wires reveal, parallax and the bar.
 // Storage (both wrapped in try/catch): localStorage['ap.free'] = {name, at}   localStorage['ap.listen'] = progress
@@ -29,8 +31,6 @@ const member=()=>!!(MEM&&MEM.on);
 const memItem=it=>!!(it&&member()&&!(it.free&&it.full)&&MEM.has(it.id));
 const shortOne=it=>D.notes.indexOf(it)>-1||GUIDES.indexOf(it)>-1;
 const FREE=D.sessions.filter(s=>s.free);
-const ROOM=D.sessions.filter(s=>s.shelf==='sessions');
-const SITS=D.sessions.filter(s=>s.shelf==='sittings');
 const preview=id=>MEDIA+'previews/'+id+'-30s.mp3';
 // 11/26 (Tony: "yes"): the free quarter also opens three voice notes in full after the sign-up
 // 11/26: the short guides on the coaching pages open the same way
@@ -68,34 +68,72 @@ function freeCard(s,i){
 }
 const pair=$('#freePair'); if(pair) pair.innerHTML=FREE.map(freeCard).join('');
 
-/* ---------- the rest of the room: editorial rows ---------- */
-function rowHTML(s,i){
-  return `<li class="sess locked" data-id="${s.id}" data-bed="${s.bed}">
-    <div class="pic" data-parallax="0.08"><img src="${MEDIA}img/${s.img}.jpg" alt="" loading="lazy">${s.video?`<video muted loop playsinline preload="none" data-src="${MEDIA}video/${s.video}.mp4"></video>`:''}<span class="dur">${member()?'':LOCK}${esc(s.mins)}</span></div>
-    <div class="body">
-      <div class="num reveal">${String(i+FREE.length+1).padStart(2,'0')}</div>
-      <p class="kick reveal">${esc(s.n)} · ${esc(s.where)}</p>
-      <h3 class="reveal">${esc(s.title)}</h3>
-      <p class="blurb reveal">${esc(s.blurb)}</p>
-      <p class="line reveal">${esc(s.line)}</p>
-      <div class="meta reveal"><span class="mem">${member()?esc(s.mins)+', yours in full':LOCK+esc(s.mins)+' in full for members'}</span></div>
-      <div class="acts reveal">${pvBtn(s.id,s.title)}${doorBtn(s.title,false,false,s.id)}</div>
-    </div></li>`;
-}
-const list=$('#list'); if(list) list.innerHTML=ROOM.map(rowHTML).join('');
-
-/* ---------- short practices and long sittings ---------- */
-function sitHTML(s,i){
-  return `<li class="srow" data-id="${s.id}" data-bed="${s.bed}">
-    <div class="th"><img src="${MEDIA}img/${s.img}.jpg" alt="" loading="lazy"><span class="dur">${member()?'':LOCK}${esc(s.mins)}</span></div>
+/* ---------- 12/10 THE MOMENTS: the member sessions by the moment a person is in ----------
+   (Tony: "think of a ceo going into one of those rooms", "dont lose a thing"). Each card: its minutes large, what it is in
+   one line, who it opens for, the same 30-second preview and members' door as before; what is in it (the old blurb, the
+   line and where it was made) folds open under each card. Numbers run once through the page: the free four are 01 to 04,
+   then the moments and the voice notes, in the order they stand. */
+const pad=n=>String(n).padStart(2,'0');
+const ONES=['no','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
+const TENS=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+const words=n=>n<20?ONES[n]:n<100?TENS[Math.floor(n/10)]+(n%10?'-'+ONES[n%10]:''):String(n);
+const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
+const minsN=s=>parseInt(s.mins,10)||Math.max(1,Math.round((s.dur||0)/60));
+const ROOMS=D.sessions.filter(s=>!s.free);   // the member sessions, every one of them shown once below
+const MOMENTS=(function(){
+  const seen=new Set(), out=[];
+  (D.moments||[]).forEach(m=>{ const items=(m.ids||[]).map(byId).filter(s=>s&&ROOMS.indexOf(s)>-1&&!seen.has(s)); items.forEach(s=>seen.add(s)); if(items.length) out.push(Object.assign({},m,{items})); });
+  const rest=ROOMS.filter(s=>!seen.has(s));   // never lose one: a session in no group still shows, in a group of its own
+  if(rest.length) out.push({key:'more',chip:'More',h:'More from the room',sub:'',items:rest});
+  return out;
+})();
+const who=it=>member()?'Yours in full':it.open?'Free, no sign-up':it.free?(unlocked?'Open on this device':LOCK+'Free with a sign-up'):LOCK+'For members';
+function cardHTML(s,n,i){
+  return `<li class="mcard reveal${i?' d'+Math.min(i,4):''}" data-id="${s.id}" data-bed="${s.bed}">
+    <div class="pic"><img src="${MEDIA}img/${s.img}.jpg" alt="" loading="lazy">${s.video?`<video muted loop playsinline preload="none" data-src="${MEDIA}video/${s.video}.mp4"></video>`:''}<span class="mins"><b>${minsN(s)}</b> min</span></div>
     <div class="tx">
-      <p class="kick"><span class="n">${String(i+FREE.length+ROOM.length+1).padStart(2,'0')}</span>${esc(s.mins)} · ${esc(s.where)}</p>
-      <h3>${esc(s.title)}</h3>
-      <p class="blurb">${esc(s.blurb)}</p>
-      <div class="acts">${pvBtn(s.id,s.title)}${doorBtn(s.title,true,false,s.id)}</div>
-    </div></li>`;
+      <p class="acc"><span class="n">${pad(n)}</span><span class="who">${who(s)}</span></p>
+      <h4>${esc(s.title)}</h4>
+      <p class="what">${esc(s.what||s.blurb)}</p>
+    </div>
+    <div class="acts">${pvBtn(s.id,s.title)}${doorBtn(s.title,true,false,s.id)}</div>
+    <details class="more"><summary>What is in it</summary><p class="kick">${esc(s.n)} · ${esc(s.where)}</p><p class="blurb">${esc(s.blurb)}</p><p class="line">${esc(s.line)}</p></details>
+  </li>`;
 }
-const sit=$('#sitRows'); if(sit) sit.innerHTML=SITS.map(sitHTML).join('');
+const mWrap=$('#moments'), notesSec=$('#notes');
+let NOTE_START=1;
+(function renderMoments(){
+  if(!mWrap||!MOMENTS.length) return;
+  let num=FREE.length, placed=false;
+  const before=[], after=[];
+  MOMENTS.forEach(m=>{
+    const mins=m.items.map(minsN), lo=Math.min.apply(null,mins), hi=Math.max.apply(null,mins);
+    const count=m.items.length===1?'1 session':m.items.length+' sessions';
+    const withNotes=m.notes&&notesSec&&D.notes&&D.notes.length;
+    // 12/10 (Tony: "make it look amazing as rooms that you enter"): each moment opens like a room, its own picture or film
+    // with a slow push-in, its name large and one warm line; the sessions ease in below it
+    const pic=m.film?`<div class="ap-loop rimg" data-src="${MEDIA}video/${esc(m.film)}.mp4" data-poster="${MEDIA}video/${esc(m.film)}-poster.jpg" role="img" aria-label="${esc(m.alt||'')}"></div>`
+      :m.img?`<img class="rimg" src="${MEDIA}img/${esc(m.img)}.jpg" alt="${esc(m.alt||'')}" loading="lazy">`:'';
+    const g=`<section class="mgroup${pic?' room':''}" id="${m.key}" data-moment="${m.key}"${m.scene?` data-scene="${esc(m.scene)}" data-scene-label="${esc(m.label||'')}"`:''} aria-labelledby="mh-${m.key}">
+      <div class="entry">${pic}<div class="rcopy"><p class="gm reveal">${count} · ${lo===hi?lo:lo+' to '+hi} min${withNotes?' · and '+D.notes.length+' voice notes':''}</p><h3 class="reveal" id="mh-${m.key}">${esc(m.h)}</h3>${m.sub?`<p class="sub reveal d1">${esc(m.sub)}</p>`:''}</div></div>
+      <div class="rcards" data-bar="light"><ul class="mcards">${m.items.map((s,i)=>cardHTML(s,++num,i)).join('')}</ul></div>
+    </section>`;
+    (placed?after:before).push(g);
+    if(withNotes&&!placed){ placed=true; NOTE_START=num+1; num+=D.notes.length; notesSec.dataset.moment=m.key; }
+  });
+  if(!placed&&D.notes) NOTE_START=num+1;   // the notes keep a place of their own, after the moments
+  if(notesSec&&mWrap.contains(notesSec)) notesSec.insertAdjacentHTML('beforebegin',before.join('')); else mWrap.insertAdjacentHTML('beforeend',before.join(''));
+  mWrap.insertAdjacentHTML('beforeend',after.join(''));
+  // the slow push-in on each room's picture runs while the room is on the screen
+  const entries=$$('.entry',mWrap);
+  if('IntersectionObserver' in window){ const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)),{rootMargin:'10% 0px 10% 0px',threshold:0}); entries.forEach(el=>io.observe(el)); }
+  else entries.forEach(el=>el.classList.add('on'));
+  const chips=$('#mchips');
+  if(chips) chips.innerHTML=MOMENTS.map(m=>`<button class="mchip" type="button" data-show="${m.key}" aria-pressed="false" aria-controls="${m.key}">${esc(m.chip||m.h)}</button>`).join('')+'<button class="mchip all" type="button" data-show="all" aria-pressed="true">All</button>';
+  // the lede counts from the data, so it stays true
+  const ml=$('#mLede'), all=MOMENTS.flatMap(m=>m.items).map(minsN), n=D.notes?D.notes.length:0;
+  if(ml) ml.textContent=cap(words(ROOMS.length))+' more sessions, from '+words(Math.min.apply(null,all))+' minutes to '+words(Math.max.apply(null,all))+', set out by the moment they were made for'+(n?', and '+words(n)+' voice notes of about a minute each':'')+'. Thirty seconds of any of them plays here; members hear them all in full.';
+})();
 
 /* ---------- voice notes ---------- */
 function renderNotes(){
@@ -103,7 +141,7 @@ function renderNotes(){
   if(!D.notes||!D.notes.length){ if(sec) sec.hidden=true; return; }
   host.innerHTML=D.notes.map((n,i)=>`<li class="nrow" data-id="${n.id}" data-bed="${n.bed}">
     <span class="th"><img src="${MEDIA}img/${n.img}.jpg" alt="" loading="lazy"></span>
-    <span class="nn">${String(i+1).padStart(2,'0')}</span>
+    <span class="nn">${pad(NOTE_START+i)}</span>
     <span class="tt"><b>${esc(n.title)}</b><small>${esc(n.sub)} · ${member()?'Yours in full · '+fmt(n.dur):n.free?(unlocked?'Open on this device · '+fmt(n.dur):LOCK+fmt(n.dur)+' free with a sign-up'):LOCK+fmt(n.dur)+' for members'}</small></span>
     ${pvBtn(n.id,n.title,true)}
     ${n.free||member()?'':doorBtn(n.title,true,true,n.id)}
@@ -187,8 +225,33 @@ document.addEventListener('click',e=>{
 });
 addEventListener('ap:play',e=>{ if(e.detail!==pvApi) stopPreview(); });
 
+/* ---------- 12/10 the moment chips: one moment or all, remembered on this device ---------- */
+const MKEY='ap.listen.moment';
+function showMoment(k,byHand){
+  if(!mWrap||!MOMENTS.length) return;
+  if(k!=='all'&&!MOMENTS.some(m=>m.key===k)) k='all';
+  $$('[data-moment]',mWrap).forEach(el=>{ el.hidden=!(k==='all'||el.dataset.moment===k); });
+  $$('.mchip',mWrap).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.show===k)));
+  mWrap.dataset.showing=k;
+  if(!byHand) return;
+  local.set(MKEY,k);
+  // a preview whose card was just put away stops, so nothing plays that cannot be paused
+  if(pvId&&!$$(`.pv[data-pv="${pvId}"]`).some(b=>b.offsetParent)) stopPreview();
+  try{ if(window.AP&&AP.lenis&&AP.lenis.resize) AP.lenis.resize(); }catch(e){}
+  try{ if(window.ScrollTrigger&&ScrollTrigger.refresh) ScrollTrigger.refresh(); }catch(e){}
+  const c=$('#mchips'); if(c){ const top=c.getBoundingClientRect().top; if(top<0||top>innerHeight*.7){ if(window.AP&&AP.scrollTo) AP.scrollTo(c,{offset:-120}); else c.scrollIntoView({behavior:'smooth',block:'center'}); } }
+}
+const momentOfHash=()=>{ let h=''; try{ h=decodeURIComponent(location.hash.slice(1)); }catch(e){} const el=h&&document.getElementById(h), g=el&&el.closest&&el.closest('[data-moment]'); return g?g.dataset.moment:null; };
+showMoment(momentOfHash()||local.get(MKEY,'all'),false);
+addEventListener('hashchange',()=>{ const k=momentOfHash(); if(k&&mWrap&&mWrap.dataset.showing!=='all'&&mWrap.dataset.showing!==k) showMoment(k,false); });
+document.addEventListener('click',e=>{
+  const c=e.target.closest('.mchip'); if(!c) return;
+  e.preventDefault(); showMoment(c.dataset.show,true);
+  if(window.PeaksVoice&&PeaksVoice.cue) try{ PeaksVoice.cue('tick'); }catch(err){}
+});
+
 /* ---------- hover: the row's loop wakes and the bed crossfades (no sound plays without a press) ---------- */
-$$('.sess,.fcard,.srow').forEach(li=>{
+$$('.sess,.fcard,.srow,.mcard').forEach(li=>{
   if(!hoverable) return;
   li.addEventListener('pointerenter',()=>{
     const v=$('video',li); if(v&&motion()){ if(!v.src&&v.dataset.src) v.src=v.dataset.src; v.play().then(()=>{ v.classList.add('on'); li.classList.add('live'); }).catch(()=>{}); }

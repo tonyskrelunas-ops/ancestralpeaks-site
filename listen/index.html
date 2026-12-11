@@ -8,6 +8,94 @@
 <link rel="stylesheet" href="../shared/vendor/lenis.css?v=1108e">
 <link rel="stylesheet" href="../shared/site.css?v=1208p">
 <link rel="stylesheet" href="../css/agent3.css?v=1126t">
+<style>
+/* 12/10/2026 THE ROOM BY MOMENT (Tony: "think of a ceo going into one of those rooms"): the chips, the five moments and
+   their cards, and the voice notes in their new place. The page's films, pictures and colours are the room's own. */
+.moments-head{background:var(--stone);padding:clamp(48px,6vw,88px) var(--gutter) clamp(20px,2.6vw,34px)}
+.moments-head .top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:1rem 2rem;align-items:end}
+.moments-head h2{font-size:clamp(2.4rem,5.4vw,5rem);max-width:12ch;margin-top:.4rem}
+.moments-head #mLede{font-size:1.1rem;color:var(--ink-2);max-width:32rem;padding-bottom:.6rem}
+.mchips{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:clamp(22px,3vw,40px)}
+.mchip{-webkit-appearance:none;appearance:none;font:600 1rem/1 var(--text);color:var(--ink);background:rgba(255,255,255,.7);border:1.5px solid rgba(38,39,35,.22);border-radius:999px;padding:.8em 1.2em;min-height:46px;cursor:pointer;transition:background .25s,color .25s,border-color .25s,transform .2s}
+.mchip:hover{border-color:var(--ink);transform:translateY(-1px)}
+.mchip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.mchip:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+/* each moment is a room you step into (Tony, 12/10: "make it look amazing as rooms that you enter"): its own picture with a
+   slow push-in, its name large, one warm line, and its sessions rising over the foot of the picture */
+@keyframes lrPush{from{transform:scale(1.02) translate3d(0,0,0)}to{transform:scale(1.12) translate3d(-1.5%,-1%,0)}}
+.arrive .room-film img{transform-origin:42% 55%;animation:lrPush 36s ease-in-out infinite alternate}
+.mgroup{background:var(--stone);position:relative}
+.mgroup[hidden],.mnotes[hidden]{display:none}
+.mgroup .entry{position:relative;overflow:hidden;min-height:clamp(380px,66vh,640px);display:flex;align-items:flex-end;background:#1b2420;color:#fff}
+.mgroup .entry>.rimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 55%;animation:lrPush 30s ease-in-out infinite alternate;animation-play-state:paused}
+.mgroup .entry.on>.rimg{animation-play-state:running}
+.mgroup .entry::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,11,13,.3) 0%,rgba(16,11,13,.06) 26%,rgba(16,11,13,.36) 56%,rgba(16,11,13,.86) 100%),linear-gradient(90deg,rgba(16,11,13,.66) 0%,rgba(16,11,13,.34) 40%,rgba(16,11,13,0) 68%);pointer-events:none}
+.mgroup .entry>.ap-loop.rimg~.rcopy{text-shadow:0 1px 18px rgba(0,0,0,.45)}
+.mgroup .rcopy{position:relative;z-index:1;padding:clamp(28px,4vw,56px) var(--gutter) clamp(124px,12vw,150px);max-width:48rem}
+.mgroup .rcopy .gm{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#F0D27F;text-shadow:0 1px 14px rgba(0,0,0,.55)}
+.mgroup .rcopy h3{font-size:clamp(3rem,2rem + 5vw,6.4rem);color:#fff;line-height:.92;margin-top:.4rem;text-shadow:0 2px 30px rgba(0,0,0,.25)}
+.mgroup .rcopy .sub{margin-top:.8rem;font-size:clamp(1.08rem,1rem + .45vw,1.35rem);line-height:1.42;color:rgba(255,255,255,.93);max-width:32rem}
+.mgroup .rcards{position:relative;z-index:2;margin-top:-96px;padding:0 var(--gutter) clamp(36px,4.4vw,64px)}
+.mcards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.4vw,20px);align-items:start}
+.mcard{background:#fff;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 0 var(--line),0 24px 50px -38px rgba(0,0,0,.5)}
+.mcard .pic{position:relative;aspect-ratio:16/10;background:#1b2420;overflow:hidden}
+.mcard .pic img,.mcard .pic video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s ease,opacity .8s ease}
+.mcard .pic video{opacity:0}
+.mcard.live .pic video{opacity:1}
+.mcard:hover .pic img,.mcard:hover .pic video{transform:scale(1.04)}
+.mcard .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,11,13,0) 42%,rgba(16,11,13,.66));pointer-events:none}
+.mcard .mins{position:absolute;left:14px;bottom:10px;z-index:1;color:#fff;font-weight:700;font-size:.95rem;letter-spacing:.02em;text-shadow:0 1px 14px rgba(0,0,0,.4)}
+.mcard .mins b{font-family:var(--display);font-weight:800;font-size:2.8rem;letter-spacing:-.04em;line-height:.9;margin-right:.06em}
+.mcard .tx{padding:14px 18px 0;display:flex;flex-direction:column;gap:.35rem}
+.mcard .acc{display:flex;align-items:center;gap:.75em;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--earth)}
+.mcard .acc .n{color:var(--ink-2);font-variant-numeric:tabular-nums}
+.mcard .acc .who{display:inline-flex;align-items:center;gap:.4em}
+.mcard h4{font-family:var(--display);font-weight:800;letter-spacing:-.02em;font-size:clamp(1.3rem,1.1rem + .6vw,1.6rem);line-height:1.02;margin:0}
+.mcard .what{font-size:.98rem;line-height:1.42;color:var(--ink)}
+.mcard .acts{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem 1rem;padding:12px 18px 2px}
+.mcard .acts .pv{font-size:.95rem}
+.mcard .more{padding:2px 18px 14px;font-size:.92rem}
+.mcard .more summary{cursor:pointer;font-weight:600;color:var(--ink-2);list-style:none;display:inline-flex;align-items:center;gap:.45em;padding:.4em 0;min-height:34px}
+.mcard .more summary::-webkit-details-marker{display:none}
+.mcard .more summary::before{content:"+";font-weight:800;color:var(--earth);width:1em;text-align:center}
+.mcard .more[open] summary::before{content:"\2212"}
+.mcard .more .kick{font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--ink-2);margin-top:.2rem}
+.mcard .more .blurb{margin-top:.35rem;line-height:1.5;color:var(--ink)}
+.mcard .more .line{margin-top:.55rem;font-family:var(--display);font-weight:700;font-size:1.08rem;line-height:1.2;color:var(--ink-2);border-left:3px solid var(--gold);padding-left:.7rem}
+/* the voice notes beside Before a big moment, over the same fire picture as before, a little more compact */
+.mnotes{padding:clamp(32px,4vw,60px) 0 clamp(26px,3.4vw,48px)}
+.mnotes .head .label{color:rgba(255,255,255,.75)}
+.mnotes .head h3{font-size:clamp(2rem,1.4rem + 2.2vw,3.2rem);margin-top:.4rem}
+.mnotes .nlist{margin-top:clamp(16px,2.2vw,30px)}
+.mnotes .nrow{padding:11px 0}
+.mnotes .nrow .tt small{display:block;line-height:1.45}
+@media (max-width:1100px){
+  .mcards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:700px){
+  .moments-head .top{grid-template-columns:1fr;gap:.6rem}
+  .mchips{gap:.45rem}
+  .mchip{font-size:.95rem;padding:.72em 1.02em;min-height:44px}
+  .mcards{grid-template-columns:1fr}
+  .mgroup .entry{min-height:60vh;min-height:60svh}
+  .mgroup .rcopy{padding:24px var(--gutter) 70px}
+  .mgroup .rcards{margin-top:-44px}
+  .mcard{display:grid;grid-template-columns:100px minmax(0,1fr);grid-template-areas:"pic tx" "acts acts" "more more";column-gap:14px;padding:12px}
+  .mcard .pic{grid-area:pic;aspect-ratio:1/1;border-radius:12px;align-self:start}
+  .mcard .mins{left:10px;bottom:7px;font-size:.78rem;line-height:1}
+  .mcard .mins b{display:block;font-size:2.2rem;margin:0 0 .05em}
+  .mcard .tx{grid-area:tx;padding:0;gap:.3rem}
+  .mcard h4{font-size:1.22rem}
+  .mcard .what{font-size:.93rem;line-height:1.38}
+  .mcard .acts{grid-area:acts;padding:12px 0 0}
+  .mcard .more{grid-area:more;padding:2px 0 0}
+  .mnotes .nrow{grid-template-columns:44px 1.7rem minmax(0,1fr) auto;gap:.3rem .65rem;padding:10px 0}
+  .mnotes .nrow .th{width:44px;height:44px}
+  .mnotes .nrow .nn{font-size:1.05rem}
+  .mnotes .nrow .tt b{font-size:1rem}
+  .mnotes .nrow .tt small{font-size:.8rem}
+}
+</style>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#100B0D">
 <link rel="apple-touch-icon" href="/app/apple-touch-icon.png">
@@ -32,16 +120,23 @@
 
 <header data-ap-nav data-active="/listen/" data-menu-image="../media/img/oakcreek-rim-2000.jpg"></header>
 
-<!-- ARRIVAL: the creek, and water that answers the pointer -->
+<!-- ARRIVAL (12/10/2026, Tony: "think a of unique room somewhere in the world.. very calm.. mats on the floor .. almost like a
+     big time meditation room where you can listen .. with some chill couches ..lighting"): the listening room itself, tall on a
+     phone held upright, wide on a laptop, with a slow push-in; the water still answers the pointer. The creek film that stood
+     here now opens the room Before a big moment, further down the page. -->
 <section class="arrive" id="top" data-scene="creek" data-scene-label="the creek">
-  <div class="film">
-    <video src="../media/video/v-creek-rapids.mp4" poster="../media/video/v-creek-rapids-poster.jpg" autoplay muted loop playsinline preload="auto"></video>
+  <div class="film room-film">
+    <picture>
+      <source media="(max-width: 900px) and (orientation: portrait)" srcset="img/listening-room-tall-1080.jpg">
+      <source srcset="img/listening-room-wide-1600.jpg 1600w, img/listening-room-wide-2400.jpg 2400w" sizes="100vw">
+      <img src="img/listening-room-wide-1600.jpg" width="1600" height="900" fetchpriority="high" decoding="async" alt="A calm listening room high above a fjord at dusk: a glass wall onto the water, paper lanterns, deep couches, floor cushions on woven mats, shelves of records with two speakers, and a fire in a stone hearth.">
+    </picture>
   </div>
   <canvas class="field" id="roomField" aria-hidden="true"></canvas>
   <div class="copy">
     <p class="label" style="color:rgba(255,255,255,.75)">Ancestral Peaks</p>
     <h1 data-words="60">The Listening Room.</h1>
-    <p class="lede reveal"><b>Every session and voice note in the room is here to see and to sample.</b> Each one shows its length and what is in it, anyone can play thirty seconds of it, and two open in full when you leave your first name and email. Members hear the whole room.</p>
+    <p class="lede reveal"><b>Every session and voice note in the room is here to see and to sample.</b> Each one shows its length and what is in it, and anyone can play thirty seconds of it. Morning Water is open to everyone, and three more sessions and three voice notes open in full when you leave your first name and email. Members hear the whole room.</p>
     <div class="acts reveal">
       <a class="btn earth" href="#free">Begin with Morning Water, free <span class="arrow">→</span></a>
       <button class="btn ghost" id="soundBtn" type="button" aria-pressed="false">Sound on</button>
@@ -96,23 +191,34 @@
   </div>
 </section>
 
-<!-- THE REST OF THE ROOM -->
-<section class="sessions" id="room" data-bar="light">
-  <div class="head">
-    <h2 class="reveal">The rest of the room.</h2>
-    <p class="reveal">Every session is shown here with its length and what is in it. Play thirty seconds of any of them. Members listen to all of it, in full, inside the membership.</p>
-  </div>
-  <ol class="list" id="list"></ol>
-</section>
+<!-- THE REST OF THE ROOM, BY MOMENT (12/10/2026, Tony: "think of a ceo going into one of those rooms", "dont lose a thing").
+     The member sessions and the voice notes, set out by the moment a person is in. js/peaks-listen.js draws the chips and the
+     five moments from media/sessions.js ("moments"); the voice notes stand right after Before a big moment, over the same fire. -->
+<div class="mwrap" id="moments">
+  <section class="moments-head" id="room" data-bar="light" aria-labelledby="roomH">
+    <div class="top">
+      <div>
+        <p class="label">The rest of the room</p>
+        <h2 class="reveal" id="roomH">For the moment you are in.</h2>
+      </div>
+      <p class="reveal" id="mLede">Thirteen more sessions, from two minutes to forty-three, set out by the moment they were made for, and ten voice notes of about a minute each. Thirty seconds of any of them plays here; members hear them all in full.</p>
+    </div>
+    <div class="mchips" id="mchips" role="group" aria-label="Show the sessions for one moment, or all of them"></div>
+  </section>
 
-<!-- SHORT PRACTICES AND LONG SITTINGS -->
-<section class="sittings" id="sittings" data-bar="light">
-  <div class="head">
-    <h2 class="reveal">Short practices, long sittings.</h2>
-    <p class="reveal">From a two-minute stone to a forty-three-minute crossing, for the morning, the drive and the night. Thirty seconds of each plays here.</p>
-  </div>
-  <ul class="rows" id="sitRows"></ul>
-</section>
+  <!-- VOICE NOTES -->
+  <section class="notes on-dark mnotes" id="notes" data-scene="hearth" data-scene-label="the fire" aria-labelledby="notesH">
+    <div class="bg"><img src="../media/img/fire-circle-1600.jpg" alt="" loading="lazy"></div>
+    <div class="head">
+      <div>
+        <p class="label">Before a big moment</p>
+        <h3 class="reveal" id="notesH">Voice notes.</h3>
+      </div>
+      <p class="reveal"><span id="noteCount">Short ones</span>, about a minute each, from his talk: for the drive, or before a hard meeting. Thirty seconds of each plays here; members hear them whole.</p>
+    </div>
+    <ul class="nlist" id="noteList"></ul>
+  </section>
+</div>
 
 <!-- MOVE, DRIVE, REST: the three listening pages (11/26) -->
 <section class="with-you" id="with-you" data-bar="light">
@@ -124,16 +230,6 @@
     <a href="rest/"><img src="../media/img/peaks-lake-sunset-1000.jpg" alt="" loading="lazy"><span class="t"><b>Rest</b><span>Unwinding, and the night</span></span></a>
   </div>
   <p class="reveal">For the people who carry everyone else, there is <a href="../heal-the-healer/">Heal the Healer</a>: one day on the mountain in six guides, from an alpine start to the walk back down.</p>
-</section>
-
-<!-- VOICE NOTES -->
-<section class="notes on-dark" id="notes" data-scene="hearth" data-scene-label="the fire">
-  <div class="bg"><img src="../media/img/fire-circle-1600.jpg" alt="" loading="lazy"></div>
-  <div class="head">
-    <h2 class="reveal">Voice notes.</h2>
-    <p class="reveal"><span id="noteCount">Short ones</span>, about a minute each, from his talk: for the drive, or before a hard meeting. Thirty seconds of each plays here; members hear them whole.</p>
-  </div>
-  <ul class="nlist" id="noteList"></ul>
 </section>
 
 <!-- THE MEMBERS' DOOR -->
@@ -192,12 +288,12 @@
 <script src="../shared/vendor/ScrollTrigger.min.js?v=1108e"></script>
 <script src="../shared/vendor/lenis.min.js?v=1108e"></script>
 <script src="../shared/site.js?v=1208p"></script>
-<script src="../media/sessions.js?v=1126p"></script>
+<script src="../media/sessions.js?v=1210m"></script>
 <script src="../js/peaks-capture.js?v=1125c"></script>
 <script src="../js/peaks-field.js?v=1108e"></script>
 <script src="../js/peaks-voice.js?v=1108k"></script>
 <script src="../js/peaks-members.js?v=1126s"></script>
-<script src="../js/peaks-listen.js?v=1126p"></script>
+<script src="../js/peaks-listen.js?v=1210m"></script>
 <script>
   // the real bed loops (built with the same recipes as the sessions' own beds), then the shell
   ['dawn','ocean','desert','hearth','creek'].forEach(s=>AP.sound.register(s,'../media/beds/bed-'+s+'.mp3'));

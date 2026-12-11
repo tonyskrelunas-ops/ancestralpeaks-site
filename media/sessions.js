@@ -35,36 +35,42 @@ window.PEAKS_SESSIONS = {
 
     {
       "id": "a-word-before-you-begin", "shelf": "sessions", "n": "A talk", "where": "before the sessions", "title": "A Word Before You Begin",
+      "what": "A talk to ride with: the year that went wrong, the way home, the habits that carry a life.",
       "blurb": "What he told a room of college students: the first year that went wrong, the way back home, and the small morning habits that carry a life.",
       "line": "May I approach everything I do with purpose, with dignity, and with beauty.",
       "mins": "9 min", "dur": 523, "at": 0, "bed": "dawn", "field": "dawn", "video": null, "img": "meadow-trail-walker-1600"
     },
     {
       "id": "before-we-start", "shelf": "sessions", "n": "Begin here", "where": "the creek", "title": "Before We Start",
+      "what": "The shortest way in: the stream at first light, one round of the breath, a body scan and thanks.",
       "blurb": "The stream at first light, the pebble that calls you, one round of the breath into a body scan, and gratitude. The shortest way in.",
       "line": "Your job is not to worry. To stay in the moment, to stay calm at all times.",
       "mins": "6 min", "dur": 364, "at": 10.5, "bed": "creek", "field": "water", "video": "v-pebbles", "img": "oakcreek-pebbles-photo-1400"
     },
     {
       "id": "week2-know-what-you-steer-by", "shelf": "sessions", "n": "Week two", "where": "the Pacific", "title": "Know what you steer by",
+      "what": "Find the one direction that holds when everything else moves.",
       "blurb": "Ten million square miles of open water, the houses where the stars rise, the 1976 crossing to Tahiti, and the one direction that holds.",
       "line": "What is your house? The one direction that holds when everything else moves.",
       "mins": "5 min", "dur": 299, "at": 5.35, "bed": "ocean", "field": "stars", "video": "v-pacific-sunset", "img": "pacific-rocks-1600"
     },
     {
       "id": "week3-what-holds-in-a-storm", "shelf": "sessions", "n": "Week three", "where": "the sand", "title": "What holds in a storm",
+      "what": "What the caravan's guide does when the wall of sand rolls in.",
       "blurb": "The salt caravan out of Timbuktu, the guide who reads the sand by day and the stars by night, and what he does when the wall of sand rolls in.",
       "line": "The sand and the stars fail at different times, so together they never fail at once.",
       "mins": "4 min", "dur": 219, "at": 4.85, "bed": "desert", "field": "wind", "video": null, "img": "dune-slope-1600"
     },
     {
       "id": "the-empty-quarter", "shelf": "sessions", "n": "The crossing", "where": "the sand", "title": "The Empty Quarter",
+      "what": "The well is dry on the fourth day: the trained thing he did instead of running.",
       "blurb": "On the fourth day the well was dry. A man alone in the largest sand desert on earth, and the trained thing he did instead of running.",
       "line": "At that moment the fear says run, and out there the fear is always wrong.",
       "mins": "6 min", "dur": 382, "at": 4.55, "bed": "desert", "field": "wind", "video": null, "img": "dune-bank-1600"
     },
     {
       "id": "the-far-messengers-of-time", "shelf": "sessions", "n": "The longest crossing", "where": "the fire", "title": "The Far Messengers of Time",
+      "what": "By the fire: the keepers of memory, and what crosses from a grandmother to her great-grandchildren.",
       "blurb": "Between a grandmother and her great-grandchildren lies a gap wider than any desert. The keepers of memory, the song that is the country, the book carriers, the names of the rice.",
       "line": "When one of the old keepers is gone, a whole library burns.",
       "mins": "6 min", "dur": 377, "at": 6.75, "bed": "hearth", "field": "embers", "video": null, "img": "fire-moon-1600"
@@ -79,42 +85,49 @@ window.PEAKS_SESSIONS = {
 
     {
       "id": "the-journey-of-the-stone", "shelf": "sittings", "n": "Two minutes", "where": "the creek", "title": "The Journey of the Stone",
+      "what": "Two minutes with a stone in your hand: its long road, and your thanks.",
       "blurb": "The pebble's long road, from the lava and the river to the palm of your hand, and the thanks you give it.",
       "line": "This stone is older than you, and it will be older than your grandchildren.",
       "mins": "2 min", "dur": 156, "at": 4.0, "bed": "creek", "field": "water", "video": null, "img": "hand-stone-1400"
     },
     {
       "id": "the-dry-spring", "shelf": "sittings", "n": "Three minutes", "where": "the sand", "title": "The Dry Spring",
+      "what": "When the spring runs dry, what holds underneath. For the storm.",
       "blurb": "A spring that ran dry, and what held underneath it. For the storm, and for the crossing.",
       "line": "You do not make the calm. You retrieve it.",
       "mins": "3 min", "dur": 169, "at": 4.1, "bed": "desert", "field": "wind", "video": null, "img": "dunes-footprints-1600"
     },
     {
       "id": "the-abundance-meditation", "shelf": "sittings", "n": "Fifteen minutes", "where": "headphones", "title": "The Abundance Meditation",
+      "what": "Made for headphones: the stream, the stone breath counted, then a full minute on your own.",
       "blurb": "Made for headphones. The stream, the pebble that calls you, the journey of the rock, the eagle, the stone breath counted, then a full minute on your own.",
       "line": "The museum of proof in you.",
       "mins": "15 min", "dur": 888, "at": 16.4, "bed": "creek", "field": "water", "video": "v-creek-rapids-2", "img": "oakcreek-fall-log-1400"
     },
     {
       "id": "four-movements", "shelf": "sittings", "n": "Seventeen minutes", "where": "for the drive", "title": "Four Movements",
+      "what": "Made for driving, working and training. Nothing in it asks you to close your eyes.",
       "blurb": "The Road, The Stone, The Crossing, The Return. Made for driving, working and training, so nothing in it asks you to close your eyes.",
       "line": "Far to the east, they are singing.",
       "mins": "17 min", "dur": 999, "at": 8.8, "bed": "desert", "field": "wind", "video": null, "img": "sand-road-1600"
     },
     {
       "id": "the-morning-journey", "shelf": "sittings", "n": "Nineteen minutes", "where": "facing the Peaks", "title": "The Morning Journey",
+      "what": "A meditation at breakfast, facing the Peaks: gratitude, the stone breath, the crossing east.",
       "blurb": "A morning meditation at breakfast, facing the Peaks: a gratitude inventory, the pebble's long journey, the stone breath counted, then the crossing east to where they are still singing.",
       "line": "Feel the rhythm of the earth. Feel the heartbeat.",
       "mins": "19 min", "dur": 1118, "at": 5.85, "bed": "dawn", "field": "dawn", "video": null, "img": "peaks-morning-2000"
     },
     {
       "id": "the-full-crossing", "shelf": "sittings", "n": "Twenty-seven minutes", "where": "the long sitting", "title": "The Full Crossing",
+      "what": "A proven long sitting, kept whole: the crossing, the eagle, the blessing.",
       "blurb": "The crossing, the breath, the eagle, the ancient trail, the museum of proof, the young chief and the blessing. A proven long sitting, kept whole.",
       "line": "The calm did not make him comfortable. The calm made him remember.",
       "mins": "27 min", "dur": 1655, "at": 8.9, "bed": "desert", "field": "wind", "video": null, "img": "peaks-trail-2200"
     },
     {
       "id": "the-whole-crossing", "shelf": "sittings", "n": "Forty-three minutes", "where": "the whole arc", "title": "The Whole Crossing",
+      "what": "The whole arc in one sitting, for a morning with time to give it.",
       "blurb": "The whole arc in one sitting: the gratitude inventory, the pebble meditation, the breath rounds by the creek, the east singing, the crossing, the eagle, the young chief, the blessing.",
       "line": "You store it in your bones in the quiet days.",
       "mins": "43 min", "dur": 2584, "at": 91.7, "bed": "dawn", "field": "dawn", "video": null, "img": "sedona-sunset-2200"
@@ -174,5 +187,29 @@ window.PEAKS_SESSIONS = {
       { "h": "In bed", "ids": ["rest-the-stone-breath-at-night", "the-abundance-meditation", "the-full-crossing"] },
       { "h": "If you wake", "ids": ["rest-awake-in-the-night", "the-dry-spring"] }
     ]
-  }
+  },
+  /* THE MOMENTS (12/10/2026, Tony: "think of a ceo going into one of those rooms", then "make it look amazing as rooms
+     that you enter"): the Listening Room's thirteen member sessions set out by the moment a person is in, each in one group
+     only, shortest first. Each moment is a room you step into: its own photograph from media/img/ (img, alt) or film from
+     media/video/ (film; its poster is <film>-poster.jpg), its name, one warm line (sub), then its sessions.
+     notes: true puts the ten voice notes right after that room ("for the drive, or before a hard meeting").
+     scene: the sound bed while the room is in view (one of the room's five beds).
+     A session missing from every group still shows, in a last group of its own. */
+  "moments": [
+    { "key": "morning", "chip": "Morning", "h": "Morning", "sub": "Before the phone and the inbox, give the day a calm beginning.", "scene": "dawn", "label": "first light",
+      "img": "sedona-juniper-1600", "alt": "Morning light on the red rocks of Sedona, framed by juniper",
+      "ids": ["before-we-start", "the-morning-journey", "the-whole-crossing"] },
+    { "key": "big-moment", "chip": "Before a big moment", "h": "Before a big moment", "sub": "A few minutes to steady yourself before the meeting, the call, the conversation that matters.", "scene": "creek", "label": "the creek", "notes": true,
+      "film": "v-creek-rapids", "alt": "Oak Creek running over the rocks",
+      "ids": ["the-journey-of-the-stone", "week2-know-what-you-steer-by"] },
+    { "key": "on-the-road", "chip": "On the road", "h": "On the road", "sub": "For the drive and the commute, with your eyes open on the road.", "scene": "desert", "label": "the road",
+      "img": "oakcreek-rim-2000", "alt": "Oak Creek Canyon from the overlook beside the road",
+      "ids": ["a-word-before-you-begin", "four-movements"] },
+    { "key": "hard-day", "chip": "A hard day", "h": "A hard day", "sub": "When it is heavy and the fear says run, come and sit here a while.", "scene": "desert", "label": "the sand",
+      "img": "redwoods-1600", "alt": "A quiet creek in the shade of the redwoods",
+      "ids": ["the-dry-spring", "week3-what-holds-in-a-storm", "the-empty-quarter"] },
+    { "key": "night", "chip": "Night", "h": "Night", "sub": "Set the day down. Unwind, and let sleep come.", "scene": "hearth", "label": "the fire",
+      "img": "peaks-lake-sunset-2000", "alt": "The Peaks at sundown over still water",
+      "ids": ["the-far-messengers-of-time", "the-abundance-meditation", "the-full-crossing"] }
+  ]
 };
