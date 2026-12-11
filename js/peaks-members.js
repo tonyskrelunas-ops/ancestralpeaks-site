@@ -23,7 +23,10 @@ const fresh = () => cache && cache.urls && cache.exp - Date.now() > 45 * 60000; 
 // signs only what the pass opens; this only keeps the pages calm.
 // 12/7: and the Stone Breath Immersive Edition (Tony: "1 of the books immersives"), so /stone-breath/ is open to it.
 const HALF_SHUT_PAGES = /^\/(journey-west|heal-the-healer|films|far-messengers|council-fire|books)(\/|$)/;
-const shutHere = () => !!me && me.plan === 'Half' && HALF_SHUT_PAGES.test(location.pathname);
+// 12/11 (Tony: "I need one friend link that gives 1/3 site for 3 months"): the friend link's Third opens the same rooms as Half,
+// without the Stone Breath Immersive Edition; there it meets the door like any free sign-up.
+const THIRD_SHUT_PAGES = /^\/(journey-west|heal-the-healer|films|far-messengers|council-fire|books|stone-breath)(\/|$)/;
+const shutHere = () => !!me && ((me.plan === 'Half' && HALF_SHUT_PAGES.test(location.pathname)) || (me.plan === 'Third' && THIRD_SHUT_PAGES.test(location.pathname)));
 let pending = null;
 
 function post(path, body, auth){
