@@ -33,7 +33,8 @@
   var CUT129 = Date.UTC(2026, 11, 9, 17, 30);
   // 12/11 (Tony: "most of the key meditations, sound, for paying"): the members' sessions that play from the page now play from a private folder,
   // sealed for a member's key, so only the three-month pass keeps its eight (a device that joined free before 12/9 holds no key).
-  var early = JP.early = function () { var m = stored('ap.member'); return !!(m && m.plan === 'Half'); };
+  // 12/11 (Tony: "No not half"): the three-month pass keeps no extra sessions now; it opens what a third opens.
+  var early = JP.early = function () { return false; };
   JP.level = function () { return member() ? 'member' : joined() ? 'joined' : ended() ? 'ended' : 'visitor'; };
   function levelClasses() {
     var c = document.documentElement.classList, l = JP.level();
@@ -107,7 +108,7 @@
     if (sealedMap) return Promise.resolve(sealedMap);
     if (sealing) return sealing;
     var M = window.PeaksMembers, me = stored('ap.member'), plan = String((me && me.plan) || '');
-    if (!me || !me.s || /^third$/i.test(plan) || /edition/i.test(plan) || !window.crypto || !crypto.subtle || !window.TextEncoder) return Promise.resolve(null);
+    if (!me || !me.s || /^(third|half)$/i.test(plan) || /edition/i.test(plan) || !window.crypto || !crypto.subtle || !window.TextEncoder) return Promise.resolve(null);
     var link = function () { var c = stored('ap.member.urls'); return (c && c.urls && c.urls['workout-the-push']) || ''; };
     sealing = Promise.resolve(link() || (M && M.refresh ? M.refresh().then(link) : '')).then(function (u) {
       var m = /\/a\/([0-9a-f]{16,64})\//.exec(String(u || '')); if (!m) throw 0;

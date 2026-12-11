@@ -26,7 +26,8 @@ const HALF_SHUT_PAGES = /^\/(journey-west|heal-the-healer|films|far-messengers|c
 // 12/11 (Tony: "I need one friend link that gives 1/3 site for 3 months"): the friend link's Third opens the same rooms as Half,
 // without the Stone Breath Immersive Edition; there it meets the door like any free sign-up.
 const THIRD_SHUT_PAGES = /^\/(journey-west|heal-the-healer|films|far-messengers|council-fire|books|stone-breath)(\/|$)/;
-const shutHere = () => !!me && ((me.plan === 'Half' && HALF_SHUT_PAGES.test(location.pathname)) || (me.plan === 'Third' && THIRD_SHUT_PAGES.test(location.pathname)));
+// 12/11 (Tony: "No not half"): the three-month pass (Half) opens what Third opens, the Stone Breath edition included in the doors.
+const shutHere = () => !!me && ((me.plan === 'Half' || me.plan === 'Third') && THIRD_SHUT_PAGES.test(location.pathname));
 let pending = null;
 
 function post(path, body, auth){
