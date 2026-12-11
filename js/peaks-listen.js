@@ -112,7 +112,9 @@ let NOTE_START=1;
     const withNotes=m.notes&&notesSec&&D.notes&&D.notes.length;
     // 12/10 (Tony: "make it look amazing as rooms that you enter"): each moment opens like a room, its own picture or film
     // with a slow push-in, its name large and one warm line; the sessions ease in below it
-    const pic=m.film?`<div class="ap-loop rimg" data-src="${MEDIA}video/${esc(m.film)}.mp4" data-poster="${MEDIA}video/${esc(m.film)}-poster.jpg" role="img" aria-label="${esc(m.alt||'')}"></div>`
+    // a film room's film is fetched just after the page opens (data-eager), as the creek film was when it opened the page,
+    // so it is not still loading when someone presses a voice note's preview just below it
+    const pic=m.film?`<div class="ap-loop rimg" data-eager="1" data-src="${MEDIA}video/${esc(m.film)}.mp4" data-poster="${MEDIA}video/${esc(m.film)}-poster.jpg" role="img" aria-label="${esc(m.alt||'')}"></div>`
       :m.img?`<img class="rimg" src="${MEDIA}img/${esc(m.img)}.jpg" alt="${esc(m.alt||'')}" loading="lazy">`:'';
     const g=`<section class="mgroup${pic?' room':''}" id="${m.key}" data-moment="${m.key}"${m.scene?` data-scene="${esc(m.scene)}" data-scene-label="${esc(m.label||'')}"`:''} aria-labelledby="mh-${m.key}">
       <div class="entry">${pic}<div class="rcopy"><p class="gm reveal">${count} · ${lo===hi?lo:lo+' to '+hi} min${withNotes?' · and '+D.notes.length+' voice notes':''}</p><h3 class="reveal" id="mh-${m.key}">${esc(m.h)}</h3>${m.sub?`<p class="sub reveal d1">${esc(m.sub)}</p>`:''}</div></div>
