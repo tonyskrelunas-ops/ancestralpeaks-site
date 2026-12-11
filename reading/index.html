@@ -28,6 +28,14 @@
 <meta property="og:image:width" content="1400">
 <meta property="og:image:height" content="1049">
 <meta name="twitter:card" content="summary_large_image">
+<style>
+/* 12/10/2026: the library you arrive in, drifting slowly, the fire's glow breathing */
+.rr-room img{object-position:42% 55%;transform-origin:36% 60%;animation:rrDrift 42s ease-in-out infinite alternate}
+@keyframes rrDrift{from{transform:scale(1.02)}to{transform:scale(1.12)}}
+.rr-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 22% 26% at 33% 60%,rgba(255,150,60,.30),rgba(255,150,60,0) 70%);mix-blend-mode:screen;animation:rrFire 3.6s ease-in-out infinite}
+@keyframes rrFire{0%{opacity:.55}18%{opacity:.85}31%{opacity:.6}47%{opacity:.95}63%{opacity:.7}79%{opacity:.9}100%{opacity:.55}}
+@media (max-aspect-ratio:3/4){.rr-room img{object-position:50% 55%}.rr-glow{background:radial-gradient(ellipse 40% 22% at 35% 58%,rgba(255,150,60,.30),rgba(255,150,60,0) 70%)}}
+</style>
 </head>
 <body class="store reading">
 
@@ -35,8 +43,13 @@
 
 <!-- ARRIVAL: the fire, and embers that answer the pointer -->
 <section class="arrive" id="top" data-scene="hearth" data-scene-label="the fire">
-  <div class="film">
-    <video src="../media/video/v-fire-bowl.mp4" poster="../media/video/v-fire-bowl-poster.jpg" autoplay muted loop playsinline preload="auto"></video>
+  <!-- 12/10/2026, Tony: "organize the rest of the rooms", "make it look amazing as rooms that you enter". You arrive in the library itself: a stone
+       fireplace with a wood fire burning, two leather chairs, books open by a cup of tea, shelves to the timber ceiling, snowy mountains in the
+       windows; drifting slowly closer, the fire's glow breathing. "Read by the fire" as before. The fire bowl film that was here is kept in
+       versions/index-2026-12-10-before-the-library.html. -->
+  <div class="film rr-room">
+    <picture><source media="(max-aspect-ratio: 3/4)" srcset="img/room-tall-1080.jpg"><source media="(max-width: 1200px)" srcset="img/room-wide-1600.jpg"><img src="img/room-wide-2400.jpg" fetchpriority="high" decoding="async" alt="A mountain lodge library at dusk: a stone fireplace with a wood fire burning, two leather armchairs, books open beside a cup of tea, shelves of books to a timber ceiling, snowy mountains in the windows"></picture>
+    <i class="rr-glow" aria-hidden="true"></i>
   </div>
   <canvas class="field" id="roomField" aria-hidden="true"></canvas>
   <div class="copy">
