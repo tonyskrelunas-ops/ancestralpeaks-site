@@ -185,7 +185,10 @@ if(scene){
 }
 /* the fire and the music */
 var bed=null, mus=null, ambOn=false, ambOff=false, cur=null, rest=0;
-function fireOn(v){ try{ if(!bed){ bed=new Audio('fireside/audio/fire.mp3'); bed.loop=true; bed.volume=.5; mus=new Audio('fireside/audio/music.mp3'); mus.loop=true; mus.volume=.45; }
+/* 12/10/2026, Tony: "we can't always have the same background music". Four pieces take turns: the strings and flute, then bowls by the fire, the flute calls, rain and chimes (made from recorded instruments only, no drones, no voices). Each push on brings the next; the place is kept on this device. */
+function nextMusic(list){ var i=0; try{ i=(+localStorage.getItem('fire.music')||0)%list.length; localStorage.setItem('fire.music',String((i+1)%list.length)); }catch(e){ i=Math.floor(Math.random()*list.length); } return list[i]; }
+var MUSICS=['fireside/audio/music.mp3','fireside/audio/music-bowls.mp3','fireside/audio/music-flute.mp3','fireside/audio/music-rain.mp3'];
+function fireOn(v){ try{ if(!bed){ bed=new Audio('fireside/audio/fire.mp3'); bed.loop=true; bed.volume=.5; mus=new Audio(nextMusic(MUSICS)); mus.loop=true; mus.volume=.45; } else if(v&&mus&&mus.paused){ var vol=mus.volume; mus.src=nextMusic(MUSICS); mus.loop=true; mus.volume=vol; }
   [bed,mus].forEach(function(a){ if(v){ var p=a.play(); if(p&&p.catch)p.catch(function(){}); } else a.pause(); }); }catch(e){} }
 function duck(on){ if(mus)mus.volume=on?.16:.45; if(bed)bed.volume=on?.26:.5; }   // the fire and the music step back while a story is told
 function quietSite(){ try{ if(window.AP&&AP.sound&&AP.sound.on)AP.sound.stop(); }catch(e){} }   // one fire at a time: the page's own sound layer rests

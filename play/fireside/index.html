@@ -110,6 +110,7 @@ main p.fine{color:rgba(255,255,255,.75)}
 'use strict';
 var FIRE='audio/fire.mp3';   // a wood fire in a small log room with winter wind outside, built from scratch (Tony's own fire videos all had his voice in them)
 var MUSIC='audio/music.mp3'; // composed for this room: a recorded string ensemble held low and a solo flute, 72 seconds, looped
+var MUSICS=[MUSIC,'audio/music-bowls.mp3','audio/music-flute.mp3','audio/music-rain.mp3'];   // 12/10: four pieces in turn (see nextMusic)
 var STORIES=[
  {id:'memory', src:'audio/the-living-memory.mp3',  t:'The Living Memory',          d:'The families who carried a people’s whole history in the trained mind.', m:'1 minute', free:true},
  {id:'runner', src:'audio/the-runner.mp3',         t:'The Runner on Big Mountain', d:'A great-grandfather, a river stone, and a twenty-mile race.',            m:'3 minutes'},
@@ -147,7 +148,9 @@ var ICON={play:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.5 L16 
           shut:'<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="9" width="12" height="8" rx="2" fill="currentColor"/><path d="M6.5 9 V6.5 a3.5 3.5 0 0 1 7 0 V9" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>'};
 var list=$('#stories'), night=$('#night'), say=$('#say'), cur=null, bed=null, rest=0;
 var mus=null;
-function fireOn(v){ try{ if(!bed){bed=new Audio(FIRE);bed.loop=true;bed.volume=.5; mus=new Audio(MUSIC);mus.loop=true;mus.volume=.45;} [bed,mus].forEach(function(a){ if(v){var p=a.play(); if(p&&p.catch)p.catch(function(){});} else a.pause(); }); }catch(e){} }
+/* 12/10/2026, Tony: "we can't always have the same background music". Four pieces take turns: the strings and flute, then bowls by the fire, the flute calls, rain and chimes (made from recorded instruments only, no drones, no voices). Each push on brings the next; the place is kept on this device. */
+function nextMusic(list){ var i=0; try{ i=(+localStorage.getItem('fire.music')||0)%list.length; localStorage.setItem('fire.music',String((i+1)%list.length)); }catch(e){ i=Math.floor(Math.random()*list.length); } return list[i]; }
+function fireOn(v){ try{ if(!bed){bed=new Audio(FIRE);bed.loop=true;bed.volume=.5; mus=new Audio(nextMusic(MUSICS));mus.loop=true;mus.volume=.45;} else if(v&&mus&&mus.paused){ var vol=mus.volume; mus.src=nextMusic(MUSICS); mus.loop=true; mus.volume=vol; } [bed,mus].forEach(function(a){ if(v){var p=a.play(); if(p&&p.catch)p.catch(function(){});} else a.pause(); }); }catch(e){} }
 function duck(on){ if(mus)mus.volume=on?.16:.45; if(bed)bed.volume=on?.26:.5; }   // the fire and the music step back while a story is told, so the voice sits clearly on top
 var amb=$('#amb'), ambOn=false, ambOff=false;
 function ambient(v){ ambOn=v; fireOn(v); amb.setAttribute('aria-pressed',String(v)); amb.textContent=v?'The fire and the music are on. Push to quiet them.':'Push for a crackling fire and music on a winter eve'; }
