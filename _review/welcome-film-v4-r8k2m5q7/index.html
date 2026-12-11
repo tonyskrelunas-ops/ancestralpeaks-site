@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>The welcome film, for Tony to watch · Ancestral Peaks</title>
+<!-- A hidden page, linked from nowhere (12/11/2026). Tony, of two bare film links that would not play on his phone: "I want the bigger copy", "Fix",
+     "No stop makibg smaller", "Long form is what people want and authenticity". The full film at its full size: an iPhone takes it in small pieces
+     and steps up to the 1080 picture; a laptop takes the whole 1080 file. Nothing else on the site points here. -->
+<style>
+  html,body{margin:0;background:#0c090b;color:#f4efe6;font-family:"Avenir Next","Helvetica Neue",Arial,sans-serif}
+  main{max-width:1100px;margin:0 auto;padding:max(22px,env(safe-area-inset-top)) 16px 40px}
+  .eb{margin:0 0 .5rem;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:#F6DC97;font-weight:600}
+  h1{margin:0 0 1rem;font-size:clamp(1.9rem,6vw,3rem);line-height:1.04;font-weight:800;letter-spacing:-.02em}
+  .stage{position:relative;background:#000;border-radius:14px;overflow:hidden;box-shadow:0 30px 80px -30px #000}
+  video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
+  .go{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border:0;background:rgba(0,0,0,.28);cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .go span{display:flex;align-items:center;gap:.7rem;padding:1rem 1.5rem 1rem 1.2rem;border-radius:999px;background:#F6DC97;color:#1a1207;font-weight:800;font-size:clamp(1.05rem,4vw,1.4rem)}
+  .go svg{width:1.5em;height:1.5em;fill:#1a1207}
+  .go[hidden]{display:none}
+  p{margin:1rem 0 0;font-size:1.05rem;line-height:1.5;color:rgba(244,239,230,.82)}
+  p b{color:#fff}
+</style>
+</head>
+<body>
+<main>
+  <p class="eb">Ancestral Peaks · for your eyes first</p>
+  <h1>The welcome film</h1>
+  <div class="stage">
+    <video id="film" controls playsinline preload="metadata" poster="https://members.ancestralpeaks.com/p/review/welcome-v4-full-2026-12-11/poster.jpg">
+      <source src="https://members.ancestralpeaks.com/p/review/welcome-v4-full-2026-12-11/film/master.m3u8" type="application/vnd.apple.mpegurl">
+      <source src="https://members.ancestralpeaks.com/p/review/welcome-v4-full-2026-12-11/welcome-film-v4-1080.mp4" type="video/mp4">
+    </video>
+    <button class="go" id="go" type="button" aria-label="Play the welcome film"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Play the film</span></button>
+  </div>
+  <p><b>The full film, 3 minutes 19 seconds, at its full size.</b> Turn the phone sideways for the whole picture.</p>
+</main>
+<script>
+(function () {
+  var v = document.getElementById('film'), go = document.getElementById('go');
+  go.addEventListener('click', function () { go.hidden = true; var p = v.play(); if (p && p.catch) p.catch(function () { go.hidden = false; }); });
+  v.addEventListener('play', function () { go.hidden = true; });
+})();
+</script>
+</body>
+</html>
