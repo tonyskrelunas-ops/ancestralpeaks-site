@@ -150,7 +150,8 @@ input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(209,
     try {
       var b = new URLSearchParams();
       b.set('form-name', 'tribe-capture'); b.set('email', email); b.set('first_name', first); b.set('name', first);
-      b.set('source', 'peaks-friend-third'); b.set('page', 'ancestralpeaks.com/for-a-friend/'); b.set('bot-field', '');
+      var via = (new URLSearchParams(location.search).get('from') || '').toLowerCase().replace(/[^a-z-]/g, '').slice(0, 30);   // 12/11: where the link was opened from (writing-group), for Tony's note
+      b.set('source', 'peaks-friend-third' + (via ? '-' + via : '')); b.set('page', 'ancestralpeaks.com/for-a-friend/'); b.set('bot-field', '');
       fetch('https://tribeawaken-capture.netlify.app/', { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: b.toString(), keepalive: true }).catch(function () {});
     } catch (e) {}
   }
