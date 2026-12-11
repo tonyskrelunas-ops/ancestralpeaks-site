@@ -38,6 +38,10 @@
 .wk-band::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(16,11,13,0) 45%,#100B0D)}
 .wk-band+h2{margin-top:-1.2rem;position:relative;z-index:1}
 @media (min-width:760px){.wk-band{margin-inline:0;border-radius:18px}}
+.wk-hero .wk-film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 58%;opacity:0;transition:opacity 1.6s ease}
+.wk-hero .wk-film.live{opacity:1}
+/* on a phone the name of each workout has the full width; its label, beat and minutes stand on a line under it */
+@media (max-width:600px){.wk-row{flex-direction:column;align-items:flex-start;gap:7px}.wk-row h3{font-size:1.32rem}}
 .wk-in{position:relative;z-index:1;width:100%;max-width:46rem;margin:0 auto;padding:0 16px 30px}
 .wk-k{margin:0;font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
 .wk h1{margin:.35rem 0 0;font:700 clamp(2.9rem,12vw,5.4rem)/.95 Georgia,"Times New Roman",serif;color:#fff;letter-spacing:-.01em}
@@ -89,6 +93,7 @@
 
 <section class="wk-hero">
   <picture class="wk-room"><source media="(max-aspect-ratio: 3/4)" srcset="img/room-tall-1080.jpg"><source media="(max-width: 1200px)" srcset="img/room-wide-1600.jpg"><img src="img/room-wide-2400.jpg" alt="A training room of pale wood and tatami mats, a samurai's armor seated by a wall of glass, and mountains in morning mist beyond it" fetchpriority="high" decoding="async"></picture>
+  <video class="wk-film" muted loop playsinline preload="none" aria-hidden="true"></video>
   <div class="wk-in">
     <p class="wk-k">Ancestral Peaks · workouts</p>
     <h1>The Push.</h1>
@@ -320,6 +325,20 @@
 })();
 </script>
 <script>
+/* 12/10/2026, Tony: "Ok" to the rooms moving. On a wide screen the room itself moves: the mist drifts over the mountains while the
+   view steps slowly in and back (the film plays forward, then reversed, so it never jumps). A phone keeps the sharp still, drifting closer.
+   A first touch starts it on a screen that held it back. */
+(function(){
+  var v=document.querySelector('.wk-film'); if(!v) return;
+  var wide=false; try{ wide=matchMedia('(min-aspect-ratio: 1/1) and (min-width: 900px)').matches; }catch(e){}
+  if(!wide) return;
+  v.src='img/room-film-1280.mp4';
+  function go(){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
+  v.addEventListener('playing',function(){ v.classList.add('live'); });
+  v.addEventListener('timeupdate',function(){ if(v.currentTime>0&&!v.classList.contains('live')) v.classList.add('live'); });
+  go(); document.addEventListener('pointerdown',function(){ if(v.paused) go(); },{passive:true});
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden) go(); });
+})();
 /* 12/10/2026: the chooser. Every card is read once: its minutes, its kind (the section it sits in) and whether it is open.
    Each section runs shortest to longest; a tap on a chip shows the ones that fit, the rest step aside (nothing is removed).
    Each card carries a small beat that moves, faster while it plays. The choice is remembered on this device. */
