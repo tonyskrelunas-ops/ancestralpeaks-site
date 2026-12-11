@@ -82,7 +82,8 @@
     /* 12/8 Tony, in his own words to the games conversation: "For paid only and for the ones w full access link which i already built".
        So paid members and the full-access links (the friends link and the family link, plan "Guest") go on to the key, with his own sign-in and
        any pass. The three-month Half pass and an edition reader stay at the door. */
-    if (/^half$/i.test(String(PM.plan || '')) || /edition/i.test(String(PM.plan || ''))) { show('vPass'); return; }
+    /* 12/11/2026 Tony: "games and stories are for paying": the friend link's Third stays at the door too. */
+    if (/^(half|third)$/i.test(String(PM.plan || '')) || /edition/i.test(String(PM.plan || ''))) { show('vPass'); return; }
     if (!window.crypto || !crypto.subtle) { show('vError'); return; }
     show('vWait');
     Promise.resolve(PM.ready).catch(function(){}).then(function(){
