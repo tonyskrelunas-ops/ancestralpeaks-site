@@ -176,6 +176,8 @@ var seen=false;
 function sceneOn(){ if(document.hidden||!scene)return; try{ var p=scene.play(); if(p&&p.catch)p.catch(function(){}); }catch(e){} }
 if(scene){
   scene.addEventListener('playing',function(){ scene.classList.add('live'); });
+  scene.addEventListener('timeupdate',function(){ if(scene.currentTime>0&&!scene.classList.contains('live')) scene.classList.add('live'); });   // 12/10: a film that started before this script listened still shows
+  if(!scene.paused&&scene.currentTime>0) scene.classList.add('live');
   scene.addEventListener('error',function(){ scene.classList.remove('live'); });
   if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ es.forEach(function(e){ seen=e.isIntersecting; if(seen)sceneOn(); }); },{rootMargin:'200px 0px'}).observe(room); } else { seen=true; }
   sceneOn();
