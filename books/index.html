@@ -118,6 +118,24 @@
  ]
 }
 </script>
+<style>
+/* 12/10/2026: the three covers are the doors (the angles of the shelf kept, now on each door) */
+.bk-shelf{align-items:flex-end}
+.bk-door{display:flex;flex-direction:column;align-items:center;gap:12px;text-decoration:none;color:#fff;perspective:1400px}
+.bk-door .cover3d{width:clamp(120px,13vw,210px)}
+.bk-shelf .bk-door:nth-child(1) .cover3d{--ry0:-24deg;--tz:-20px}
+.bk-shelf .bk-door:nth-child(2) .cover3d{--ry0:-12deg;--tz:20px;animation-delay:-2.3s}
+.bk-shelf .bk-door:nth-child(3) .cover3d{--ry0:4deg;--tz:0px;animation-delay:-4.6s}
+.bk-lab{font-family:var(--display);font-weight:800;font-size:1rem;line-height:1.15;text-align:center;border-bottom:1.5px solid rgba(209,166,60,.8);padding-bottom:3px;text-shadow:0 2px 12px rgba(0,0,0,.7)}
+.bk-door:hover .bk-lab{border-color:#fff}
+#sSB,#sCF,#sFM{scroll-margin-top:calc(var(--bar-h,72px))}
+@media (max-width:900px){
+  .bk-shelf{justify-content:center;gap:14px;margin-top:1.4rem}
+  .bk-door{flex:1 1 0;max-width:31%}
+  .bk-door .cover3d{width:100%}
+  .bk-lab{font-size:.86rem}
+}
+</style>
 </head>
 <body>
 
@@ -139,10 +157,12 @@
         <button class="btn ghost" type="button" onclick="AP.sound.toggle()">Hear the creek</button>
       </div>
     </div>
-    <div class="shelf3d" id="shelf">
-      <div class="cover3d float"><img src="../media/img/cover-stone-breath-900.jpg?v=1122" alt="Stone Breath, the cover"></div>
-      <div class="cover3d float"><img src="../media/img/cover-council-fire-900.jpg" alt="The Council Fire, the cover"></div>
-      <div class="cover3d float"><img src="../media/img/cover-far-messengers-900.jpg" alt="The Far Messengers, the cover"></div>
+    <!-- 12/10/2026, Tony: "organize the rest of the rooms", "a better way for someone to see the choices and know what they are fast .. think of a ceo".
+         The three covers are the three doors: larger, each with its title, each a tap from its own part of the page. -->
+    <div class="shelf3d bk-shelf" id="shelf">
+      <a class="bk-door" href="#sSB"><div class="cover3d float"><img src="../media/img/cover-stone-breath-900.jpg?v=1122" alt="Stone Breath, the cover"></div><span class="bk-lab">Stone Breath</span></a>
+      <a class="bk-door" href="#sCF"><div class="cover3d float"><img src="../media/img/cover-council-fire-900.jpg" alt="The Council Fire, the cover"></div><span class="bk-lab">The Council Fire</span></a>
+      <a class="bk-door" href="#sFM"><div class="cover3d float"><img src="../media/img/cover-far-messengers-900.jpg" alt="The Far Messengers, the cover"></div><span class="bk-lab">The Far Messengers</span></a>
     </div>
   </div>
 </section>
