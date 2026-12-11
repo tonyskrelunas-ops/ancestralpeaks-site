@@ -190,7 +190,7 @@ function fireOn(v){ try{ if(!bed){ bed=new Audio('fireside/audio/fire.mp3'); bed
 function duck(on){ if(mus)mus.volume=on?.16:.45; if(bed)bed.volume=on?.26:.5; }   // the fire and the music step back while a story is told
 function quietSite(){ try{ if(window.AP&&AP.sound&&AP.sound.on)AP.sound.stop(); }catch(e){} }   // one fire at a time: the page's own sound layer rests
 function ambient(v){ ambOn=v; if(v)quietSite(); fireOn(v); amb.setAttribute('aria-pressed',String(v)); amb.textContent=v?'The fire and the music are on. Push to quiet them.':'Push for a crackling fire and music on a winter eve'; }
-amb.addEventListener('click',function(){ ambOff=ambOn; ambient(!ambOn); sceneOn(); });
+amb.addEventListener('click',function(){ ambOff=ambOn; ambient(!ambOn); if(ambOn&&cur&&cur.audio&&!cur.audio.paused) duck(true); sceneOn(); });   // pushed during a story, the fire and music come in under the voice
 /* the stories */
 function setState(st,on){ duck(on); st.li.classList.toggle('on',on); st.dot.innerHTML=on?ICON.pause:ICON.play; st.btn.setAttribute('aria-pressed',String(on)); room.classList.toggle('telling',on); }
 function stop(){ if(cur&&cur.audio){ try{cur.audio.pause();}catch(e){} setState(cur,false); } }
@@ -209,7 +209,7 @@ Array.prototype.forEach.call(room.querySelectorAll('.fr-list li'),function(li){
       });
       st.audio.addEventListener('error',function(){ setState(st,false); say.textContent='That story would not load. Check your connection and try again.'; });
     }
-    clearTimeout(rest); cur=st; quietSite(); if(!ambOn&&!ambOff)ambient(true); setState(st,true); say.textContent='Listening: '+name+'.'; sceneOn();
+    clearTimeout(rest); cur=st; quietSite(); setState(st,true);   // 12/10/2026, Tony: "It's up to the listener if they want the Hogan fire going for the stories": a story never starts the fire and the music; the push does say.textContent='Listening: '+name+'.'; sceneOn();
     var p=st.audio.play(); if(p&&p.catch)p.catch(function(){ setState(st,false); say.textContent='Tap the story once more to start it.'; });
   });
 });

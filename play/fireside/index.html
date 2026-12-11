@@ -151,7 +151,7 @@ function fireOn(v){ try{ if(!bed){bed=new Audio(FIRE);bed.loop=true;bed.volume=.
 function duck(on){ if(mus)mus.volume=on?.16:.45; if(bed)bed.volume=on?.26:.5; }   // the fire and the music step back while a story is told, so the voice sits clearly on top
 var amb=$('#amb'), ambOn=false, ambOff=false;
 function ambient(v){ ambOn=v; fireOn(v); amb.setAttribute('aria-pressed',String(v)); amb.textContent=v?'The fire and the music are on. Push to quiet them.':'Push for a crackling fire and music on a winter eve'; }
-amb.addEventListener('click',function(){ ambOff=ambOn; ambient(!ambOn); });
+amb.addEventListener('click',function(){ ambOff=ambOn; ambient(!ambOn); if(ambOn&&cur&&cur.audio&&!cur.audio.paused) duck(true); });   // pushed during a story, the fire and music come in under the voice
 function setState(st,on){ duck(on); st.li.classList.toggle('on',on); st.dot.innerHTML=on?ICON.pause:ICON.play; st.btn.setAttribute('aria-pressed',String(on)); document.body.classList.toggle('telling',on); telling=on?1:0; }
 function stop(){ if(cur){ try{cur.audio.pause();}catch(e){} setState(cur,false); } }
 STORIES.forEach(function(s){
@@ -171,7 +171,7 @@ STORIES.forEach(function(s){
       });
       st.audio.addEventListener('error',function(){ setState(st,false); say.textContent='That story would not load. Check your connection and try again.'; });
     }
-    clearTimeout(rest); cur=st; if(!ambOn&&!ambOff)ambient(true); setState(st,true); say.textContent='Listening: '+s.t+'.';
+    clearTimeout(rest); cur=st; setState(st,true);   // 12/10/2026, Tony: "It's up to the listener if they want the Hogan fire going for the stories": a story never starts the fire and the music; the push does say.textContent='Listening: '+s.t+'.';
     var p=st.audio.play(); if(p&&p.catch)p.catch(function(){ setState(st,false); say.textContent='Tap the story once more to start it.'; });
   });
   (s.night&&night?night:list).appendChild(li);
