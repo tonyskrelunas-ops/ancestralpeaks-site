@@ -160,6 +160,9 @@ AP.icons = {
    A member (signed up or signed in on this device): a welcome by name, the room they were last in, the six doors, every room,
    and their membership at the foot. Nothing leaves the menu; every room keeps its address. */
 AP.needs = [
+  // 12/10/2026, about 8:10 pm, Tony: "Add grounding, laughter elders family as one button.. under which the games will sit.. its gonna be
+  // one of the early menu buttons". The first door, the full width of the menu; it opens the games and the stories by the fire.
+  { href: '/play/',                t: 'Grounding, laughter, elders, family', d: 'The games, and stories by the fire', ic: 'play', wide: true },
   { href: '/journey-west/',        t: 'Steady',                d: 'Calm the body, clear the head',                  ic: 'journey' },
   { href: '/workouts/',            t: 'Move',                  d: 'The Push and whole workouts, 5 to 60 minutes',   ic: 'workout' },
   { href: '/heal-the-healer/#summit', t: 'Before the big moment', d: 'Settle in minutes, before the room that matters', ic: 'mountain' },
@@ -192,7 +195,7 @@ AP.menuBody = function(opts){
     const j = AP.pages.find(p => p.href === '/join/');
     out += `<p class="ap-hello">Welcome. Come in.</p><div class="grp ap-last ap-first"><p class="grp-h">New here? Start with these</p><div class="grp-i">${tile('/#welcome-film', 'See what Peaks is', 'The welcome film, three minutes', 'films', 'last')}${tile('/join/', 'Membership', j ? j.desc : '', 'key', 'last')}</div></div>`;
   }
-  out += `<div class="grp ap-need"><p class="grp-h">What do you need today?</p><div class="grp-i">${AP.needs.map(n => tile(n.href, n.t, n.d, n.ic, 'need')).join('')}</div></div>`;
+  out += `<div class="grp ap-need"><p class="grp-h">What do you need today?</p><div class="grp-i">${AP.needs.map(n => tile(n.href, n.t, n.d, n.ic, n.wide ? 'need need-wide' : 'need')).join('')}</div></div>`;
   // every room, by what you come to do; a member no longer needs the Membership tile (their membership is the button at the foot)
   const groups = AP.menuGroups().map(g => ({ name: g.name, items: g.items.filter(p => !(p.href === '/join/' && who.kind === 'member')) }));
   out += `<div class="ap-every"><p class="ap-every-h">${known ? 'All your rooms' : 'Every room inside'}</p>` + groups.map(g => `<div class="grp">${g.name ? `<p class="grp-h">${who.kind === 'member' && g.name === 'Home and membership' ? 'Home and giving' : g.name}</p>` : ''}<div class="grp-i">${g.items.map(p => tile(p.href, p.label, p.desc, p.ic)).join('')}</div></div>`).join('') + `</div>`;

@@ -526,3 +526,7 @@ html:not(.yearly-open) .plans{grid-template-columns:minmax(0,1fr)}
 .ap-thumb button.menu{background:rgba(255,255,255,.1);color:#fff}
 .ap-thumb button.menu:hover,.ap-thumb button.menu:active{background:rgba(255,255,255,.18)}
 .ap-bar.menu-open{background:var(--night,#100B0D)}   /* the open menu's rows no longer show through behind the name as they scroll */
+
+/* 12/10/2026: "Grounding, laughter, elders, family", the first door in the menu, the full width (the games sit under it) */
+.ap-menu nav .ap-need a.need-wide{grid-column:1/-1;background:rgba(209,166,60,.22);border-color:rgba(209,166,60,.75)}
+.ap-menu nav .ap-need a.need-wide b{font-size:1.18rem}
