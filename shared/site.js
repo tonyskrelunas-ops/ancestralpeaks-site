@@ -106,28 +106,31 @@ AP.season = function(){
 
 /* ---------- the pages (one source of truth for nav + footer) ---------- */
 AP.pages = [
-  // group: where it sits in the menu; bar: shown in the wide-screen bar (short = its shorter name there); ic + desc: the menu tile (12/2 Tony: "better oranize this")
-  { href: '/',          label: 'Home',                     n: '',   group: 'Start here',   bar: false, ic: 'home',     desc: 'Back to the front page' },
-  { href: '/join/',     label: 'Membership',               n: '',   group: 'Start here',   bar: true,  ic: 'key',      desc: AP.yearly.open ? 'Everything open in full, $29 a year' : 'Everything open in full, $24 a month' },
-  { href: '/gift/',     label: 'Give a Year',              n: '10', group: 'Start here',   bar: false, ic: 'gift',     desc: 'A year of Peaks for someone carrying a lot' },
-  { href: '/journey-west/', label: 'Meditation, Sound and Breath', n: '',   group: 'Resilience and Human Performance', bar: false, ic: 'journey',  desc: 'Guided meditations, sound baths and the breath, with Freya and Nalu' },   // 12/3 Tony: "i agree to all of it"; the humble Journey West page
-  { href: '/heal-the-healer/', label: 'Heal the Healer',     n: '',   group: 'Resilience and Human Performance', bar: false, ic: 'heart',    desc: 'For the people who carry others' },
-  { href: '/listen/',   label: 'Listening Room',           n: '02', group: 'Resilience and Human Performance', bar: true,  ic: 'listen', desc: 'Every session and voice note' },
-  { href: '/workouts/', label: 'Workouts',                 n: '',   group: 'Resilience and Human Performance', bar: true,  ic: 'workout',  desc: 'The Push and the long workouts: music and a coach on the beat' },   // 12/5 Tony: "add to menu"
-  { href: '/listen/#with-you', label: 'Move, Drive, Rest',  n: '',   group: 'Resilience and Human Performance', bar: false, ic: 'move',     desc: 'Sessions for a workout, the road, the night' },
-  { href: '/weeks/',    label: 'Eight Weeks',              n: '03', group: 'Resilience and Human Performance', bar: true,  ic: 'weeks',    desc: 'One training a week, in order' },
-  { href: '/practice/', label: 'Practice',                 n: '04', group: 'Resilience and Human Performance', bar: true,  ic: 'practice', desc: 'The stone breath over the creek' },
-  { href: '/reading/',  label: 'Reading Room',             n: '05', group: 'Read and watch', bar: true,  ic: 'reading', desc: 'The writings, the science, the research' },
-  { href: '/films/',    label: 'Films from the books',     n: '06', group: 'Read and watch', bar: true, short: 'Films', ic: 'films', desc: 'The novels as short films' },
-  { href: '/mountain-within/', label: 'The Mountain Within', n: '', group: 'Read and watch', bar: false, ic: 'mountain', desc: 'Three short films for hard days' },
-  { href: '/books/',    label: 'The Books',                n: '08', group: 'Read and watch', bar: true, ic: 'books', desc: 'The tools and deeper stories of the novels' },
-  { href: '/stone-breath/', label: 'Stone Breath · Immersive Edition', n: '', group: 'Read and watch', bar: true, short: 'Stone Breath Edition', ic: 'edition', desc: 'The book as twenty-two days, read aloud' },   // 12/2 Tony: "stone breath and far messenger interactives should also be on"
+  // group: where it sits in the menu; bar: shown in the wide-screen bar (true = everyone, 'new' = until someone is a member, 'in' = members; short = its shorter name there); ic + desc: the menu tile (12/2 Tony: "better oranize this")
+  // 12/10/2026, Tony: "I asked about major work on organizing the pages and menus", "a better way for someone to see the choices and know what they are fast".
+  // The rooms are in the order of what a person comes to do: calm, move, listen and read, gather; the house keys (Home, Membership, Give a Year) close the list.
+  // Every room is still here with the same address. The menu, the top bar, the floating bar and the footer all read this one list.
+  { href: '/journey-west/', label: 'Meditation, Sound and Breath', n: '',   group: 'Calm and restore', bar: true, short: 'Meditation', ic: 'journey',  desc: 'Guided meditations, sound baths and the breath, with Freya and Nalu' },   // 12/3 Tony: "i agree to all of it"; the humble Journey West page
+  { href: '/practice/', label: 'Practice',                 n: '04', group: 'Calm and restore', bar: true, ic: 'practice', desc: 'The stone breath over the creek' },
+  { href: '/heal-the-healer/', label: 'Heal the Healer',     n: '',   group: 'Calm and restore', bar: false, ic: 'heart',    desc: 'For the people who carry others' },
+  { href: '/mountain-within/', label: 'The Mountain Within', n: '', group: 'Calm and restore', bar: false, ic: 'mountain', desc: 'Three short films for hard days' },
+  { href: '/workouts/', label: 'Workouts',                 n: '',   group: 'Move and train', bar: true,  ic: 'workout',  desc: 'The Push and the long workouts: music and a coach on the beat' },   // 12/5 Tony: "add to menu"
+  { href: '/weeks/',    label: 'Eight Weeks',              n: '03', group: 'Move and train', bar: true,  ic: 'weeks',    desc: 'One training a week, in order' },
+  { href: '/listen/#with-you', label: 'Move, Drive, Rest',  n: '',   group: 'Move and train', bar: false, ic: 'move',     desc: 'Sessions for a workout, the road, the night' },
+  { href: '/listen/',   label: 'Listening Room',           n: '02', group: 'Listen, read and watch', bar: true,  ic: 'listen', desc: 'Every session and voice note' },
+  { href: '/reading/',  label: 'Reading Room',             n: '05', group: 'Listen, read and watch', bar: true,  ic: 'reading', desc: 'The writings, the science, the research' },
+  { href: '/films/',    label: 'Films from the books',     n: '06', group: 'Listen, read and watch', bar: true, short: 'Films', ic: 'films', desc: 'The novels as short films' },
+  { href: '/books/',    label: 'The Books',                n: '08', group: 'Listen, read and watch', bar: true, ic: 'books', desc: 'The tools and deeper stories of the novels' },
+  { href: '/stone-breath/', label: 'Stone Breath · Immersive Edition', n: '', group: 'Listen, read and watch', bar: true, short: 'Stone Breath Edition', ic: 'edition', desc: 'The book as twenty-two days, read aloud' },   // 12/2 Tony: "stone breath and far messenger interactives should also be on"
   // 12/10/2026, Tony: "other than stone breath the other immersieves have to buy thoruhg ancestral watch.. those other two shouldnt be on the menu ..
   // even though they are on the site they are purchased and activated through ancestralwatch". Their pages stay; they leave the bar, the menu and the footer.
-  { href: '/far-messengers/', label: 'The Far Messengers · Immersive Edition', n: '', group: 'Read and watch', bar: false, menu: false, short: 'Far Messengers Edition', ic: 'edition', desc: 'The whole book, read by a cast of voices' },
-  { href: '/council-fire/', label: 'The Council Fire · Immersive Edition', n: '', group: 'Read and watch', bar: false, menu: false, short: 'Council Fire Edition', ic: 'edition', desc: 'The whole book, read by a cast of voices' },   // 12/3 Tony: "lets put council fire on the website too"
-  { href: '/play/',     label: 'Games & Fireside Stories', n: '07', group: 'Gather',       bar: true,  ic: 'play',     desc: 'Five games, and stories by the fire' },
-  { href: '/work/',     label: 'For Your Work',            n: '09', group: 'Gather',       bar: true,  ic: 'work',     desc: 'For teams, companies and boards' }
+  { href: '/far-messengers/', label: 'The Far Messengers · Immersive Edition', n: '', group: 'Listen, read and watch', bar: false, menu: false, short: 'Far Messengers Edition', ic: 'edition', desc: 'The whole book, read by a cast of voices' },
+  { href: '/council-fire/', label: 'The Council Fire · Immersive Edition', n: '', group: 'Listen, read and watch', bar: false, menu: false, short: 'Council Fire Edition', ic: 'edition', desc: 'The whole book, read by a cast of voices' },   // 12/3 Tony: "lets put council fire on the website too"
+  { href: '/play/',     label: 'Games & Fireside Stories', n: '07', group: 'Gather',       bar: true, short: 'Games & Stories', ic: 'play',     desc: 'Five games, and stories by the fire' },
+  { href: '/work/',     label: 'For Your Work',            n: '09', group: 'Gather',       bar: true, ic: 'work',     desc: 'For teams, companies and boards' },
+  { href: '/',          label: 'Home',                     n: '',   group: 'Home and membership',   bar: false, ic: 'home',     desc: 'Back to the front page' },
+  { href: '/join/',     label: 'Membership',               n: '',   group: 'Home and membership',   bar: 'new', ic: 'key',      desc: AP.yearly.open ? 'Everything open in full, $29 a year' : 'Everything open in full, $24 a month' },
+  { href: '/gift/',     label: 'Give a Year',              n: '10', group: 'Home and membership',   bar: false, ic: 'gift',     desc: 'A year of Peaks for someone carrying a lot' }
 ];
 /* the icons for the menu tiles and the floating bar (12/2) */
 AP.icons = {
@@ -176,19 +179,23 @@ AP.who = function(){
 };
 AP.menuBody = function(opts){
   const who = AP.who(), known = who.kind !== 'new'; let i = 0;
-  const d = () => `transition-delay:${(.06 + (i++) * .025).toFixed(3)}s`;
-  const tile = (href, label, desc, ic, cls) => `<a href="${AP.href(href)}"${href === opts.active ? ' aria-current="page"' : ''}${cls ? ` class="${cls}"` : ''} style="${d()}"><i>${AP.icons[ic] || ''}</i><span><b>${label}</b>${desc ? `<small>${desc}</small>` : ''}</span></a>`;
+  const d = () => `transition-delay:${(.06 + Math.min(i++, 14) * .025).toFixed(3)}s`;
+  const tile = (href, label, desc, ic, cls) => `<a href="${/^https?:/.test(href) ? href : AP.href(href)}"${href === opts.active ? ' aria-current="page"' : ''}${cls ? ` class="${cls}"` : ''} style="${d()}"><i>${AP.icons[ic] || ''}</i><span><b>${label}</b>${desc ? `<small>${desc}</small>` : ''}</span></a>`;
   let out = '';
   if (known) {
     out += `<p class="ap-hello">${who.name ? 'Welcome back, ' + AP.esc(who.name) + '.' : 'Welcome back.'}</p>`;
     let last = null; try { last = JSON.parse(localStorage.getItem('ap.lastRoom') || 'null'); } catch (x) {}
     const lp = last && AP.pages.find(p => p.href === last.href && p.href !== '/' && p.menu !== false);
     if (lp && lp.href !== opts.active) out += `<div class="grp ap-last"><p class="grp-h">Pick up where you left off</p><div class="grp-i">${tile(lp.href, lp.label, lp.desc, lp.ic, 'last')}</div></div>`;
+  } else {
+    // 12/10: a first-time visitor is met first: what this place is, and what membership opens. The free start is the button at the foot.
+    const j = AP.pages.find(p => p.href === '/join/');
+    out += `<p class="ap-hello">Welcome. Come in.</p><div class="grp ap-last ap-first"><p class="grp-h">New here? Start with these</p><div class="grp-i">${tile('/#welcome-film', 'See what Peaks is', 'The welcome film, three minutes', 'films', 'last')}${tile('/join/', 'Membership', j ? j.desc : '', 'key', 'last')}</div></div>`;
   }
-  out += `<div class="grp ap-need"><p class="grp-h">${known ? 'What do you need today?' : 'What do you need today?'}</p><div class="grp-i">${AP.needs.map(n => tile(n.href, n.t, n.d, n.ic, 'need')).join('')}</div></div>`;
-  const groups = AP.menuGroups().map(g => ({ name: g.name, items: g.items.filter(p => !(known && p.href === '/join/' && who.kind === 'member')) }));
-  if (known) groups.push(groups.shift());   // a member's own rooms come first; "Start here" moves to the end
-  out += `<div class="ap-every"><p class="ap-every-h">${known ? 'All your rooms' : 'Every room inside'}</p>` + groups.map(g => `<div class="grp">${g.name ? `<p class="grp-h">${g.name}</p>` : ''}<div class="grp-i">${g.items.map(p => tile(p.href, p.label, p.desc, p.ic)).join('')}</div></div>`).join('') + `</div>`;
+  out += `<div class="grp ap-need"><p class="grp-h">What do you need today?</p><div class="grp-i">${AP.needs.map(n => tile(n.href, n.t, n.d, n.ic, 'need')).join('')}</div></div>`;
+  // every room, by what you come to do; a member no longer needs the Membership tile (their membership is the button at the foot)
+  const groups = AP.menuGroups().map(g => ({ name: g.name, items: g.items.filter(p => !(p.href === '/join/' && who.kind === 'member')) }));
+  out += `<div class="ap-every"><p class="ap-every-h">${known ? 'All your rooms' : 'Every room inside'}</p>` + groups.map(g => `<div class="grp">${g.name ? `<p class="grp-h">${who.kind === 'member' && g.name === 'Home and membership' ? 'Home and giving' : g.name}</p>` : ''}<div class="grp-i">${g.items.map(p => tile(p.href, p.label, p.desc, p.ic)).join('')}</div></div>`).join('') + `</div>`;
   return out;
 };
 AP.menuFoot = function(opts){
@@ -222,7 +229,7 @@ AP.fitBar = function(nav, host){
   const rows = () => { const tops = []; shown().forEach(i => { const t = i.getBoundingClientRect().top; if (!tops.some(x => Math.abs(x - t) < 8)) tops.push(t); }); return tops.length; };
   const clear = () => { const r = nav.getBoundingClientRect(); const okL = !mark || mark.getBoundingClientRect().right + 14 <= r.left; const okR = !acts || r.right + 14 <= acts.getBoundingClientRect().left; return okL && okR; };
   const order = items.filter(i => +(i.dataset.pri || 1) > 1).sort((a, b) => (+b.dataset.pri - +a.dataset.pri) || (items.indexOf(b) - items.indexOf(a)));
-  for (const it of order) { if (rows() <= 2 && clear()) break; it.classList.add('ap-off'); }
+  for (const it of order) { if (rows() <= 2 && clear()) break; it.classList.add('ap-off'); }   // two rows (12/2 Tony: "i lke the double line"); what does not fit waits in Menu
 };
 AP.nav = function(host, opts){
   host = typeof host === 'string' ? $(host) : (host || $('[data-ap-nav]'));
@@ -232,8 +239,11 @@ AP.nav = function(host, opts){
   // 12/3 Tony: "we can never ever do this" (a third row of links over the page). The bar holds at most two rows: the
   // Immersive Editions sit together in one item that opens, and AP.fitBar moves the least-used links into Menu when a
   // screen is too narrow for two rows. Every page stays in the full menu and the floating bar.
-  const PRI = { '/workouts/': 1, '/listen/': 1, '/books/': 1, '/join/': 1, '/practice/': 2, '/weeks/': 2, '/reading/': 2, '/films/': 2, '/play/': 3, '/work/': 3 };
-  const barPages = AP.pages.filter(p => p.bar).sort((x, y) => (x.href === '/join/') - (y.href === '/join/'));
+  // 12/10 (the menus job): the bar keeps its two rows (12/2 Tony: "i lke the double line"), now in the order of what you come to do,
+  // with Meditation added. A member has no use for Membership on it; everyone else sees it last. Every room is also in Menu.
+  const PRI = { '/journey-west/': 1, '/workouts/': 1, '/listen/': 1, '/join/': 1, '/weeks/': 2, '/books/': 2, '/films/': 2, '/stone-breath/': 2, '/reading/': 3, '/play/': 3, '/work/': 3 };
+  const isIn = AP.who().kind === 'member';
+  const barPages = AP.pages.filter(p => p.bar === true || p.bar === (isIn ? 'in' : 'new')).sort((x, y) => (x.href === '/join/') - (y.href === '/join/'));
   const eds = barPages.filter(p => p.ic === 'edition');
   let edsDone = false;
   const links = barPages.map(p => {
@@ -319,12 +329,19 @@ AP.thumb = function(){
   };
   // 11/10 (Tony): two rows, with the Reading Room in it, on phones and laptops
   // 12/2 Tony: "the floatining menu bar has to have everything": Games & Fireside back (it left on 11/27), and Join; Menu opens every page
-  const items = [['/', 'Home', 'home'], ['/listen/', 'Listen', 'listen'], ['/workouts/', 'Workouts', 'workout'], ['/reading/', 'Reading', 'reading'], ['/weeks/', '8 Weeks', 'weeks'], ['/practice/', 'Practice', 'practice'],
-                 ['/films/', 'Films', 'films'], ['/play/', 'Games', 'play'], ['/books/', 'Books', 'books'], ['/join/', 'Join', 'key']];   // 11/27 Tony: "the films are hard to find" (Play stays in the menu)
-  const bar = document.createElement('nav'); bar.className = 'ap-thumb'; bar.setAttribute('aria-label', 'Quick links');
-  bar.innerHTML = items.map(([h, t, k]) => `<a href="${AP.href(h)}"${h === active ? ' aria-current="page"' : ''}>${ico[k]}<span>${t}</span></a>`).join('')
-    + `<button type="button" aria-label="Menu">${ico.menu}<span>Menu</span></button>`;
-  if (items.length + 1 > 10) { bar.style.gridTemplateColumns = 'repeat(6,minmax(0,1fr))'; bar.style.width = 'min(760px,calc(100vw - 20px))'; }   // 12/5: Workouts added; six across keeps it to two rows
+  // 12/10 (the menus job): twelve places, six over six, no empty corner. Top row = what you come to DO (Home, Meditate, Workouts, 8 Weeks,
+  // Practice, Listen); bottom row = read, watch, gather (Reading, Films, Books, Games), then the one that depends on who you are, then Menu.
+  // A first-time visitor and a free sign-up get Join, in gold. A member has no use for Join: that place holds their Stone Breath edition.
+  // Meditation, the most asked-for room, was not on the bar before; it is now. Menu, always bottom right, opens every page.
+  ico.journey = AP.icons.journey; ico.edition = AP.icons.edition;
+  const member = AP.who().kind === 'member';
+  const items = [['/', 'Home', 'home'], ['/journey-west/', 'Meditate', 'journey'], ['/workouts/', 'Workouts', 'workout'], ['/weeks/', '8 Weeks', 'weeks'], ['/practice/', 'Practice', 'practice'], ['/listen/', 'Listen', 'listen'],
+                 ['/reading/', 'Reading', 'reading'], ['/films/', 'Films', 'films'], ['/books/', 'Books', 'books'], ['/play/', 'Games', 'play'],
+                 member ? ['/stone-breath/', 'Edition', 'edition'] : ['/join/', 'Join', 'key', 'join']];   // 11/27 Tony: "the films are hard to find"
+  const bar = document.createElement('nav'); bar.className = 'ap-thumb ap-thumb-12' + (member ? ' is-member' : ''); bar.setAttribute('aria-label', 'Quick links');
+  bar.innerHTML = items.map(([h, t, k, c]) => `<a href="${AP.href(h)}"${h === active ? ' aria-current="page"' : ''}${c ? ` class="${c}"` : ''}>${ico[k]}<span>${t}</span></a>`).join('')
+    + `<button type="button" class="menu" aria-label="Menu: every page">${ico.menu}<span>Menu</span></button>`;
+  bar.style.gridTemplateColumns = 'repeat(6,minmax(0,1fr))'; bar.style.width = 'min(760px,calc(100vw - 20px))';   // 12/5: six across keeps it to two rows
   bar.querySelector('button').addEventListener('click', () => { const b = document.querySelector('.ap-burger'); if (b) b.click(); });
   document.body.appendChild(bar);
   document.documentElement.classList.add('has-thumb');

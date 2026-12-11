@@ -480,3 +480,49 @@ html:not(.yearly-open) .plans{grid-template-columns:minmax(0,1fr)}
   .ap-menu nav .ap-every{grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}
   .ap-menu nav .ap-every-h{grid-column:1/-1}
 }
+
+/* 12/10/2026, the menus job. Tony: "I asked about major work on organizing the pages and menus", "a better way for someone to see
+   the choices and know what they are fast", "think of a ceo going into one of those rooms".
+   1. The full menu: on a phone every room is one full-width row with its one line under the name (before: two cramped columns, names
+      breaking over three lines, no line saying what the room is). Rooms are grouped by what you come to do. A first-time visitor is
+      welcomed and shown where to start; a member is welcomed by name and taken back to their last room.
+   2. The top bar on a laptop: one calm row, larger type.
+   3. The floating bar: twelve places, six over six; Join in gold for a visitor; Menu marked as the door to every page. */
+.ap-menu nav .ap-first .grp-i{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ap-menu nav .ap-first a.last small{display:block}
+@media (max-width:599px){
+  .ap-menu nav{gap:16px}
+  .ap-menu .ap-hello{font-size:1.5rem}
+  .ap-menu nav .grp-h{font-size:.74rem;margin-bottom:7px}
+  .ap-menu nav .ap-every{gap:18px;padding-top:16px}
+  .ap-menu nav .ap-every .grp-i{grid-template-columns:minmax(0,1fr);gap:0;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05)}
+  .ap-menu nav .ap-every a{align-items:center;gap:13px;min-height:60px;padding:9px 34px 9px 13px;border:0;border-radius:0;background:none;position:relative}
+  .ap-menu nav .ap-every a+a{border-top:1px solid rgba(255,255,255,.09)}
+  .ap-menu nav .ap-every a::after{content:"";position:absolute;right:15px;top:50%;width:8px;height:8px;margin-top:-4px;border-top:2px solid rgba(255,255,255,.4);border-right:2px solid rgba(255,255,255,.4);transform:rotate(45deg)}
+  .ap-menu nav .ap-every a i{margin-top:0;width:24px;height:24px}
+  .ap-menu nav .ap-every a i svg{width:24px;height:24px}
+  .ap-menu nav .ap-every a span{min-width:0}
+  .ap-menu nav .ap-every a b{font-size:1.08rem;line-height:1.15}
+  .ap-menu nav .ap-every a small{display:block;margin-top:2px;font-size:.84rem;line-height:1.25;color:rgba(255,255,255,.68);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ap-menu nav .ap-every a[aria-current="page"]{background:rgba(209,166,60,.12)}
+  .ap-menu nav .ap-first .grp-i{grid-template-columns:minmax(0,1fr)}
+  .ap-menu nav a.last small{display:block;font-size:.84rem}
+  .ap-menu nav a.need{align-items:flex-start;padding:11px 10px}
+  .ap-menu nav a.need small{font-size:.8rem;line-height:1.25}
+}
+@media (min-width:900px){
+  .ap-menu nav .ap-every{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ap-menu nav .ap-first .grp-i{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (min-width:1200px){
+  .ap-menu nav{max-width:1320px}
+  .ap-menu nav .ap-every{grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+  .ap-menu nav .ap-need .grp-i{grid-template-columns:repeat(6,minmax(0,1fr))}
+}
+@media (min-width:1281px){.ap-bar .ap-nav{max-width:min(940px,60vw);column-gap:clamp(1rem,1.7vw,1.7rem);row-gap:.1rem;font-size:.95rem;line-height:1.25}}
+.ap-thumb{background:rgba(16,11,13,.97);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.ap-thumb a.join{color:var(--gold,#D1A63C)}
+.ap-thumb a.join span{font-weight:800}
+.ap-thumb button.menu{background:rgba(255,255,255,.1);color:#fff}
+.ap-thumb button.menu:hover,.ap-thumb button.menu:active{background:rgba(255,255,255,.18)}
+.ap-bar.menu-open{background:var(--night,#100B0D)}   /* the open menu's rows no longer show through behind the name as they scroll */
