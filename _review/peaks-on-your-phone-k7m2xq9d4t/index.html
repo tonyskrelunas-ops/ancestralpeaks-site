@@ -143,7 +143,18 @@ AP.init();
     else {
       /* the newest iPhones keep Share behind the three dots at the bottom of Safari */
       var v = (ua.match(/Version\/(\d+)/) || [])[1];
-      if (v && Number(v) >= 26) $('ph-where').textContent = 'At the bottom of the screen. If you see three dots there, tap them first.';
+      /* 12/10/2026, from Tony's own iPhone: the three dots at the bottom right open a little menu, and Share is its first line. So these
+         phones get four lines: the dots, Share, Add to Home Screen, Add. */
+      if (v && Number(v) >= 26) {
+        var first = document.createElement('li'); first.className = 'ph-row';
+        first.innerHTML = '<span class="ph-n">1</span><span class="ph-t">Tap the three dots<span class="ph-s">At the bottom right of the screen.</span></span>' +
+          '<span class="ph-i" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="5.500" cy="12" r="1.300" fill="currentColor"/><circle cx="12" cy="12" r="1.300" fill="currentColor"/><circle cx="18.500" cy="12" r="1.300" fill="currentColor"/></svg></span>';
+        var rows = $('ph-ios'); rows.insertBefore(first, rows.firstChild);
+        Array.prototype.forEach.call(rows.querySelectorAll('.ph-n'), function (n, i) { n.textContent = String(i + 1); });
+        $('ph-where').textContent = 'The first line of the little menu.';
+        rows.querySelectorAll('.ph-s')[2].textContent = 'Slide the list up to find it. If it is not there, tap More.';
+        $('ph-h').textContent = 'Four taps.';
+      }
     }
   }
 
