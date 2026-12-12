@@ -35,6 +35,11 @@
   // sealed for a member's key, so only the three-month pass keeps its eight (a device that joined free before 12/9 holds no key).
   // 12/11 (Tony: "No not half"): the three-month pass keeps no extra sessions now; it opens what a third opens.
   var early = JP.early = function () { return false; };
+  // 12/12/2026 (Tony: "lets make one of the longer meditations free for the current members that already have signed up"): The Long Flight
+  // opens, as our thanks, on a device that signed up before the change (free, or a friend's, three-month or one-month invitation; each saves
+  // ap.free with its day). It plays from its own folder (peaks.gift), so the sealed rooms stay private. New sign-ups meet the members' door.
+  var CUT1212 = Date.UTC(2026, 11, 12, 23, 0);
+  var thanked = JP.thanked = function () { var f = stored('ap.free'); return !!f && (!f.at || f.at < CUT1212); };
   JP.level = function () { return member() ? 'member' : joined() ? 'joined' : ended() ? 'ended' : 'visitor'; };
   function levelClasses() {
     var c = document.documentElement.classList, l = JP.level();
@@ -80,7 +85,10 @@
       q.mem = !!k.members && !keep;                                 // members only
       q.note = k.note || '';
       q.whole = q.free || ((member() || (q.signup && (joined() || keep))) && !!full);
-      if (q.free) {
+      q.gift = !!k.gift && !member() && thanked();
+      if (q.gift) {
+        q.whole = true; q.mem = false; q.signup = true; q.parts = [{ src: k.gift.src, start: 0, length: k.gift.length }]; q.total = k.gift.length; q.words = null; q.length = k.gift.length;
+      } else if (q.free) {
         q.parts = [{ src: k.src, start: 0, length: k.length }]; q.total = k.length; q.words = k.words || null;
       } else if (q.whole) {
         q.parts = [{ src: full.src, lib: q.signup ? null : q.lib, sealed: k.sealed || null, start: 0, length: full.length }]; q.total = full.length; q.words = full.words || null; q.length = full.length;
@@ -141,6 +149,7 @@
   function access(p) {
     if (p.tonight) return 'Ready tonight';
     if (p.free) return 'Free to everyone';
+    if (p.gift) return 'Yours, as our thanks';
     if (p.signup && p.whole && !member()) return 'Free with sign-up';
     if (p.whole) return 'Yours in full';
     if (p.taste) return 'Station I free';
@@ -153,6 +162,7 @@
     if (p.tonight) return { t: 'Ready tonight', k: 'tonight', i: '' };
     if (p.free) return { t: 'Free', k: 'free', i: '' };
     if (p.whole && member()) return { t: 'Yours in full', k: 'yours', i: ICON.check };
+    if (p.gift) return { t: 'Yours, as our thanks', k: 'signup is-open', i: ICON.check };
     if (p.whole && p.signup) return { t: 'Free with sign-up', k: 'signup is-open', i: ICON.check };
     if (p.taste) return { t: 'Station I free', k: 'taste', i: '' };
     if (p.gate === 'signup') return { t: 'Free with sign-up', k: 'signup', i: '' };
