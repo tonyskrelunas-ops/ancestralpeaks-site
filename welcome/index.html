@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The welcome · Ancestral Peaks</title>
-<meta name="description" content="Six minutes: what a far messenger is, what we can learn from them today, and what is inside Ancestral Peaks.">
+<meta name="description" content="Five minutes: what a far messenger is, what we can learn from them today, and the rooms inside Ancestral Peaks.">
 <meta name="theme-color" content="#0d0b09">
 <link rel="icon" href="../favicon.ico">
 <style>
@@ -39,7 +39,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ancestral Peaks">
 <meta property="og:title" content="The welcome">
-<meta property="og:description" content="Six minutes: what a far messenger is, what we can learn from them today, and what is inside Ancestral Peaks.">
+<meta property="og:description" content="Five minutes: what a far messenger is, what we can learn from them today, and the rooms inside Ancestral Peaks.">
 <meta property="og:url" content="https://ancestralpeaks.com/welcome/">
 <meta property="og:image" content="https://ancestralpeaks.com/media/welcome/welcome-v9-poster-1920x1080.jpg">
 <meta property="og:image:width" content="1920">
@@ -57,7 +57,7 @@
 
 <div class="stage">
   <video id="v" playsinline preload="metadata"></video>
-  <button class="go" id="go" type="button" aria-label="Play the welcome film, six minutes"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
+  <button class="go" id="go" type="button" aria-label="Play the welcome film, five minutes"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
 </div>
 
 <section class="about">
@@ -72,8 +72,8 @@
   var big = window.matchMedia('(min-width: 1100px)').matches;
   var v = document.getElementById('v'), go = document.getElementById('go');
   v.poster = '../media/welcome/welcome-v9-poster-1920x1080.jpg';
-  var mp4 = big ? 'https://members.ancestralpeaks.com/p/site/media/welcome/welcome-v9-1600x900.mp4' : 'https://members.ancestralpeaks.com/p/site/media/welcome/welcome-v9-1280x720.mp4';
-  var ready = (v.src = mp4, Promise.resolve());   // 12/11: the six-minute welcome film, Tony: "Can you add video to the site? I trust it will be better than what is there"
+  var mp4 = big ? 'https://members.ancestralpeaks.com/p/site/media/welcome/welcome-v12-1600x900.mp4' : 'https://members.ancestralpeaks.com/p/site/media/welcome/welcome-v12-1280x720.mp4';
+  var ready = (v.src = mp4, Promise.resolve());   // 12/11: the five-minute welcome film (v12), after his notes on the six-minute one: "Lets cut it back to 5 mins some how"
   function playing(){ go.hidden = true; v.controls = true; }
   go.addEventListener('click', function(){ playing(); ready.then(function(){ var p = v.play(); if (p && p.catch) p.catch(function(){ go.hidden = false; }); }); });
   v.addEventListener('play', playing);
