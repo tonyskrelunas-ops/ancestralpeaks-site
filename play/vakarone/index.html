@@ -76,8 +76,15 @@
   function $(id){ return document.getElementById(id); }
   function show(v){ views.forEach(function(x){ $(x).hidden = x !== v; }); }
   function folder(u){ var m = /\/a\/([0-9a-f]{24})\//.exec(u || ''); return m ? m[1] : null; }
+  /* 12/12/2026 Tony: "lets let the have access to the lithuanian game too.. this is only for the early adopters to today". A device that signed
+     up by the end of 12/12 (Arizona) opens the table as our thanks: free sign-ups and the friend, three-month and one-month invitations
+     (each saves ap.free with its day). New sign-ups meet the door. */
+  var GIFT = '55ed6108d46d482c06a78b95', CUT = Date.UTC(2026, 11, 13, 7, 0);
+  function thanked(){ var f = null; try { f = JSON.parse(localStorage.getItem('ap.free') || 'null'); } catch (e) {} return !!f && (!f.at || f.at < CUT); }
   function open(){
     var PM = window.PeaksMembers;
+    var gift = thanked() && !(PM && PM.on && !/^(half|third)$/i.test(String(PM.plan || '')) && !/edition/i.test(String(PM.plan || '')));
+    if (gift) { if (!window.crypto || !crypto.subtle) { show('vError'); return; } show('vWait'); play([GIFT]); return; }
     if (!PM || !PM.on) { show('vVisitor'); return; }
     /* 12/8 Tony, in his own words to the games conversation: "For paid only and for the ones w full access link which i already built".
        So paid members and the full-access links (the friends link and the family link, plan "Guest") go on to the key, with his own sign-in and
@@ -91,7 +98,11 @@
     }).then(function(urls){
       var names = urls.map(folder).filter(Boolean);
       if (!names.length) { show(window.PeaksMembers && PeaksMembers.on ? 'vPass' : 'vVisitor'); return null; }
-      return fetch('game.bin?v=mxfqerr9').then(function(r){ if (!r.ok) throw new Error('file'); return r.arrayBuffer(); }).then(function(buf){
+      return play(names);
+    }).catch(function(){ show('vError'); });
+  }
+  function play(names){
+      return fetch('game.bin?v=gift1212').then(function(r){ if (!r.ok) throw new Error('file'); return r.arrayBuffer(); }).then(function(buf){
         var b = new Uint8Array(buf); if (String.fromCharCode(b[0], b[1], b[2], b[3]) !== 'APG1') throw new Error('kind');
         var n = b[4], at = 5, wraps = [], i;
         for (i = 0; i < n; i++) { wraps.push(b.subarray(at, at + 60)); at += 60; }
@@ -109,8 +120,7 @@
             $('game').src = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
             $('door').hidden = true; $('playbox').hidden = false; window.scrollTo(0, 0);
           });
-      });
-    }).catch(function(){ show('vError'); });
+      }).catch(function(){ show('vError'); });
   }
   $('again').addEventListener('click', open);
   addEventListener('ap:member', function(e){ if (e.detail && e.detail.on === false) { $('playbox').hidden = true; $('door').hidden = false; show('vVisitor'); } });

@@ -38,7 +38,7 @@
   // 12/12/2026 (Tony: "lets make one of the longer meditations free for the current members that already have signed up"): The Long Flight
   // opens, as our thanks, on a device that signed up before the change (free, or a friend's, three-month or one-month invitation; each saves
   // ap.free with its day). It plays from its own folder (peaks.gift), so the sealed rooms stay private. New sign-ups meet the members' door.
-  var CUT1212 = Date.UTC(2026, 11, 12, 23, 0);
+  var CUT1212 = Date.UTC(2026, 11, 13, 7, 0);   // the end of 12/12 in Arizona (Tony: "to today")
   var thanked = JP.thanked = function () { var f = stored('ap.free'); return !!f && (!f.at || f.at < CUT1212); };
   JP.level = function () { return member() ? 'member' : joined() ? 'joined' : ended() ? 'ended' : 'visitor'; };
   function levelClasses() {
