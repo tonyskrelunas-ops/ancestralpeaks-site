@@ -33,6 +33,8 @@
     const h = hex(await crypto.subtle.digest('SHA-256', enc.encode(word)));
     return WORDS[h] ? { word, book: WORDS[h] } : null;
   }
+  // a Payhip buyer's code comes as a link (ancestralpeaks.com/reader/?code=READ-…): the page fills it in, and a pasted link works too
+  const fromLink = s => { const m = /[?&]code=([0-9A-Za-z-]{12,24})/.exec(String(s || '')); return m ? m[1] : String(s || ''); };
   function looksLikeCode(raw){
     const s = String(raw || '').toUpperCase().replace(/[^0-9A-Z]/g, '');
     return (s.length === 16 && s.startsWith('READ')) || s.length === 12;
@@ -47,7 +49,7 @@
 
   form.addEventListener('submit', async e => {
     e.preventDefault();
-    const raw = wordIn.value.trim(), email = mailIn.value.trim();
+    const raw = fromLink(wordIn.value.trim()), email = mailIn.value.trim();
     if (!raw) { say('Type your reader code, or the word from the last page of your book.', true); wordIn.focus(); return; }
     if (!valid(email)) { say('Your email, please. Your code works with it, and it is how we reach you.', true); mailIn.focus(); return; }
     busy(true); say('Checking…');
@@ -94,6 +96,14 @@
     show(done);
   });
   wordIn.addEventListener('input', () => { if (status.classList.contains('bad')) say(''); });
+  try {
+    const given = new URLSearchParams(location.search).get('code');
+    if (given && /^[0-9A-Za-z-]{12,24}$/.test(given)) {
+      wordIn.value = given.toUpperCase();
+      say('Your code is filled in. Add your email, and your first month opens.');
+      setTimeout(() => { try { mailIn.focus({ preventScroll: true }); } catch (e) {} }, 400);
+    }
+  } catch (e) {}
 
   // the address, to copy where a mail app does not open by itself
   const copy = $('#rdCopy');
