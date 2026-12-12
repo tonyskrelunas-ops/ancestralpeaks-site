@@ -91,7 +91,7 @@
     }).then(function(urls){
       var names = urls.map(folder).filter(Boolean);
       if (!names.length) { show(window.PeaksMembers && PeaksMembers.on ? 'vPass' : 'vVisitor'); return null; }
-      return fetch('game.bin?v=rlaseagc').then(function(r){ if (!r.ok) throw new Error('file'); return r.arrayBuffer(); }).then(function(buf){
+      return fetch('game.bin?v=mxjw623e').then(function(r){ if (!r.ok) throw new Error('file'); return r.arrayBuffer(); }).then(function(buf){
         var b = new Uint8Array(buf); if (String.fromCharCode(b[0], b[1], b[2], b[3]) !== 'APG1') throw new Error('kind');
         var n = b[4], at = 5, wraps = [], i;
         for (i = 0; i < n; i++) { wraps.push(b.subarray(at, at + 60)); at += 60; }
