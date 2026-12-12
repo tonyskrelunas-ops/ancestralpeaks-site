@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="canonical" href="https://ancestralpeaks.com/play/elders-table/">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Elders’ Table · Ancestral Peaks</title>
+<meta name="description" content="Native 10 with elders of three peoples: a Diné grandmother, Ona of Lithuania and a samurai of Japan. They tease you, and they lift you up after. For members of Ancestral Peaks.">
+<link rel="stylesheet" href="../../shared/site.css?v=1126p">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#100B0D">
+<link rel="apple-touch-icon" href="/app/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Peaks">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script src="/app/pwa.js?v=1126t" defer></script>
+<style>
+/* A game from the Far Messengers games (12/8/2026). The door is the members' page look; the game itself opens in a frame below the bar. */
+.gm{background:var(--stone);color:var(--ink);padding:clamp(120px,16vw,180px) var(--gutter) clamp(56px,8vw,110px);min-height:70vh}
+.gm .in{max-width:640px;margin:0 auto}
+.gm .eyebrow{display:block;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;opacity:.7;margin-bottom:.8rem}
+.gm h1{font-size:clamp(2.3rem,6vw,4rem);line-height:1.02;margin:0}
+.gm .lede{margin:1rem 0 0;font-size:clamp(1.05rem,1rem + .4vw,1.25rem);line-height:1.5;color:var(--ink-2,#4b4d47)}
+.gm .acts{margin-top:clamp(22px,3vw,34px);display:flex;flex-wrap:wrap;gap:10px}
+.gm .small{margin:1.4rem 0 0;font-size:.95rem;line-height:1.5;color:var(--ink-2,#4b4d47);max-width:36em}
+.gm .small a{color:inherit}
+.gmplay{background:#100B0D;padding:clamp(84px,9vw,108px) 0 18px}
+.gmplay iframe{display:block;width:100%;max-width:860px;margin:0 auto;height:max(680px,calc(100dvh - 120px));border:0;border-radius:14px;background:#15110f}
+@media (max-width:700px){.gmplay{padding-top:78px}.gmplay iframe{border-radius:0;height:max(640px,calc(100dvh - 86px))}}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ancestral Peaks">
+<meta property="og:title" content="The Elders’ Table">
+<meta property="og:description" content="Native 10 with elders of three peoples: a Diné grandmother, Ona of Lithuania and a samurai of Japan. They tease you, and they lift you up after.">
+<meta property="og:url" content="https://ancestralpeaks.com/play/elders-table/">
+</head>
+<body>
+
+<header data-ap-nav data-active="/play/" data-menu-image="../../media/img/oakcreek-rim-1000.jpg"></header>
+
+<section class="gm" id="door" data-bar="light">
+  <div class="in">
+    <span class="eyebrow">Games · for a winter eve or a summer gathering</span>
+    <h1>The Elders’ Table.</h1>
+    <p class="lede">Native 10 with elders of three peoples: a Diné grandmother, Ona of Lithuania and a samurai of Japan. They tease in their own ways, they lift you up after, and they take your quarters. Play money only.</p>
+    <div id="vWait"><p class="small" role="status">Opening the table…</p></div>
+    <div id="vVisitor" hidden>
+      <div class="acts"><a class="btn earth" href="../../member/">Sign in <span class="arrow">&rarr;</span></a><a class="btn ghost" href="../../join/">See the membership</a></div>
+      <p class="small">This game is for members of Ancestral Peaks. Sign in once on this phone or computer and it opens right here.</p>
+    </div>
+    <div id="vPass" hidden>
+      <div class="acts"><a class="btn earth" href="../../join/">See the membership <span class="arrow">&rarr;</span></a></div>
+      <p class="small">You are signed in. The games are part of the full membership, and they open here as soon as you have it.</p>
+    </div>
+    <div id="vError" hidden>
+      <div class="acts"><button class="btn earth" type="button" id="again">Try again <span class="arrow">&rarr;</span></button></div>
+      <p class="small">The table could not be opened just now. Check the connection and try once more.</p>
+    </div>
+    <p class="small">One of the games a Far Messenger would play when there is rest and good company. For members 18 and over. Play stakes only. <a href="../">All the games</a></p>
+  </div>
+</section>
+<section class="gmplay" id="playbox" data-bar="dark" hidden><iframe id="game" title="The Elders’ Table, the game" allow="autoplay; fullscreen"></iframe></section>
+
+<footer data-ap-foot></footer>
+
+<script src="../../shared/vendor/gsap.min.js?v=1108e"></script>
+<script src="../../shared/vendor/ScrollTrigger.min.js?v=1108e"></script>
+<script src="../../shared/vendor/lenis.min.js?v=1108e"></script>
+<script src="../../shared/site.js?v=1127a"></script>
+<script src="../../js/peaks-members.js?v=1126s"></script>
+<script>
+(function(){
+  'use strict';
+  var KEYS = ["jw-journey-west","hth-refocus-m"], views = ['vWait', 'vVisitor', 'vPass', 'vError'];
+  function $(id){ return document.getElementById(id); }
+  function show(v){ views.forEach(function(x){ $(x).hidden = x !== v; }); }
+  function folder(u){ var m = /\/a\/([0-9a-f]{24})\//.exec(u || ''); return m ? m[1] : null; }
+  function open(){
+    var PM = window.PeaksMembers;
+    if (!PM || !PM.on) { show('vVisitor'); return; }
+    /* 12/8 Tony, in his own words to the games conversation: "For paid only and for the ones w full access link which i already built".
+       So paid members and the full-access links (the friends link and the family link, plan "Guest") go on to the key, with his own sign-in and
+       any pass. The three-month Half pass and an edition reader stay at the door. */
+    /* 12/11/2026 Tony: "games and stories are for paying": the friend link's Third stays at the door too. */
+    if (/^(half|third)$/i.test(String(PM.plan || '')) || /edition/i.test(String(PM.plan || ''))) { show('vPass'); return; }
+    if (!window.crypto || !crypto.subtle) { show('vError'); return; }
+    show('vWait');
+    Promise.resolve(PM.ready).catch(function(){}).then(function(){
+      return Promise.all(KEYS.map(function(k){ return Promise.resolve(PM.get(k)).catch(function(){ return null; }); }));
+    }).then(function(urls){
+      var names = urls.map(folder).filter(Boolean);
+      if (!names.length) { show(window.PeaksMembers && PeaksMembers.on ? 'vPass' : 'vVisitor'); return null; }
+      return fetch('game.bin?v=mxjzfp9n').then(function(r){ if (!r.ok) throw new Error('file'); return r.arrayBuffer(); }).then(function(buf){
+        var b = new Uint8Array(buf); if (String.fromCharCode(b[0], b[1], b[2], b[3]) !== 'APG1') throw new Error('kind');
+        var n = b[4], at = 5, wraps = [], i;
+        for (i = 0; i < n; i++) { wraps.push(b.subarray(at, at + 60)); at += 60; }
+        var body = b.subarray(at), enc = new TextEncoder(), tries = [];
+        names.forEach(function(nm){ wraps.forEach(function(w){ tries.push([nm, w]); }); });
+        function unwrap(j){
+          if (j >= tries.length) return Promise.reject(new Error('key'));
+          return crypto.subtle.digest('SHA-256', enc.encode('ap-games-v1|' + tries[j][0])).then(function(h){ return crypto.subtle.importKey('raw', h, 'AES-GCM', false, ['decrypt']); })
+            .then(function(k){ return crypto.subtle.decrypt({ name: 'AES-GCM', iv: tries[j][1].subarray(0, 12) }, k, tries[j][1].subarray(12)); })
+            .catch(function(){ return unwrap(j + 1); });
+        }
+        return unwrap(0).then(function(K){ return crypto.subtle.importKey('raw', K, 'AES-GCM', false, ['decrypt']); })
+          .then(function(k){ return crypto.subtle.decrypt({ name: 'AES-GCM', iv: body.subarray(0, 12) }, k, body.subarray(12)); })
+          .then(function(html){
+            $('game').src = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+            $('door').hidden = true; $('playbox').hidden = false; window.scrollTo(0, 0);
+          });
+      });
+    }).catch(function(){ show('vError'); });
+  }
+  $('again').addEventListener('click', open);
+  addEventListener('ap:member', function(e){ if (e.detail && e.detail.on === false) { $('playbox').hidden = true; $('door').hidden = false; show('vVisitor'); } });
+  open();
+})();
+</script>
+</body>
+</html>
