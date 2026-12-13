@@ -39,7 +39,9 @@
   // opens, as our thanks, on a device that signed up before the change (free, or a friend's, three-month or one-month invitation; each saves
   // ap.free with its day). It plays from its own folder (peaks.gift), so the sealed rooms stay private. New sign-ups meet the members' door.
   var CUT1212 = Date.UTC(2026, 11, 13, 7, 0);   // the end of 12/12 in Arizona (Tony: "to today")
-  var thanked = JP.thanked = function () { var f = stored('ap.free'); return !!f && (!f.at || f.at < CUT1212); };
+  // 12/13: a gift can carry its own date (peaks.gift.before): signed up before it, the whole session is theirs (Tony: "The current ones who
+  // already singed up as regular get the full of both"). Without one, the 12/12 gifts keep the end of 12/12.
+  var thanked = JP.thanked = function (cut) { var f = stored('ap.free'); return !!f && (!f.at || f.at < (cut || CUT1212)); };
   JP.level = function () { return member() ? 'member' : joined() ? 'joined' : ended() ? 'ended' : 'visitor'; };
   function levelClasses() {
     var c = document.documentElement.classList, l = JP.level();
@@ -85,7 +87,8 @@
       q.mem = !!k.members && !keep;                                 // members only
       q.note = k.note || '';
       q.whole = q.free || ((member() || (q.signup && (joined() || keep))) && !!full);
-      q.gift = !!k.gift && !member() && thanked();
+      q.gift = !!k.gift && !member() && thanked(k.gift.before);
+      q.tasteLabel = k.tasteLabel || ''; q.tasteNote = k.tasteNote || '';
       if (q.gift) {
         q.whole = true; q.mem = false; q.signup = true; q.parts = [{ src: k.gift.src, start: 0, length: k.gift.length }]; q.total = k.gift.length; q.words = null; q.length = k.gift.length;
       } else if (q.free) {
@@ -152,7 +155,7 @@
     if (p.gift) return 'Yours, as our thanks';
     if (p.signup && p.whole && !member()) return 'Free with sign-up';
     if (p.whole) return 'Yours in full';
-    if (p.taste) return 'Station I free';
+    if (p.taste) return p.tasteLabel || 'Station I free';
     if (p.gate === 'signup') return 'Free with sign-up';
     return 'Members';
   }
@@ -164,7 +167,7 @@
     if (p.whole && member()) return { t: 'Yours in full', k: 'yours', i: ICON.check };
     if (p.gift) return { t: 'Yours, as our thanks', k: 'signup is-open', i: ICON.check };
     if (p.whole && p.signup) return { t: 'Free with sign-up', k: 'signup is-open', i: ICON.check };
-    if (p.taste) return { t: 'Station I free', k: 'taste', i: '' };
+    if (p.taste) return { t: p.tasteLabel || 'Station I free', k: 'taste', i: '' };
     if (p.gate === 'signup') return { t: 'Free with sign-up', k: 'signup', i: '' };
     return { t: 'Members', k: 'members', i: ICON.lock };
   };
@@ -616,7 +619,7 @@
     var same = JP.cur === p;
     if (!same) {
       JP.cur = p; lastSt = null; p._lines = undefined; R.artSrc = R.artSrc;
-      R.all.textContent = clock(p.total) + (p.taste && !p.whole ? ' · station I' : '');
+      R.all.textContent = clock(p.total) + (p.taste && !p.whole ? (p.tasteNote || ' · station I') : '');
       R.ticks.innerHTML = (p.stations || []).slice(1).map(function (s) { return '<span style="left:' + (s.start / p.total * 100) + '%"></span>'; }).join('');
       R.el.classList.toggle('one-part', !(p.stations && p.stations.length > 1));
       R.el.classList.add('has-piece'); if (B.el) B.el.hidden = false; document.documentElement.classList.add('jp-has-bar');

@@ -257,17 +257,7 @@
     }
    ],
    "words": "words/journey-west.json",
-   "peaks": {
-    "src": "media/journey-west-first-station.mp4",
-    "length": 115.01,
-    "words": "words/journey-west-first-station.json",
-    "note": "That was station I. The whole road, fourteen stations and 38 minutes, opens in full for members.",
-    "full": {
-     "src": "media/journey-west.mp4",
-     "length": 2306.01,
-     "words": "words/journey-west.json"
-    }
-   }
+   "peaks": {"src": "https://members.ancestralpeaks.com/p/tastes-2026-12-13/journey-west-taste.mp4", "length": 326.5, "words": "words/journey-west.json", "note": "That was the first five minutes. The whole road, fourteen stations and 38 minutes, opens in full for members.", "full": {"src": "media/journey-west.mp4", "length": 2306.01, "words": "words/journey-west.json"}, "tasteLabel": "First 5 min free", "tasteNote": " · the first five minutes", "gift": {"src": "https://members.ancestralpeaks.com/p/g-6ad16ac33a527143f99b722a/journey-west.mp4", "length": 2306.01, "before": 1797192000000}}
   },
   {
    "id": "journey-east",
@@ -981,7 +971,7 @@
           "start": 0,
           "length": 86.02,
           "art": "./img/sound/sess-proof-breath-1200.jpg",
-          "access": "members"
+          "access": "free"
         },
         {
           "n": "II",
@@ -989,7 +979,7 @@
           "start": 86.02,
           "length": 129.88,
           "art": "./img/sound/sess-proof-breath-1200.jpg",
-          "access": "members"
+          "access": "free"
         },
         {
           "n": "III",
@@ -997,7 +987,7 @@
           "start": 215.9,
           "length": 112.65,
           "art": "./img/sound/sess-proof-breath-1200.jpg",
-          "access": "members"
+          "access": "free"
         },
         {
           "n": "IV",
@@ -1048,18 +1038,7 @@
           "access": "members"
         }
       ],
-      "peaks": {
-        "src": "",
-        "sealed": "proof-breath",
-        "gift": {
-          "src": "https://members.ancestralpeaks.com/p/g-6ad16ac33a527143f99b722a/proof-breath.mp4",
-          "length": 1201.4
-        },
-        "length": 1201.4,
-        "whole": true,
-        "members": true,
-        "note": ""
-      }
+      "peaks": {"src": "https://members.ancestralpeaks.com/p/tastes-2026-12-13/museum-of-proof-taste.mp4", "length": 327.85, "sealed": "proof-breath", "full": {"src": "", "length": 1201.4}, "note": "That was the first five minutes. The whole twenty minutes open for members.", "tasteLabel": "First 5 min free", "tasteNote": " · the first five minutes", "gift": {"src": "https://members.ancestralpeaks.com/p/g-6ad16ac33a527143f99b722a/proof-breath.mp4", "length": 1201.4, "before": 1797192000000}}
     },
     {
    "id": "before-the-big-moment",
