@@ -39,7 +39,9 @@
   // opens, as our thanks, on a device that signed up before the change (free, or a friend's, three-month or one-month invitation; each saves
   // ap.free with its day). It plays from its own folder (peaks.gift), so the sealed rooms stay private. New sign-ups meet the members' door.
   var CUT1212 = Date.UTC(2026, 11, 13, 7, 0);   // the end of 12/12 in Arizona (Tony: "to today")
-  var thanked = JP.thanked = function () { var f = stored('ap.free'); return !!f && (!f.at || f.at < CUT1212); };
+  // 12/13: a gift can carry its own date (peaks.gift.before): signed up before it, the whole session is theirs (Tony: "The current ones who
+  // already singed up as regular get the full of both"). Without one, the 12/12 gifts keep the end of 12/12.
+  var thanked = JP.thanked = function (cut) { var f = stored('ap.free'); return !!f && (!f.at || f.at < (cut || CUT1212)); };
   JP.level = function () { return member() ? 'member' : joined() ? 'joined' : ended() ? 'ended' : 'visitor'; };
   function levelClasses() {
     var c = document.documentElement.classList, l = JP.level();
@@ -85,7 +87,8 @@
       q.mem = !!k.members && !keep;                                 // members only
       q.note = k.note || '';
       q.whole = q.free || ((member() || (q.signup && (joined() || keep))) && !!full);
-      q.gift = !!k.gift && !member() && thanked();
+      q.gift = !!k.gift && !member() && (thanked(k.gift.before) || (cfg.gifts || []).indexOf(p.id) > -1);   // 12/13: or the page's own gift link
+      q.tasteLabel = k.tasteLabel || ''; q.tasteNote = k.tasteNote || '';
       if (q.gift) {
         q.whole = true; q.mem = false; q.signup = true; q.parts = [{ src: k.gift.src, start: 0, length: k.gift.length }]; q.total = k.gift.length; q.words = null; q.length = k.gift.length;
       } else if (q.free) {
@@ -111,7 +114,7 @@
   /* 12/11/2026 (Tony: "once folks see this they will attempt to copy"): seven sessions play from a private folder on the members' server.
      Their addresses are sealed here and open with a key made from a members' folder that only the members' service hands to a member's
      device (the three-month pass included). The friend link and an edition reader stay at the door. */
-  var SEALED = 'UvAyYvlWshq//rip60kfcZzdrpcJcA/2jlu5mC3FXVfMMCjT4Ovw7tHt81GlcEl0eSY4hBJa+bvV0JtbwCVUYA1EnExnCtJYPoKhrEPaY2nR2OogeOFhxv+tGjl6xg52cWNnVf75Bvg703gigpDhVi8W+CNhOhB8TOmQFntArOLArTfepIssxegsBP1p3+iio7Ab3VClHFphrrUDpF7ovyNmSFOtUdI98WoqVz+Hdsnk4ZiCdM4SGuF3Z+PHAIIywfwmiAMIJpeN2TLCHKlx5wPpIFFqMEcpqhL12eIX8wJhWf1Pz8wPKo4FOAPAMzUoyYrteENsYMgPByOHO6N6PorHmMCJ/e1F2hSayfLq9IMfTS9ZjLo3Fnq1a4cVLvkzjsVYCDztzUrfECLbwu4mQ6g0b4kHQFJ4C5S4tMMkwxbXdQqX4PYTCMXsi2JU9yJhIyAwTYxQMK/i/BVJdxvVpMPVSDf7RMxoG6eRqJMpU9VAdwOiUGs1LZWDAzTKpMKSABQix6+8w/Crh8LzmixUznHprIAOdTFyNIv1kAzl/BNNWN7kwtvYyKm0fQa8EvVlsVGd1kzhmEABbXc2Y2SBdX6Eh+sbFoImPMP5/8HVyGHGhtuNbxnPo+cqq6aJ+yL+K8hLnPrOJi4o+zvORBE635oDfcfjK7Kh256tjcTcJ+OsCfTQOmwcwU+L/wQT4nJAnH89SzWGuos84MQuvHzQsYjmlNbBguReODVzzZ9yNjVvAkZFK3iR0KuOTUeh5wQlkcdgDo1uWb5hYZeYF/jhhMaP1T37iBawO3QGBoqQHSvx0bm/oxDMgP/BBOrYns0n5Rn9smJ/rw6wLdmu31fGJw1cYPEtiHJxo2bPa8ALZBjLxL+0fs3RRG6KP7bP8Jlq5hXSFrRxGsncc2kaW2GBwG1uajMTSklFWAvqT5EvHiwdYl3UwwgJkou+Rp+wwZzLtcd/tyNjFn4CkHPapuPbdDyxrmCEvxvlVpPpjMbx/v9dSMLGnJ+ydaXZZ0ivWzr+GyLFMmlaY1K7HlZm9a8U6fKUCE/uPxn19FVr6DuIWyEMxXfSX+7xxZimBGdN3a7ogUairPC6Iz932FCYSUO00Nt1tqglek8aQ98g2VhhtklsnMOYm5dsuHhoH02Uc6pZeDRCRPaikLNfm7zX2LKci/KVV2E8tn+I3aG0LEA=', sealedMap = null, sealing = null;
+  var SEALED = 'I20Y5v9GhF322tNqwJSMzYYx9mvhg3EXDpaaiwPQ4DKo7WOc61QD8CROnGMAd2+iiBeQ+HC5BxhmBQR0NT5LBCswIwtWpQ+TbPOuzEVxkyxCU83h01KPHboZvwIhD5Hen3pY1jbSoDp9fif5KLR3voR5F6sF4AljUe6Wlj5hqE/kBycOJvfVJxIkrc0iwliFIiaZvLl3UM9IXApsy4g4wZw9pMwHht1/IB012XIl3K8B/h+qIx9/5CYmkki3TAWYjLKtOdge4P+oEMnfryLlbfHe5HDhAMvYRqhk1EO3JRTdY3nHkrOWzTx2y8I+xkTGNJxy0SSi9cV5hKfc3GtASQThogI6KvZFZWwxlRYzw/K+qYkEdgpS1W99xleEiPEIYuk+e1NwTJ7HEAKiYRzriVM+pnQQRt4l7rtCWY76dkjO++OV5sYWPSaoXyEyK28QRvwVnObdHWAg0FFvOujOLZzDAHR7aiwsnj+dFXZh2+zqdltaRB9GVTubxloIW/cX4a5b2s0sNSKw7Dz1iivJObLBAbina1kTQnRPAS6+OgPi5xXhRGTvK2kclm/kZ/g57gVxEL+RwNw7GyBX98qwWO0N+q2x92MyMY2Q/d2lRdU650JVbYVvvZpz4i2AXKNrLH6XygOjuHSmjJ/jdyBhTZTYbRcPZNcxnsZFuQgKjmmMqVde+c45KpRFOaqRKks4xzBc5EtSfr66FqhnER01YzQHJU+S3HTrw8QvvUpaj4ZJU9LcTsPF1fTyLJonRnQkDD5mYF0rcU70X0mkKuj4z9PTpVJ0Iulg5m9iJM1wPFIHKkLfjtjFo2ZGjf54r+dQ38m9bBRSFfwo/HladyLmy/e/b8OjH0FCwCKFArhkzDzQ5oekekBACVhgwfvHKfzTLqe8gHOW6aP4OK47nCgmXzyXPxr8Tgq7N77IiDvheMnVmlRm2bypMKCGB6idgG5gCtCwmuKrysX+d/WjnngglEkoSdsrEBu5SDiB1g1jpfheaq0itwj57CHbpukbeFrc4F9zSZKnYAlAdRQo4PfpAA+IFUDz7CoT3hKJHGT8xV4uJq0roS1xQ+y5Y099NuDBFspOANhtuYk28xlB5cOvumqhxcdo116b0StznziQVLKhaAjaahQBADv5ilChZ3xTcQdTmHa0A7VtS57Ri0KWAyA5a5w7IMZBmMiR6BvabQ5VKuv5w283SL4YaFYb8ZXfLb0zMGS13ccFkrHBEBxrN/Q8igoDS5t5FXwp40QeSw8M/GgvReFWbRDbmQDEfQSljDGcHnsusJqaSjUNld9P23eAmeQ2QkLp965DJ9/7LPXWdy+76Y8JG6CrGaqYzj4ZPHCHJBTP', sealedMap = null, sealing = null;
   function unseal() {
     if (sealedMap) return Promise.resolve(sealedMap);
     if (sealing) return sealing;
@@ -152,7 +155,7 @@
     if (p.gift) return 'Yours, as our thanks';
     if (p.signup && p.whole && !member()) return 'Free with sign-up';
     if (p.whole) return 'Yours in full';
-    if (p.taste) return 'Station I free';
+    if (p.taste) return p.tasteLabel || 'Station I free';
     if (p.gate === 'signup') return 'Free with sign-up';
     return 'Members';
   }
@@ -164,7 +167,7 @@
     if (p.whole && member()) return { t: 'Yours in full', k: 'yours', i: ICON.check };
     if (p.gift) return { t: 'Yours, as our thanks', k: 'signup is-open', i: ICON.check };
     if (p.whole && p.signup) return { t: 'Free with sign-up', k: 'signup is-open', i: ICON.check };
-    if (p.taste) return { t: 'Station I free', k: 'taste', i: '' };
+    if (p.taste) return { t: p.tasteLabel || 'Station I free', k: 'taste', i: '' };
     if (p.gate === 'signup') return { t: 'Free with sign-up', k: 'signup', i: '' };
     return { t: 'Members', k: 'members', i: ICON.lock };
   };
@@ -616,7 +619,7 @@
     var same = JP.cur === p;
     if (!same) {
       JP.cur = p; lastSt = null; p._lines = undefined; R.artSrc = R.artSrc;
-      R.all.textContent = clock(p.total) + (p.taste && !p.whole ? ' · station I' : '');
+      R.all.textContent = clock(p.total) + (p.taste && !p.whole ? (p.tasteNote || ' · station I') : '');
       R.ticks.innerHTML = (p.stations || []).slice(1).map(function (s) { return '<span style="left:' + (s.start / p.total * 100) + '%"></span>'; }).join('');
       R.el.classList.toggle('one-part', !(p.stations && p.stations.length > 1));
       R.el.classList.add('has-piece'); if (B.el) B.el.hidden = false; document.documentElement.classList.add('jp-has-bar');
