@@ -87,14 +87,16 @@
       q.mem = !!k.members && !keep;                                 // members only
       q.note = k.note || '';
       q.whole = q.free || ((member() || (q.signup && (joined() || keep))) && !!full);
-      q.gift = !!k.gift && !member() && (thanked(k.gift.before) || (cfg.gifts || []).indexOf(p.id) > -1);   // 12/13: or the page's own gift link
+      // 12/13: or the page's own gift link, which opens its gift file for everyone who holds it, members too (Tony's phone, a member, met
+      // the members' route on his gift link and it gave the player nothing to play: "It doesn't load here I gave it out")
+      q.gift = !!k.gift && ((cfg.gifts || []).indexOf(p.id) > -1 || (!member() && thanked(k.gift.before)));
       q.tasteLabel = k.tasteLabel || ''; q.tasteNote = k.tasteNote || '';
       if (q.gift) {
         q.whole = true; q.mem = false; q.signup = true; q.parts = [{ src: k.gift.src, start: 0, length: k.gift.length }]; q.total = k.gift.length; q.words = null; q.length = k.gift.length;
       } else if (q.free) {
         q.parts = [{ src: k.src, start: 0, length: k.length }]; q.total = k.length; q.words = k.words || null;
       } else if (q.whole) {
-        q.parts = [{ src: full.src, lib: q.signup ? null : q.lib, sealed: k.sealed || null, start: 0, length: full.length }]; q.total = full.length; q.words = full.words || null; q.length = full.length;
+        q.parts = [{ src: full.src, lib: q.signup ? null : q.lib, sealed: k.sealed || null, fallback: (k.gift && k.gift.src) || '', start: 0, length: full.length }]; q.total = full.length; q.words = full.words || null; q.length = full.length;
       } else if (q.taste) {
         q.parts = [{ src: k.src, start: 0, length: k.length }]; q.total = k.length; q.words = k.words || null;
         if (full) q.length = full.length;
@@ -134,7 +136,8 @@
   /* the file to play: a sealed session from the private folder; a members' piece from the members' library (a signed link); else the page's own file */
   function source(part) {
     var M = window.PeaksMembers;
-    if (part.sealed) return unseal().then(function (m) { return (m && m[part.sealed]) || ''; });
+    // 12/13: if the members' route gives nothing on this device, a session that has a gift file plays from it (the same recording)
+    if (part.sealed) return unseal().then(function (m) { return (m && m[part.sealed]) || part.fallback || ''; });
     if (part.lib && M && M.on && M.get) return M.get(part.lib).then(function (u) { return u || url(part.src); }, function () { return url(part.src); });
     return Promise.resolve(url(part.src));
   }
