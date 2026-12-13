@@ -104,6 +104,7 @@ body{background:var(--bc-night)}
 @media (max-width:700px){.bc-breaths{grid-template-columns:1fr}.bc-me{grid-template-columns:1fr}.bc-books{gap:10px}}
 .bc-slide picture{display:block;width:100%;height:100%}
 .bc-right img{object-position:72% 35%}
+@media (max-width:760px){.bc-books-slide img{filter:brightness(.82)}}
 @media (max-width:760px){.bc-in{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 150px)}.bc-slide.bc-right img{object-position:80% 30%}}
 @media (prefers-reduced-motion:reduce){.bc-slide img,.bc-slide.on img{transform:none;transition:none}.bc-hero::after,.bc-play b,.bc-breaths .bc-dot,.bc-sun::after{animation:none}.bc-reveal{opacity:1;transform:none}}
 </style>
@@ -115,7 +116,7 @@ body{background:var(--bc-night)}
   <div class="bc-slide on"><img src="img/bc/s1-sunset.jpg" alt="Sedona at sunset, red rock under a wide golden sky" decoding="async"></div>
   <div class="bc-slide"><img src="img/bc/s2-canyon.jpg" alt="Oak Creek Canyon from the rim, pine forest under a blue sky" loading="lazy" decoding="async"></div>
   <div class="bc-slide bc-right"><img src="img/bc/s3-supai.jpg" alt="Tony on the trail beside a sign that reads Supai, you’re almost there" loading="lazy" decoding="async"></div>
-  <div class="bc-slide"><picture><source media="(max-width: 700px)" srcset="img/bc/s4-books-tall.jpg"><img src="img/bc/s4-books.jpg" alt="Tony’s three novels: Stone Breath, The Far Messengers and The Council Fire" loading="lazy" decoding="async"></picture></div>
+  <div class="bc-slide bc-books-slide"><picture><source media="(max-width: 700px)" srcset="img/bc/s4-books-tall.jpg?v=2"><img src="img/bc/s4-books.jpg" alt="Tony’s three novels: Stone Breath, The Far Messengers and The Council Fire" loading="lazy" decoding="async"></picture></div>
   <div class="bc-slide"><img src="img/bc/s5-peaks.jpg" alt="Bell Rock in Sedona under a clear blue sky" loading="lazy" decoding="async"></div>
   <div class="bc-slide"><img src="img/bc/s6-smile.jpg" alt="Tony smiling on a walk, a city skyline behind the reeds" loading="lazy" decoding="async"></div>
   <canvas class="ap-particles" aria-hidden="true"></canvas>
