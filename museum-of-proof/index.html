@@ -75,7 +75,7 @@
     <h1>Museum of Proof <small>with Breathwork Immersion</small></h1>
     <p class="mp-by">by Tony Skrelūnas</p>
     <p class="mp-lede">Twenty minutes in Oak Creek Canyon. Three breaths, the science behind them, and time to walk through your own proof: your elders, your hard seasons, what you stayed with, and who you are becoming.</p>
-    <p class="mp-go"><button class="btn earth" type="button" data-jp-play="proof-breath" data-jp-at="0" data-jp-scroll="1">Begin <span class="arrow" aria-hidden="true">→</span></button><small>The first five minutes are free.</small></p>
+    <p class="mp-go"><button class="btn earth" type="button" data-jp-play="proof-breath" data-jp-at="0" data-jp-scroll="1">Begin <span class="arrow" aria-hidden="true">→</span></button><small id="mpNote">The first five minutes are free.</small></p>
   </div>
 </section>
 
@@ -120,7 +120,7 @@
     <div class="mp-band" id="members">
       <h2>Ancestral Peaks</h2>
       <p>This is one session from Ancestral Peaks, a ritual for the day built from the old practices of the far messengers: guided meditations, sound, the breath, workouts and stories by the fire.</p>
-      <p>The first five minutes are free for everyone. Members hear all twenty, and every room. If you signed up before December 13, the whole session is yours, as our thanks.</p>
+      <p id="mpOpens">The first five minutes are free for everyone. Members hear all twenty, and every room. If you signed up before December 13, the whole session is yours, as our thanks.</p>
       <div class="mp-join">
         <a class="btn earth" href="../begin/">Begin free for three months <span class="arrow" aria-hidden="true">→</span></a>
         <a class="btn ghost" href="../join/">Become a member</a>
@@ -142,11 +142,29 @@
 <script src="../shared/vendor/lenis.min.js?v=1108e"></script>
 <script src="../shared/site.js?v=1208p"></script>
 <script src="../js/peaks-members.js?v=1126s"></script>
-<script src="../journey-west/journey-player.next.js?v=1213t"></script>
+<script src="../journey-west/journey-player.next.js?v=1213u"></script>
 <script src="../shared/media-guard.js?v=1"></script>
 <script>
-JP.start({ site: 'peaks', data: '../journey-west/journey.next.json?v=1213t', artBase: '../media/img/', first: 'proof-breath', fresh: true, topGap: 120,
-           join: '#members', signin: '../member/' });
+/* 12/13 (Tony, sending it to a friend: "So this is the whole session as a gift right"): the link he texts carries ?gift=; on that
+   device the whole twenty minutes open, as his gift. Without it, the first five minutes. Only a hash of the gift word is here. */
+(async function () {
+  var gifts = [], G = '71242fce7b9c3507dc8147577f463d75c1ad4c6925dda356380b34c1b918d823';
+  try {
+    var w = (new URLSearchParams(location.search).get('gift') || '').trim().toLowerCase();
+    if (w && window.crypto && crypto.subtle) {
+      var b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('ap-mop-gift|' + w));
+      var h = Array.prototype.map.call(new Uint8Array(b), function (x) { return x.toString(16).padStart(2, '0'); }).join('');
+      if (h === G) { try { localStorage.setItem('mop.gift', '1'); } catch (e) {} gifts = ['proof-breath']; }
+    }
+    if (!gifts.length && localStorage.getItem('mop.gift') === '1') gifts = ['proof-breath'];
+  } catch (e) {}
+  if (gifts.length) {
+    var n = document.getElementById('mpNote'); if (n) n.textContent = 'A gift from Tony: all twenty minutes are yours.';
+    var m = document.getElementById('mpOpens'); if (m) m.textContent = 'This one is a gift from Tony: all twenty minutes are yours, on this phone or computer. Members of Ancestral Peaks hear every session in every room.';
+  }
+  JP.start({ site: 'peaks', data: '../journey-west/journey.next.json?v=1213u', artBase: '../media/img/', first: 'proof-breath', fresh: true, topGap: 120,
+             join: '#members', signin: '../member/', gifts: gifts });
+})();
 </script>
 </body>
 </html>

@@ -87,7 +87,7 @@
       q.mem = !!k.members && !keep;                                 // members only
       q.note = k.note || '';
       q.whole = q.free || ((member() || (q.signup && (joined() || keep))) && !!full);
-      q.gift = !!k.gift && !member() && thanked(k.gift.before);
+      q.gift = !!k.gift && !member() && (thanked(k.gift.before) || (cfg.gifts || []).indexOf(p.id) > -1);   // 12/13: or the page's own gift link
       q.tasteLabel = k.tasteLabel || ''; q.tasteNote = k.tasteNote || '';
       if (q.gift) {
         q.whole = true; q.mem = false; q.signup = true; q.parts = [{ src: k.gift.src, start: 0, length: k.gift.length }]; q.total = k.gift.length; q.words = null; q.length = k.gift.length;
