@@ -1,5 +1,6 @@
 User-agent: *
 Disallow: /_review/
+Disallow: /yours/
 Disallow: /versions/
 Disallow: /next/
 Disallow: /home-next/

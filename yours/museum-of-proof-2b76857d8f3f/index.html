@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en" data-root="../..">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Museum of Proof · Ancestral Peaks</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Tony's own journey: twenty-five minutes through his museum of proof, with three ways of breathing.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ancestral Peaks">
+<meta property="og:title" content="The Museum of Proof">
+<meta property="og:description" content="Twenty-five minutes through your museum of proof, with three ways of breathing. Spoken by Austėja.">
+<meta property="og:image" content="https://members.ancestralpeaks.com/p/yours/museum-of-proof-2b76857d8f3f/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../shared/vendor/lenis.css?v=1108e">
+<link rel="stylesheet" href="../../shared/site.css?v=1208p">
+<meta name="theme-color" content="#100B0D">
+<link rel="apple-touch-icon" href="/app/apple-touch-icon.png">
+<!-- TONY'S OWN PAGE (12/13/2026). Not linked from anywhere on the site and kept out of search; the address is the key.
+     His words that morning: "Yes phone.. in ancestral peaks just for me, and share desk".
+     The journey: 25:01, spoken by Austeja, made in Dropbox WORKING FILES/proof-journey-2026-12-13/ (NOTES.txt).
+     The sound and pictures live in his media space, members.ancestralpeaks.com/p/yours/museum-of-proof-2b76857d8f3f/.
+     The page remembers his place on this phone (localStorage mp.pos), and the lock screen jumps 15 seconds. -->
+<style>
+.mp{background:#100B0D;color:#f3ede2;font-size:18px;line-height:1.55}
+.mp-hero{position:relative;min-height:min(62vh,560px);display:flex;align-items:flex-end;
+  background:#000 url(https://members.ancestralpeaks.com/p/yours/museum-of-proof-2b76857d8f3f/hero.jpg) center 58%/cover no-repeat}
+.mp-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#100B0D 3%,rgba(16,11,13,.45) 48%,rgba(16,11,13,.08))}
+.mp-in{position:relative;z-index:1;width:100%;max-width:42rem;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) 22px}
+.mp-k{margin:0;font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#D1A63C}
+.mp h1{margin:.35rem 0 0;font:700 clamp(2.6rem,11vw,4.4rem)/.96 Georgia,serif;color:#fff}
+.mp-sub{margin:.7rem 0 0;font-size:1.08rem;color:rgba(243,237,226,.86);max-width:34rem}
+.mp-main{max-width:42rem;margin:0 auto;padding:10px max(16px,env(safe-area-inset-left)) 72px}
+.mp-deck{display:flex;align-items:center;gap:16px;margin:8px 0 14px}
+.mp-go{flex:0 0 auto;width:76px;height:76px;border-radius:50%;border:0;background:#D1A63C;color:#100B0D;display:grid;place-items:center;cursor:pointer;
+  box-shadow:0 6px 24px rgba(209,166,60,.28)}
+.mp-go svg{width:34px;height:34px;fill:currentColor}
+.mp-go .i-pause{display:none}.mp-go.on .i-play{display:none}.mp-go.on .i-pause{display:block}
+.mp-now{min-width:0}.mp-now b{display:block;font:700 1.2rem/1.25 Georgia,serif;color:#fff}.mp-now span{color:rgba(243,237,226,.72);font-size:.95rem}
+.mp audio{width:100%;display:block;margin:4px 0 6px}
+.mp-resume{margin:.4rem 0 0;font-size:.95rem;color:rgba(243,237,226,.8)}
+.mp-resume button,.mp-ch button{font:inherit;cursor:pointer}
+.mp-resume button{background:none;border:0;color:#D1A63C;text-decoration:underline;padding:0}
+.mp h2{margin:30px 0 8px;font:700 1.3rem/1.2 Georgia,serif;color:#fff}
+.mp-ch{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.14)}
+.mp-ch li{border-bottom:1px solid rgba(255,255,255,.14)}
+.mp-ch button{display:flex;gap:14px;align-items:baseline;width:100%;text-align:left;background:none;border:0;color:#f3ede2;padding:13px 2px;font-size:1.02rem}
+.mp-ch button span{flex:0 0 3.2rem;color:#D1A63C;font-variant-numeric:tabular-nums;font-size:.95rem}
+.mp-ch button.here{color:#fff}.mp-ch button.here b{text-decoration:underline;text-decoration-color:#D1A63C;text-underline-offset:4px}
+.mp-ch b{font-weight:600}
+.mp-read{display:inline-block;margin-top:6px;padding:12px 20px;border:1px solid rgba(209,166,60,.6);border-radius:999px;color:#f3ede2;text-decoration:none}
+.mp-read:hover{border-color:#D1A63C}
+.mp-care{margin-top:26px;font-size:.95rem;color:rgba(243,237,226,.72)}
+.mp p{max-width:36rem}
+</style>
+</head>
+<body>
+<header data-ap-nav data-active="/yours/" data-menu-image="../../media/img/peaks-trail-1100.jpg"></header>
+
+<div class="mp">
+  <div class="mp-hero"><div class="mp-in">
+    <p class="mp-k">Ancestral Peaks · yours</p>
+    <h1>The Museum of Proof</h1>
+    <p class="mp-sub">Twenty-five minutes through your museum of proof, Tony, with three ways of breathing between the halls. Spoken by Austėja.</p>
+  </div></div>
+
+  <main class="mp-main">
+    <div class="mp-deck">
+      <button type="button" class="mp-go" id="go" aria-label="Play">
+        <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.8v14.4L18.8 12z"/></svg>
+        <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 5h3.8v14H6.5zM13.7 5h3.8v14h-3.8z"/></svg>
+      </button>
+      <div class="mp-now"><b id="now">Arriving</b><span>25:01 · sit or lie down, earbuds in</span></div>
+    </div>
+    <audio id="au" controls preload="metadata" src="https://members.ancestralpeaks.com/p/yours/museum-of-proof-2b76857d8f3f/museum-of-proof.m4a"></audio>
+
+    <h2>The halls and the breaths</h2>
+    <ol class="mp-ch" id="ch">
+      <li><button type="button" data-t="0"><span>0:00</span><b>Arriving</b></button></li>
+      <li><button type="button" data-t="94"><span>1:34</span><b>The first breath: the sigh</b></button></li>
+      <li><button type="button" data-t="242"><span>4:02</span><b>The first hall: where it began</b></button></li>
+      <li><button type="button" data-t="360.5"><span>6:00</span><b>The second breath: six breaths a minute</b></button></li>
+      <li><button type="button" data-t="667.5"><span>11:07</span><b>The second hall: the hard seasons</b></button></li>
+      <li><button type="button" data-t="842.5"><span>14:02</span><b>The third hall: stay with it</b></button></li>
+      <li><button type="button" data-t="956.5"><span>15:56</span><b>The third breath: the Stone Breath</b></button></li>
+      <li><button type="button" data-t="1196"><span>19:56</span><b>The fourth hall: becoming</b></button></li>
+      <li><button type="button" data-t="1328"><span>22:08</span><b>Gratitude, and the morning</b></button></li>
+      <li><button type="button" data-t="1403"><span>23:23</span><b>Returning</b></button></li>
+    </ol>
+
+    <h2>The words and the research</h2>
+    <p>Every word Austėja says, the three breaths step by step, the science behind each hall, and all fourteen studies by name.</p>
+    <a class="mp-read" href="museum-of-proof-words.pdf">Read it (10 pages)</a>
+
+    <p class="mp-care">For sitting or lying down, never in the car and never in water. If you ever feel light in the head, simply breathe the way you normally do; it passes.</p>
+  </main>
+</div>
+
+<footer data-ap-foot></footer>
+
+<script>window.AP_NO_GATE = true; /* his own page: no sign-up box */</script>
+<script src="../../shared/vendor/gsap.min.js?v=1108e"></script>
+<script src="../../shared/vendor/ScrollTrigger.min.js?v=1108e"></script>
+<script src="../../shared/vendor/lenis.min.js?v=1108e"></script>
+<script src="../../shared/site.js?v=1208p"></script>
+<script>
+AP.init();
+(function(){
+  var a = document.getElementById('au'), go = document.getElementById('go'), now = document.getElementById('now');
+  var chs = Array.prototype.slice.call(document.querySelectorAll('#ch button'));
+  var KEY = 'mp.pos', last = 0, tries = 0;
+  function get(){ try{ return +localStorage.getItem(KEY) || 0; }catch(e){ return 0; } }
+  function put(t){ try{ localStorage.setItem(KEY, String(Math.floor(t))); }catch(e){} }
+  function drop(){ try{ localStorage.removeItem(KEY); }catch(e){} }
+  function clock(s){ s = Math.floor(s); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+  function mark(){
+    var t = a.currentTime || 0, here = chs[0];
+    chs.forEach(function(b){ if (+b.dataset.t <= t + 0.5) here = b; });
+    chs.forEach(function(b){ b.classList.toggle('here', b === here); });
+    now.textContent = here.querySelector('b').textContent;
+  }
+  function seek(t){ try{ a.currentTime = t; }catch(e){ a.addEventListener('loadedmetadata', function(){ a.currentTime = t; }, { once: true }); } mark(); }
+  go.addEventListener('click', function(){ if (a.paused) a.play().catch(function(){}); else a.pause(); });
+  chs.forEach(function(b){ b.addEventListener('click', function(){ seek(+b.dataset.t); a.play().catch(function(){}); }); });
+  a.addEventListener('play', function(){
+    go.classList.add('on'); go.setAttribute('aria-label', 'Pause');
+    try{ if ('mediaSession' in navigator){
+      navigator.mediaSession.metadata = new MediaMetadata({ title: 'The Museum of Proof', artist: 'Ancestral Peaks',
+        artwork: [{ src: 'https://members.ancestralpeaks.com/p/yours/museum-of-proof-2b76857d8f3f/share.jpg', sizes: '1200x630', type: 'image/jpeg' },
+                  { src: '/app/icon-512.png', sizes: '512x512', type: 'image/png' }] });
+      navigator.mediaSession.setActionHandler('seekbackward', function(){ a.currentTime = Math.max(0, a.currentTime - 15); });
+      navigator.mediaSession.setActionHandler('seekforward', function(){ a.currentTime = Math.min((a.duration || 1e9) - 1, a.currentTime + 15); });
+    } }catch(e){}
+  });
+  a.addEventListener('pause', function(){ go.classList.remove('on'); go.setAttribute('aria-label', 'Play'); });
+  a.addEventListener('timeupdate', function(){
+    var t = a.currentTime; mark(); if (Math.abs(t - last) < 4) return; last = t; tries = 0;
+    if (a.duration && t >= a.duration - 20) drop(); else if (t > 10) put(t);
+  });
+  a.addEventListener('ended', drop);
+  a.addEventListener('loadedmetadata', function(){
+    var s = get();
+    if (s > 10 && a.currentTime < 2 && s < (a.duration || 1e9) - 20){
+      seek(s);
+      var p = document.createElement('p'); p.className = 'mp-resume';
+      p.appendChild(document.createTextNode('Picking up where you left off, at ' + clock(s) + '. '));
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Start from the beginning';
+      b.addEventListener('click', function(){ drop(); seek(0); p.remove(); });
+      p.appendChild(b); a.parentNode.insertBefore(p, a.nextSibling);
+    }
+  });
+  a.addEventListener('error', function(){
+    if (tries >= 3) return; tries++;
+    var t = Math.max(a.currentTime || 0, get()), src = a.getAttribute('src');
+    setTimeout(function(){
+      a.src = src; a.load();
+      a.addEventListener('loadedmetadata', function(){ try{ a.currentTime = t; }catch(e){} a.play().catch(function(){}); }, { once: true });
+    }, 1500);
+  });
+})();
+</script>
+</body>
+</html>
