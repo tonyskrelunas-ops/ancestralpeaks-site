@@ -135,7 +135,12 @@ AP.init();
       navigator.mediaSession.setActionHandler('seekforward', function(){ a.currentTime = Math.min((a.duration || 1e9) - 1, a.currentTime + 15); });
     } }catch(e){}
   });
-  a.addEventListener('pause', function(){ go.classList.remove('on'); go.setAttribute('aria-label', 'Play'); });
+  /* the site's own sound layer (Sound on) is silenced while the journey plays, so nothing sits over Austeja and the drum;
+     his Sound on choice for the rest of the site is left as it is (level, never stop) */
+  function hush(on){ try{ if (window.AP && AP.sound && AP.sound.level) AP.sound.level(on ? 0 : 1); }catch(e){} }
+  a.addEventListener('playing', function(){ hush(true); });
+  addEventListener('ap:sound', function(e){ if (e.detail && e.detail.on && !a.paused) setTimeout(function(){ hush(true); }, 50); });
+  a.addEventListener('pause', function(){ go.classList.remove('on'); go.setAttribute('aria-label', 'Play'); hush(false); });
   a.addEventListener('timeupdate', function(){
     var t = a.currentTime; mark(); if (Math.abs(t - last) < 4) return; last = t; tries = 0;
     if (a.duration && t >= a.duration - 20) drop(); else if (t > 10) put(t);
