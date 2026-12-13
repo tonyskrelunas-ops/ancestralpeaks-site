@@ -950,7 +950,7 @@
   {
       "id": "proof-breath",
       "title": "Museum of Proof with Breathwork Immersion",
-      "sub": "With Austėja, your success coach",
+      "sub": "With Austėja, Tony’s success coach",
       "kind": "breath",
       "route": "both",
       "voices": [
@@ -969,76 +969,92 @@
           "n": "I",
           "title": "Arriving in Oak Creek Canyon",
           "start": 0,
-          "length": 86.02,
+          "length": 87.03,
           "art": "./img/sound/sess-proof-breath-1200.jpg",
           "access": "free"
         },
         {
           "n": "II",
           "title": "The first breath: the sigh",
-          "start": 86.02,
-          "length": 129.88,
+          "start": 87.03,
+          "length": 129.8,
           "art": "./img/sound/sess-proof-breath-1200.jpg",
           "access": "free"
         },
         {
           "n": "III",
           "title": "Where you began",
-          "start": 215.9,
-          "length": 112.65,
+          "start": 216.83,
+          "length": 112.51,
           "art": "./img/sound/sess-proof-breath-1200.jpg",
           "access": "free"
         },
         {
           "n": "IV",
           "title": "The second breath: six a minute",
-          "start": 328.55,
-          "length": 288.53,
+          "start": 329.34,
+          "length": 288.43,
           "art": "./img/sound/sess-proof-breath-1200.jpg",
           "access": "members"
         },
         {
           "n": "V",
           "title": "The hard seasons",
-          "start": 617.08,
-          "length": 138.86,
+          "start": 617.77,
+          "length": 138.66,
           "art": "./img/sound/sess-proof-breath-1200.jpg",
           "access": "members"
         },
         {
           "n": "VI",
           "title": "The third breath: the Stone Breath",
-          "start": 755.94,
-          "length": 194.04,
+          "start": 756.43,
+          "length": 193.93,
           "art": "./img/sound/sess-proof-breath-1200.jpg",
           "access": "members"
         },
         {
           "n": "VII",
           "title": "Stay, and become",
-          "start": 949.98,
-          "length": 116.47,
+          "start": 950.36,
+          "length": 116.35,
           "art": "./img/sound/sess-proof-breath-1200.jpg",
           "access": "members"
         },
         {
           "n": "VIII",
           "title": "The coach's word",
-          "start": 1066.45,
-          "length": 69.15,
+          "start": 1066.71,
+          "length": 69,
           "art": "./img/sound/sess-proof-breath-1200.jpg",
           "access": "members"
         },
         {
           "n": "IX",
           "title": "Returning",
-          "start": 1135.6,
-          "length": 65.8,
+          "start": 1135.71,
+          "length": 65.69,
           "art": "./img/sound/sess-proof-breath-1200.jpg",
           "access": "members"
         }
       ],
-      "peaks": {"src": "https://members.ancestralpeaks.com/p/tastes-2026-12-13/museum-of-proof-taste.mp4", "length": 327.85, "sealed": "proof-breath", "full": {"src": "", "length": 1201.4}, "note": "That was the first five minutes. The whole twenty minutes open for members.", "tasteLabel": "First 5 min free", "tasteNote": " · the first five minutes", "gift": {"src": "https://members.ancestralpeaks.com/p/g-6ad16ac33a527143f99b722a/proof-breath.mp4", "length": 1201.4, "before": 1797192000000}}
+      "peaks": {
+        "src": "https://members.ancestralpeaks.com/p/tastes-2026-12-13/museum-of-proof-taste-v2.mp4",
+        "length": 328.64,
+        "sealed": "proof-breath",
+        "full": {
+          "src": "",
+          "length": 1201.4
+        },
+        "note": "That was the first five minutes. The whole twenty minutes open for members.",
+        "tasteLabel": "First 5 min free",
+        "tasteNote": " · the first five minutes",
+        "gift": {
+          "src": "https://members.ancestralpeaks.com/p/g-6ad16ac33a527143f99b722a/proof-breath-v2.mp4",
+          "length": 1201.4,
+          "before": 1797192000000
+        }
+      }
     },
     {
    "id": "before-the-big-moment",
