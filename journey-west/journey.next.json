@@ -969,78 +969,78 @@
           "n": "I",
           "title": "Arriving in Oak Creek Canyon",
           "start": 0,
-          "length": 87.03,
+          "length": 84.18,
           "art": "./img/sound/sess-proof-breath-1200.jpg",
           "access": "free"
         },
         {
           "n": "II",
           "title": "The first breath: the sigh",
-          "start": 87.03,
-          "length": 129.8,
+          "start": 84.18,
+          "length": 130.19,
           "art": "./img/sound/sess-proof-breath-1200.jpg",
           "access": "free"
         },
         {
           "n": "III",
           "title": "Where you began",
-          "start": 216.83,
-          "length": 112.51,
+          "start": 214.37,
+          "length": 113.05,
           "art": "./img/sound/sess-proof-breath-1200.jpg",
           "access": "free"
         },
         {
           "n": "IV",
           "title": "The second breath: six a minute",
-          "start": 329.34,
-          "length": 288.43,
+          "start": 327.42,
+          "length": 288.89,
           "art": "./img/sound/sess-proof-breath-1200.jpg",
           "access": "members"
         },
         {
           "n": "V",
           "title": "The hard seasons",
-          "start": 617.77,
-          "length": 138.66,
+          "start": 616.31,
+          "length": 139.52,
           "art": "./img/sound/sess-proof-breath-1200.jpg",
           "access": "members"
         },
         {
           "n": "VI",
           "title": "The third breath: the Stone Breath",
-          "start": 756.43,
-          "length": 193.93,
+          "start": 755.83,
+          "length": 194.39,
           "art": "./img/sound/sess-proof-breath-1200.jpg",
           "access": "members"
         },
         {
           "n": "VII",
           "title": "Stay, and become",
-          "start": 950.36,
-          "length": 116.35,
+          "start": 950.22,
+          "length": 116.89,
           "art": "./img/sound/sess-proof-breath-1200.jpg",
           "access": "members"
         },
         {
           "n": "VIII",
           "title": "The coach's word",
-          "start": 1066.71,
-          "length": 69,
+          "start": 1067.11,
+          "length": 68.13,
           "art": "./img/sound/sess-proof-breath-1200.jpg",
           "access": "members"
         },
         {
           "n": "IX",
           "title": "Returning",
-          "start": 1135.71,
-          "length": 65.69,
+          "start": 1135.24,
+          "length": 66.16,
           "art": "./img/sound/sess-proof-breath-1200.jpg",
           "access": "members"
         }
       ],
       "peaks": {
-        "src": "https://members.ancestralpeaks.com/p/tastes-2026-12-13/museum-of-proof-taste-v2.mp4",
-        "length": 328.64,
+        "src": "https://members.ancestralpeaks.com/p/tastes-2026-12-13/museum-of-proof-taste-v3.mp4",
+        "length": 326.72,
         "sealed": "proof-breath",
         "full": {
           "src": "",
@@ -1050,7 +1050,7 @@
         "tasteLabel": "First 5 min free",
         "tasteNote": " · the first five minutes",
         "gift": {
-          "src": "https://members.ancestralpeaks.com/p/g-6ad16ac33a527143f99b722a/proof-breath-v2.mp4",
+          "src": "https://members.ancestralpeaks.com/p/g-6ad16ac33a527143f99b722a/proof-breath-v3.mp4",
           "length": 1201.4,
           "before": 1797192000000
         }
