@@ -269,6 +269,34 @@ body{background:var(--bc-night)}
 .bc-title{margin:.6rem 0 0;font:700 clamp(2.5rem,10vw,4.4rem)/.95 Georgia,serif;color:#fff;text-wrap:balance}
 .bc-title small{display:block;margin-top:.4rem;font:600 clamp(1.1rem,3.8vw,1.6rem)/1.2 Georgia,serif;background:linear-gradient(90deg,#FFE7A8,var(--bc-rose));-webkit-background-clip:text;background-clip:text;color:transparent}
 .bc-lede{margin:.8rem 0 0;max-width:38rem;font-size:clamp(1.04rem,1rem + .3vw,1.2rem);line-height:1.55;color:var(--bc-mute)}
+/* 12/13 4 pm, Tony: "On the biz card you can share my email and my phone number", "if someone wants to link right to my contact info they
+   can from up front.. but this is a taste of global platform ancestralpeaks". The card still opens on Ancestral Peaks; a small chip beside
+   the sign goes straight to his contact, and /museum-of-proof/#contact opens there. */
+.bb-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1rem;margin:0 0 .7rem}
+.bb .bb-head .bb-brand{margin:0}
+.bc-chip{display:inline-flex;align-items:center;gap:8px;padding:4px 14px 4px 4px;border-radius:999px;background:rgba(7,6,10,.55);border:1px solid rgba(243,212,136,.55);color:#fff;font:700 .9rem/1 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;text-decoration:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 4px 18px rgba(0,0,0,.35);transition:border-color .2s,background .2s}
+.bc-chip img{width:30px;height:30px;border-radius:50%}
+.bc-chip span{color:#F6DC97}
+.bc-chip:hover{border-color:#F6DC97;background:rgba(7,6,10,.75)}
+@media (max-width:900px){.bb .bb-head{margin-bottom:.5rem}.bc-chip{font-size:.84rem;padding-right:12px}.bc-chip img{width:26px;height:26px}.bc-chip .long{display:none}}
+@media (min-width:901px){.bc-chip .short{display:none}}
+#contact{scroll-margin-top:calc(var(--bar-h,72px) + 10px)}
+.bc-contact{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px 22px;align-items:center;padding:clamp(16px,3.4vw,30px)}
+.bc-contact-me{width:clamp(84px,16vw,120px);height:auto;aspect-ratio:1/1;border-radius:50%;border:3px solid var(--bc-gold);box-shadow:0 8px 26px rgba(0,0,0,.45)}
+.bc-contact h2{margin:0}
+.bc-roles{list-style:none;margin:.55rem 0 0;padding:0;display:grid;gap:.35rem}
+.bc-roles li{color:var(--bc-ink);line-height:1.4;font-size:1rem}
+.bc-roles b{color:var(--bc-sun)}
+.bc-roles a{color:var(--bc-mute);text-decoration:none;border-bottom:1px solid rgba(255,247,234,.3);white-space:nowrap}
+.bc-roles a:hover{color:#fff}
+.bc-reach{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.bc-reach a{display:block;min-width:0;padding:12px 16px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--bc-line);text-decoration:none;color:#fff;font:700 clamp(1.02rem,.98rem + .3vw,1.2rem)/1.25 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;overflow-wrap:anywhere}
+.bc-reach a small{display:block;margin-bottom:3px;font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--bc-gold)}
+.bc-reach a:hover{border-color:var(--bc-gold)}
+.bc-contact-acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px}
+.bc-contact-acts a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:800;text-decoration:none;background:rgba(255,255,255,.08);border:1px solid var(--bc-line);color:#fff}
+.bc-contact-acts a.main{background:linear-gradient(90deg,var(--bc-sun),var(--bc-coral));border:0;color:#2A1208;box-shadow:0 8px 26px rgba(233,118,90,.4)}
+@media (max-width:620px){.bc-contact{grid-template-columns:1fr;justify-items:start}.bc-reach{grid-template-columns:1fr}.bc-contact-acts a{flex:1 1 auto;justify-content:center}}
 </style>
 </head>
 <body>
@@ -280,7 +308,7 @@ body{background:var(--bc-night)}
   <div class="bb-in">
     <p class="tsq-city" aria-hidden="true">New York</p>
     <div class="bb-screen">
-      <p class="bb-brand" aria-hidden="true">Ancestral Peaks</p>
+      <div class="bb-head"><p class="bb-brand" aria-hidden="true">Ancestral Peaks</p><a class="bc-chip" href="#contact" id="bcChip"><img src="img/bc/tony-cp-round.png" alt="" width="30" height="30"><span class="long">Contact Tony Skrelūnas</span><span class="short">Contact Tony</span></a></div>
       <p class="bb-top" role="heading" aria-level="2">Calm.&nbsp;Confidence. An&nbsp;abundant&nbsp;mind. <span>Humor.&nbsp;Honor.</span></p>
       <p class="bb-topsub">Even under the hardest pressure. The time-tested tools of the far messengers, tied together into one day, for people who want more from themselves.</p>
       <div class="bb-pages" id="bbPages">
@@ -356,6 +384,32 @@ body{background:var(--bc-night)}
   </div>
 </section>
 
+<section class="bc-sec" id="contact" aria-labelledby="bcContactH">
+  <div class="in">
+    <div class="bc-card bc-reveal"><div class="bc-contact">
+      <img class="bc-contact-me" src="img/bc/tony-cp-round.png" alt="Tony Skrelūnas in Central Park" width="240" height="240" loading="lazy">
+      <div>
+        <p class="bc-k">Contact Tony</p>
+        <h2 id="bcContactH">Tony Skrelūnas</h2>
+        <ul class="bc-roles">
+          <li><b>CEO and Founder</b>, TribeAwaken · <a href="https://tribeawaken.com">tribeawaken.com</a></li>
+          <li><b>Author</b>, The Ancestral Watch novels · <a href="https://ancestralwatch.com">ancestralwatch.com</a></li>
+          <li><b>Founder</b>, Ancestral Peaks, the app · <a href="https://ancestralpeaks.com">ancestralpeaks.com</a></li>
+        </ul>
+      </div>
+      <div class="bc-reach">
+        <a href="tel:+19288530048"><small>Phone</small>+1 928 853 0048</a>
+        <a href="mailto:tony.tribeawaken@gmail.com"><small>Email</small>tony.tribeawaken@gmail.com</a>
+      </div>
+      <div class="bc-contact-acts">
+        <a class="main" href="tony-skrelunas.vcf" download="Tony Skrelunas.vcf">Save my contact</a>
+        <a href="sms:+19288530048">Text me</a>
+        <a href="mailto:tony.tribeawaken@gmail.com">Email me</a>
+      </div>
+    </div></div>
+  </div>
+</section>
+
 <section class="bc-sec">
   <div class="in">
     <p class="bc-k">The books it grew from</p>
@@ -405,6 +459,18 @@ body{background:var(--bc-night)}
     k = (k + 1) % pages.length; pages[k].classList.add('on'); pages[k].removeAttribute('aria-hidden'); if (dots[k]) dots[k].classList.add('on'); }, 6000);
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' }) : null;
   [].forEach.call(document.querySelectorAll('.bc-reveal'), function (el) { if (io) io.observe(el); else el.classList.add('in'); });
+})();
+/* 12/13: the chip up front glides to his contact; a link ending in #contact lands on it (again once the player above has drawn itself) */
+(function () {
+  var box = document.getElementById('contact'); if (!box) return;
+  var off = function () { return -((parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bar-h')) || 72) + 10); };
+  var go = function (now) { box.querySelector('.bc-reveal') && box.querySelector('.bc-reveal').classList.add('in');
+    if (window.AP && AP.lenis) AP.lenis.scrollTo(box, { offset: off(), duration: now ? 0 : 1.2, immediate: !!now });
+    else { var y = box.getBoundingClientRect().top + window.pageYOffset + off(); window.scrollTo({ top: y, behavior: now ? 'auto' : 'smooth' }); } };
+  document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href="#contact"]'); if (!a) return;
+    e.preventDefault(); go(false); });
+  if (location.hash === '#contact') { var moved = false; ['wheel', 'touchstart', 'keydown'].forEach(function (t) { window.addEventListener(t, function () { moved = true; }, { once: true, passive: true }); });
+    var land = function () { if (!moved) go(true); }; window.addEventListener('load', function () { setTimeout(land, 150); setTimeout(land, 1200); }); }
 })();
 /* 12/13 (Tony: "So this is the whole session as a gift right"): the link he texts carries ?gift=; on that device the whole twenty minutes
    open, as his gift. Without it, the first five minutes. Only a hash of the gift word is here. */
