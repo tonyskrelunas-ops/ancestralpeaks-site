@@ -282,6 +282,15 @@ body{background:var(--bc-night)}
 .bc-chip:hover{border-color:#F6DC97;background:rgba(7,6,10,.75)}
 @media (max-width:900px){.bb .bb-head{margin-bottom:.5rem}.bc-chip{font-size:.84rem;padding-right:12px}.bc-chip i{width:26px;height:26px}.bc-chip .long{display:none}}
 @media (min-width:901px){.bc-chip .short{display:none}}
+/* 12/13 night, Tony: "Lets build a button to the app welcome film somewhere close to top.. also to abundance magazine button". Two more
+   chips beside Contact: the welcome film (Ancestral Peaks /welcome/) and Abundance Mindset Magazine (tribeawaken.com/magazine/). On a laptop
+   they share the sign's line; on a phone they sit together on the line under Contact. */
+.bc-tops{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+.bc-chip.bc-play i svg{fill:#2A1208;stroke:none;margin-left:2px;width:14px;height:14px}
+@media (max-width:900px){.bc-tops{order:3;flex-basis:100%;margin-left:0}}
+@media (min-width:901px) and (max-width:1299px){.bc-chip .long{display:none}.bc-chip .short{display:inline}}
+@media (max-width:380px){.bc-tops .bc-chip{font-size:.8rem;gap:6px;padding-right:10px}.bc-tops .bc-chip i{width:24px;height:24px}}
+@media (max-width:900px) and (max-height:820px){.bb .bb-head{gap:6px .8rem;margin-bottom:.4rem}.bc-tops{gap:6px}.bc-chip i,.bc-tops .bc-chip i{width:22px;height:22px}.bc-chip i svg{width:13px;height:13px}.bc-chip.bc-play i svg{width:11px;height:11px}}
 #contact{scroll-margin-top:calc(var(--bar-h,72px) + 10px)}
 .bc-contact{display:grid;gap:12px;padding:clamp(16px,3vw,24px)}
 .bc-contact .bc-k{margin:0}
@@ -320,7 +329,7 @@ body{background:var(--bc-night)}
   <div class="bb-in">
     <p class="tsq-city" aria-hidden="true">New York</p>
     <div class="bb-screen">
-      <div class="bb-head"><p class="bb-brand" aria-hidden="true">Ancestral Peaks</p><a class="bc-chip" href="#contact" id="bcChip"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6.5A1.5 1.5 0 0 1 5.5 5h13A1.5 1.5 0 0 1 20 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5zM4.6 6.2 12 12l7.4-5.8"/></svg></i><span class="long">Contact Tony Skrelūnas</span><span class="short">Contact Tony</span></a></div>
+      <div class="bb-head"><p class="bb-brand" aria-hidden="true">Ancestral Peaks</p><span class="bc-tops"><a class="bc-chip bc-play" href="../welcome/" id="bcWelcome"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></i><span class="long">The welcome film</span><span class="short">Welcome film</span></a><a class="bc-chip" href="https://tribeawaken.com/magazine/" target="_blank" rel="noopener" id="bcMag"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6.5C10.5 5.3 8.3 4.8 4 5v13c4.3-.2 6.5.3 8 1.5 1.5-1.2 3.7-1.7 8-1.5V5c-4.3-.2-6.5.3-8 1.5zM12 6.5v13"/></svg></i><span class="long">Abundance Mindset Magazine</span><span class="short">Abundance Magazine</span></a></span><a class="bc-chip" href="#contact" id="bcChip"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6.5A1.5 1.5 0 0 1 5.5 5h13A1.5 1.5 0 0 1 20 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5zM4.6 6.2 12 12l7.4-5.8"/></svg></i><span class="long">Contact Tony Skrelūnas</span><span class="short">Contact Tony</span></a></div>
       <p class="bb-top" role="heading" aria-level="2">Calm.&nbsp;Confidence. An&nbsp;abundant&nbsp;mind. <span>Humor.&nbsp;Honor.</span></p>
       <p class="bb-topsub">Even under the hardest pressure. The time-tested tools of the far messengers, tied together into one day, for people who want more from themselves.</p>
       <div class="bb-pages" id="bbPages">
