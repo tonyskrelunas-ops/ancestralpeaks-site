@@ -9,7 +9,8 @@
 <meta property="og:site_name" content="Ancestral Peaks">
 <meta property="og:title" content="Museum of Proof with Breathwork Immersion, by Tony Skrelūnas">
 <meta property="og:description" content="Twenty minutes in Oak Creek Canyon: three breaths, and your own proof. A gift from Tony.">
-<meta property="og:image" content="https://ancestralpeaks.com/museum-of-proof/img/bc/share3.jpg">
+<meta property="og:image" content="https://ancestralpeaks.com/museum-of-proof/img/bc/share4.jpg">
+<meta property="og:image:alt" content="Central Park in New York, the city skyline over the lake and reeds, with Tony among them: Museum of Proof with Breathwork Immersion, on Ancestral Peaks">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://ancestralpeaks.com/museum-of-proof/">
@@ -275,28 +276,39 @@ body{background:var(--bc-night)}
 .bb-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1rem;margin:0 0 .7rem}
 .bb .bb-head .bb-brand{margin:0}
 .bc-chip{display:inline-flex;align-items:center;gap:8px;padding:4px 14px 4px 4px;border-radius:999px;background:rgba(7,6,10,.55);border:1px solid rgba(243,212,136,.55);color:#fff;font:700 .9rem/1 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;text-decoration:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 4px 18px rgba(0,0,0,.35);transition:border-color .2s,background .2s}
-.bc-chip img{width:30px;height:30px;border-radius:50%}
+.bc-chip i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--bc-sun),var(--bc-coral))}
+.bc-chip i svg{width:16px;height:16px;fill:none;stroke:#2A1208;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .bc-chip span{color:#F6DC97}
 .bc-chip:hover{border-color:#F6DC97;background:rgba(7,6,10,.75)}
-@media (max-width:900px){.bb .bb-head{margin-bottom:.5rem}.bc-chip{font-size:.84rem;padding-right:12px}.bc-chip img{width:26px;height:26px}.bc-chip .long{display:none}}
+@media (max-width:900px){.bb .bb-head{margin-bottom:.5rem}.bc-chip{font-size:.84rem;padding-right:12px}.bc-chip i{width:26px;height:26px}.bc-chip .long{display:none}}
 @media (min-width:901px){.bc-chip .short{display:none}}
 #contact{scroll-margin-top:calc(var(--bar-h,72px) + 10px)}
-.bc-contact{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px 22px;align-items:center;padding:clamp(16px,3.4vw,30px)}
-.bc-contact-me{width:clamp(84px,16vw,120px);height:auto;aspect-ratio:1/1;border-radius:50%;border:3px solid var(--bc-gold);box-shadow:0 8px 26px rgba(0,0,0,.45)}
-.bc-contact h2{margin:0}
+.bc-contact{display:grid;gap:12px;padding:clamp(16px,3vw,24px)}
+.bc-contact .bc-k{margin:0}
 .bc-roles{list-style:none;margin:.55rem 0 0;padding:0;display:grid;gap:.35rem}
 .bc-roles li{color:var(--bc-ink);line-height:1.4;font-size:1rem}
 .bc-roles b{color:var(--bc-sun)}
 .bc-roles a{color:var(--bc-mute);text-decoration:none;border-bottom:1px solid rgba(255,247,234,.3);white-space:nowrap}
 .bc-roles a:hover{color:#fff}
-.bc-reach{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.bc-reach{display:grid;gap:10px}
 .bc-reach a{display:block;min-width:0;padding:12px 16px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--bc-line);text-decoration:none;color:#fff;font:700 clamp(1.02rem,.98rem + .3vw,1.2rem)/1.25 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;overflow-wrap:anywhere}
 .bc-reach a small{display:block;margin-bottom:3px;font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--bc-gold)}
 .bc-reach a:hover{border-color:var(--bc-gold)}
-.bc-contact-acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px}
+.bc-contact-acts{display:flex;flex-wrap:wrap;gap:10px}
 .bc-contact-acts a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:800;text-decoration:none;background:rgba(255,255,255,.08);border:1px solid var(--bc-line);color:#fff}
 .bc-contact-acts a.main{background:linear-gradient(90deg,var(--bc-sun),var(--bc-coral));border:0;color:#2A1208;box-shadow:0 8px 26px rgba(233,118,90,.4)}
-@media (max-width:620px){.bc-contact{grid-template-columns:1fr;justify-items:start}.bc-reach{grid-template-columns:1fr}.bc-contact-acts a{flex:1 1 auto;justify-content:center}}
+@media (max-width:620px){.bc-contact-acts a{flex:1 1 auto;justify-content:center}}
+/* 12/13 evening, Tony: "show more of Central Park", "make me just a part of the central park scene", "I never want to be the one that just
+   takes over the photo.. thats my rule". No close-up of him anywhere: the whole photo, large, with the contact under it. */
+.bc-by img.bc-by-scene{width:64px;height:48px;border-radius:10px;object-fit:cover}
+.bc-scene{grid-area:photo;margin:0;border-radius:20px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+.bc-scene img{display:block;width:100%;height:auto;aspect-ratio:4/3}
+.bc-who-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-areas:"photo name" "photo card" "bio card";gap:18px 28px;margin-top:14px;align-items:start}
+.bc-who-bio p{margin:0 0 .8rem}
+.bc-who-name{grid-area:name}.bc-who-card{grid-area:card}.bc-who-bio{grid-area:bio}
+.bc-who h2{margin:0}
+.bc-who .cred{margin:.3rem 0 .2rem;font-weight:700;color:var(--bc-sun)}
+@media (max-width:760px){.bc-who-grid{grid-template-columns:1fr;grid-template-areas:"photo" "name" "card" "bio";gap:18px}}
 </style>
 </head>
 <body>
@@ -308,7 +320,7 @@ body{background:var(--bc-night)}
   <div class="bb-in">
     <p class="tsq-city" aria-hidden="true">New York</p>
     <div class="bb-screen">
-      <div class="bb-head"><p class="bb-brand" aria-hidden="true">Ancestral Peaks</p><a class="bc-chip" href="#contact" id="bcChip"><img src="img/bc/tony-cp-round.png" alt="" width="30" height="30"><span class="long">Contact Tony Skrelūnas</span><span class="short">Contact Tony</span></a></div>
+      <div class="bb-head"><p class="bb-brand" aria-hidden="true">Ancestral Peaks</p><a class="bc-chip" href="#contact" id="bcChip"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6.5A1.5 1.5 0 0 1 5.5 5h13A1.5 1.5 0 0 1 20 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5zM4.6 6.2 12 12l7.4-5.8"/></svg></i><span class="long">Contact Tony Skrelūnas</span><span class="short">Contact Tony</span></a></div>
       <p class="bb-top" role="heading" aria-level="2">Calm.&nbsp;Confidence. An&nbsp;abundant&nbsp;mind. <span>Humor.&nbsp;Honor.</span></p>
       <p class="bb-topsub">Even under the hardest pressure. The time-tested tools of the far messengers, tied together into one day, for people who want more from themselves.</p>
       <div class="bb-pages" id="bbPages">
@@ -348,7 +360,7 @@ body{background:var(--bc-night)}
     <p class="bc-lede">Twenty minutes of breathwork in Oak Creek Canyon, with Austėja, Tony’s success coach. Three breaths, the science behind them, and time to walk through your own proof: your elders, your hard seasons, and who you are becoming.</p>
     <div class="bc-go">
       <button class="bc-play" type="button" data-jp-play="proof-breath" data-jp-at="0" data-jp-scroll="1"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.8v14.4L18.8 12z"/></svg></b><span>Begin · 20 minutes</span></button>
-      <a class="bc-by" href="https://tribeawaken.com/tony/"><img src="img/bc/tony-cp-round.png" alt="" width="44" height="44"><span>by Tony Skrelūnas<small id="bcNote">The first five minutes are free</small></span></a>
+      <a class="bc-by" href="#contact"><img class="bc-by-scene" src="img/bc/tony-central-park-thumb.jpg" alt="" width="64" height="48"><span>by Tony Skrelūnas<small id="bcNote">The first five minutes are free</small></span></a>
     </div>
     <div class="bc-card bc-reveal" style="margin-top:1.4rem"><div><div id="jpReader" aria-labelledby="jpTitle"></div></div></div>
   </div>
@@ -371,42 +383,37 @@ body{background:var(--bc-night)}
   </div>
 </section>
 
-<section class="bc-sec">
-  <div class="in bc-me">
-    <img class="bc-cp bc-reveal" src="img/bc/tony-central-park-wide.jpg" alt="Tony in Central Park, the city skyline behind the reeds" width="1200" height="900" loading="lazy">
-    <div class="bc-reveal">
-      <p class="bc-k">Who made it</p>
-      <h3>Tony Skrelūnas</h3>
-      <p class="cred">MBA · PhD candidate in human performance and resilience</p>
-      <p>A three-time executive and the founder of nationally recognized programs and companies, he is a member of Northern Arizona University’s College of Business Hall of Fame. He has written three novels, and he built Ancestral Peaks so the practices inside them could become part of a day: the breath, the stone, the stories by the fire. He writes to help you remember who you are.</p>
-      <p><a href="https://tribeawaken.com/tony/">More about Tony <span aria-hidden="true">→</span></a></p>
-    </div>
-  </div>
-</section>
-
-<section class="bc-sec" id="contact" aria-labelledby="bcContactH">
+<section class="bc-sec bc-who" aria-labelledby="bcWhoH">
   <div class="in">
-    <div class="bc-card bc-reveal"><div class="bc-contact">
-      <img class="bc-contact-me" src="img/bc/tony-cp-round.png" alt="Tony Skrelūnas in Central Park" width="240" height="240" loading="lazy">
-      <div>
-        <p class="bc-k">Contact Tony</p>
-        <h2 id="bcContactH">Tony Skrelūnas</h2>
+    <p class="bc-k">Who made it</p>
+    <div class="bc-who-grid" id="contact">
+      <figure class="bc-scene bc-reveal"><img src="img/bc/tony-central-park-wide.jpg" alt="Central Park in New York: the city skyline over the lake and the reeds, Tony among them" width="1200" height="900" loading="lazy"></figure>
+      <div class="bc-who-name bc-reveal">
+        <h2 id="bcWhoH">Tony Skrelūnas</h2>
+        <p class="cred">MBA · PhD candidate in human performance and resilience</p>
         <ul class="bc-roles">
           <li><b>CEO and Founder</b>, TribeAwaken · <a href="https://tribeawaken.com">tribeawaken.com</a></li>
           <li><b>Author</b>, The Ancestral Watch novels · <a href="https://ancestralwatch.com">ancestralwatch.com</a></li>
           <li><b>Founder</b>, Ancestral Peaks, the app · <a href="https://ancestralpeaks.com">ancestralpeaks.com</a></li>
         </ul>
       </div>
-      <div class="bc-reach">
-        <a href="tel:+19288530048"><small>Phone</small>+1 928 853 0048</a>
-        <a href="mailto:tony.tribeawaken@gmail.com"><small>Email</small>tony.tribeawaken@gmail.com</a>
+      <div class="bc-card bc-who-card bc-reveal"><div class="bc-contact">
+        <p class="bc-k">Contact Tony</p>
+        <div class="bc-reach">
+          <a href="tel:+19288530048"><small>Phone</small>+1 928 853 0048</a>
+          <a href="mailto:tony.tribeawaken@gmail.com"><small>Email</small>tony.tribeawaken@gmail.com</a>
+        </div>
+        <div class="bc-contact-acts">
+          <a class="main" href="tony-skrelunas.vcf" download="Tony Skrelunas.vcf">Save my contact</a>
+          <a href="sms:+19288530048">Text me</a>
+          <a href="mailto:tony.tribeawaken@gmail.com">Email me</a>
+        </div>
+      </div></div>
+      <div class="bc-who-bio bc-reveal">
+        <p>A three-time executive and the founder of nationally recognized programs and companies, he is a member of Northern Arizona University’s College of Business Hall of Fame. He has written three novels, and he built Ancestral Peaks so the practices inside them could become part of a day: the breath, the stone, the stories by the fire. He writes to help you remember who you are.</p>
+        <p><a href="https://tribeawaken.com/tony/">More about Tony <span aria-hidden="true">→</span></a></p>
       </div>
-      <div class="bc-contact-acts">
-        <a class="main" href="tony-skrelunas.vcf" download="Tony Skrelunas.vcf">Save my contact</a>
-        <a href="sms:+19288530048">Text me</a>
-        <a href="mailto:tony.tribeawaken@gmail.com">Email me</a>
-      </div>
-    </div></div>
+    </div>
   </div>
 </section>
 
@@ -462,15 +469,19 @@ body{background:var(--bc-night)}
 })();
 /* 12/13: the chip up front glides to his contact; a link ending in #contact lands on it (again once the player above has drawn itself) */
 (function () {
-  var box = document.getElementById('contact'); if (!box) return;
-  var off = function () { return -((parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bar-h')) || 72) + 10); };
-  var go = function (now) { box.querySelector('.bc-reveal') && box.querySelector('.bc-reveal').classList.add('in');
-    if (window.AP && AP.lenis) AP.lenis.scrollTo(box, { offset: off(), duration: now ? 0 : 1.2, immediate: !!now });
-    else { var y = box.getBoundingClientRect().top + window.pageYOffset + off(); window.scrollTo({ top: y, behavior: now ? 'auto' : 'smooth' }); } };
+  var grid = document.getElementById('contact'); if (!grid) return;
+  var box = { getBoundingClientRect: function () { return (innerWidth <= 760 ? grid.querySelector('.bc-who-name') : grid).getBoundingClientRect(); }, querySelectorAll: function (q) { return grid.querySelectorAll(q); } };
+  var off = function () { var b = document.querySelector('.ap-bar'), h = b ? b.getBoundingClientRect().bottom : 0; if (!(h > 0)) h = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bar-h')) || 72; return -(h + 16); };
+  var y = function () { return Math.max(0, Math.round(box.getBoundingClientRect().top + window.pageYOffset + off())); };
+  var go = function (now) { [].forEach.call(box.querySelectorAll('.bc-reveal'), function (el) { el.classList.add('in'); });
+    var snap = function () { if (window.AP && AP.lenis) AP.lenis.scrollTo(y(), { immediate: true }); else window.scrollTo(0, y()); };
+    if (now) return snap();
+    if (window.AP && AP.lenis) AP.lenis.scrollTo(y(), { duration: 1.2, onComplete: function () { setTimeout(snap, 60); } });
+    else { window.scrollTo({ top: y(), behavior: 'smooth' }); setTimeout(snap, 1000); } };
   document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href="#contact"]'); if (!a) return;
     e.preventDefault(); go(false); });
   if (location.hash === '#contact') { var moved = false; ['wheel', 'touchstart', 'keydown'].forEach(function (t) { window.addEventListener(t, function () { moved = true; }, { once: true, passive: true }); });
-    var land = function () { if (!moved) go(true); }; window.addEventListener('load', function () { setTimeout(land, 150); setTimeout(land, 1200); }); }
+    var land = function () { if (!moved) go(true); }; [300, 1200, 2600].forEach(function (t) { setTimeout(land, t); }); window.addEventListener('load', function () { setTimeout(land, 150); }); }
 })();
 /* 12/13 (Tony: "So this is the whole session as a gift right"): the link he texts carries ?gift=; on that device the whole twenty minutes
    open, as his gift. Without it, the first five minutes. Only a hash of the gift word is here. */
