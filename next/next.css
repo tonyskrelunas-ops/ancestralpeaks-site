@@ -67,6 +67,7 @@
 
 /* the free start and the offer */
 .nx .offer{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:clamp(14px,2vw,24px);margin-top:clamp(28px,4vw,44px)}
+.nx .offer.four{grid-template-columns:repeat(4,minmax(0,1fr))}
 .nx .card{background:#fff;border-radius:14px;padding:clamp(22px,2.6vw,32px);display:flex;flex-direction:column;gap:.7rem;min-width:0}
 .nx .card h3{font-size:clamp(1.3rem,1.1rem + .7vw,1.6rem)}
 .nx .card p{margin:0;line-height:1.5;color:rgba(38,39,35,.85)}
@@ -111,13 +112,13 @@
 @media (max-width:1000px){
   .nx .rooms.four{grid-template-columns:repeat(2,minmax(0,1fr))}
   .nx .doors{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .nx .offer{grid-template-columns:1fr}
+  .nx .offer,.nx .offer.four{grid-template-columns:repeat(2,minmax(0,1fr))}
   .nx .rooms{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:760px){
   .nx .story,.nx .breathe{grid-template-columns:1fr}
   .nx .story figure{order:-1}
-  .nx .rooms,.nx .rooms.four{grid-template-columns:1fr}
+  .nx .rooms,.nx .rooms.four,.nx .offer,.nx .offer.four{grid-template-columns:1fr}
   .nx .door figure{aspect-ratio:4/3}
 }
 @media (max-width:420px){
