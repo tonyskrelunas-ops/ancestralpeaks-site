@@ -176,3 +176,6 @@
 .nx .behind .covers img{width:100%;display:block;aspect-ratio:2/3;object-fit:cover}
 .nx .btn.gold{background:#C4962E}
 .nx .btn.gold:hover{background:#D6A93F}
+
+/* 12/17: Tony, "they are guided by all of nature and ancestors" (new line, for his judgment) */
+.nx .hero .guide{margin-top:.9rem;font-family:var(--display);font-weight:600;font-size:clamp(1.15rem,1rem + .7vw,1.55rem);line-height:1.25;color:#fff;max-width:26rem;text-shadow:0 1px 12px rgba(0,0,0,.35)}
