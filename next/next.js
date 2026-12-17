@@ -71,5 +71,19 @@
     }).catch(function(){});
   }
 
+  // the floating bar on a phone: on these pages one row, the four doors (the live site keeps its twelve until Tony decides)
+  AP.thumb = function(){
+    if (document.querySelector('.ap-thumb') || !document.querySelector('[data-ap-nav]')) return;
+    var active = document.querySelector('[data-ap-nav]').dataset.active || '', I = AP.icons || {};
+    var items = [['/next/', 'Home', I.home], ['/next/story/', 'Story', I.journey], ['/next/you/', 'Your life', I.mountain],
+                 ['/next/begin/', 'Begin', I.practice], ['/next/now/', 'Tools', I.listen]];
+    var bar = document.createElement('nav'); bar.className = 'ap-thumb'; bar.setAttribute('aria-label', 'The four doors');
+    bar.innerHTML = items.map(function(x){ return '<a href="' + AP.href(x[0]) + '"' + (x[0] === active ? ' aria-current="page"' : '') + '>' + (x[2] || '') + '<span>' + x[1] + '</span></a>'; }).join('')
+      + '<button type="button" class="menu" aria-label="Menu">' + (I.menu || '') + '<span>Menu</span></button>';
+    bar.style.gridTemplateColumns = 'repeat(6,minmax(0,1fr))'; bar.style.width = 'min(560px,calc(100vw - 20px))';
+    bar.querySelector('button').addEventListener('click', function(){ var b = document.querySelector('.ap-burger'); if (b) b.click(); });
+    document.body.appendChild(bar); document.documentElement.classList.add('has-thumb');
+  };
+
   AP.init();
 })();

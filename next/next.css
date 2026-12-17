@@ -37,6 +37,7 @@
 .nx .story figure img{width:100%;height:100%;object-fit:cover;display:block}
 .nx .line{margin-top:1.6rem;padding-left:1rem;border-left:3px solid var(--gold);font-family:var(--display);font-weight:600;font-size:clamp(1.25rem,1.05rem + .9vw,1.7rem);line-height:1.2;letter-spacing:-.015em;color:#fff;max-width:30rem}
 .nx .stone .line,.nx .paper .line{color:var(--ink)}
+.nx .line.long{font-family:var(--text);font-weight:500;font-size:clamp(1.08rem,1rem + .45vw,1.3rem);line-height:1.6;letter-spacing:0;max-width:40rem}
 .nx .from{margin-top:.6rem;font-size:.92rem;color:rgba(255,255,255,.66)}
 .nx .stone .from,.nx .paper .from{color:rgba(38,39,35,.66)}
 
