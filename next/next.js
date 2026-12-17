@@ -2,7 +2,8 @@
    the menu holds the four doors and the membership only. Every room it leads to keeps its own address. */
 (function(){
   var $ = function(s, r){ return (r || document).querySelector(s); };
-  AP.BEGIN = '/begin/';                                    // the one free start: First Light
+  AP.BEGIN = '/begin/';
+  AP.season = function(){};                                // the founding line sits in the membership card on these pages                                    // the one free start: First Light
   AP.pages = [
     { href: '/next/story/', label: 'The vitality of a Far Messenger', short: 'The Far Messengers', group: 'Four doors', bar: true, ic: 'journey', desc: 'Who they were, what they carried, how they lived' },
     { href: '/next/you/',   label: 'How it can transform your life',  short: 'Your life',          group: 'Four doors', bar: true, ic: 'mountain', desc: 'What living their way can change for you' },
@@ -75,8 +76,8 @@
   AP.thumb = function(){
     if (document.querySelector('.ap-thumb') || !document.querySelector('[data-ap-nav]')) return;
     var active = document.querySelector('[data-ap-nav]').dataset.active || '', I = AP.icons || {};
-    var items = [['/next/', 'Home', I.home], ['/next/story/', 'Story', I.journey], ['/next/you/', 'Your life', I.mountain],
-                 ['/next/begin/', 'Begin', I.practice], ['/next/now/', 'Tools', I.listen]];
+    var items = [['/next/', 'Home', I.home], ['/next/story/', 'Messengers', I.journey], ['/next/you/', 'Your life', I.mountain],
+                 ['/next/begin/', 'Purpose', I.practice], ['/next/now/', 'Tools', I.listen]];
     var bar = document.createElement('nav'); bar.className = 'ap-thumb'; bar.setAttribute('aria-label', 'The four doors');
     bar.innerHTML = items.map(function(x){ return '<a href="' + AP.href(x[0]) + '"' + (x[0] === active ? ' aria-current="page"' : '') + '>' + (x[2] || '') + '<span>' + x[1] + '</span></a>'; }).join('')
       + '<button type="button" class="menu" aria-label="Menu">' + (I.menu || '') + '<span>Menu</span></button>';
