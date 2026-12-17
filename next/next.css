@@ -1,0 +1,127 @@
+/* THE FOUR DOORS, a test site (12/17/2026). Tony after his call with two CEOs who are Peaks members: "we already have it all ..
+   we woudl just reoganize.. then they can go deepr in number 3 and 4". Hidden from search. Built on the site's own look
+   (shared/site.css: Bricolage Grotesque and Figtree, the night, the stone, the gold); gold is kept for the free start only. */
+.nx{--pad:clamp(56px,8vw,112px)}
+.nx main{display:block}
+.nx .in{max-width:1180px;margin:0 auto;padding-inline:max(var(--gutter),env(safe-area-inset-left,0px)) max(var(--gutter),env(safe-area-inset-right,0px))}
+.nx .band{padding-block:var(--pad)}
+.nx .dark{background:var(--night);color:#F2EEE8}
+.nx .dark h2,.nx .dark h3{color:#fff}
+.nx .stone{background:var(--stone);color:var(--ink)}
+.nx .paper{background:#F6F4EF;color:var(--ink)}
+.nx h2{font-size:clamp(2.1rem,1.4rem + 3.2vw,3.9rem);line-height:1;letter-spacing:-.03em}
+.nx h3{font-size:clamp(1.3rem,1.1rem + .8vw,1.7rem);line-height:1.08;letter-spacing:-.02em}
+.nx .lede{font-size:clamp(1.08rem,1rem + .45vw,1.32rem);line-height:1.55;max-width:38rem;margin-top:1.1rem}
+.nx .dark .lede{color:rgba(255,255,255,.84)}
+.nx p{max-width:40rem}
+.btn.gold{background:var(--gold);color:var(--night);font-weight:700}
+.btn.gold:hover{background:#E2BB58;color:var(--night)}
+.nx .quiet{color:inherit;font-weight:600;text-decoration:none;border-bottom:1.5px solid currentColor;padding-bottom:2px}
+.nx .dark .quiet{border-color:rgba(255,255,255,.55)}
+.nx .quiet:hover{opacity:.8}
+.nx .acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:2rem}
+
+/* the opening: one slow, silent film, one line, one button */
+.nx .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;background:var(--night);color:#fff;overflow:hidden;isolation:isolate}
+.nx .hero .film{position:absolute;inset:0;z-index:-2}
+.nx .hero .film video,.nx .hero .film img{width:100%;height:100%;object-fit:cover;display:block}
+.nx .hero .shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(16,11,13,.35) 0%,rgba(16,11,13,0) 28%,rgba(16,11,13,.25) 55%,rgba(16,11,13,.86) 100%),linear-gradient(90deg,rgba(16,11,13,.55) 0%,rgba(16,11,13,0) 65%)}
+.nx .hero .copy{padding-block:calc(var(--bar-h) + 40px) clamp(48px,9vh,96px)}
+.nx .hero .hello{font-weight:600;color:rgba(255,255,255,.86);margin-bottom:1rem}
+.nx .hero h1{font-size:clamp(2.7rem,1.6rem + 5.6vw,6.2rem);line-height:.95;letter-spacing:-.035em;max-width:12ch;color:#fff}
+.nx .hero .lede{color:rgba(255,255,255,.9);max-width:34rem}
+
+/* who they were */
+.nx .story{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
+.nx .story figure{margin:0;border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:#000}
+.nx .story figure img{width:100%;height:100%;object-fit:cover;display:block}
+.nx .line{margin-top:1.6rem;padding-left:1rem;border-left:3px solid var(--gold);font-family:var(--display);font-weight:600;font-size:clamp(1.25rem,1.05rem + .9vw,1.7rem);line-height:1.2;letter-spacing:-.015em;color:#fff;max-width:30rem}
+.nx .stone .line,.nx .paper .line{color:var(--ink)}
+.nx .from{margin-top:.6rem;font-size:.92rem;color:rgba(255,255,255,.66)}
+.nx .stone .from,.nx .paper .from{color:rgba(38,39,35,.66)}
+
+/* the four doors */
+.nx .doors-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 40px;margin-bottom:clamp(28px,4vw,48px)}
+.nx .doors-head p{margin:0;max-width:26rem}
+.nx .doors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+.nx .door{display:flex;flex-direction:column;text-decoration:none;color:inherit;min-width:0}
+.nx .door figure{margin:0;aspect-ratio:4/5;border-radius:12px;overflow:hidden;background:#cfd4d6}
+.nx .door figure img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.nx .door:hover figure img{transform:scale(1.035)}
+.nx .door h3{margin-top:1rem}
+.nx .door p{margin:.5rem 0 .8rem;font-size:1rem;line-height:1.5;color:rgba(38,39,35,.82)}
+.nx .door .go{margin-top:auto;font-weight:700;font-size:.98rem}
+.nx .door .go span{border-bottom:1.5px solid currentColor;padding-bottom:1px}
+
+/* one breath, right now */
+.nx .breathe{display:grid;grid-template-columns:1fr minmax(280px,420px);gap:clamp(28px,5vw,72px);align-items:center}
+.nx .pacer{display:grid;justify-items:center;gap:18px;text-align:center}
+.nx .ring{position:relative;width:min(300px,72vw);aspect-ratio:1;display:grid;place-items:center}
+.nx .ring i{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(255,255,255,.22)}
+.nx .ring b{position:absolute;inset:18%;border-radius:50%;background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.26),rgba(68,102,90,.55) 70%);transform:scale(.62);transition-property:transform;transition-timing-function:cubic-bezier(.45,.05,.55,.95)}
+.nx .ring span{position:relative;font-family:var(--display);font-weight:700;font-size:1.5rem;color:#fff}
+.nx .ring small{position:absolute;bottom:22%;font-size:.95rem;color:rgba(255,255,255,.72)}
+.nx .pacer .btn{min-width:13rem;justify-content:center}
+.nx .pacer .done{color:rgba(255,255,255,.86);max-width:24rem}
+
+/* the free start and the offer */
+.nx .offer{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:clamp(14px,2vw,24px);margin-top:clamp(28px,4vw,44px)}
+.nx .card{background:#fff;border-radius:14px;padding:clamp(22px,2.6vw,32px);display:flex;flex-direction:column;gap:.7rem;min-width:0}
+.nx .card h3{font-size:clamp(1.3rem,1.1rem + .7vw,1.6rem)}
+.nx .card p{margin:0;line-height:1.5;color:rgba(38,39,35,.85)}
+.nx .card .price{font-family:var(--display);font-weight:700;font-size:1.25rem;color:var(--ink)}
+.nx .card .acts{margin-top:auto;padding-top:.6rem}
+.nx .card.first{background:var(--night);color:#F2EEE8}
+.nx .card.first h3{color:#fff}
+.nx .card.first p{color:rgba(255,255,255,.84)}
+
+/* the close: this morning's First Light */
+.nx .close{position:relative;color:#fff;background:var(--night);overflow:hidden;isolation:isolate}
+.nx .close img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.nx .close .shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(16,11,13,.82) 0%,rgba(16,11,13,.45) 55%,rgba(16,11,13,.2) 100%)}
+.nx .close .lede{color:rgba(255,255,255,.9)}
+.nx .close .morning{font-family:var(--display);font-weight:600;font-size:clamp(1.3rem,1.05rem + 1vw,1.9rem);line-height:1.25;max-width:34rem;margin-top:1.2rem}
+
+/* a door's own page */
+.nx .phero{position:relative;min-height:min(78svh,720px);display:flex;align-items:flex-end;color:#fff;background:var(--night);overflow:hidden;isolation:isolate}
+.nx .phero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.nx .phero .shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(16,11,13,.4) 0%,rgba(16,11,13,0) 30%,rgba(16,11,13,.85) 100%)}
+.nx .phero .copy{padding-block:calc(var(--bar-h) + 40px) clamp(40px,7vh,80px)}
+.nx .phero .which{font-weight:600;color:rgba(255,255,255,.8);margin-bottom:.8rem}
+.nx .phero h1{font-size:clamp(2.5rem,1.6rem + 4.6vw,5.4rem);line-height:.96;letter-spacing:-.035em;max-width:14ch;color:#fff}
+.nx .phero .lede{color:rgba(255,255,255,.9)}
+.nx .rooms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,22px);margin-top:clamp(24px,3.5vw,40px)}
+.nx .room{display:flex;flex-direction:column;gap:.55rem;background:#fff;border-radius:14px;padding:clamp(20px,2.4vw,28px);text-decoration:none;color:var(--ink);min-width:0;transition:transform .25s ease,box-shadow .25s ease}
+.nx .room:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(16,11,13,.08)}
+.nx .dark .room{background:rgba(255,255,255,.06);color:#F2EEE8}
+.nx .room h3{font-size:clamp(1.2rem,1.05rem + .5vw,1.45rem)}
+.nx .room p{margin:0;font-size:1rem;line-height:1.5;opacity:.86}
+.nx .room .tag{align-self:flex-start;font-size:.85rem;font-weight:700;border-radius:999px;padding:.25em .75em;background:rgba(68,102,90,.14);color:var(--creek)}
+.nx .dark .room .tag{background:rgba(209,166,60,.18);color:var(--gold)}
+.nx .room .go{margin-top:auto;padding-top:.4rem;font-weight:700;font-size:.95rem}
+.nx .room .go span{border-bottom:1.5px solid currentColor;padding-bottom:1px}
+.nx .room img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:9px;display:block;margin-bottom:.4rem}
+.nx .rooms.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.nx .nextdoor{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 32px}
+.nx .nextdoor p{margin:0}
+.nx .film-box{margin-top:clamp(24px,3vw,36px);border-radius:14px;overflow:hidden;background:#000;aspect-ratio:16/9;max-width:980px}
+.nx .film-box video{width:100%;height:100%;display:block;background:#000}
+
+@media (max-width:1000px){
+  .nx .rooms.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nx .doors{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nx .offer{grid-template-columns:1fr}
+  .nx .rooms{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .nx .story,.nx .breathe{grid-template-columns:1fr}
+  .nx .story figure{order:-1}
+  .nx .rooms,.nx .rooms.four{grid-template-columns:1fr}
+  .nx .door figure{aspect-ratio:4/3}
+}
+@media (max-width:420px){
+  .nx .doors{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  .nx .door figure img{transition:none}
+}
