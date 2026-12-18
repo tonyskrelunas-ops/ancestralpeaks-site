@@ -396,3 +396,6 @@
 .nx .mtn-end .lede{color:rgba(255,255,255,.88);max-width:36rem}
 .nx .mtn-end .quiet{color:#fff}
 @media (prefers-reduced-motion:reduce){.nx .mtn-f img,.nx .mtn-f figcaption{transition:none;opacity:1;transform:none}}
+/* 12/18 Tony: "add color to the pics": lighter caption shade so the color shows */
+.nx .mtn-f figcaption{background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.5) 60%)}
+.nx .scene figcaption{background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.48))}
