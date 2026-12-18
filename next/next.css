@@ -351,3 +351,8 @@
 .nx .ember .fig-note{margin-top:1rem;font-size:.9rem;color:rgba(255,255,255,.7)}
 .nx .tony-short .cred{margin-top:.8rem;font-size:.98rem;color:rgba(38,39,35,.75)}
 .nx .why-band .day-line{margin-top:.9rem;font-family:var(--display);font-weight:600;font-size:clamp(1.02rem,.95rem + .4vw,1.22rem);color:#A4431F}
+
+/* 12/18 Tony: "we have major art work.. running scenes, councils": one full-width scene from the books' world on each door page */
+.nx .scene{margin:0;position:relative;background:#14110e}
+.nx .scene img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;max-height:86vh}
+.nx .scene figcaption{position:absolute;left:0;right:0;bottom:0;padding:clamp(28px,5vw,56px) max(var(--gutter,20px),env(safe-area-inset-left,0px)) clamp(14px,2.4vw,24px);background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.6));color:#fff;font-family:var(--display);font-weight:700;font-size:clamp(1.05rem,.9rem + .8vw,1.6rem);letter-spacing:-.01em}
