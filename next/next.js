@@ -32,7 +32,7 @@
       if (left === undefined) {
         var ph = PH[i]; left = ph[1];
         ring.style.transitionDuration = (ph[2] === 1 && i === 0) || (ph[2] === .62 && i === 2) ? ph[1] + 's' : '0s';
-        ring.style.transform = 'scale(' + ph[2] + ')'; word.textContent = ph[0];
+        ring.style.transform = 'scale(' + ph[2] + ')'; ring.style.filter = 'brightness(' + (ph[2] === 1 ? 1.05 : .75) + ')'; ring.style.transitionProperty = 'transform, filter'; word.textContent = ph[0];
       }
       count.textContent = 'Round ' + (r + 1) + ' of ' + ROUNDS + '  –  ' + left;
       timer = setTimeout(function(){

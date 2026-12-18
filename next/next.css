@@ -224,3 +224,8 @@
 .nx .phero.ill-top .copy{padding-block:clamp(10px,2vw,24px) clamp(36px,6vh,64px)}
 .nx .phero.ill-top h1,.nx .phero.ill-top .which,.nx .phero.ill-top .lede{color:var(--ink)}
 .nx .room img.ill-card{background:#F6F4EF;object-fit:contain}
+/* 12/17 evening (Study 6): the breath as a felt moment: a gold ring over the Oak Creek pebbles, the count in place of "Ready", brighter as it fills */
+.nx .ring i{border:2px solid rgba(209,166,60,.85);box-shadow:0 0 34px rgba(209,166,60,.22)}
+.nx .ring b{background:url(/media/next/breath-pebbles.jpg) center/cover;box-shadow:0 0 0 2px rgba(209,166,60,.9),0 0 40px rgba(209,166,60,.35);filter:brightness(.75)}
+.nx .ring span{text-shadow:0 1px 10px rgba(0,0,0,.7)}
+.nx .ring small{text-shadow:0 1px 6px rgba(0,0,0,.8)}
