@@ -66,7 +66,8 @@
     bar.querySelector('button').addEventListener('click', function(){ var b = document.querySelector('.ap-burger'); if (b) b.click(); });
     document.body.appendChild(bar); document.documentElement.classList.add('has-thumb');
     // on a page that opens with a film ([data-bar-wait] on the opening), the bar waits for the first scroll, so the opening holds one button
-    var wait = document.querySelector('[data-bar-wait]');
+    // on a laptop-width screen the header already holds the menu, so the floating bar waits for the first scroll on every page (it sat on the first heading)
+    var wait = document.querySelector('[data-bar-wait]') || (window.matchMedia && matchMedia('(min-width: 900px)').matches);
     if (wait) {
       bar.style.transition = 'transform .45s ease, opacity .45s ease';
       var show = function(){ var on = (window.scrollY || document.documentElement.scrollTop) > Math.min(innerHeight * .35, 260);
