@@ -407,3 +407,9 @@
 .nx .phero.full .lede{max-width:36rem;text-shadow:0 1px 12px rgba(0,0,0,.35)}
 .nx .ill-mean{font-size:.88rem;line-height:1.45;color:rgba(38,39,35,.72);margin-top:.5rem}
 .nx .dark .ill-mean{color:rgba(255,255,255,.72)}
+/* 12/18 Tony: "there are many of me at canyons" / "and in circles" / "and presenting" / "what ever evokes the most of everything we are building" */
+.nx .tony-life .tl-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.2vw,16px);margin-top:clamp(20px,3vw,32px)}
+.nx .tony-life figure{margin:0;position:relative;border-radius:12px;overflow:hidden;background:#14110e}
+.nx .tony-life img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+.nx .tony-life figcaption{position:absolute;left:0;right:0;bottom:0;padding:2.2rem .9rem .8rem;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.6));color:#fff;font-family:var(--display);font-weight:700;font-size:clamp(.95rem,.88rem + .3vw,1.12rem)}
+@media (max-width:760px){.nx .tony-life .tl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
