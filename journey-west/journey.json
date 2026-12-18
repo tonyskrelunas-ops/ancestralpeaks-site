@@ -257,7 +257,7 @@
     }
    ],
    "words": "words/journey-west.json",
-   "peaks": {"src": "https://members.ancestralpeaks.com/p/tastes-2026-12-13/journey-west-taste.mp4", "length": 326.5, "words": "words/journey-west.json", "note": "That was the first five minutes. The whole road, fourteen stations and 38 minutes, opens in full for members.", "full": {"src": "media/journey-west.mp4", "length": 2306.01, "words": "words/journey-west.json"}, "tasteLabel": "First 5 min free", "tasteNote": " · the first five minutes", "gift": {"src": "https://members.ancestralpeaks.com/p/g-6ad16ac33a527143f99b722a/journey-west.mp4", "length": 2306.01, "before": 1797198000000}}
+   "peaks": {"src": "https://members.ancestralpeaks.com/p/tastes-2026-12-18/journey-west-taste-5min.mp4", "length": 303.0, "words": "words/journey-west.json", "note": "That was the first five minutes. The whole road, fourteen stations and 38 minutes, opens in full for members.", "full": {"src": "media/journey-west.mp4", "length": 2306.01, "words": "words/journey-west.json"}, "tasteLabel": "First 5 min free", "tasteNote": " · the first five minutes", "gift": {"src": "https://members.ancestralpeaks.com/p/g-6ad16ac33a527143f99b722a/journey-west.mp4", "length": 2306.01, "before": 1797198000000}}
   },
   {
    "id": "journey-east",

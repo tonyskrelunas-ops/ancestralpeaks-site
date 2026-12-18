@@ -422,6 +422,7 @@ body.wait .vis,body.wait .own,body.open .vis,body.closed .own,[hidden]{display:n
  }
 }
 </script>
+<style>.fmd-lost a{color:#d9b56c;text-decoration:underline;text-underline-offset:3px}</style>
 </head>
 <body class="wait">
 <header data-ap-nav data-active="/books/"></header>
@@ -1135,6 +1136,7 @@ body.wait .vis,body.wait .own,body.open .vis,body.closed .own,[hidden]{display:n
   use(window.FM_ED); frame(); drawList(); show(0);
   var L = window.FMLock;
   if (L) FMLock.door($('door'));
+  (function () { var b = $('door') && $('door').querySelector('.fmd'); if (b) b.insertAdjacentHTML('beforeend', '<p class="fmd-lost">Lost the email with your link? <a href=\"https://ancestralwatch.com/open-your-book/#lost\">Here is how to find it again.</a></p>'); })();   // 12/18: the way back for a lost receipt
   (L ? L.load() : Promise.resolve(null)).then(function (book) {
     if (!book) {
       body.className = 'closed';
