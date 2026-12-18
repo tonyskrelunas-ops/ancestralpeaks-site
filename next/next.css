@@ -301,3 +301,5 @@
 .nx .tr-slide figcaption{margin-top:.7rem;max-width:44rem;line-height:1.5;font-size:1.02rem}
 .nx .dark .acts .quiet{color:#fff}
 .nx .dark .price{color:var(--gold)}
+.nx .tr-slide.tall img{max-width:620px}
+.nx .tr-slide figcaption{font-size:1rem !important}
