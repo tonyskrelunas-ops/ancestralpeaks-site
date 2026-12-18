@@ -205,3 +205,12 @@
 .nx .creds{margin-top:clamp(22px,3vw,34px);padding-top:1rem;border-top:2px solid #A4431F;font-size:.98rem;line-height:1.5;color:var(--ink)}
 .nx .welcome-link{margin-top:1rem}
 @media (max-width:760px){.nx .what{grid-template-columns:1fr}}
+/* 12/17 evening: his own book illustrations (ink on white), set on the light bands, one per section */
+.nx .ill{display:block;width:100%;max-width:620px;height:auto;margin:0 0 1.6rem;mix-blend-mode:multiply}
+.nx .ill-ring{max-width:240px;margin:1.4rem 0 .4rem}
+.nx .ill-wide{max-width:560px}
+.nx .ill-small{max-width:220px;margin:.4rem 0 .6rem}
+.nx .ill-card{background:#F6F4EF;object-fit:contain !important}
+.nx .dark .story figure:has(.ill-card),.nx .story figure:has(.ill-card){background:#F6F4EF}
+.inside.doors4 .room .pic{background:#F6F4EF}
+.inside.doors4 .room .pic img{object-fit:contain;padding:6% 4%}
