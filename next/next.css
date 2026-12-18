@@ -273,3 +273,5 @@
 .nx .coming .eyebrow{margin:0}
 .nx .coming p{margin:0;line-height:1.5}
 .nx .coming b{display:block}
+.nx .card .btn{white-space:normal;text-align:center;max-width:100%;line-height:1.25}
+.nx .foodway .ill-card{background:transparent !important;mix-blend-mode:multiply;box-shadow:none}
