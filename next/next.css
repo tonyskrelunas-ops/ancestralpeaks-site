@@ -218,7 +218,8 @@
 .nx .fl-light .fl-title{color:var(--ink)}
 .nx .fl-light .lede,.nx .fl-light .morning{color:var(--ink)}
 .nx .phero.ill-top{background:#E3CBB7;color:var(--ink);min-height:auto;flex-direction:column;align-items:stretch;padding-top:calc(var(--bar-h,64px) + 18px)}
-.nx .phero.ill-top>img{position:static;inset:auto;z-index:auto;width:min(980px,100%);height:auto;object-fit:contain;mix-blend-mode:multiply;margin:0 auto;display:block}
+.nx .phero.ill-top picture{display:block;position:static}
+.nx .phero.ill-top img{position:static;inset:auto;z-index:auto;width:min(980px,100%);height:auto;object-fit:contain;mix-blend-mode:multiply;margin:0 auto;display:block}
 .nx .phero.ill-top .shade{display:none}
 .nx .phero.ill-top .copy{padding-block:clamp(10px,2vw,24px) clamp(36px,6vh,64px)}
 .nx .phero.ill-top h1,.nx .phero.ill-top .which,.nx .phero.ill-top .lede{color:var(--ink)}
