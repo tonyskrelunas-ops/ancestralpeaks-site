@@ -336,3 +336,4 @@
 .nx .wf-end{max-width:44rem;margin:1.4rem auto 0;text-align:center}
 .nx .wf-end .acts{justify-content:center}
 .nx .foodway figure{background:transparent !important;box-shadow:none !important}
+.nx .band.dark .in > .price,.nx .band.dark .price{color:var(--gold)}
