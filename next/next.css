@@ -255,3 +255,21 @@
 @media (max-width:760px){.inside.doors4 .keepers-row{grid-template-columns:1fr 1fr}}
 .price small{font-size:.62em;font-weight:600;opacity:.8}
 .nx .ill-fig ~ .from{margin-bottom:clamp(26px,4vw,44px)}
+/* 12/17 evening, Tony's choices: the guided weekend, the group offer, the foodway band, the coming books */
+.nx .incl{margin:.2rem 0 0;padding:0;list-style:none;display:grid;gap:.45rem}
+.nx .incl li{position:relative;padding-left:1.3rem;line-height:1.45}
+.nx .incl li::before{content:"";position:absolute;left:0;top:.6em;width:.55rem;height:.55rem;border-radius:50%;background:var(--gold)}
+.nx .card .incl li{color:rgba(38,39,35,.85)}
+.nx .dark .incl{margin:1.2rem 0 .4rem;font-size:clamp(1.05rem,1rem + .3vw,1.2rem)}
+.nx .card.group{background:#22372E;color:#F2EEE8;box-shadow:0 0 0 2px var(--gold) inset}
+.nx .card.group h3{color:#fff}
+.nx .card.group p{color:rgba(255,255,255,.86)}
+.nx .card.group .price{color:var(--gold);font-size:1.12rem;line-height:1.35}
+.nx .card.group .tag{margin:0;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.nx .band .in > .price{font-family:var(--display);font-weight:700;font-size:clamp(1.2rem,1.05rem + .6vw,1.5rem);margin:1rem 0;color:var(--ink)}
+.nx .foodway .reads{margin-top:1rem;line-height:1.6}
+.nx .foodway .reads a{margin-right:.2rem}
+.nx .coming{margin-top:clamp(22px,3vw,34px);padding-top:clamp(16px,2vw,22px);border-top:1px solid rgba(38,39,35,.18);display:grid;gap:.6rem;max-width:44rem}
+.nx .coming .eyebrow{margin:0}
+.nx .coming p{margin:0;line-height:1.5}
+.nx .coming b{display:block}
