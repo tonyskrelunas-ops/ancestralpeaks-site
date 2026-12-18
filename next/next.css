@@ -234,3 +234,23 @@
 .tsq.bb .bb-page.on{transition:opacity .7s ease .45s, transform .7s ease .45s}
 /* the safety line on light cards and bands */
 .nx .room .safety,.nx .paper .safety,.nx .sand .safety,.nx .stone .safety{color:rgba(38,39,35,.78);font-size:.88rem;line-height:1.45;margin-top:.5rem}
+/* 12/17, Tony: "i like deep seeks recommendations" (STUDY 11): his drawings captioned with their book; his book lines at the doors; the keepers below */
+.nx .ill-fig{margin:0 0 1.4rem;max-width:min(46%,420px)}
+.nx .ill-fig .ill{margin:0;max-width:100%}
+.nx .ill-fig figcaption,.nx .ill-cap{font-size:.82rem;color:rgba(38,39,35,.66);margin-top:.35rem;text-align:left}
+@media (max-width:620px){.nx .ill-fig{max-width:78%}}
+.nx .phero.ill-top img{width:min(720px,92%)}
+.nx .phero.ill-top .ill-cap{width:min(720px,92%);margin:.2rem auto 0}
+.inside.doors4 .bookline{font-family:var(--display,inherit);font-weight:700;font-size:1.08rem;line-height:1.28;color:#fff;margin:.2rem 0 .7rem}
+.inside.doors4 .bookline span{display:block;margin-top:.35rem;font-family:inherit;font-weight:500;font-size:.8rem;color:rgba(255,255,255,.62)}
+.inside.doors4 .keepers{margin-top:clamp(26px,3vw,40px);border-top:1px solid rgba(255,255,255,.14);padding-top:1.2rem}
+.inside.doors4 .keepers .eyebrow{margin:0 0 .8rem}
+.inside.doors4 .keepers-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.inside.doors4 .keeper{display:flex;align-items:center;gap:.7rem;min-width:0}
+.inside.doors4 .keeper p{margin:0;font-size:.86rem;line-height:1.35;color:rgba(255,255,255,.78)}
+.inside.doors4 .keeper b{color:#fff}
+.inside.doors4 .kface{flex:0 0 52px;width:52px;height:52px;display:block}
+.inside.doors4 .kface svg,.inside.doors4 .kface img{width:52px;height:52px;border-radius:50%;display:block}
+.inside.doors4 .kface i{display:none}
+@media (max-width:760px){.inside.doors4 .keepers-row{grid-template-columns:1fr 1fr}}
+.price small{font-size:.62em;font-weight:600;opacity:.8}
