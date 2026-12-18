@@ -3,6 +3,7 @@
 (function(){
   var $ = function(s, r){ return (r || document).querySelector(s); };
   // the menu and the floating bar live in /next/menu.js (one place); this file runs the page: the film, the breath, First Light
+  AP.season = function(){};   // no dated banner at the top; the founding line sits in the membership card (Tony's decision on dates is pending)
 
   // the opening: one slow, silent film, the tall cut on a phone and the wide cut on a wider screen
   var film = $('.film[data-l]');
