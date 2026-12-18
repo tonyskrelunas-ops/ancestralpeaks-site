@@ -21,8 +21,8 @@
   // the menu: the four doors first, then every room as the site already lists them; only the doors and Membership sit on the laptop bar
   var doors = [
     { href: DOORS.story,    label: 'The vitality of a Far Messenger', short: 'Story',    group: 'The four doors', bar: true, ic: 'journey',  desc: 'Who they were, what they carried, how they lived' },
-    { href: DOORS.change,   label: 'How it can transform your life',  short: 'Change',   group: 'The four doors', bar: true, ic: 'mountain', desc: 'What living their way can change for you' },
-    { href: DOORS.practice, label: 'Purpose and resilience',          short: 'Begin', group: 'The four doors', bar: true, ic: 'practice', desc: 'Begin with the tools, then go deeper' },
+    { href: DOORS.change,   label: 'How it can transform your life',  short: 'Change',   group: 'The four doors', bar: true, ic: 'mountain', desc: 'For the hard day, for leaving home, for your work' },
+    { href: DOORS.practice, label: 'Purpose and resilience',          short: 'Begin', group: 'The four doors', bar: true, ic: 'practice', desc: 'Begin free with First Light, then go deeper' },
     { href: DOORS.tools,    label: 'Tools for the moment',            short: 'Tools',    group: 'The four doors', bar: true, ic: 'listen',   desc: 'Sound, meditation, recovery and workouts, right now' }
   ];
   var rooms = (AP.pages || []).filter(function(p){ return !doors.some(function(d){ return d.href === p.href; }); }).map(function(p){
