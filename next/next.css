@@ -254,3 +254,4 @@
 .inside.doors4 .kface i{display:none}
 @media (max-width:760px){.inside.doors4 .keepers-row{grid-template-columns:1fr 1fr}}
 .price small{font-size:.62em;font-weight:600;opacity:.8}
+.nx .ill-fig ~ .from{margin-bottom:clamp(26px,4vw,44px)}
