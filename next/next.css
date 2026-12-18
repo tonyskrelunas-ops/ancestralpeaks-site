@@ -350,3 +350,4 @@
 .nx .well p.aside{font-family:var(--text);font-weight:400;font-size:1rem;color:rgba(38,39,35,.7)}
 .nx .ember .fig-note{margin-top:1rem;font-size:.9rem;color:rgba(255,255,255,.7)}
 .nx .tony-short .cred{margin-top:.8rem;font-size:.98rem;color:rgba(38,39,35,.75)}
+.nx .why-band .day-line{margin-top:.9rem;font-family:var(--display);font-weight:600;font-size:clamp(1.02rem,.95rem + .4vw,1.22rem);color:#A4431F}
