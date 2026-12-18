@@ -304,3 +304,24 @@
 .nx .tr-slide.tall img{max-width:620px}
 .nx .tr-slide figcaption{font-size:1rem !important}
 .nx .faces .pface{display:block;height:clamp(96px,9vw,120px);width:auto;max-width:100%;mix-blend-mode:multiply;margin:0 0 .9rem}
+
+/* 12/18: the shorter home, Meet Tony, the team roster */
+.nx .bb-note{margin:.7rem 0 0;color:rgba(255,255,255,.86);font-size:.98rem;line-height:1.4}
+.nx .home-books .covers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.6vw,18px);margin-top:1.4rem;max-width:36rem}
+.nx .home-books .covers a,.nx .home-books .covers span{display:block;border-radius:6px;overflow:hidden;box-shadow:0 6px 18px rgba(16,11,13,.18)}
+.nx .home-books .covers img{width:100%;display:block;aspect-ratio:2/3;object-fit:cover}
+.nx .home-links{margin-top:1.2rem;display:flex;flex-wrap:wrap;gap:.4rem .9rem;align-items:center}
+.nx .tony-short .lede{max-width:40rem}
+.nx .behind .proofs{margin-top:1.4rem}
+.nx .tr-roster{list-style:none;padding:0;margin:1.2rem 0 1rem;display:grid;gap:.55rem;max-width:44rem}
+.nx .tr-roster li{border-left:3px solid var(--gold);padding-left:.8rem;font-size:clamp(1.02rem,.98rem + .25vw,1.15rem);line-height:1.45}
+.nx .lived-day{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(20px,4vw,56px);align-items:center;margin-top:clamp(20px,3vw,36px)}
+.nx .lived-ill{margin:0}.nx .lived-ill img{width:100%;height:auto;display:block;mix-blend-mode:multiply}
+.nx .lived-ill figcaption{font-size:.85rem;opacity:.75;margin-top:.4rem}
+.nx .lived-steps{margin:.8rem 0 0;padding-left:1.3rem;display:grid;gap:.65rem}
+.nx .lived-steps li{line-height:1.5;font-size:clamp(1.02rem,.98rem + .25vw,1.15rem)}
+.nx .lived-three{margin-top:clamp(28px,4vw,44px)}
+.nx .lived-three .room .q{margin-top:.8rem;font-family:var(--display);font-weight:600;line-height:1.3}
+.nx .lived-three .room .src{margin-top:.2rem;font-size:.85rem;opacity:.75}
+.nx .lived-three .room .try{margin-top:.9rem}
+@media (max-width:760px){.nx .lived-day{grid-template-columns:1fr}.nx .lived-ill{max-width:22rem}}

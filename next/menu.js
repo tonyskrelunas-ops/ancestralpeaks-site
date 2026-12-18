@@ -1,6 +1,6 @@
 /* THE MENU, IN ONE PLACE (12/17/2026). DeepSeek's menu, chosen by Tony through Austėja:
      phone bar:   Begin · Tools · Change · Story · Join · More   (DeepSeek's final, STUDY 10)   (hidden on the opening film; it rises after the first scroll)
-     laptop bar:  the mark (Home) · Story · Change · Begin · Tools · Membership · More, and "Start free" on the right
+     laptop bar:  the mark (Home) · Story · Change · Begin · Tools · Membership · More, and "First Light" on the right (12/18; it leads to the same free start, /begin/)
    It keeps the site's own menu machinery in /shared/site.js unchanged: the visitor and member welcome, "What do you need today?",
    every room, and the foot. The four doors are added to it as the first group.
    Load it right after /shared/site.js. TO GO LIVE: change the addresses in DOORS below (see "GO LIVE — the exact steps" in Dropbox). */
@@ -23,7 +23,7 @@
     { href: DOORS.story,    label: 'The vitality of a Far Messenger', short: 'Story',    group: 'The four doors', bar: true, ic: 'journey',  desc: 'Who they were, what they carried, how they lived' },
     { href: DOORS.change,   label: 'How it can transform your life',  short: 'Change',   group: 'The four doors', bar: true, ic: 'mountain', desc: 'What living their way can change for you' },
     { href: DOORS.practice, label: 'Purpose and resilience',          short: 'Begin', group: 'The four doors', bar: true, ic: 'practice', desc: 'Begin with the tools, then go deeper' },
-    { href: DOORS.tools,    label: 'Tools for the moment',            short: 'Tools',    group: 'The four doors', bar: true, ic: 'listen',   desc: 'Sound, meditation, healing and workouts, right now' }
+    { href: DOORS.tools,    label: 'Tools for the moment',            short: 'Tools',    group: 'The four doors', bar: true, ic: 'listen',   desc: 'Sound, meditation, recovery and workouts, right now' }
   ];
   var rooms = (AP.pages || []).filter(function(p){ return !doors.some(function(d){ return d.href === p.href; }); }).map(function(p){
     var q = {}; for (var k in p) q[k] = p[k];
@@ -39,7 +39,7 @@
     var h = nav.call(AP, host, opts);
     if (!h) return h;
     var mark = h.querySelector('.ap-mark'); if (mark) mark.href = AP.href(DOORS.home);
-    var btn = h.querySelector('.acts .btn'); if (btn) { btn.href = AP.href(DOORS.start); btn.innerHTML = 'Start free <span class="arrow">&rarr;</span>'; btn.classList.add('ap-start'); }
+    var btn = h.querySelector('.acts .btn'); if (btn) { btn.href = AP.href(DOORS.start); btn.innerHTML = 'First Light <span class="arrow">&rarr;</span>'; btn.classList.add('ap-start'); }
     var more = h.querySelector('.ap-burger b'); if (more) more.textContent = 'More';
     return h;
   };
