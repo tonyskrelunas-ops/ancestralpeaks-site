@@ -303,3 +303,4 @@
 .nx .dark .price{color:var(--gold)}
 .nx .tr-slide.tall img{max-width:620px}
 .nx .tr-slide figcaption{font-size:1rem !important}
+.nx .faces .pface{display:block;height:clamp(96px,9vw,120px);width:auto;max-width:100%;mix-blend-mode:multiply;margin:0 0 .9rem}
