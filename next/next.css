@@ -337,3 +337,8 @@
 .nx .wf-end .acts{justify-content:center}
 .nx .foodway figure{background:transparent !important;box-shadow:none !important}
 .nx .band.dark .in > .price,.nx .band.dark .price{color:var(--gold)}
+
+/* 12/18 Tony: "It misses the point" — the why, in his own words, right after the opening */
+.nx .why-band h2{max-width:22ch;text-wrap:balance}
+.nx .why-band .from{margin-top:.7rem;font-size:.95rem;letter-spacing:.02em;color:rgba(38,39,35,.66)}
+.nx .why-band .why-last{font-weight:600;color:var(--ink)}
