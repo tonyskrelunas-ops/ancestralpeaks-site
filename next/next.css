@@ -204,3 +204,4 @@
 .nx .safety{margin-top:.8rem;font-size:.92rem;line-height:1.5;color:rgba(255,255,255,.78);max-width:30rem}
 .nx .creds{margin-top:clamp(22px,3vw,34px);padding-top:1rem;border-top:2px solid #A4431F;font-size:.98rem;line-height:1.5;color:var(--ink)}
 .nx .welcome-link{margin-top:1rem}
+@media (max-width:760px){.nx .what{grid-template-columns:1fr}}
