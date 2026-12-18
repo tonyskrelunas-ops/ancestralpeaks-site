@@ -275,3 +275,20 @@
 .nx .coming b{display:block}
 .nx .card .btn{white-space:normal;text-align:center;max-width:100%;line-height:1.25}
 .nx .foodway .ill-card{background:transparent !important;mix-blend-mode:multiply;box-shadow:none}
+/* 12/17 7:30 pm: the group offer with weight, the weekend's three steps */
+.nx .offer.four{grid-template-columns:repeat(3,minmax(0,1fr))}
+.nx .card.group{grid-column:1/-1;display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(18px,3vw,40px);align-items:start;padding:clamp(26px,3.4vw,44px)}
+.nx .card.group h3{font-size:clamp(1.6rem,1.2rem + 1.4vw,2.4rem);margin:.3rem 0 .8rem}
+.nx .card.group .g-head p,.nx .card.group .g-side p{margin:0 0 .75rem}
+.nx .card.group .g-lead{font-size:1.12rem;color:#fff !important;font-weight:600}
+.nx .card.group .proof{font-size:.95rem;padding-left:.8rem;border-left:2px solid var(--gold)}
+.nx .card.group .acts{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;align-items:center}
+.nx .card.group .acts .quiet{color:#fff}
+.nx .unfolds{margin-top:.5rem}
+.nx .unfolds .eyebrow{margin:0 0 .4rem;font-size:.78rem}
+.nx .unfolds ol{margin:0;padding-left:1.2rem;display:grid;gap:.4rem}
+.nx .unfolds li{line-height:1.45;font-size:.95rem}
+.nx .card .unfolds li{color:rgba(38,39,35,.85)}
+.nx .lede.proof{padding-left:.9rem;border-left:2px solid var(--gold)}
+@media (max-width:1100px){.nx .offer.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.nx .offer.four{grid-template-columns:1fr}.nx .card.group{grid-template-columns:1fr}}
