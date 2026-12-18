@@ -20,13 +20,34 @@
 
   // the menu: the four doors first, then every room as the site already lists them; only the doors and Membership sit on the laptop bar
   var doors = [
-    { href: DOORS.story,    label: 'The vitality of a Far Messenger', short: 'Story',    group: 'The four doors', bar: true, ic: 'journey',  desc: 'Who they were, what they carried, how they lived' },
-    { href: DOORS.change,   label: 'How it can transform your life',  short: 'Change',   group: 'The four doors', bar: true, ic: 'mountain', desc: 'For the hard day, for leaving home, for your work' },
-    { href: DOORS.practice, label: 'Purpose and resilience',          short: 'Begin', group: 'The four doors', bar: true, ic: 'practice', desc: 'Begin free with First Light, then go deeper' },
-    { href: DOORS.tools,    label: 'Tools for the moment',            short: 'Tools',    group: 'The four doors', bar: true, ic: 'listen',   desc: 'Sound, meditation, recovery and workouts, right now' }
+    { href: DOORS.story,    label: 'The vitality of a Far Messenger', short: 'Story',    group: 'The four doors', bar: true, ic: 'journey',  desc: 'They crossed desert and ocean carrying a people’s knowledge. How they lived, and how they arrived whole.' },
+    { href: DOORS.change,   label: 'How it can transform your life',  short: 'Change',   group: 'The four doors', bar: true, ic: 'mountain', desc: 'For the hard day, the night before, the year you leave home, and your work.' },
+    { href: DOORS.practice, label: 'Purpose and resilience',          short: 'Begin', group: 'The four doors', bar: true, ic: 'practice', desc: 'First Light each morning, and the eleven-minute Morning Water the day you sign up. Free.' },
+    { href: DOORS.tools,    label: 'Tools for the moment',            short: 'Tools',    group: 'The four doors', bar: true, ic: 'listen',   desc: 'For tonight, or the hour before: sound, meditation, recovery and workouts.' }
   ];
+  // 12/18 Tony: "The menu too doesnt seem to evoke wnating to learn more.. and they dont do the content justice", then "we still keep it to a few but better explain".
+  // STUDY 20 (DeepSeek, Gemini, Fable): the same rooms, names and order; only each room's line names what is really inside. Test site only.
+  var DESC = {
+    '/journey-west/':    'Guided meditations, sound baths and walking journeys, with Nalu. It opens on a round sound sanctuary in the high desert.',
+    '/practice/':        'In for four, hold for four, out for six, hold for four, over the creek. A minute and a half. Most people start here.',
+    '/heal-the-healer/': 'For the people who carry others. Six guides laid out as one day, from Peak State through Mile 95 to Basecamp.',
+    '/mountain-within/': 'Three short films: Leaving Home, The Hard Day, A Good Relationship with Stress.',
+    '/workouts/':        'The Push and the long workouts, recorded in a Tokyo training room, with music and a coach on the beat.',
+    '/weeks/':           'One training a week, in order. Week one is waiting.',
+    '/listen/#with-you': 'A coach in your ear for the workout, the long road and the night.',
+    '/listen/':          'Every session and voice note in one place. Press play and put the phone down.',
+    '/reading/':         'Why it works: the writings, the science and the research behind the day.',
+    '/films/':           'The novels as short films. Begin with Settle Yourself First.',
+    '/books/':           'Three ways into the novels: The Walk Home, Sit at the Fire, Arrive Whole.',
+    '/stone-breath/':    'The book as twenty-two days, read aloud. One day at a sitting.',
+    '/play/':            'Koi-Koi, Vakaronė, The Elders’ Table and more, and a story by the fire to end the day.',
+    '/work/':            'Tony and his team, for your team, company or board.',
+    '/':                 'The front door.',
+    '/gift/':            'A year of Peaks for someone carrying a lot.'
+  };
   var rooms = (AP.pages || []).filter(function(p){ return !doors.some(function(d){ return d.href === p.href; }); }).map(function(p){
     var q = {}; for (var k in p) q[k] = p[k];
+    if (DESC[p.href]) q.desc = DESC[p.href];
     q.bar = p.href === DOORS.join ? 'new' : false;          // Membership stays on the bar until someone is a member
     if (p.href === DOORS.join) q.short = 'Membership';
     return q;
