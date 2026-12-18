@@ -415,3 +415,5 @@
 @media (max-width:760px){.nx .tony-life .tl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .nx .tony-life .tl-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
 @media (max-width:760px){.nx .tony-life .tl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nx .tony-life figure:first-child{grid-column:1/-1}.nx .tony-life figure:first-child img{aspect-ratio:4/3}}
+.nx .tony-life .tl-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.nx .tony-life .tl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
