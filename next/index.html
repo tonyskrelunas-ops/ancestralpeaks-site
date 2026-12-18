@@ -1,37 +1,827 @@
 <!doctype html>
 <html lang="en" data-root="">
 <head>
-<!-- THE FOUR DOORS, a test site (12/17/2026). Tony after his call with two CEOs who are Peaks members, and his brief of the
-     same day: a short home built around the far messengers, four doors into what already exists, one free start.
-     Hidden from search. The live home is untouched. -->
+<!-- THE FOUR DOORS HOME (12/17/2026), built on the live home of 12/9-12/10 (its look, the billboard, the rooms kept by the characters).
+     Test site, hidden from search. To go live: see "GO LIVE — the exact steps (12-17).txt" in Dropbox, peaks-four-doors-2026-12-17. -->
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>We are the far messengers now | Ancestral Peaks</title>
-<meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Every people on earth raised someone to carry its knowledge across hard ground. We call them the far messengers. Ancestral Peaks is their daily practice.">
-<link rel="preload" as="image" href="/media/next/opening-crossing-p.jpg" media="(max-aspect-ratio:1/1)">
+<meta name="robots" content="noindex, nofollow"><!-- GO-LIVE: remove this line -->
 <link rel="preload" as="image" href="/media/next/opening-crossing-l.jpg" media="(min-aspect-ratio:1/1)">
+<link rel="preload" as="image" href="/media/next/opening-crossing-p.jpg" media="(max-aspect-ratio:1/1)">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>You are the far messenger · Ancestral Peaks</title>
+<meta name="description" content="For the one who is settled and wants tools to cross hard ground, to do even more, and to make a difference for the generations to come. A morning practice by the water.">
 <link rel="stylesheet" href="/shared/site.css?v=1208p">
-<link rel="stylesheet" href="/next/next.css?v=9">
-<script>window.AP_NO_GATE = true; document.documentElement.dataset.noinit = '1';</script>
+<style>
+/* ===== HOME PAGE, 11/26. Shorter, with one promise and one button on the first screen. The night, the gold, the mark and
+   the opening film stay. The pictures are people carrying and being carried: the relay, the keepers after a long night,
+   the dawn run, the stone passed hand to hand, the circle of lamps. The quoted lines are word for word from the books. ===== */
+html,body{background:var(--night)}
+body{color:#F2EEE8}
+section{position:relative}
+.h-in{max-width:1320px;margin:0 auto;padding-inline:var(--gutter)}
+.h-sec{padding-block:clamp(48px,5vw,72px)}
+.h-sec h2{font-size:clamp(2.2rem,4.6vw,4.2rem);line-height:1;color:#fff}
+.h-sec .p{margin-top:1rem;max-width:36rem;color:rgba(255,255,255,.8);line-height:1.55}
+.q{font-family:var(--display);font-weight:600;font-size:clamp(1.35rem,1.05rem + 1.3vw,2.1rem);line-height:1.16;letter-spacing:-.018em;color:#fff;text-wrap:balance}
+.q.big{font-weight:800;font-size:clamp(2.1rem,4.4vw,4rem);line-height:1;letter-spacing:-.028em}
+.src{margin-top:.8rem;font-size:.9rem;font-weight:600;color:var(--gold)}
+.btn.gold{background:var(--gold);color:var(--night);font-weight:700}
+.btn.gold:hover{background:#E2BB58}
+.btn.line{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.42)}
+.btn.line:hover{background:rgba(255,255,255,.1)}
+.wk-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}   /* 12/5 Tony: "Its needs to be in the first area" */
+.tl{color:#fff;font-weight:600;text-decoration:none;border-bottom:1.5px solid var(--gold);padding-bottom:2px}
+.tl:hover{color:var(--gold)}
+[id]{scroll-margin-top:calc(var(--bar-h) + 8px)}
+
+/* ---------- the opening: the film, his headline, one promise, one button ---------- */
+.arrive{min-height:100svh;display:flex;align-items:flex-end;background:var(--night);color:#fff;overflow:hidden;isolation:isolate}
+.arrive .film{position:absolute;inset:0;z-index:0;overflow:hidden;background:var(--night)}
+.arrive .film .shot{position:absolute;inset:0;opacity:0;transform-origin:50% 50%;will-change:opacity,transform}
+.arrive .film .shot:first-child{opacity:1}
+.arrive .film .shot>img,.arrive .film .shot>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%);background:var(--night)}
+.arrive .film .shade{position:absolute;inset:0;z-index:7;pointer-events:none;background:linear-gradient(90deg,rgba(16,11,13,.86) 0%,rgba(16,11,13,.6) 30%,rgba(16,11,13,.12) 58%,rgba(16,11,13,0) 74%),linear-gradient(180deg,rgba(16,11,13,.5) 0%,rgba(16,11,13,0) 22%,rgba(16,11,13,0) 52%,rgba(16,11,13,.92) 100%)}
+.arrive .copy{position:relative;z-index:3;width:100%;padding:calc(var(--bar-h) + 40px) var(--gutter) clamp(96px,13vh,140px)}
+.arrive h1{font-size:clamp(3rem,7.6vw,7.4rem);max-width:11ch;letter-spacing:-.035em;line-height:.92}
+.arrive .lede{margin-top:1.4rem;max-width:35rem;font-size:clamp(1.08rem,1rem + .5vw,1.32rem);line-height:1.45;color:rgba(255,255,255,.92)}
+.arrive .acts{display:flex;flex-wrap:wrap;gap:1rem 1.6rem;margin-top:1.7rem;align-items:center}
+.arrive .acts .btn{padding:1.1em 2em;font-size:1.08rem}
+.arrive .watch{display:inline-flex;align-items:center;gap:.7em;color:#fff;font-weight:600;text-decoration:none}
+.arrive .watch i{width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(255,255,255,.6);display:grid;place-items:center}
+.arrive .watch svg{width:14px;height:14px;fill:#fff;margin-left:2px}
+.arrive .watch:hover i{border-color:var(--gold)}
+.arrive .fine{margin-top:1rem;font-size:.92rem;color:rgba(255,255,255,.7)}
+
+/* ---------- the carry, and the welcome film ---------- */
+.carry .h-in{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.3fr);gap:clamp(28px,5vw,80px);align-items:center}
+.carry .p{font-size:1.08rem}
+.carry .wf-stage{border-radius:16px;box-shadow:0 40px 90px -30px rgba(0,0,0,.9);-webkit-mask-image:none}
+.carry .wf-go .lb{font-weight:600;letter-spacing:0}
+.carry .wf-cap{margin-top:.9rem;font-size:.95rem;color:rgba(255,255,255,.7)}
+.carry .wf-cap b{color:#fff;font-weight:600}
+
+/* ---------- if you are tired: the keepers at the end of a long night ---------- */
+.tired{padding-bottom:clamp(40px,5vw,72px)}
+.tired .pair{display:grid;grid-template-columns:1.25fr 1fr;gap:6px;height:clamp(240px,40vh,360px)}
+.tired .pair>*{position:relative;overflow:hidden;height:100%}
+.tired .pair img,.tired .pair video{width:100%;height:100%;object-fit:cover}
+.tired .pair picture img{object-position:62% 30%}
+.tired .words{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.3fr);gap:clamp(20px,5vw,80px);align-items:start;padding-top:clamp(28px,4vw,56px)}
+.tired .words .q+.p{margin-top:.7rem}
+.tired .words .p{max-width:40rem;font-size:1.1rem;color:rgba(255,255,255,.86)}
+
+/* ---------- The Mountain Within ---------- */
+.mwin{padding-top:clamp(40px,5vw,72px)}
+.mwin .head{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.3fr);gap:1rem clamp(20px,5vw,80px);align-items:end;margin-bottom:clamp(22px,3vw,36px)}
+.mwin .kick,.flight .kick{margin:0 0 .7rem;font-weight:600;font-size:1rem;color:var(--gold)}
+.mwin .head .p{margin:0}
+.mwin .covers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.2vw,18px)}
+.mwin .cover{position:relative;isolation:isolate;display:block;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:#1a1512;color:#fff;text-decoration:none}
+.mwin .cover img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.mwin .cover::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(16,11,13,.72) 0%,rgba(16,11,13,0) 30%,rgba(16,11,13,.1) 48%,rgba(16,11,13,.92) 100%)}
+.mwin .cover:hover img{transform:scale(1.05)}
+.mwin .part,.mwin .dur{position:absolute;top:14px;font-size:.86rem;font-weight:600;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.mwin .part{left:16px;color:#F0CF7A}
+.mwin .dur{right:16px;color:rgba(255,255,255,.92)}
+.mwin .t{position:absolute;left:16px;right:16px;bottom:16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.3rem 1rem;align-items:end}
+.mwin .t b{font-family:var(--display);font-weight:800;font-size:clamp(1.3rem,2vw,1.9rem);line-height:1;letter-spacing:-.02em}
+.mwin .t .sub{grid-column:1;font-size:.92rem;line-height:1.35;color:rgba(255,255,255,.86)}
+.mwin .go{grid-column:2;grid-row:1 / span 2;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--night)}
+.mwin .go svg{width:18px;height:18px;fill:currentColor;margin-left:2px}
+.mwin .foot{display:flex;flex-wrap:wrap;gap:.9rem 1.6rem;align-items:center;padding-top:clamp(18px,2.2vw,28px)}
+.mwin .help{flex:1 1 26rem;margin:0;font-size:.86rem;line-height:1.5;color:rgba(255,255,255,.66)}
+.mwin .help a{color:inherit}
+
+/* ---------- First Light: the dawn run ---------- */
+.flight{isolation:isolate;overflow:hidden;color:#fff}
+.flight .bg{position:absolute;inset:0;z-index:-1}
+.flight .bg .ap-loop{width:100%;height:100%;background:var(--night)}
+.flight .bg .ap-loop video,.flight .bg .ap-loop img{object-position:20% 40%}
+.flight .bg::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(16,11,13,1) 0%,rgba(16,11,13,.25) 22%,rgba(16,11,13,.2) 60%,rgba(16,11,13,1) 100%),linear-gradient(90deg,rgba(16,11,13,.88) 0%,rgba(16,11,13,.6) 34%,rgba(16,11,13,0) 62%)}
+.flight .fl-wrap{display:grid;grid-template-columns:minmax(0,46rem);gap:clamp(18px,2vw,26px);padding-block:clamp(80px,8vw,116px) clamp(48px,5vw,72px)}
+.flight h2{font-size:clamp(2.4rem,4.6vw,4.2rem);margin-top:1.1rem}
+.flight .lede{margin:1rem 0 0;max-width:32rem;font-size:clamp(1.05rem,1rem + .4vw,1.24rem);line-height:1.45;color:rgba(255,255,255,.92)}
+.flight .card{background:rgba(16,11,13,.82);border:1px solid rgba(255,255,255,.16);border-top:2px solid var(--gold);border-radius:16px;padding:clamp(14px,1.4vw,20px)}
+.fl-form{display:grid;grid-template-columns:1fr 1.2fr auto;gap:10px 12px;align-items:end}
+.fl-form>p{grid-column:1 / -1}
+.fl-form[hidden],.fl-done[hidden]{display:none}
+.fl-form label{display:grid;gap:6px;font-size:.88rem;font-weight:600}
+.fl-form input:not(.hp){height:52px;width:100%;border-radius:12px;border:1.5px solid rgba(255,255,255,.3);background:rgba(255,255,255,.96);color:var(--ink);padding:0 14px;font:500 1rem var(--text)}
+.fl-form .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.fl-form .btn{justify-content:center;min-height:52px}
+.fl-form .err:empty{display:none}
+.fl-form .err{margin:0;font-size:.9rem;color:#F3B28A}
+.fl-form .fine{margin:0;font-size:.85rem;line-height:1.45;color:rgba(255,255,255,.74)}
+.fl-done{font-size:1.05rem}
+.fl-done b{display:block;margin-bottom:.4rem;font-family:var(--display);font-size:clamp(1.4rem,1.1rem + 1vw,1.9rem);letter-spacing:-.02em}
+.fl-done a{color:inherit}
+.fl-done .stone{margin:14px 0 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.9)}
+
+/* ---------- the breath: the stone passed hand to hand, and the ring ---------- */
+.breath .h-in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.breath .hand{border-radius:16px;overflow:hidden;aspect-ratio:16/9}
+.breath .hand .ap-loop{width:100%;height:100%}
+.breath .cap{margin-top:1.1rem;max-width:40rem}
+.breath .cap .q{font-size:clamp(1.1rem,1rem + .5vw,1.4rem);font-weight:500;line-height:1.3}
+.breath .do{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,2.4vw,36px);align-items:center;margin-top:1.6rem}
+.breath .ringbox{width:clamp(170px,17vw,240px)}
+.breath .ap-ring svg{filter:none}
+.breath .ap-ring svg>circle:nth-of-type(1){stroke:rgba(255,255,255,.16)}
+.breath .ap-ring svg>circle:nth-of-type(2),.breath .ap-ring svg>circle:nth-of-type(3){stroke:#E3BE62}
+.breath .ap-ring .word{font-size:74px}.breath .ap-ring .count{font-size:40px}
+.breath .count4{font-family:var(--display);font-weight:700;font-size:clamp(1.15rem,1rem + .6vw,1.5rem);line-height:1.2;color:#fff}
+.breath .do .btn{margin-top:1rem}
+.breath .done{margin-top:.8rem;min-height:1.4em;font-size:.95rem;color:var(--gold)}
+
+/* ---------- the Listening Room ---------- */
+.listen .head{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.3fr);gap:1rem clamp(20px,5vw,80px);align-items:end;margin-bottom:clamp(24px,3vw,40px)}
+.listen .head .p{margin:0;max-width:40rem}
+.listen .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.2vw,18px)}
+.listen .three a{position:relative;isolation:isolate;display:block;aspect-ratio:5/4;border-radius:14px;overflow:hidden;color:#fff;text-decoration:none;background:#1a1512}
+.listen .three img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.listen .three a::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(16,11,13,0) 40%,rgba(16,11,13,.9) 100%)}
+.listen .three a:hover img{transform:scale(1.05)}
+.listen .three .t{position:absolute;left:18px;right:18px;bottom:16px}
+.listen .three b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,3vw,2.8rem);line-height:1;letter-spacing:-.025em}
+.listen .three .t span{display:block;margin-top:.35rem;color:rgba(255,255,255,.86)}
+.listen .hear{display:grid;grid-template-columns:1fr 1fr auto;gap:clamp(10px,1.2vw,18px);align-items:center;margin-top:clamp(10px,1.2vw,18px)}
+.listen .ap-player{background:#1B1517;-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid rgba(255,255,255,.1)}
+/* 11/26 (Tony: "This section is tacky ... subpar"): two picture cards to begin with, one play button each, no sales lines */
+.listen .hear2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.2vw,18px);margin-top:clamp(10px,1.2vw,18px)}
+.listen .sess{position:relative;isolation:isolate;aspect-ratio:16/9;border-radius:14px;overflow:hidden;color:#fff;background:#1a1512}
+.listen .sess img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.listen .sess::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(16,11,13,.05) 30%,rgba(16,11,13,.88) 100%)}
+.listen .sess:hover img{transform:scale(1.04)}
+.listen .sess .t{position:absolute;left:20px;right:96px;bottom:18px}
+.listen .sess .k{display:block;font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+.listen .sess b{display:block;margin-top:.3rem;font-family:var(--display);font-weight:800;font-size:clamp(1.5rem,2.4vw,2.2rem);line-height:1.02;letter-spacing:-.02em}
+.listen .sess .t>span:last-child{display:block;margin-top:.35rem;color:rgba(255,255,255,.84);font-size:.98rem;line-height:1.4}
+.listen .sess .go{position:absolute;right:18px;bottom:18px;width:62px;height:62px;border-radius:50%;border:0;padding:0;cursor:pointer;background:var(--gold,#D1A63C);color:#1b1410;display:grid;place-items:center;box-shadow:0 10px 30px -10px rgba(0,0,0,.7);transition:transform .2s ease}
+.listen .sess .go:hover{transform:scale(1.06)}
+.listen .sess .go svg{width:26px;height:26px;fill:currentColor;grid-area:1/1}
+.listen .sess .go .ic-pause{display:none}
+.listen .sess.playing .go .ic-play{display:none}.listen .sess.playing .go .ic-pause{display:block}
+.listen .sess .go .ring{grid-area:1/1;position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(#fff calc(var(--p,0) * 1turn),rgba(255,255,255,.18) 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));opacity:0;transition:opacity .3s}
+.listen .sess.playing .go .ring,.listen .sess.paused .go .ring{opacity:1}
+.listen .hear-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-top:clamp(14px,1.6vw,22px)}
+.listen .hear-foot .note{margin:0;color:rgba(255,255,255,.7);font-size:.98rem}
+html.is-member .listen .mem-hide{display:none}
+
+/* ---------- Eight Weeks: the carriers of every people ---------- */
+.weeks .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem clamp(20px,5vw,80px);align-items:end;margin-bottom:clamp(24px,3vw,40px)}
+.weeks .head .p{margin:0}
+.weeks .strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.2vw,18px)}
+.weeks .week{display:block;color:#fff;text-decoration:none}
+.weeks .week picture{display:block;aspect-ratio:3/2;border-radius:14px;overflow:hidden;background:#1a1512}
+.weeks .week img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.weeks .week:hover img{transform:scale(1.05)}
+.weeks .week .t{padding:.9rem .2rem 0}
+.weeks .week small{display:block;font-size:.88rem;font-weight:600;color:var(--gold)}
+.weeks .week h3{margin-top:.3rem;font-size:clamp(1.2rem,1.8vw,1.6rem);line-height:1.04}
+.weeks .week p{margin-top:.4rem;font-size:.9rem;line-height:1.35;color:rgba(255,255,255,.84)}
+.weeks .rest{display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;justify-content:space-between;margin-top:clamp(18px,2.2vw,28px)}
+.weeks .rest p{max-width:46rem;color:rgba(255,255,255,.78)}
+
+/* ---------- the books: the circle of lamps ---------- */
+.books{isolation:isolate;overflow:hidden;min-height:min(700px,82vh);display:flex;align-items:flex-end}
+.books>.h-in{width:100%}
+.books .bg{position:absolute;inset:0;z-index:-1}
+.books .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 52%}
+.books .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,11,13,1) 0%,rgba(16,11,13,.2) 20%,rgba(16,11,13,.15) 50%,rgba(16,11,13,1) 100%),linear-gradient(90deg,rgba(16,11,13,.72) 0%,rgba(16,11,13,.2) 46%,rgba(16,11,13,.5) 100%)}
+.books .h-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:end;padding-block:clamp(90px,10vw,150px) clamp(56px,7vw,100px)}
+.books .p{color:rgba(255,255,255,.9)}
+.books .shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,24px)}
+.books .book{display:block;color:#fff;text-decoration:none}
+.books .book img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:6px;box-shadow:0 30px 60px -20px rgba(0,0,0,.9);transition:transform .5s ease}
+.books .book:hover img{transform:translateY(-6px)}
+.books .book h3{margin-top:.9rem;font-size:1.15rem}
+.books .book small{display:block;margin-top:.25rem;font-size:.88rem;color:rgba(255,255,255,.72)}
+
+/* ---------- joining: there is room ---------- */
+.join{isolation:isolate;overflow:hidden}
+.join .bg{position:absolute;inset:0 0 auto 0;height:min(760px,90%);z-index:-1}
+.join .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.join .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,11,13,1) 0%,rgba(16,11,13,.3) 22%,rgba(16,11,13,.55) 58%,rgba(16,11,13,1) 100%)}
+.join .head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:1rem clamp(20px,5vw,80px);align-items:end;padding-top:clamp(40px,5vw,70px);margin-bottom:clamp(20px,2.4vw,30px)}
+.join .head .p{margin:0;color:rgba(255,255,255,.88)}
+.join .founding-block{display:none;margin:0 0 clamp(14px,1.6vw,20px);padding:clamp(16px,2vw,24px) clamp(18px,2.4vw,28px);border-radius:16px;background:var(--gold);color:var(--night);text-decoration:none}
+html.founding-open .join .founding-block{display:block}
+.join .founding-block b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(1.3rem,1.1rem + 1vw,1.9rem);line-height:1.05;letter-spacing:-.02em}
+.join .founding-block span{display:block;margin-top:.5rem;max-width:52rem;line-height:1.45}
+.join .founding-block i{display:inline-block;margin-top:.7rem;font-style:normal;font-weight:700;border-bottom:1.5px solid currentColor}
+.join .doors{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(14px,1.6vw,20px);align-items:stretch}
+.join .door{background:rgba(22,17,19,.94);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:clamp(18px,2vw,28px);display:flex;flex-direction:column;align-items:flex-start;gap:.75rem}
+.join .door.main{border-top:2px solid var(--gold)}
+.join .door h3{font-size:clamp(1.4rem,2.2vw,2rem);color:#fff}
+.join .door p{color:rgba(255,255,255,.82);font-size:.98rem;line-height:1.45}
+.join .door .price b{color:#fff}
+.join .door .yearly{color:#fff;font-weight:600;text-decoration:none;border-bottom:1.5px solid var(--gold);padding-bottom:2px}
+.join .door .cancel,.join .door .more{font-size:.88rem;color:rgba(255,255,255,.66)}
+.join .door .cancel b{color:rgba(255,255,255,.9)}
+.join .door a:not(.btn){color:#fff}
+.join .door.main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:.75rem clamp(18px,2.4vw,36px);align-items:start}
+.join .door.main>h3,.join .door.main>p:not(.cancel):not(.more),.join .door.main>a{grid-column:1;justify-self:start}
+.join .door.main>.cancel{grid-column:2;grid-row:1 / span 4}
+.join .door.main>.more{grid-column:2}
+.join .after{display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;justify-content:space-between;margin-top:clamp(18px,2.2vw,28px)}
+.join .after .fine{color:rgba(255,255,255,.7)}
+
+/* ---------- in Lithuanian and in Japanese; and the other rooms, one line ---------- */
+.tongues{border-top:1px solid rgba(255,255,255,.1);padding-block:clamp(36px,4.4vw,60px)}
+.tongues .h-in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,2fr);gap:clamp(20px,4vw,60px);align-items:start}
+.tongues .q{font-size:clamp(1.2rem,1rem + .8vw,1.6rem)}
+.tongues .links{display:grid;gap:.6rem;margin-top:1rem;justify-items:start}
+.tongues .films{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tongues .wf.playing{grid-column:1 / -1;order:-1}
+.tongues .wf-stage{border-radius:10px;box-shadow:none;-webkit-mask-image:none}
+.tongues .wf-go{display:flex;align-items:flex-end;justify-content:flex-start;gap:8px;padding:10px}
+.tongues .wf-go .pl{width:38px;height:38px;animation:none}
+.tongues .wf-go .pl svg{width:15px;height:15px;margin-left:2px}
+.tongues .wf-go .lb{position:static;margin-bottom:9px;font-size:.84rem;font-weight:600;letter-spacing:0}
+.tongues .credit{grid-column:1 / -1;font-size:.74rem;line-height:1.45;color:rgba(255,255,255,.45)}
+.tongues .h-in.also{display:block;margin-top:clamp(22px,2.6vw,34px)}
+.also p{color:rgba(255,255,255,.72)}
+.also a{color:#fff;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4)}
+.also a:hover{border-color:var(--gold);color:var(--gold)}
+
+/* ---------- the close: enough, and the line ---------- */
+.enough{isolation:isolate;overflow:hidden;text-align:center;padding-block:clamp(60px,6vw,88px)}
+.enough .bg{position:absolute;inset:0;z-index:-1}
+.enough .bg .ap-loop{width:100%;height:100%;background:var(--night)}
+.enough .bg::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(16,11,13,1) 0%,rgba(16,11,13,.7) 30%,rgba(16,11,13,.76) 70%,rgba(16,11,13,1) 100%)}
+.enough .q.big{max-width:16ch;margin-inline:auto}
+.enough .lineage{margin-top:clamp(22px,2.6vw,36px);font-family:var(--display);font-weight:600;font-size:clamp(1.05rem,1rem + .8vw,1.6rem);color:rgba(255,255,255,.9)}
+.enough .lineage b{color:var(--gold);font-weight:800}
+.enough .p{margin:.8rem auto 0;font-size:.98rem;color:rgba(255,255,255,.86)}
+.enough .acts{margin-top:1.8rem}
+.enough .acts .btn{padding:1.1em 2em;font-size:1.08rem}
+
+/* ---------- phones ---------- */
+@media (max-width:900px){
+  .carry .h-in,.tired .words,.mwin .head,.breath .h-in,.listen .head,.weeks .head,.books .h-in,.join .head,.join .doors,.tongues .h-in{grid-template-columns:1fr}
+  .arrive .film .shade{background:linear-gradient(180deg,rgba(16,11,13,.5) 0%,rgba(16,11,13,0) 20%,rgba(16,11,13,.1) 40%,rgba(16,11,13,.94) 82%)}
+  .arrive .copy{padding-bottom:150px}
+  .join .door.main{display:flex}
+  .tired .pair{grid-template-columns:1fr;height:auto}
+  .tired .pair>*{aspect-ratio:16/10}
+  .tired .pair>.ap-loop{display:none}
+  .mwin .covers,.listen .three,.weeks .strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter);margin-inline:calc(var(--gutter) * -1);padding-inline:var(--gutter);padding-bottom:6px;scrollbar-width:none}
+  .mwin .covers::-webkit-scrollbar,.listen .three::-webkit-scrollbar,.weeks .strip::-webkit-scrollbar{display:none}
+  .mwin .cover,.listen .three a{flex:0 0 78vw;scroll-snap-align:start}
+  .weeks .week{flex:0 0 62vw;scroll-snap-align:start}
+  .listen .hear{grid-template-columns:1fr}
+  .listen .hear .btn{justify-self:start}
+  .listen .hear2{grid-template-columns:1fr}
+  .listen .sess{aspect-ratio:4/3}
+  .listen .sess .t{right:88px}
+  .breath .do{grid-template-columns:1fr}
+  .breath .ringbox{width:170px}
+  .books .h-in{padding-top:clamp(180px,48vw,300px)}
+  .tongues .films{grid-template-columns:1fr 1fr}
+  .flight .fl-wrap{padding-top:clamp(200px,56vw,320px)}
+  .flight .bg .ap-loop video,.flight .bg .ap-loop img{object-position:62% 40%}
+  .fl-form{grid-template-columns:1fr}
+  .fl-form>*{grid-column:1}
+  .weeks .week p{display:block}
+  .flight .bg::after{background:linear-gradient(180deg,rgba(16,11,13,1) 0%,rgba(16,11,13,.1) 14%,rgba(16,11,13,.2) 30%,rgba(16,11,13,.96) 52%,rgba(16,11,13,1) 100%)}
+  .flight .bg .ap-loop{height:62%}
+}
+@media (prefers-reduced-motion:reduce){.mwin .cover img,.listen .three img,.weeks .week img{transition:none}}
+
+/* ---------- THE GREETING (live 11/26, Tony: "Yes and save the other version too"): the welcome line, the question, the gift, the card, the invitation ---------- */
+.arrive .hello{margin:0 0 .9rem;max-width:22ch;font-family:var(--display);font-weight:700;font-size:clamp(1.3rem,1.05rem + 1.3vw,2.1rem);line-height:1.12;letter-spacing:-.015em;color:#F3D488;text-shadow:0 1px 14px rgba(0,0,0,.7)}
+.arrive .fine{color:rgba(255,255,255,.86)}
+/* 11/26 (the whole-site check): on a laptop screen under about 860 px tall the opening ran taller than the screen, so
+   "Come in" sat under the quick links or below the fold; the heading eases down with the height and the buttons clear the bar */
+@media (min-width:901px){html.has-thumb .arrive .copy{padding-bottom:max(clamp(96px,13vh,140px),128px)}}
+@media (min-width:901px) and (max-height:860px){
+  .arrive .copy{padding-top:calc(var(--bar-h) + 18px)}
+  .arrive h1{font-size:clamp(3rem,min(7.6vw,10.4vh),7.4rem)}
+  .arrive .hello{margin-bottom:.6rem;font-size:clamp(1.3rem,1.05rem + 1vw,1.75rem)}
+  .arrive .lede{margin-top:1rem}
+  .arrive .acts{margin-top:1.2rem}
+}
+.cross{padding-top:clamp(40px,5vw,72px)}
+.cross .head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:1rem clamp(20px,5vw,80px);align-items:end;margin-bottom:clamp(20px,2.6vw,34px)}
+.cross .head .p{margin:0}
+.cross .kick,.pocket .kick{margin:0 0 .7rem;font-weight:600;font-size:1rem;color:var(--gold)}
+.cross .kick span,.cross .host span{color:rgba(255,255,255,.72);font-weight:500;margin-left:.4em;white-space:nowrap}
+.gift .g.words-first>div:first-child{order:2}
+.ways{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.way{min-height:64px;padding:.7rem 1rem;border-radius:14px;border:1.5px solid rgba(255,255,255,.3);background:rgba(255,255,255,.05);color:#fff;font-family:var(--display);font-weight:600;font-size:clamp(1.02rem,.95rem + .35vw,1.25rem);line-height:1.15;letter-spacing:-.01em;text-align:left;transition:background .2s,border-color .2s,color .2s}
+.way:hover{border-color:var(--gold);background:rgba(255,255,255,.1)}
+.way[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--night)}
+.cross .host{margin-top:clamp(18px,2.2vw,28px);font-size:.98rem;color:rgba(255,255,255,.9)}
+
+.gift{margin-top:clamp(14px,1.6vw,22px);background:#1B1517;border:1px solid rgba(255,255,255,.14);border-top:2px solid var(--gold);border-radius:16px;padding:clamp(14px,2vw,28px);outline:0}
+.gift[hidden]{display:none}
+.gift .g{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(18px,3vw,44px);align-items:center}
+.gift .tag{margin:0;font-size:.9rem;font-weight:600;color:var(--gold)}
+.gift h3{margin-top:.5rem;font-size:clamp(1.6rem,1.2rem + 1.6vw,2.5rem);line-height:1.02;color:#fff}
+.gift .d{margin-top:.8rem;color:rgba(255,255,255,.86);line-height:1.5}
+.gift .q{margin-top:1.2rem;padding-top:1.1rem;border-top:1px solid rgba(255,255,255,.16);font-size:clamp(1.1rem,1rem + .5vw,1.4rem);font-weight:600;line-height:1.25}
+.gift .src{margin-top:.5rem}
+.gift .help{margin-top:1rem;font-size:.86rem;line-height:1.5;color:rgba(255,255,255,.72)}
+.gift .help a{color:inherit}
+.gift .shut{margin-top:1.2rem;background:none;border:0;padding:.5rem 0;color:#fff;font-weight:600;border-bottom:1.5px solid rgba(255,255,255,.4)}
+.gift .shut:hover{border-color:var(--gold);color:var(--gold)}
+.gift .stage{position:relative;border-radius:12px;overflow:hidden;background:#000;aspect-ratio:16/9}
+.gift .stage video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+.gift .stage .big{position:absolute;inset:0;margin:auto;width:76px;height:76px;border-radius:50%;border:0;background:var(--gold);color:var(--night);display:grid;place-items:center;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+.gift .stage .big svg{width:28px;height:28px;fill:currentColor;margin-left:4px}
+.gift .stage.on .big{display:none}
+.gift .ap-player{background:#100B0D;border:1px solid rgba(255,255,255,.12);color:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
+.gift .ap-player .vis{background:rgba(255,255,255,.05)}
+.gift .ap-player .meter{background:rgba(255,255,255,.18)}
+.gift .ap-player .play{background:var(--gold);color:var(--night)}
+.gift .ap-player .meter i{background:var(--gold)}
+.gift .still{border-radius:12px;overflow:hidden;aspect-ratio:16/9;margin-bottom:12px}
+.gift .still img{width:100%;height:100%;object-fit:cover}
+.gift .ringwrap{display:grid;justify-items:center;gap:.4rem;padding:clamp(6px,1.4vw,18px) 0}
+.gift .ringbox{width:min(300px,70vw)}
+.gift .ap-ring svg{filter:none}
+.gift .ap-ring svg>circle:nth-of-type(1){stroke:rgba(255,255,255,.16)}
+.gift .ap-ring svg>circle:nth-of-type(2),.gift .ap-ring svg>circle:nth-of-type(3){stroke:#E3BE62}
+.gift .ap-ring .word{font-size:74px}.gift .ap-ring .count{font-size:40px}
+.gift .count4{font-family:var(--display);font-weight:700;font-size:1.15rem;color:#fff;text-align:center}
+.gift .said{min-height:1.4em;font-size:.95rem;color:var(--gold);text-align:center}
+.gift .five{display:grid;gap:8px}
+.gift .five input{height:50px;width:100%;border-radius:12px;border:1.5px solid rgba(255,255,255,.3);background:rgba(255,255,255,.96);color:var(--ink);padding:0 14px;font:500 1rem var(--text)}
+.gift .five .row{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;align-items:center;margin-top:.4rem}
+.gift .five .clear{background:none;border:0;color:rgba(255,255,255,.8);text-decoration:underline}
+.gift .kept{margin-top:.8rem;color:var(--gold);min-height:1.4em}
+.gift .small{margin-top:.5rem;font-size:.85rem;color:rgba(255,255,255,.72)}
+
+.pocket .h-in{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
+.pocket .pic{display:block;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.16);box-shadow:0 40px 80px -30px rgba(0,0,0,.9);aspect-ratio:9/16}
+.pocket .pic img{width:100%;height:100%;object-fit:cover}
+.pocket .q{margin-top:1.2rem;max-width:26ch}
+.pocket .acts{margin-top:1.5rem}
+.pocket .acts .btn{padding:1.05em 1.9em;font-size:1.05rem}
+.pocket .how{margin-top:.8rem;font-size:.9rem;color:rgba(255,255,255,.76)}
+
+.walk{border-top:1px solid rgba(255,255,255,.1)}
+.walk[hidden]{display:none}
+.walk .h-in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(22px,5vw,80px);align-items:center}
+.walk h2{margin-top:1.3rem;font-size:clamp(2rem,3.6vw,3.3rem)}
+.walk .card{background:#1B1517;border:1px solid rgba(255,255,255,.16);border-top:2px solid var(--gold);border-radius:16px;padding:clamp(16px,1.8vw,24px)}
+.walk .fl-form{grid-template-columns:1fr}
+.walk .fl-form>*{grid-column:1}
+.walk .fl-form .no{margin:0}
+.walk .fl-form .no button{background:none;border:0;padding:.4rem 0;color:rgba(255,255,255,.86);text-decoration:underline;font-size:.95rem}
+.walk .gone{color:rgba(255,255,255,.9);font-size:1.05rem}
+@media (max-width:900px){
+  .cross .head,.gift .g,.walk .h-in{grid-template-columns:1fr}
+  .ways{grid-template-columns:1fr 1fr}
+  .way{min-height:60px}
+  .pocket .h-in{grid-template-columns:1fr;justify-items:start}
+  .pocket .pic{width:min(260px,70vw)}
+  .gift .stage.tall{aspect-ratio:9/16;height:min(56svh,480px);margin-inline:auto}
+}
+@media (prefers-reduced-motion:reduce){.way{transition:none}}
+</style>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#100B0D">
+<link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/app/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Peaks">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script src="/app/pwa.js?v=1126t" defer></script>
+<link rel="canonical" href="https://ancestralpeaks.com/"><!-- GO-LIVE: keep -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ancestral Peaks">
+<meta property="og:title" content="Ancestral Peaks">
+<meta property="og:description" content="For the one who is settled and wants tools to cross hard ground, to do even more, and to make a difference for the generations to come. A morning practice by the water.">
+<meta property="og:url" content="https://ancestralpeaks.com/">
+<meta property="og:image" content="https://ancestralpeaks.com/media/world/share-home-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- 11/26/2026: the home page made shorter and stronger, on Tony's word ("how can we make this stronger"). The dark look he
+     chose stays: the night and the gold, the mountain mark, the bar of icons, the opening film, his headline. The first
+     screen now has one promise and one main button. The path, the day, the readings for work, the mosaic and the two
+     language sections are folded into single lines or left to their own pages. The page before this one is kept whole in
+     versions/index-2026-11-26-before-shorter-home.html. No per-frame script writes to the page, nothing is pinned, and
+     the smooth-scroll script is no longer loaded here. -->
+<!-- search and sharing (12/4/2026) -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://ancestralpeaks.com/#website",
+   "url": "https://ancestralpeaks.com/",
+   "name": "Ancestral Peaks",
+   "inLanguage": "en",
+   "publisher": {
+    "@id": "https://ancestralpeaks.com/#organization"
+   }
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://ancestralpeaks.com/#organization",
+   "name": "Ancestral Peaks",
+   "url": "https://ancestralpeaks.com/",
+   "logo": "https://ancestralpeaks.com/app/icon-512.png",
+   "founder": {
+    "@id": "https://ancestralwatch.com/author/#tony"
+   },
+   "description": "Guided sessions, the Eight Weeks, readings from the books, and the monthly Council."
+  },
+  {
+   "@type": "Person",
+   "@id": "https://ancestralwatch.com/author/#tony",
+   "name": "Tony Skrelūnas",
+   "alternateName": "Tony Skrelunas",
+   "url": "https://ancestralwatch.com/author/",
+   "image": "https://ancestralwatch.com/assets/img/tony-author.jpg",
+   "jobTitle": "Author",
+   "description": "Diné and Lithuanian writer of the novels of The Ancestral Watch. MBA, and PhD candidate in human performance and resilience. Founder of TribeAwaken.",
+   "sameAs": [
+    "https://tribeawaken.com/tony/",
+    "https://books2read.com/ap/8Z7qkP/Tony-Skrelunas"
+   ]
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://tribeawaken.com/#organization",
+   "name": "TribeAwaken",
+   "url": "https://tribeawaken.com/",
+   "founder": {
+    "@id": "https://ancestralwatch.com/author/#tony"
+   }
+  }
+ ]
+}
+</script>
+<style>
+/* THE SAMPLE HOME, 12/9: the new band, the list in the membership door, the second ask */
+.arrive .inside-line{margin-top:.9rem;max-width:35rem;font-size:clamp(1rem,.95rem + .3vw,1.14rem);line-height:1.45;color:rgba(255,255,255,.9);text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.arrive .inside-line b{color:#F3D488;font-weight:700}
+.af-film .wf-line{margin-top:.7rem;font-family:var(--display);font-weight:600;font-size:clamp(1.05rem,1rem + .4vw,1.3rem);line-height:1.25;color:#fff;text-wrap:balance}
+.af-film .wf-line span{display:block;margin-top:.3rem;font:600 .82rem/1.3 "Hanken Grotesk",Arial,sans-serif;color:var(--gold)}
+
+/* ---- what is inside ---- */
+.inside{background:linear-gradient(180deg,#100B0D 0%,#17100f 38%,#100B0D 100%);position:relative;overflow:hidden}
+.inside .ins-head{max-width:46rem}
+.inside .eyebrow{font:700 .74rem/1.3 "Hanken Grotesk",Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0 0 .8rem}
+.inside .epi{margin-top:1.1rem;font-size:clamp(1.15rem,1rem + .7vw,1.6rem)}
+.inside .ins-head .src{margin-top:.5rem}
+.inside .know{margin-top:.8rem;max-width:36rem;font-size:.9rem;line-height:1.5;color:rgba(255,255,255,.62)}
+.inside .lamps{display:block;width:min(100%,560px);height:auto;margin:0 0 1.4rem -6px;overflow:visible}
+.inside .lamps .trail{fill:none;stroke:rgba(243,212,136,.22);stroke-width:2;stroke-dasharray:2 9;stroke-linecap:round}
+.inside .lamps .lamp{fill:#F6DC97;filter:drop-shadow(0 0 5px rgba(246,206,120,.95))}
+.inside .lamps .win{fill:#F6C56B;animation:insGlow 3.6s ease-in-out infinite}
+.inside .lamps .house{fill:none;stroke:rgba(255,255,255,.5);stroke-width:2;stroke-linejoin:round}
+.inside .lamps .smoke{fill:none;stroke:rgba(255,255,255,.34);stroke-width:2;stroke-linecap:round;animation:insSmoke 5s ease-in-out infinite}
+.inside .lamps .hill{fill:rgba(255,255,255,.04)}
+@keyframes insGlow{0%,100%{opacity:.75}50%{opacity:1}}
+@keyframes insSmoke{0%{opacity:0;transform:translateY(4px)}40%{opacity:.8}100%{opacity:0;transform:translateY(-9px)}}
+
+.inside .rooms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,22px);margin-top:clamp(26px,3vw,44px)}
+@media (max-width:1100px){.inside .rooms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.inside .rooms{grid-template-columns:1fr;gap:18px}}
+.room{display:flex;flex-direction:column;background:rgba(26,20,21,.96);border:1px solid rgba(255,255,255,.12);border-radius:18px;overflow:hidden}
+.room .pic{position:relative;display:block;aspect-ratio:16/9;background:#1a1512;overflow:hidden}
+.room .pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.room:hover .pic img{transform:scale(1.05)}
+.room .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,11,13,0) 45%,rgba(26,20,21,.96) 100%);pointer-events:none}
+.room .pic.covers{display:flex;gap:10px;align-items:flex-end;justify-content:center;padding:16px 16px 0;background:radial-gradient(120% 120% at 50% 0%,#3a2a22 0%,#1a1512 70%)}
+.room .pic.covers a{flex:1 1 0;max-width:30%;display:block;border-radius:4px 4px 0 0;overflow:hidden;box-shadow:0 12px 28px rgba(0,0,0,.6);transform:translateY(8px);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.room .pic.covers a:hover{transform:translateY(0)}
+.room .pic.covers img{height:auto;aspect-ratio:2/3;object-fit:cover}
+.room .rb{display:flex;flex-direction:column;gap:.6rem;padding:0 clamp(16px,1.6vw,22px) clamp(18px,1.8vw,24px);margin-top:-34px;position:relative}
+.room .pic.covers+.rb{margin-top:-14px}
+.room h3{font-size:clamp(1.35rem,1.1rem + .9vw,1.7rem);line-height:1.05;margin-top:.5rem}
+.room h3 a{color:#fff;text-decoration:none}
+.room .what{color:rgba(255,255,255,.8);font-size:.97rem;line-height:1.5}
+.room .tags{list-style:none;margin:.1rem 0 0;padding:0;display:grid;gap:.32rem;font-size:.86rem;line-height:1.4;color:rgba(255,255,255,.74)}
+.room .tags li{padding-left:1.05em;position:relative}
+.room .tags li::before{content:"";position:absolute;left:0;top:.5em;width:.46em;height:.46em;border-radius:50%;background:rgba(255,255,255,.4)}
+.room .tags li.free::before{background:#8FBF8A}
+.room .tags li.name::before{background:#F3D488}
+.room .tags li.mem::before{background:var(--gold)}
+.room .tags li.buy::before{background:#D9825F}
+.room .tags b{color:#fff;font-weight:700}
+.room .go{margin-top:auto;padding-top:.5rem;display:flex;flex-wrap:wrap;gap:.5rem 1.1rem}
+.room .go a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1.5px solid var(--gold);padding-bottom:2px}
+.room .go a span{display:inline-block;transition:transform .25s}
+.room .go a:hover span{transform:translateX(4px)}
+
+/* the host: a face you can tap, and what they say */
+.host{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:end}
+.host .face{position:relative;width:76px;height:76px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 8px 16px rgba(0,0,0,.6))}
+.host .face svg,.host .face img{display:block;width:76px;height:76px;border-radius:50%;animation:insBob 6s ease-in-out infinite;transform-origin:50% 90%}
+.host .face img{object-fit:cover;border:2.5px solid #efe6d2;background:#15110e}
+.room:nth-child(2n) .host .face svg,.room:nth-child(2n) .host .face img{animation-delay:-2.1s}
+.room:nth-child(3n) .host .face svg,.room:nth-child(3n) .host .face img{animation-delay:-4s}
+.host .face i{position:absolute;right:-3px;bottom:-1px;width:24px;height:24px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 0 rgba(209,166,60,.6);animation:insTap 2.8s ease-out infinite}
+.host .face i::before{content:"";position:absolute;inset:6px 7px 9px;border-radius:9px 9px 9px 2px;background:#100B0D}
+.host .face:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.host .blink{transform-box:fill-box;transform-origin:50% 50%;animation:insBlink 5.6s infinite}
+.room:nth-child(2n) .host .blink{animation-delay:-1.7s}.room:nth-child(3n) .host .blink{animation-delay:-3.3s}
+.host .steam{fill:none;stroke:#f6efe2;stroke-width:2.4;stroke-linecap:round;animation:insSmoke 3.4s ease-in-out infinite}
+.host .tw{animation:insTw 3.2s ease-in-out infinite}.host .tw.t1{animation-delay:-1.1s}.host .tw.t2{animation-delay:-2.2s}
+.host .rock{transform-box:fill-box;transform-origin:50% 100%;animation:insRock 5s ease-in-out infinite}
+.host .onair{animation:insOnAir 2.4s ease-in-out infinite}
+.host .ember{animation:insEmber 1.9s ease-in-out infinite}
+.host .flick{transform-box:fill-box;transform-origin:50% 100%;animation:insFlick 1.3s ease-in-out infinite}
+@keyframes insTw{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes insRock{0%,100%{transform:rotate(-2.5deg) translateY(0)}50%{transform:rotate(2.5deg) translateY(-1.5px)}}
+@keyframes insOnAir{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes insEmber{0%,100%{opacity:.95}40%{opacity:.55}70%{opacity:.8}}
+@keyframes insFlick{0%,100%{transform:scale(1,1)}35%{transform:scale(.94,1.07)}70%{transform:scale(1.05,.95)}}
+.host .steam.s2{animation-delay:-1.1s}.host .steam.s3{animation-delay:-2.2s}
+.host .bubble{position:relative;background:#F7F0E1;color:#231a14;border-radius:16px 16px 16px 4px;padding:.7rem .85rem .6rem;min-height:76px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 10px 24px rgba(0,0,0,.45)}
+.host .tease{font-family:var(--display);font-weight:650;font-size:1.02rem;line-height:1.22;letter-spacing:-.01em;color:#231a14;text-wrap:pretty}
+.host .from{margin-top:.25rem;font:700 .7rem/1.3 "Hanken Grotesk",Arial,sans-serif;letter-spacing:.04em;color:#8a5a12}
+.host .who{margin-top:.3rem;font-size:.78rem;line-height:1.3;color:#6b5a4c}
+.host .who b{color:#231a14}
+.host.pop .bubble{animation:insPop .42s cubic-bezier(.3,1.5,.5,1)}
+.host.pop .face svg,.host.pop .face img{animation:insNod .5s ease}
+@keyframes insBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(-2deg)}}
+@keyframes insBlink{0%,95.5%,100%{transform:scaleY(1)}97.5%{transform:scaleY(.08)}}
+@keyframes insTap{0%{box-shadow:0 0 0 0 rgba(209,166,60,.6)}70%,100%{box-shadow:0 0 0 11px rgba(209,166,60,0)}}
+@keyframes insPop{0%{transform:scale(.94)}60%{transform:scale(1.03)}100%{transform:scale(1)}}
+@keyframes insNod{0%,100%{transform:rotate(0)}30%{transform:rotate(-7deg)}65%{transform:rotate(5deg)}}
+.inside .also{margin-top:clamp(20px,2.4vw,32px);color:rgba(255,255,255,.72);font-size:.95rem;line-height:1.6}
+.inside .also a{color:#fff;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4)}
+
+/* the whole list in the membership door */
+.join .door .opens{list-style:none;margin:.1rem 0 .2rem;padding:0;display:grid;gap:.42rem;width:100%}
+.join .door .opens li{position:relative;padding-left:1.5em;color:rgba(255,255,255,.84);font-size:.95rem;line-height:1.42}
+.join .door .opens li::before{content:"";position:absolute;left:.1em;top:.34em;width:.62em;height:.34em;border-left:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(-45deg)}
+.join .door .opens b{color:#fff}
+
+/* the second ask */
+.again{background:#100B0D;text-align:center;border-top:1px solid rgba(255,255,255,.08)}
+.again .h-in{max-width:44rem}
+.again .p{margin-inline:auto}
+.again .p b{color:#fff}
+.again .acts{margin-top:1.5rem;display:flex;flex-wrap:wrap;gap:.9rem 1.2rem;justify-content:center}
+
+/* 12/10 (7671fb4): the hosts' small animations run on every phone */
+
+/* ---- 12/10: the intent, laid out as a day ---- */
+.ritual{background:linear-gradient(180deg,#100B0D 0%,#15100f 100%)}
+.ritual .eyebrow{font:700 .74rem/1.3 "Hanken Grotesk",Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0 0 .8rem}
+.ritual .p{max-width:42rem}
+.ritual .sky{margin:clamp(22px,3vw,36px) 0 0;height:70px;border-radius:14px 14px 0 0;background:linear-gradient(90deg,#3a2a1c 0%,#b9853a 14%,#5f8fb0 38%,#5f8fb0 58%,#b0603a 76%,#1a1f3a 90%,#0b1022 100%);overflow:hidden}
+.ritual .sky svg{display:block;width:100%;height:100%}
+.ritual .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid rgba(255,255,255,.12);border-top:0;border-radius:0 0 14px 14px;overflow:hidden}
+.ritual .steps li{padding:clamp(16px,1.6vw,22px);background:rgba(26,20,21,.96);border-left:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;gap:.5rem}
+.ritual .steps li:first-child{border-left:0}
+.ritual .steps b{font-family:var(--display);font-weight:800;font-size:1.25rem;letter-spacing:-.01em;color:#fff}
+.ritual .steps p{margin:0;color:rgba(255,255,255,.8);font-size:.95rem;line-height:1.5}
+.ritual .steps span{margin-top:auto;padding-top:.4rem;display:flex;flex-wrap:wrap;gap:.35rem .9rem}
+.ritual .steps a{color:#fff;font-weight:600;font-size:.88rem;text-decoration:none;border-bottom:1.5px solid var(--gold);padding-bottom:1px}
+.ritual .why{margin-top:clamp(18px,2vw,26px);font-family:var(--display);font-weight:600;font-size:clamp(1.15rem,1rem + .7vw,1.55rem);line-height:1.22;color:#fff;max-width:36rem;text-wrap:balance}
+@media (max-width:900px){.ritual .steps{grid-template-columns:repeat(2,minmax(0,1fr))}.ritual .steps li:nth-child(3){border-left:0}.ritual .steps li:nth-child(n+3){border-top:1px solid rgba(255,255,255,.1)}}
+@media (max-width:560px){.ritual .steps{grid-template-columns:1fr}.ritual .steps li{border-left:0}.ritual .steps li+li{border-top:1px solid rgba(255,255,255,.1)}}
+
+/* ---- 12/10: the lit banner under the opening, on a misty evening skyline ---- */
+.tsq{position:relative;z-index:2;height:clamp(480px,54vw,640px);overflow:hidden;background:#0b1422}
+.tsq-copy{position:absolute;left:var(--gutter,18px);right:var(--gutter,18px);top:clamp(92px,17%,130px);max-width:44rem;z-index:2}
+.tsq-head{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(1.75rem,1.1rem + 3.1vw,3.5rem);line-height:1.02;letter-spacing:-.025em;color:#fff;text-shadow:0 2px 22px rgba(0,0,0,.75);text-wrap:balance}
+.tsq-head span{color:#F6DC97}
+.tsq-sub{margin:.8rem 0 0;max-width:34rem;font-size:clamp(1rem,.95rem + .35vw,1.2rem);line-height:1.45;color:rgba(255,255,255,.92);text-shadow:0 1px 12px rgba(0,0,0,.8)}
+.tsq-copy .btn{margin-top:1.1rem;padding:.95em 1.7em;font-size:1.05rem}
+@media (max-width:600px){.tsq-sub{display:none}.tsq-copy .btn{margin-top:.9rem}}
+.tsq-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.tsq-haze{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(9,16,28,.42) 0%,rgba(150,168,186,.16) 46%,rgba(7,6,10,.5) 100%)}
+.tsq-haze::before{content:"";position:absolute;left:-30%;right:-30%;top:30%;height:34%;background:radial-gradient(60% 100% at 30% 50%,rgba(200,212,224,.34),transparent 70%),radial-gradient(50% 100% at 75% 50%,rgba(200,212,224,.26),transparent 70%);filter:blur(6px);animation:tsqDrift 46s ease-in-out infinite alternate}
+.tsq-city{position:absolute;left:var(--gutter,18px);top:14px;margin:0;font:700 .74rem/1 "Hanken Grotesk",Arial,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.86);text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.tsq-credit{position:absolute;right:10px;bottom:4px;margin:0;z-index:2;font-size:.62rem;line-height:1.2;color:rgba(255,255,255,.62);text-shadow:0 1px 4px #000}
+.tsq-credit a{color:inherit}
+.tsq-sign{position:absolute;left:50%;top:9%;transform:translateX(-50%);font-family:var(--display);font-weight:800;font-size:clamp(1.05rem,.8rem + 1.6vw,1.9rem);letter-spacing:.22em;text-transform:uppercase;white-space:nowrap;color:#fbe9bd;text-shadow:0 0 6px #f6ce78,0 0 22px rgba(246,206,120,.85),0 0 46px rgba(226,87,43,.55);animation:tsqNeon 6s ease-in-out infinite}
+.tsq-board{position:absolute;left:0;right:0;bottom:22px;background:rgba(7,6,10,.9);border-top:2px solid rgba(243,212,136,.65);border-bottom:2px solid rgba(243,212,136,.65);box-shadow:0 0 34px rgba(246,206,120,.4),0 0 50px rgba(209,166,60,.2) inset}
+.tsq-board::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(0,0,0,.55) 1px,transparent 1.4px);background-size:4px 4px;mix-blend-mode:multiply;opacity:.55}
+@keyframes tsqWin{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes tsqDrift{from{transform:translateX(-90px)}to{transform:translateX(90px)}}
+@keyframes tsqNeon{0%,100%{opacity:1}47%{opacity:1}50%{opacity:.82}53%{opacity:1}}
+.tsq-row{overflow:hidden;white-space:nowrap}
+.tsq-track{display:inline-flex;align-items:center;will-change:transform;animation:tsqRun 46s linear infinite}
+.tsq-row.two .tsq-track{animation-duration:64s;animation-direction:reverse}
+/* 12/11/2026, Tony: "it took awhile for the banner to get rolling this monring on my laptop.. like 15 seconds". The lights used to stand still
+   whenever a mouse pointer rested anywhere on a banner, and the top banner fills the whole first screen of a laptop. Now a line of lights
+   pauses only while the pointer is on that very line, and on the top banner the lights never stop. */
+.tsq-row:hover .tsq-track{animation-play-state:paused}
+.bb .tsq-row:hover .tsq-track{animation-play-state:running}
+.tsq-row.one{padding:.5rem 0 .3rem}
+.tsq-row.one span{font-family:var(--display);font-weight:800;font-size:clamp(1.3rem,1rem + 2vw,2.5rem);letter-spacing:.02em;text-transform:uppercase;color:#F6DC97;text-shadow:0 0 14px rgba(246,206,120,.75),0 0 2px rgba(255,255,255,.6)}
+.tsq-row.one i{font-style:normal;margin:0 1.1rem;color:#E2572B;font-size:1.2rem;text-shadow:0 0 10px rgba(226,87,43,.9)}
+.tsq-row.two{padding:.3rem 0 .5rem;border-top:1px solid rgba(255,255,255,.08)}
+.tsq-row.two span{font-weight:600;font-size:clamp(.98rem,.9rem + .5vw,1.2rem);color:#fff;text-shadow:0 0 10px rgba(255,255,255,.35)}
+.tsq-row.two em{font-style:normal;font-weight:500;font-size:.8em;color:rgba(243,212,136,.85);margin-left:.4em}
+.tsq-row.two i{font-style:normal;margin:0 1.2rem;color:#D1A63C}
+.tsq-row.three{padding:.28rem 0 .42rem;border-top:1px solid rgba(255,255,255,.08)}
+.tsq-row.three .tsq-track{animation-duration:80s}
+.tsq-row.three span{font-weight:600;font-size:clamp(.92rem,.86rem + .4vw,1.1rem);color:#F6DC97;text-shadow:0 0 10px rgba(246,206,120,.5)}
+.tsq-row.three span[lang="ja"]{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif;letter-spacing:.04em}
+.tsq-row.three i{font-style:normal;margin:0 1.1rem;color:#E2572B;font-size:.8rem}
+.tsq-row.two{padding-bottom:.3rem}
+@keyframes tsqRun{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* 12/10 (7671fb4, "Movement and sound. Always."): the lights run on every phone, also one set to reduce motion */
+
+/* 12/10/2026, Tony, with a picture from his phone: "Weird dark area". Since the welcome line and the Inside line were added the opening
+   runs taller than a phone screen, so the 150 px kept clear for the floating menu showed as an empty dark band under "Rest first".
+   On phones the opening now ends just under its last line and the welcome film follows at once. */
+@media (max-width:900px) and (max-height:900px){html .arrive .copy{padding-bottom:30px}}
+
+/* ===== THE OPENING IS THE BILLBOARD (12/10/2026). Tony: "I thought this was the thing that the people see right out", "it's not clear what
+   the offer is right out", "rotating pages too", "Movement and sound. Always." A lit screen over the evening city; his waterfall runs on it. ===== */
+.tsq.bb{height:auto;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding-top:calc(var(--bar-h,72px) + 8px);isolation:isolate}
+.bb .tsq-haze{background:linear-gradient(180deg,rgba(9,16,28,.62) 0%,rgba(40,52,70,.28) 40%,rgba(7,6,10,.72) 100%)}
+.bb-in{position:relative;z-index:2;width:100%;max-width:1180px;margin:0 auto;padding:14px var(--gutter,18px) 16px;flex:1 1 auto;display:flex;flex-direction:column;justify-content:center}
+.bb .tsq-city{position:static;margin:0 0 .6rem}
+.bb-screen{position:relative;overflow:hidden;border-radius:14px;max-width:900px;min-height:clamp(170px,34vh,440px);min-height:clamp(170px,34svh,440px);display:flex;flex-direction:column;justify-content:flex-end;padding:52px clamp(16px,3vw,36px) clamp(16px,2.4vw,30px);background:#07060a url(/media/opening/waterfall-p.jpg) center/cover no-repeat;border:2px solid rgba(243,212,136,.72);box-shadow:0 0 0 1px rgba(0,0,0,.6),0 0 34px rgba(246,206,120,.42),0 0 90px rgba(209,166,60,.18),0 34px 80px -24px rgba(0,0,0,.95)}
+.bb-film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#07060a;animation:bbDrift 28s ease-in-out infinite alternate}
+@keyframes bbDrift{from{transform:scale(1.02)}to{transform:scale(1.13) translate(-1.4%,-1.1%)}}
+.bb-scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(7,6,10,.5) 0%,rgba(7,6,10,.1) 20%,rgba(7,6,10,.3) 46%,rgba(7,6,10,.68) 72%,rgba(7,6,10,.86) 100%)}
+.bb-scrim::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(0,0,0,.5) 1px,transparent 1.4px);background-size:4px 4px;mix-blend-mode:multiply;opacity:.4}
+.bb-brand{position:absolute;left:clamp(16px,3vw,34px);top:13px;margin:0;font-family:var(--display);font-weight:800;font-size:clamp(.74rem,.66rem + .5vw,1rem);letter-spacing:.24em;text-transform:uppercase;white-space:nowrap;color:#fbe9bd;text-shadow:0 0 6px #f6ce78,0 0 20px rgba(246,206,120,.85),0 0 40px rgba(226,87,43,.5);animation:tsqNeon 6s ease-in-out infinite}
+.bb-pages{position:relative;display:grid}
+.bb-page{grid-area:1/1;align-self:end;margin:0;max-width:20ch;font-family:var(--display);font-weight:800;font-size:clamp(1.62rem,1rem + 3.3vw,4rem);line-height:1.02;letter-spacing:-.028em;color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.85);text-wrap:balance;opacity:0;transform:translateY(12px);transition:opacity .9s ease,transform .9s ease;pointer-events:none}
+.bb-page.on{opacity:1;transform:none}
+.bb-page span{color:#F6DC97}
+.bb-dots{position:relative;display:flex;gap:7px;margin-top:.8rem}
+.bb-dots i{width:22px;height:3px;border-radius:2px;background:rgba(255,255,255,.3);transition:background .5s}
+.bb-dots i.on{background:#F6DC97;box-shadow:0 0 10px rgba(246,206,120,.8)}
+.bb-what{position:relative;margin:.95rem 0 0;max-width:44rem;font-size:clamp(.98rem,.93rem + .35vw,1.2rem);line-height:1.42;color:rgba(255,255,255,.93);text-shadow:0 1px 12px rgba(0,0,0,.9)}
+.bb-offer{position:relative;margin:.45rem 0 0;max-width:44rem;font-size:clamp(1.02rem,.96rem + .45vw,1.3rem);line-height:1.38;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.9)}
+.bb-offer b{color:#F6DC97;font-weight:700}
+.bb-acts{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.4rem;margin-top:.95rem}
+.bb-acts .btn{padding:.95em 1.7em;font-size:1.06rem}
+.bb-watch{display:inline-flex;align-items:center;gap:.6em;color:#fff;font-weight:600;text-decoration:none;text-shadow:0 1px 10px rgba(0,0,0,.9)}
+.bb-watch i{width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(255,255,255,.7);display:grid;place-items:center;background:rgba(7,6,10,.35)}
+.bb-watch svg{width:14px;height:14px;fill:#fff;margin-left:2px}
+.bb-watch:hover i{border-color:#F6DC97}
+.bb-watch .short{display:none}
+@media (min-aspect-ratio:1/1){.bb-screen{background-image:url(/media/opening/waterfall-l.jpg)}}
+.bb .tsq-board{position:relative;left:auto;right:auto;bottom:auto;z-index:2;margin:6px 0 24px}
+/* laptops: the screen takes the left two thirds, the city stands behind and to the right */
+@media (min-width:901px){.bb-in{padding-top:22px;padding-bottom:22px}.bb-screen{min-height:clamp(300px,52svh,560px)}}
+/* phones: everything that must be read sits above the floating menu (about 135 px); the lights run at the foot, behind it */
+@media (max-width:900px){
+  .bb-in{justify-content:flex-start;padding-top:10px}
+  .bb-screen{min-height:0;padding-top:44px}
+  .bb-page{max-width:none;font-size:clamp(1.5rem,6.6vw,2.1rem)}
+  .bb-dots{margin-top:.6rem}
+  .bb-what{font-size:.93rem;margin-top:.6rem}
+  .bb-offer{font-size:1rem;margin-top:.4rem}
+  .bb-acts{margin-top:.7rem;gap:.5rem .8rem;flex-wrap:nowrap}
+  .bb-acts .btn{padding:.82em 1.25em;font-size:1rem;white-space:nowrap}
+  .bb-watch{font-size:.95rem;white-space:nowrap}.bb-watch .long{display:none}.bb-watch .short{display:inline}
+  .bb .tsq-board{margin-top:14px;margin-bottom:150px}
+}
+@media (max-width:900px) and (max-height:700px){.bb-what{display:none}}
+@media (max-width:900px) and (max-height:600px){.bb-page{font-size:1.42rem}.bb .tsq-city{margin-bottom:.4rem}}
+
+/* 12/10 3:30 pm, Tony: "The pics arent rotating at the top", "I'm not sure we need the waterfall at the top as the banner I thought with the
+   rotating pictures of the cities was gonna be at the top". The cities themselves turn behind the words, one into the next, each drifting
+   slowly; the panel is dark glass so the city shows around and through it. No film on the banner. */
+.bb .tsq-photo{opacity:0;transition:opacity 1.8s ease;animation:bbCity 30s ease-in-out infinite alternate;will-change:opacity,transform}
+.bb .tsq-photo.on{opacity:1}
+@keyframes bbCity{from{transform:scale(1.03)}to{transform:scale(1.14) translate(-1.6%,-1.2%)}}
+.bb .tsq-haze{background:linear-gradient(180deg,rgba(9,16,28,.5) 0%,rgba(40,52,70,.16) 38%,rgba(7,6,10,.55) 100%)}
+.bb .bb-screen{background:rgba(7,6,10,.58);-webkit-backdrop-filter:blur(7px) saturate(1.15);backdrop-filter:blur(7px) saturate(1.15)}
+.bb .tsq-city{transition:opacity .6s}
+
+/* 12/10 2:50 pm: the photographs tried on the four parts of the day were taken back out the same hour (Tony: "It looks completely
+   butchered now"); the band is as it was. */
+
+/* 12/10 3 pm, Tony: "that was not the website we agreed on I can't even see the city in the background and what's with the big box",
+   "You have to figure out how to add animation on there that is my absolute requirement". The box is gone. The city fills the screen and
+   is plainly seen, as on the banner he agreed to: the words stand on the sky with their own shadow, the picture travels slowly across
+   the skyline, the cities turn one into the next, the sign glows, the pages turn and the lights run. */
+.bb .tsq-haze{background:linear-gradient(180deg,rgba(9,14,26,.6) 0%,rgba(20,28,44,.34) 34%,rgba(60,72,92,.08) 62%,rgba(7,6,10,.38) 100%)}
+.bb .bb-screen{background:none;border:0;border-radius:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0;overflow:visible;min-height:0;max-width:none}
+.bb .bb-brand{position:static;margin:0 0 .7rem;font-size:clamp(.95rem,.8rem + 1.2vw,1.6rem);letter-spacing:.22em}
+.bb .tsq-city{margin-bottom:.5rem}
+.bb .bb-page{text-shadow:0 2px 6px rgba(0,0,0,.85),0 4px 30px rgba(0,0,0,.9)}
+.bb .bb-what,.bb .bb-offer{text-shadow:0 1px 4px rgba(0,0,0,.95),0 2px 18px rgba(0,0,0,.9)}
+.bb .bb-offer{font-weight:600}
+.bb .tsq-photo{animation:bbPan 26s ease-in-out infinite alternate}
+@keyframes bbPan{from{transform:scale(1.16) translate(-4%,0)}to{transform:scale(1.16) translate(4%,-1.5%)}}
+.bb .bb-page{transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.bb .bb-page.on{transform:none}
+.bb .tsq-board{margin-bottom:22px}
+@media (min-width:901px){.bb-in{justify-content:flex-start;padding-top:clamp(30px,7vh,90px)}.bb .bb-page{max-width:17ch}}
+/* phones: the running lights sit just above the floating menu, where they are seen, and the city shows through them */
+@media (max-width:900px){.bb .tsq-board{margin-top:auto;margin-bottom:134px;background:rgba(7,6,10,.52)}.bb-in{flex:0 0 auto}.tsq.bb{min-height:100vh;min-height:100svh}.bb .tsq-credit{bottom:118px}}
+@media (max-width:900px) and (max-height:600px){.bb .tsq-row.three{display:none}}
+
+/* 12/10 3:15 pm, Tony, of the four parts of the day: "This looks lost", "This seems like a real weird set up. There's something missing to
+   this picture." What was missing was people. Each part now carries one of his own photographs already on the site: his hand with the
+   stone, the runner on the path, the elder's hands, the fire. They stand still (no zoom), small beside the words on a phone and across
+   the top of each part on a wide screen. */
+.ritual .steps .ph{display:block;overflow:hidden;background:#0d0a0b}
+.ritual .steps .ph img{display:block;width:100%;height:100%;object-fit:cover}
+@media (min-width:561px){.ritual .steps li{--pd:clamp(16px,1.6vw,22px)}.ritual .steps .ph{margin:calc(-1*var(--pd)) calc(-1*var(--pd)) .5rem;aspect-ratio:4/3}}
+@media (max-width:560px){
+  .ritual .steps li{display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:16px;row-gap:.35rem;align-items:start}
+  .ritual .steps .ph{grid-column:1;grid-row:1/span 3;width:104px;height:132px;border-radius:12px}
+  .ritual .steps li>b,.ritual .steps li>p,.ritual .steps li>span{grid-column:2}
+  .ritual .steps li>span{margin-top:.2rem;padding-top:0}
+}
+
+/* 12/10 3:35 pm: the tighter opening for phones (5bf2c94) was taken back out on his word ("Go back to what was before the last change today"). */
+
+/* 12/10 3:50 pm, Tony, with a picture from his phone of the strip of city under the lines of lights: "Take this out, please". On phones the
+   banner now ends at the lights; there is no strip of picture beneath them. The photographer's line moves up under the top bar. */
+@media (max-width:900px){.bb .tsq-board{margin-bottom:0}.bb .tsq-credit{bottom:auto;top:calc(var(--bar-h,72px) + 4px)}}
+
+/* 12/10 3:50 pm, Tony: "Yes" to the sharp New York picture on the front banner. One picture, cut tall for phones and wide for laptops,
+   shown at its true size on phones (no zoom) so it stays sharp; on a wide screen it travels slowly. It does not turn from city to city. */
+.bb .tsq-photo{object-position:50% 0}
+@keyframes bbPan{from{transform:scale(1.07) translate(-2.2%,0)}to{transform:scale(1.07) translate(2.2%,-1%)}}
+@media (max-width:900px){.bb .tsq-photo{animation:none;transform:none;object-position:50% 0}}
+
+/* 12/10 4 pm, THE ELEVEN TURNS (Tony: "yes you got it"). Each turn of the banner is a large line and a line under it. */
+.bb .bb-page{font-size:1rem;font-weight:400;letter-spacing:0;line-height:1.4;max-width:none}
+.bb .bb-h{margin:0;max-width:19ch;font-family:var(--display);font-weight:800;font-size:clamp(1.62rem,1rem + 3.3vw,4rem);line-height:1.02;letter-spacing:-.028em;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.85),0 4px 30px rgba(0,0,0,.9);text-wrap:balance}
+.bb .bb-h span{color:#F6DC97}
+.bb .bb-s{margin:.6rem 0 0;max-width:40rem;font-size:clamp(.98rem,.93rem + .4vw,1.28rem);line-height:1.4;font-weight:500;color:rgba(255,255,255,.95);text-shadow:0 1px 4px rgba(0,0,0,.95),0 2px 18px rgba(0,0,0,.9)}
+.bb .bb-dots{gap:5px}.bb .bb-dots i{width:16px}
+@media (max-width:900px){.bb .bb-h{max-width:none;font-size:clamp(1.5rem,6.4vw,2.05rem)}.bb .bb-s{font-size:.95rem;margin-top:.45rem}.bb .bb-offer{margin-top:.55rem}}
+@media (max-width:900px) and (max-height:600px){.bb .bb-h{font-size:1.4rem}.bb .bb-s{font-size:.9rem}}
+
+/* 12/10 4:05 pm: the top value proposition stands, large and fixed; the secondary ones turn under it, smaller, behind a thin gold rule. */
+.bb .bb-top{margin:0;max-width:16ch;font-family:var(--display);font-weight:800;font-size:clamp(2rem,1.1rem + 4.4vw,4.6rem);line-height:.98;letter-spacing:-.03em;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.85),0 4px 30px rgba(0,0,0,.9);text-wrap:balance}
+.bb .bb-top span{color:#F6DC97}
+.bb .bb-topsub{margin:.6rem 0 0;max-width:36rem;font-size:clamp(1.02rem,.95rem + .5vw,1.4rem);line-height:1.36;font-weight:500;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.95),0 2px 18px rgba(0,0,0,.9)}
+.bb .bb-pages{margin-top:clamp(.9rem,2vw,1.6rem);padding-top:clamp(.7rem,1.4vw,1.1rem);border-top:2px solid rgba(243,212,136,.6);max-width:44rem}
+.bb .bb-h{max-width:none;font-size:clamp(1.18rem,.95rem + 1.3vw,2rem);line-height:1.1;letter-spacing:-.015em}
+.bb .bb-s{margin-top:.35rem;font-size:clamp(.92rem,.88rem + .3vw,1.12rem)}
+@media (max-width:900px){.bb .tsq-city{display:none}.bb .bb-brand{margin-bottom:.5rem}.bb .bb-top{font-size:clamp(1.9rem,8.4vw,2.6rem);max-width:none}.bb .bb-topsub{font-size:.98rem;margin-top:.45rem}.bb .bb-h{font-size:1.16rem}.bb .bb-s{font-size:.9rem;margin-top:.25rem}.bb .bb-dots{margin-top:.5rem}}
+@media (max-width:900px) and (max-height:600px){.bb .bb-top{font-size:1.7rem}.bb .bb-h{font-size:1.05rem}.bb .bb-s{font-size:.86rem}}
+/* a little tighter on phones so Begin free sits clear above the floating menu; on short phones the second line of each turning proposition rests */
+@media (max-width:900px){.bb .bb-top{font-size:clamp(1.8rem,7.6vw,2.4rem)}.bb .bb-pages{margin-top:.6rem;padding-top:.5rem}.bb .bb-acts{margin-top:.55rem}.bb .bb-acts .btn{padding:.72em 1.25em}.bb .bb-offer{margin-top:.45rem}}
+@media (max-width:900px) and (max-height:600px){.bb .bb-s{display:none}}
+
+/* 12/10 4:25 pm, Tony: "the banner needs to get going .. it takes awhile.. the visitor wont wait for it" (and earlier, of the lights:
+   "this needs to run right when you see it"). The lines of lights on the top banner run about twice as fast, and on a touch screen a tap
+   no longer leaves them standing still (the pause is for a mouse pointer only). */
+.bb .tsq-track{animation-duration:24s}
+.bb .tsq-row.two .tsq-track{animation-duration:34s}
+.bb .tsq-row.three .tsq-track{animation-duration:42s}
+@media (hover:none){.tsq-row:hover .tsq-track{animation-play-state:running}}
+.bb .bb-page{transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1)}
+</style>
+<link rel="stylesheet" href="/next/next.css?v=10">
+<style>
+/* the four-doors home: the crossing film fills the billboard behind the lit screen */
+.tsq.bb #bbFilm{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.tsq.bb{height:auto;min-height:clamp(560px,92svh,860px);display:flex;flex-direction:column}
+.tsq.bb .bb-in{justify-content:flex-end;padding-bottom:clamp(28px,6vh,64px)}
+.tsq.bb .bb-top{font-size:clamp(2.3rem,1.5rem + 3.6vw,4.4rem);line-height:1;letter-spacing:-.03em}
+.tsq.bb .bb-guide{margin:.6rem 0 0;font-weight:600;color:rgba(255,255,255,.9);font-size:clamp(1.02rem,.95rem + .4vw,1.25rem)}
+.inside.doors4 .rooms{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:1000px){.inside.doors4 .rooms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.inside.doors4 .rooms{grid-template-columns:1fr}}
+</style>
 </head>
-<body class="nx">
-<header data-ap-nav data-active="/next/"></header>
+<body>
+<script>document.documentElement.dataset.noinit = '1';</script>
+<header data-ap-nav data-active="/next/" data-menu-image="/media/oakcreek-rim-1000.jpg"></header>
 <main>
 
-<section class="hero" aria-label="Welcome">
-  <div class="film" data-l="/media/next/opening-crossing-l.mp4" data-p="/media/next/opening-crossing-p2.mp4" data-pl="/media/next/opening-crossing-l.jpg" data-pp="/media/next/opening-crossing-p.jpg">
-    <picture><source media="(min-aspect-ratio:1/1)" srcset="/media/next/opening-crossing-l.jpg"><img src="/media/next/opening-crossing-p.jpg" alt="" fetchpriority="high"></picture>
-  </div>
-  <div class="shade"></div>
-  <div class="in copy">
-    <h1>You are the far messenger.</h1>
-    <p class="guide">Guided by all of nature, and by the ones who came before.</p>
-    <p class="lede">Every people on earth trusted its calmest person to carry what mattered across the hardest ground, and it was the highest role they had. You have already crossed a great deal; here you train to carry it the way they did, with calm, an abundant mind and honor, for the ones coming after you.</p>
-    <div class="acts">
-      <a class="btn gold" href="/begin/">Begin with First Light</a>
-      <a class="quiet" href="#breathe">Or take one breath now</a>
+<section class="tsq bb" id="open" data-bar-wait data-scene="creek" data-scene-label="Peaks Opening, an original score" aria-label="Ancestral Peaks: what it is, what is inside, and how to begin">
+  <video id="bbFilm" class="tsq-photo on" muted loop playsinline preload="auto" aria-hidden="true" poster="/media/next/opening-crossing-p.jpg" data-pl="/media/next/opening-crossing-l.jpg" data-l="/media/next/opening-crossing-l.mp4" data-p="/media/next/opening-crossing-p2.mp4"></video>
+  <div class="tsq-haze" aria-hidden="true"></div>
+  <div class="bb-in">
+    <div class="bb-screen">
+      <p class="bb-brand" aria-hidden="true">Ancestral Peaks</p>
+      <h1 class="bb-top">You are the far messenger.</h1>
+      <p class="bb-guide">You have already mastered the climb. Train to arrive whole.</p>
+      <div class="bb-pages" id="bbPages"><div class="bb-page on"><p class="bb-h">Guided by all of nature, <span>and by the ones who came before.</span></p><p class="bb-s">Calm under pressure, deeper rest, and a good relationship with stress, for people who already carry a lot.</p></div><div class="bb-page" aria-hidden="true"><p class="bb-h">Calm is stored, <span>not summoned.</span></p><p class="bb-s">A good relationship with stress, trained before you need it.</p></div><div class="bb-page" aria-hidden="true"><p class="bb-h">Every tool, <span>in one coordinated day.</span></p><p class="bb-s">Breath, sound, meditation, movement, food, nature, story and rest, put together for you.</p></div></div>
+      <div class="bb-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+      <div class="bb-acts"><a class="btn gold" href="/begin/" data-offer="doors-top-start">Start free <span class="arrow" aria-hidden="true">&rarr;</span></a></div>
     </div>
+  </div>
+  </section>
+
+<div class="nx">
+<section class="band sand" aria-labelledby="for">
+  <div class="in">
+    <h2 id="for">Built for the night before the vote, the grid, the turning hour, the heat, the third book, the sale.</h2>
+    <p class="lede">You have a museum of proof, and you still have moments: nerves before the big event, a night without sleep, a flash of doubt.</p>
+        <div class="faces">
+      <div><h3>The chief executive, the night before the vote.</h3><p>The phone sleeps in another room. Five counted rounds, then rest. In the morning hers is the slowest heart at the table, and the room settles around it.</p></div>
+      <div><h3>The driver on the grid.</h3><p>Visor down, breath counted, eyes soft to the whole track. At speed he is reading, the way a navigator reads the swell.</p></div>
+      <div><h3>The climber at the turning hour.</h3><p>The summit is in sight and the sky is changing. She reads it as weather, turns the team around with a laugh, and everyone comes home to climb again.</p></div>
+      <div><h3>The Olympian between heats.</h3><p>She is whole before the result and competes from that fullness. That evening she teaches a fourteen-year-old the count.</p></div>
+      <div><h3>The writer on the third book.</h3><p>Up before the noise for an hour of work nobody sees, written for a reader not yet born.</p></div>
+      <div><h3>The founder after the sale.</h3><p>He chooses one young person and teaches them everything he knows, all the way through.</p></div>
+    </div>
+  
+  
+    <p class="creds"><b>Tony Skrel&#363;nas</b> &middot; MBA, PhD candidate &middot; Adjunct faculty, 1440 Multiversity &middot; Author of Stone Breath, The Council Fire and The Far Messengers</p>
   </div>
 </section>
 
@@ -41,13 +831,14 @@
       <h2 id="what">One coordinated set of tools, for whole wellness.</h2>
       <p class="line long">&ldquo;That&rsquo;s what this site is about: coordinating a tool set for whole wellness.&rdquo;</p>
       <p class="from">Tony Skrel&#363;nas</p>
-      <p class="lede">Breath, sound, meditation, movement, food, nature, story and rest, put together the way Tony does it live with a team of chefs and wellness artists, so you never have to work out how they fit. How all of these tools fit together is the subject of his PhD research.</p>
+      <p class="lede">Breath, sound, meditation, movement, food, nature, story and rest, put together the way Tony does it live with his team, so you never have to work out how they fit.</p>
       <div class="day3">
         <div><h3>Morning, the putting-in.</h3><p>&ldquo;Put the calm in before you need it.&rdquo;</p></div>
         <div><h3>Daytime, the carry.</h3><p>&ldquo;Be the one who does not startle.&rdquo;</p></div>
         <div><h3>Evening, the fire and the telling.</h3><p>&ldquo;What I carried today &middot; what I learned &middot; whom I honoured.&rdquo;</p></div>
       </div>
       <p class="from">The day, from Living as a Far Messenger</p>
+      <p id="welcome-film" class="welcome-link"><a class="quiet" href="/next/story/#welcome">Watch the welcome film, five minutes</a></p>
     </div>
     <figure class="reader">
       <img src="/media/next/cover-living-as-a-far-messenger-600.jpg" alt="Living as a Far Messenger, the cover" loading="lazy" decoding="async">
@@ -58,13 +849,70 @@
     </figure>
   </div>
 </section>
+</div>
 
-<section class="band sand" aria-labelledby="for">
+<section class="inside doors4 h-sec" id="doors" aria-labelledby="doors-h">
+  <div class="h-in">
+    <div class="ins-head">
+      <p class="eyebrow reveal">Four ways in</p>
+      <h2 class="reveal" id="doors-h">Start anywhere. Each door goes as deep as you want.</h2>
+      <p class="p reveal">The people of the three books keep the doors. They tease. Tap one and they say more.</p>
+    </div>
+    <div class="rooms">
+<article class="room reveal"><a class="pic" href="/next/story/" tabindex="-1" aria-hidden="true"><img src="/media/next/u-door-trail-dawn-800.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 55%"></a><div class="rb"><div class="host" data-lines="[{&quot;t&quot;:&quot;“I am going to be insufferable about it.” “Be less.”&quot;,&quot;src&quot;:&quot;The Council Fire, chapter 12&quot;},{&quot;t&quot;:&quot;We are in the film. One of us has mentioned it.&quot;}]"><button class="face" type="button" aria-label="Another word from Te Rangi and Aoi"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" class="portrait" role="img" aria-label="The council fire, with twelve lights around it"><defs><clipPath id="clip-fire-6"><circle cx="60" cy="60" r="57"/></clipPath></defs><circle cx="60" cy="60" r="59" fill="#15110e"/><g clip-path="url(#clip-fire-6)"><rect width="120" height="120" fill="#1a1216"/><path d="M0 92h120v28H0z" fill="#120c0e"/><circle class="tw" cx="104.0" cy="66.0" r="2.6" fill="#f3d488"/><circle class="tw t1" cx="98.1" cy="83.0" r="2.6" fill="#f3d488"/><circle class="tw t2" cx="82.0" cy="95.4" r="2.6" fill="#f3d488"/><circle class="tw" cx="60.0" cy="100.0" r="2.6" fill="#f3d488"/><circle class="tw t1" cx="38.0" cy="95.4" r="2.6" fill="#f3d488"/><circle class="tw t2" cx="21.9" cy="83.0" r="2.6" fill="#f3d488"/><circle class="tw" cx="16.0" cy="66.0" r="2.6" fill="#f3d488"/><circle class="tw t1" cx="21.9" cy="49.0" r="2.6" fill="#f3d488"/><circle class="tw t2" cx="38.0" cy="36.6" r="2.6" fill="#f3d488"/><circle class="tw" cx="60.0" cy="32.0" r="2.6" fill="#f3d488"/><circle class="tw t1" cx="82.0" cy="36.6" r="2.6" fill="#f3d488"/><circle class="tw t2" cx="98.1" cy="49.0" r="2.6" fill="#f3d488"/><g class="flick"><path d="M60 30c10 12 18 20 18 32a18 18 0 01-36 0c0-8 5-13 8-20 2 6 4 8 6 8 2-6 2-12 4-20z" fill="#e2572b"/><path d="M60 46c6 8 10 12 10 19a10 10 0 01-20 0c0-5 3-8 5-12 1 3 2 4 3 4 1-3 1-7 2-11z" fill="#f6b93b"/></g><path d="M38 84l44-9M38 75l44 9" stroke="#4a3220" stroke-width="6" stroke-linecap="round"/></g><circle cx="60" cy="60" r="57" fill="none" stroke="#efe6d2" stroke-width="2.5"/></svg><i aria-hidden="true"></i></button><div class="bubble"><p class="tease">“I am going to be insufferable about it.” “Be less.”</p><p class="from">The Council Fire, chapter 12</p><p class="who"><b>Te Rangi and Aoi</b> two of the twelve keepers, from The Council Fire</p></div></div><h3><a href="/next/story/">The vitality of a Far Messenger</a></h3><p class="what"><b>Story.</b> Who they were, what they carried, how they lived.</p><p class="go"><a href="/next/story/">Go in <span aria-hidden="true">&rarr;</span></a></p></div></article>
+<article class="room reveal d1"><a class="pic" href="/next/you/" tabindex="-1" aria-hidden="true"><img src="/media/next/u-door-rock-bridge-800.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 45%"></a><div class="rb"><div class="host" data-lines="[{&quot;t&quot;:&quot;I ran a hundred miles through the night. You can do the short one.&quot;},{&quot;t&quot;:&quot;Ugnė has a saying for this room. “Excuses are for losers.”&quot;,&quot;src&quot;:&quot;Stone Breath, chapter 10&quot;},{&quot;t&quot;:&quot;“I have waited less time for coffee. I was less patient.”&quot;,&quot;src&quot;:&quot;Stone Breath, chapter 5&quot;}]"><button class="face" type="button" aria-label="Another word from Tonas"><img src="/home-sample/img/tonas.jpg" alt="Tonas" width="76" height="76" loading="lazy" decoding="async"><i aria-hidden="true"></i></button><div class="bubble"><p class="tease">I ran a hundred miles through the night. You can do the short one.</p><p class="from" hidden></p><p class="who"><b>Tonas</b> who runs the hundred miles in Stone Breath</p></div></div><h3><a href="/next/you/">How it can transform your life</a></h3><p class="what"><b>Change.</b> Calm under pressure, deeper rest, a good relationship with stress.</p><p class="go"><a href="/next/you/">Go in <span aria-hidden="true">&rarr;</span></a></p></div></article>
+<article class="room reveal d2"><a class="pic" href="/next/begin/" tabindex="-1" aria-hidden="true"><img src="/media/next/u-door-trail-butte-800.jpg" alt="" loading="lazy" decoding="async" style="object-position:30% 50%"></a><div class="rb"><div class="host" data-lines="[{&quot;t&quot;:&quot;Eight weeks, one training a week. I am writing down who finishes.&quot;},{&quot;t&quot;:&quot;Week one is a stone in your hand. You can manage a stone.&quot;},{&quot;t&quot;:&quot;“Käthe sent me the pump drawings in March,” she announced on the third night, to nobody. “Unasked. Twice.”&quot;,&quot;src&quot;:&quot;The Council Fire, chapter 11&quot;}]"><button class="face" type="button" aria-label="Another word from Illary"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" class="portrait" role="img" aria-label="A small carved stone llama on an open notebook"><defs><clipPath id="clip-llama-5"><circle cx="60" cy="60" r="57"/></clipPath></defs><circle cx="60" cy="60" r="59" fill="#15110e"/><g clip-path="url(#clip-llama-5)"><rect width="120" height="120" fill="#8fb3c9"/><path d="M0 60l26-30 20 18 24-34 22 26 28-20v100H0z" fill="#6f8f5a"/><path d="M58 30l12-16 10 12-8 2-5-5-4 8z" fill="#f4f1e8"/><g fill="none" stroke="#567245" stroke-width="2"><path d="M0 72q60-10 120 0M0 84q60-10 120 0"/></g><path d="M0 92h120v28H0z" fill="#5c3620"/><path d="M22 78l38 6 38-6v30l-38 6-38-6z" fill="#f4efe2" stroke="#c9bd9f" stroke-width="1.4"/><path d="M60 84v30" stroke="#c9bd9f" stroke-width="1.6"/><g stroke="#8a7d68" stroke-width="1.1" stroke-linecap="round"><path d="M28 87l26 4M28 93l26 4M28 99l20 3M66 91l26-4M66 97l26-4M66 103l18-3"/></g><g fill="#8d8a84" stroke="#5f5c57" stroke-width="1.2" stroke-linejoin="round"><path d="M50 74V58q-7-2-7-10V36l4-5 2 5h4l2-5 3 5v13h20q7 0 7 8v17h-6V63H62v11h-6V63h-0z"/></g><circle cx="48.500" cy="41" r="1.200" fill="#2b2420"/><g fill="#e2a829" stroke="#9a5f10" stroke-width=".6"><ellipse cx="96" cy="72" rx="2.600" ry="1.800"/><ellipse cx="102" cy="76" rx="2.600" ry="1.800"/><ellipse cx="94" cy="78" rx="2.600" ry="1.800"/></g></g><circle cx="60" cy="60" r="57" fill="none" stroke="#efe6d2" stroke-width="2.5"/></svg><i aria-hidden="true"></i></button><div class="bubble"><p class="tease">Eight weeks, one training a week. I am writing down who finishes.</p><p class="from" hidden></p><p class="who"><b>Illary</b> who walks her seeds up the mountain in The Council Fire</p></div></div><h3><a href="/next/begin/">Purpose and resilience</a></h3><p class="what"><b>Practice.</b> Begin free with First Light, then go deeper.</p><p class="go"><a href="/next/begin/">Go in <span aria-hidden="true">&rarr;</span></a></p></div></article>
+<article class="room reveal"><a class="pic" href="/next/now/" tabindex="-1" aria-hidden="true"><img src="/media/next/u-door-sound-bowl-800.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 38%"></a><div class="rb"><div class="host" data-lines="[{&quot;t&quot;:&quot;Close your eyes. I will watch the swell. One of us should.&quot;},{&quot;t&quot;:&quot;You have been steering all day. Put the paddle down.&quot;},{&quot;t&quot;:&quot;“He found me drunk and winning.”&quot;,&quot;src&quot;:&quot;The Far Messengers, “Before the First Stroke”&quot;}]"><button class="face" type="button" aria-label="Another word from Nalu"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" class="portrait" role="img" aria-label="A voyaging canoe under the stars"><defs><clipPath id="clip-canoe-1"><circle cx="60" cy="60" r="57"/></clipPath></defs><circle cx="60" cy="60" r="59" fill="#15110e"/><g clip-path="url(#clip-canoe-1)"><rect width="120" height="120" fill="#12233f"/><g fill="#f3e6b0"><circle class="tw" cx="18" cy="18" r="1.5"/><circle class="tw t1" cx="36" cy="30" r="1.2"/><circle class="tw t2" cx="98" cy="14" r="1.6"/><circle class="tw" cx="106" cy="38" r="1.2"/><circle class="tw t1" cx="84" cy="24" r="1.2"/><circle class="tw t2" cx="12" cy="46" r="1.2"/><circle class="tw" cx="60" cy="10" r="1.3"/><circle class="tw t1" cx="74" cy="40" r="1.2"/><circle class="tw t2" cx="30" cy="54" r="1.2"/></g><path d="M0 82q15-7 30 0t30 0 30 0 30 0v38H0z" fill="#1c3b63"/><g class="rock"><path d="M57 80V30" stroke="#caa26a" stroke-width="2.4" stroke-linecap="round"/><path d="M59 32q30 8 34 40l-34 4z" fill="#efe3c6" stroke="#caa26a" stroke-width="1.2"/><path d="M59 44q18 6 26 26M59 58q12 4 20 16" fill="none" stroke="#caa26a" stroke-width=".9"/><path d="M16 80q44 12 88 0l-7 9q-37 9-74 0z" fill="#4a3220" stroke="#2f1f13" stroke-width="1"/><path d="M26 76h56" stroke="#caa26a" stroke-width="2.2" stroke-linecap="round"/><g fill="#1b1512"><circle cx="38" cy="70" r="3"/><path d="M34 80q4-9 8 0z"/><circle cx="72" cy="70" r="3"/><path d="M68 80q4-9 8 0z"/></g></g><path d="M0 94q15-6 30 0t30 0 30 0 30 0v26H0z" fill="#17304f"/><path d="M8 100q8-3 16 0M52 104q8-3 16 0M92 99q8-3 16 0" fill="none" stroke="#3a618f" stroke-width="1.4" stroke-linecap="round"/></g><circle cx="60" cy="60" r="57" fill="none" stroke="#efe6d2" stroke-width="2.5"/></svg><i aria-hidden="true"></i></button><div class="bubble"><p class="tease">Close your eyes. I will watch the swell. One of us should.</p><p class="from" hidden></p><p class="who"><b>Nalu</b> the navigator, from The Far Messengers</p></div></div><h3><a href="/next/now/">Tools for the moment</a></h3><p class="what"><b>Tools.</b> Sound, meditation, healing and workouts, right now.</p><p class="go"><a href="/next/now/">Go in <span aria-hidden="true">&rarr;</span></a></p></div></article>
+    </div>
+  </div>
+</section>
+
+<div class="nx">
+<section class="band ember" id="breathe" aria-labelledby="one-breath">
+  <div class="in breathe">
+    <div>
+      <h2 id="one-breath">Take one breath now.</h2>
+      <p class="lede">The stone breath: in for four, hold for four, out for six, hold for four. Five rounds, about a minute and a half. Nothing to sign up for.</p>
+      <p class="safety">Breathe gently, through the nose if you can. If you feel light-headed, stop and breathe normally. Not for while driving or in water.</p>
+    </div>
+    <div class="pacer">
+      <div class="ring" aria-live="polite"><i></i><b></b><span>Ready</span><small></small></div>
+      <button class="btn light" type="button">Begin the breath</button>
+      <p class="done" hidden>That was one sitting. Tomorrow morning, First Light brings you the next one, free, in two minutes. <a class="quiet" href="/begin/">Begin with First Light</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="band stone" aria-labelledby="begin">
   <div class="in">
-    <h2 id="for">For the ones who already carry a lot.</h2>
-    <p class="lede">The executive and the CEO. The Olympic athlete, the race car driver, the world-class climber, the writer. You have a museum of proof, and you still have moments: nerves before the big event, a night without sleep, a flash of doubt. You are already carrying weight. Train to arrive whole.</p>
-    <p class="line long">&ldquo;When you&rsquo;re operating at the highest level, you&rsquo;re going to have moments. That&rsquo;s what this is there for: to help you with those moments. And you&rsquo;re going to be more and more resilient, the more tools you learn.&rdquo;</p>
-    <p class="from">Tony Skrel&#363;nas</p>
+    <h2 id="begin">Choose your depth.</h2>
+    <p class="lede">Start free. Go deeper when you are ready.</p>
+    <div class="offer four">
+      <div class="card first">
+        <h3>First Light</h3>
+        <p class="price" style="color:#fff">Free</p>
+        <p>A two-minute morning letter. Free with your first name: First Light each morning, Morning Water (eleven minutes) the moment you sign up, and a part of every room for three months. The Stone Breath is free to everyone, with no sign-up.</p>
+        <div class="acts"><a class="btn gold" href="/begin/">Begin with First Light</a></div>
+      </div>
+      <div class="card">
+        <h3>Membership</h3>
+        <p class="price">$24 a month</p>
+        <p>Membership is where the practice is kept: every tool, every morning, beside others who are keeping it. Join by December 31 and you are a founding member: $29 a year, for as long as you stay.</p>
+        <div class="acts"><a class="quiet" href="/join/">See the membership</a></div>
+      </div>
+      <div class="card">
+        <h3>Your two-day retreat</h3>
+        <p class="price">$200, designed for you</p>
+        <p>Two protected days written for you, wherever you are: we learn a little about you and write your recipe of movement, breath, sound, food, nature and the stories by the fire, with voice coaching through each part. After a weekend, it becomes a positive pattern for your life.</p>
+        <div class="acts"><a class="quiet" href="mailto:far-messenger@ancestralpeaks.com?subject=My%20two-day%20retreat">Design my retreat</a></div>
+      </div>
+      <div class="card">
+        <h3>Live with Tony</h3>
+        <p class="price">By proposal</p>
+        <p>For you, your team or your board: Tony coordinates and facilitates the whole experience with his team, from the chefs and the food to all the wellness arts. After a weekend, it becomes a positive pattern for your life.</p>
+        <div class="acts"><a class="quiet" href="mailto:far-messenger@ancestralpeaks.com?subject=A%20proposal%3A%20live%20with%20Tony">Request a proposal</a></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -72,11 +920,10 @@
   <div class="in story behind">
     <div>
       <h2 id="behind">Written, researched and led by Tony Skrel&#363;nas.</h2>
-      <p class="line long">&ldquo;I have all the accolades: the MBA, working on the PhD. And I pivoted. I healed myself, I learned all these tools, I leaned into it, and I&rsquo;m getting a PhD in how all these tools fit together.&rdquo;</p>
       <div class="work">
-        <div><h3>He writes it.</h3><p>Stone Breath, The Council Fire and The Far Messengers, each also an Immersive Edition you read and hear at once. Under the Lamplight. Living as a Far Messenger, the reader from his classes at 1440, coming in its new edition; and Arrive Whole, the reader for his far messenger seminar with a Hopi leadership group, October 2026. And The Unlost Code, coming January 31, 2027.</p></div>
-        <div><h3>He researches it.</h3><p>His doctoral research is how these tools fit together: breath, sound, movement, story and rest, kept as one way of living.</p></div>
-        <div><h3>He leads it live, with a team.</h3><p>He coordinates and facilitates the whole experience, with chefs and the food and all the wellness arts: breath, sound, movement, meditation, storytelling and time in nature. Adjunct faculty at 1440 Multiversity. In 2026 alone: the Far Messengers Institute at 1440 Multiversity; the far messenger seminar for the Hopi leadership group; and the Sunset Gratitude Recital at Kindness Ranch. At Rancho La Puerta, named the No. 1 international wellness retreat by Travel + Leisure readers in 2026, he leads Becoming a Far Messenger during Wisdom Keeper Week, February 27 to March 6, 2027; he first taught there in March 2025 (Personal Healing is Earth Healing). In 2027, a month in Kenya with Prescott College, co-teaching a class as a visiting teacher.</p></div>
+        <div><h3>He writes it.</h3><p>Stone Breath, The Council Fire and The Far Messengers, each also an Immersive Edition. Under the Lamplight. Two readers: Living as a Far Messenger, from his classes at 1440 (a new edition is coming), and Arrive Whole, for a Hopi leadership group. The Unlost Code comes January 31, 2027.</p></div>
+        <div><h3>He researches it.</h3><p>A PhD candidate and an MBA. His doctoral research is how these tools fit together, as one way of living.</p></div>
+        <div><h3>He leads it live, with a team.</h3><p>He coordinates and facilitates the whole experience with a team, from the chefs to all the wellness arts. Adjunct faculty at 1440 Multiversity. In 2026: the Far Messengers Institute at 1440, the far messenger seminar for a Hopi leadership group, and the Sunset Gratitude Recital at Kindness Ranch. At Rancho La Puerta, named the No. 1 international wellness retreat by Travel + Leisure readers in 2026, he leads Becoming a Far Messenger during Wisdom Keeper Week, February 27 to March 6, 2027; he first taught there in March 2025 (Personal Healing is Earth Healing). In 2027, a month in Kenya with Prescott College, co-teaching a class as a visiting teacher.</p></div>
       </div>
       <div class="covers">
         <a href="/books/stone-breath/"><img src="/media/img/cover-stone-breath-cover-600.jpg" alt="Stone Breath, the cover" loading="lazy" decoding="async"></a>
@@ -91,152 +938,6 @@
   </div>
 </section>
 
-<section class="band sand" aria-labelledby="role">
-  <div class="in">
-    <h2 id="role">The highest role there was.</h2>
-    <p class="lede">In the old world you rose by mastering something and serving your people with it. Above every mastery stood one role: the person trusted to carry a people&rsquo;s knowing across the hardest ground and hand it over whole. They chose the calm ones.</p>
-    <p class="lede">You have the mastery already. A far messenger adds the carry: calm stored on ordinary mornings, a mind that is already full, and someone coming up behind you who receives what you know. You earn it one morning at a time.</p>
-    <p class="line">&ldquo;The oldest and highest law there was: what you know, you owe.&rdquo;</p>
-    <p class="from">From The Council Fire</p>
-    <div class="senses" aria-hidden="true">
-      <figure><img src="/media/next/u-senses-water-800.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
-      <figure><img src="/media/next/u-senses-fire-1600.jpg" srcset="/media/next/u-senses-fire-800.jpg 800w, /media/next/u-senses-fire-1600.jpg 1600w" sizes="(max-width:620px) 100vw, 45vw" alt="" loading="lazy" decoding="async" style="object-position:4% 60%"></figure>
-      <figure><img src="/media/next/u-senses-bread-800.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
-    </div>
-  </div>
-</section>
-
-<section class="band paper" aria-labelledby="today">
-  <div class="in">
-    <h2 id="today">What a far messenger looks like today.</h2>
-    <div class="faces">
-      <div><h3>The chief executive, the night before the vote.</h3><p>The phone sleeps in another room. Five counted rounds, then rest. In the morning hers is the slowest heart at the table, and the room settles around it.</p></div>
-      <div><h3>The driver on the grid.</h3><p>Visor down, breath counted, eyes soft to the whole track. At speed he is reading, the way a navigator reads the swell.</p></div>
-      <div><h3>The climber at the turning hour.</h3><p>The summit is in sight and the sky is changing. She reads it as weather, turns the team around with a laugh, and everyone comes home to climb again.</p></div>
-      <div><h3>The Olympian between heats.</h3><p>She is whole before the result and competes from that fullness. That evening she teaches a fourteen-year-old the count.</p></div>
-      <div><h3>The writer on the third book.</h3><p>Up before the noise for an hour of work nobody sees, written for a reader not yet born.</p></div>
-      <div><h3>The founder after the sale.</h3><p>He chooses one young person and teaches them everything he knows, all the way through.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="band stone" aria-labelledby="who">
-  <div class="in story">
-    <div>
-      <h2 id="who">They were the vessel.</h2>
-      <p class="lede">They carried a people&rsquo;s knowledge across deserts and oceans: its stories and songs, its medicine, its seed, the way across. To carry it whole, they lived a certain way, mind, body and soul, with a calm nervous system. The same practices appear in every ancestry.</p>
-      <p class="line">&ldquo;It was done by the calm ones. Hold that. It was not done by the brave ones.&rdquo;</p>
-      <p class="from">From The Far Messengers</p>
-      <div class="acts">
-        <a class="quiet" href="/next/story/">Learn who they were</a>
-        <a class="quiet" href="/welcome/">Watch the welcome, five minutes</a>
-      </div>
-    </div>
-    <figure><img src="/media/next/u-vessel-headlamp-1600.jpg" srcset="/media/next/u-vessel-headlamp-800.jpg 800w, /media/next/u-vessel-headlamp-1600.jpg 1600w" sizes="(max-width:760px) 100vw, 50vw" alt="A lone walker with a lamp crossing a dark mountain slope" loading="lazy" decoding="async" style="object-position:35% 50%"></figure>
-  </div>
-</section>
-
-<section class="band paper" aria-labelledby="doors">
-  <div class="in">
-    <div class="doors-head">
-      <h2 id="doors">Four ways in.</h2>
-      <p>Start anywhere. Each door opens onto rooms that are already here, and each one goes as deep as you want to go.</p>
-    </div>
-    <div class="doors">
-      <a class="door" href="/next/story/">
-        <figure><img src="/media/next/u-door-trail-dawn-800.jpg" alt="A worn foot trail climbing red ground under a pink dawn" loading="lazy" decoding="async" style="object-position:50% 55%"></figure>
-        <h3>The vitality of a Far Messenger</h3>
-        <p>Who they were, what they carried, how they lived.</p>
-        <span class="go"><span>Learn</span></span>
-      </a>
-      <a class="door" href="/next/you/">
-        <figure><img src="/media/next/u-door-rock-bridge-800.jpg" alt="A walker standing on a red rock bridge above a wide valley" loading="lazy" decoding="async" style="object-position:50% 45%"></figure>
-        <h3>How it can transform your life</h3>
-        <p>Calm under pressure, deeper rest, a good relationship with stress.</p>
-        <span class="go"><span>See how</span></span>
-      </a>
-      <a class="door" href="/next/begin/">
-        <figure><img src="/media/next/u-door-trail-butte-800.jpg" alt="The sun rising at the start of a trail toward a butte" loading="lazy" decoding="async" style="object-position:30% 50%"></figure>
-        <h3>Purpose and resilience</h3>
-        <p>Begin with the tools, one small step each morning.</p>
-        <span class="go"><span>Begin</span></span>
-      </a>
-      <a class="door" href="/next/now/">
-        <figure><img src="/media/next/u-door-sound-bowl-800.jpg" alt="A brass sound bowl held in open hands" loading="lazy" decoding="async" style="object-position:50% 38%"></figure>
-        <h3>Tools for the moment</h3>
-        <p>Sound, meditation, healing and workouts, right now.</p>
-        <span class="go"><span>Open the tools</span></span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<section class="band ember" id="breathe" aria-labelledby="one-breath">
-  <div class="in breathe">
-    <div>
-      <h2 id="one-breath">Take one breath now.</h2>
-      <p class="lede">The stone breath, the way the far messengers kept steady: in for four, hold for four, out for six, hold for four. Five rounds, about a minute and a half. Nothing to sign up for.</p>
-    </div>
-    <div class="pacer">
-      <div class="ring" aria-live="polite"><i></i><b></b><span>Ready</span><small></small></div>
-      <button class="btn light" type="button">Begin the breath</button>
-      <p class="done" hidden>That was one sitting. The full practice, with the creek and the stone, is in <a class="quiet" href="/practice/">the Practice</a>.</p>
-    </div>
-  </div>
-</section>
-
-<section class="band sand" aria-labelledby="creed">
-  <div class="in">
-    <h2 id="creed">The far messenger&rsquo;s creed.</h2>
-    <p class="lede">To read, and to keep. Never sworn in front of anyone.</p>
-    <ol class="creed">
-      <li>I learn all the way through, and I teach.</li>
-      <li>What I know, I owe: to my fellow mankind and to the ones coming after.</li>
-      <li>I keep an abundant mind. I begin each day already full.</li>
-      <li>I store my calm on ordinary mornings and draw it up when the moment comes.</li>
-      <li>I carry things out with honor, and I am not afraid.</li>
-      <li>I keep the pattern: first light, prayer, meditation, purpose, and I know how to rest and heal.</li>
-      <li>I work at the highest level, and when my moments come I meet them with the tools.</li>
-      <li class="last">&ldquo;We are the far messengers now.&rdquo;</li>
-    </ol>
-  </div>
-</section>
-
-<section class="band stone" aria-labelledby="begin">
-  <div class="in">
-    <h2 id="begin">Begin free.</h2>
-    <p class="lede">Start with the morning. Go deeper when you are ready.</p>
-    <div class="offer four">
-      <div class="card first">
-        <h3>First Light</h3>
-        <p class="price" style="color:#fff">Free</p>
-        <p>A two-minute morning letter in your inbox at 5:30, Arizona time. Free with your first name: First Light each morning, Morning Water (eleven minutes) the moment you sign up, and a part of every room for three months. The Stone Breath is free to everyone, with no sign-up.</p>
-        <div class="acts"><a class="btn gold" href="/begin/">Begin with First Light</a></div>
-      </div>
-      <div class="card">
-        <h3>Membership</h3>
-        <p class="price">$24 a month</p>
-        <p>Membership is where the practice is kept: every tool, every morning, beside others who are keeping it. Everything in the house, open in full: every session and workout, Eight Weeks, Heal the Healer, and First Light each weekday. Join by December 31 and you are a founding member: $29 a year, for as long as you stay.</p>
-        <div class="acts"><a class="quiet" href="/join/">See the membership</a></div>
-      </div>
-      <div class="card">
-        <h3>Your two-day retreat</h3>
-        <p class="price">$200, designed for you</p>
-        <p>Two protected days written for you: the far messenger&rsquo;s day lived twice over, so the pattern is in your body when you go home. Wherever you are, we learn a little about you and write your recipe: movement, breath, sound, heat or cold, how you eat, time in nature, and time with family and elders, with the games and the stories by the fire. Voice coaching guides you through each part, so you come back rested and steady. After a weekend, it becomes a positive pattern for your life.</p>
-        <p><strong>With Tony, live.</strong> For you or a small team, anywhere in the world: a live meditation or breath session, a talk, and the closing. Ask for the price.</p>
-        <div class="acts"><a class="quiet" href="mailto:far-messenger@ancestralpeaks.com?subject=My%20two-day%20retreat">Design my retreat</a></div>
-      </div>
-      <div class="card">
-        <h3>In person</h3>
-        <p class="price">Workshops and retreats</p>
-        <p>Given live in 2026, each one coordinated and facilitated by Tony with a team, from the chefs and the food to all the wellness arts: the Far Messengers Institute at 1440 Multiversity, two evenings in the redwoods (August); the far messenger seminar for the Hopi leadership group at Twin Arrows (October); and the Sunset Gratitude Recital at Kindness Ranch, a stone in every hand at sunset (December). At Rancho La Puerta, named the No. 1 international wellness retreat by Travel + Leisure readers in 2026, Tony leads Becoming a Far Messenger during Wisdom Keeper Week, February 27 to March 6, 2027; he first taught there in March 2025 (Personal Healing is Earth Healing). Also sessions with friends in Sedona and at Meaningful Conversations in Mesa, some led by Tony and others with Tony on the team. And the practice brought to teams, companies and boards. After a weekend, it becomes a positive pattern for your life.</p>
-        <div class="acts"><a class="quiet" href="/work/">For your work</a></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-
 <section class="band close" data-first-light hidden aria-labelledby="fl">
   <img src="/media/next/u-close-canyon-first-light-1600.jpg" srcset="/media/next/u-close-canyon-first-light-800.jpg 800w, /media/next/u-close-canyon-first-light-1600.jpg 1600w" sizes="100vw" alt="" loading="lazy" decoding="async" style="object-position:50% 42%">
   <div class="shade"></div>
@@ -247,10 +948,121 @@
     <div class="acts"><a class="quiet" href="/first-light/">Listen, one minute</a></div>
   </div>
 </section>
+</div>
 
 </main>
 <footer data-ap-foot></footer>
 <script src="/shared/site.js?v=1208p"></script>
-<script src="/next/next.js?v=4"></script>
+<script src="/next/menu.js?v=1"></script><!-- GO-LIVE: becomes /js/doors-menu.js -->
+<script src="/shared/media-guard.js?v=1"></script>
+<script>AP.sound.register('creek', document.createElement('audio').canPlayType('audio/mp4; codecs="mp4a.40.2"') ? '/media/sound/peaks-opening.m4a' : '/media/sound/peaks-opening.mp3');</script>
+<script src="/next/next.js?v=5"></script>
+<script>
+
+/* THE SAMPLE HOME, 12/9: tap a host and they say something else. Nothing here plays sound. */
+(function () {
+  var hosts = document.querySelectorAll('.inside .host');
+  Array.prototype.forEach.call(hosts, function (h) {
+    var lines; try { lines = JSON.parse(h.getAttribute('data-lines') || '[]'); } catch (e) { lines = []; }
+    var face = h.querySelector('.face'), tease = h.querySelector('.tease'), from = h.querySelector('.from'), i = 0;
+    if (!face || !tease || lines.length < 2) { var dot = face && face.querySelector('i'); if (dot) dot.hidden = true; return; }
+    face.addEventListener('click', function () {
+      i = (i + 1) % lines.length;
+      tease.textContent = lines[i].t;
+      if (from) { from.textContent = lines[i].src || ''; from.hidden = !lines[i].src; }
+      h.classList.remove('pop'); void h.offsetWidth; h.classList.add('pop');
+    });
+  });
+})();
+
+/* 12/10: the cities behind the lit banners take turns, one step each day by the Arizona calendar. Without this script the page
+   still shows the first arrangement. */
+(function () {
+  var data = document.getElementById('tsqCities'), banners = document.querySelectorAll('.tsq[data-slot]'); if (!data || !banners.length) return;
+  var C; try { C = JSON.parse(data.textContent); } catch (e) { return; } if (!C || !C.length) return;
+  var day = Math.floor((Date.now() - 7 * 3600000) / 86400000);
+  Array.prototype.forEach.call(banners, function (b) {
+    var c = C[(Number(b.getAttribute('data-slot')) + day) % C.length], img = b.querySelector('.tsq-photo'), name = b.querySelector('.tsq-city'), cr = b.querySelector('.tsq-credit');
+    if (!c || !img) return; var src = '/home-sample/img/' + c.img;
+    if (img.getAttribute('src') !== src) img.setAttribute('src', src);
+    img.setAttribute('alt', c.alt); img.style.objectPosition = c.pos; if (name) name.textContent = c.city; if (cr) cr.innerHTML = c.credit;
+  });
+})();
+
+/* 12/10/2026, Tony: "Movement and sound. Always." A phone in Low Power Mode holds the opening's films still (the waterfall, the creek).
+   A tap anywhere starts whichever of them should be moving at that moment. */
+(function () {
+  function wake() {
+    try {
+      var bb = document.getElementById('bbFilm'); if (bb && bb.paused && bb._want !== false) { var q = bb.play(); if (q && q.catch) q.catch(function () {}); }
+      Array.prototype.forEach.call(document.querySelectorAll('#film .shot'), function (s) {
+        var v = s._v; if (v && s._on && v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      });
+    } catch (e) {}
+  }
+  ['touchend', 'click', 'keydown'].forEach(function (n) { addEventListener(n, wake, { capture: true, passive: true }); });
+})();
+
+/* 12/10/2026: THE OPENING IS THE BILLBOARD. The waterfall runs on the lit screen (the wide cut on a wide screen), it rests while the
+   screen is out of sight, and the pages of the billboard turn by themselves every six seconds. If a phone holds the film still, the
+   picture of the water still drifts, the pages still turn and the lights still run; a tap starts the film. */
+(function () {
+  var v = document.getElementById('bbFilm'), pages = document.querySelectorAll('#bbPages .bb-page'), dots = document.querySelectorAll('.bb-dots i');
+  if (v) {
+    var wide = false; try { wide = matchMedia('(min-aspect-ratio: 1/1)').matches; } catch (e) {}
+    if (wide) v.poster = v.getAttribute('data-pl');
+    v.muted = true; v.defaultMuted = true; v.src = v.getAttribute(wide ? 'data-l' : 'data-p');
+    var go = function () { v._want = true; try { v.playbackRate = 0.8; } catch (e) {} var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) go(); else { v._want = false; v.pause(); } }); }, { threshold: 0.05 }).observe(v);
+    else go();
+    document.addEventListener('visibilitychange', function () { if (!document.hidden && v._want) go(); });
+  }
+  /* 3:30 pm, Tony: "The pics arent rotating at the top": the cities turn with the pages, one into the next. The next city's picture is
+     fetched while the present one shows, so the turn is never a blank. */
+  var hero = document.querySelector('.tsq.bb'), data = document.getElementById('tsqCities'), C = null, layers = {}, k = 0, name, credit;
+  if (hero && data) {
+    try { C = JSON.parse(data.textContent); } catch (e) { C = null; }
+    var first = hero.querySelector('.tsq-photo'); name = hero.querySelector('.tsq-city'); credit = hero.querySelector('.tsq-credit');
+    if (C && C.length > 1 && first) { k = Math.floor((Date.now() - 7 * 3600000) / 86400000) % C.length; layers[k] = first; } else C = null;
+    C = null;   // 12/10 3:50 pm, his Yes: the front keeps one sharp picture; it does not turn from city to city (the other city pictures are too small for a tall phone screen)
+  }
+  function layer(n) {
+    if (layers[n]) return layers[n];
+    var c = C[n], im = document.createElement('img'); im.className = 'tsq-photo'; im.alt = ''; im.decoding = 'async'; im.style.objectPosition = c.pos; im.src = '/home-sample/img/' + c.img;
+    var last = hero.querySelectorAll('.tsq-photo'); last = last[last.length - 1]; last.parentNode.insertBefore(im, last.nextSibling); layers[n] = im; return im;
+  }
+  function city(n) {
+    var im = layer(n); if (!im.complete || !im.naturalWidth) return false;
+    for (var q in layers) layers[q].classList.toggle('on', Number(q) === n);
+    if (name) name.textContent = C[n].city; if (credit) credit.innerHTML = C[n].credit; k = n; return true;
+  }
+  if (C) setTimeout(function () { layer((k + 1) % C.length); }, 1500);
+  if (pages.length > 1 || C) {
+    var i = 0;
+    var turn = function () {
+      if (document.hidden) return;
+      if (pages.length > 1) {
+        pages[i].classList.remove('on'); if (dots[i]) dots[i].classList.remove('on');
+        i = (i + 1) % pages.length;
+        pages[i].classList.add('on'); if (dots[i]) dots[i].classList.add('on');
+      }
+      if (C) { if (city((k + 1) % C.length)) layer((k + 1) % C.length); }
+    };
+    /* 12/10 4:25 pm, Tony: "the banner needs to get going .. it takes awhile.. the visitor wont wait for it". The first turn comes two and a
+       half seconds after the page opens, and then one every four and a half seconds. */
+    setTimeout(function () { turn(); setInterval(turn, 4500); }, 2500);
+  }
+})();
+
+/* 12/10/2026, Tony: "The animation takes time we dont have to start". The opening's first film (the waterfall) is fetched a moment after
+   the page opens, so it runs the instant the opening comes into view instead of starting to load then. */
+setTimeout(function () {
+  try {
+    var s = document.querySelector('#film .shot'), v = s && s._v;
+    if (v && !v.getAttribute('src') && s.dataset.src) { v.preload = 'auto'; v.src = s.dataset.src; v.load(); }
+  } catch (e) {}
+}, 1200);
+
+</script>
 </body>
 </html>
