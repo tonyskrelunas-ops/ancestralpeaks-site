@@ -9,7 +9,7 @@
 <link rel="preload" as="image" href="/media/next/opening-crossing-p.jpg" media="(max-aspect-ratio:1/1)">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>You are the far messenger · Ancestral Peaks</title>
-<meta name="description" content="For the one who is settled and wants tools to cross hard ground, to do even more, and to make a difference for the generations to come. A morning practice by the water.">
+<meta name="description" content="You are the far messenger. A daily practice from the far messengers: calm under pressure, deeper rest, and a good relationship with stress. Start at First Light, free.">
 <link rel="stylesheet" href="/shared/site.css?v=1208p">
 <style>
 /* ===== HOME PAGE, 11/26. Shorter, with one promise and one button on the first screen. The night, the gold, the mark and
@@ -395,7 +395,7 @@ html.founding-open .join .founding-block{display:block}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ancestral Peaks">
 <meta property="og:title" content="Ancestral Peaks">
-<meta property="og:description" content="For the one who is settled and wants tools to cross hard ground, to do even more, and to make a difference for the generations to come. A morning practice by the water.">
+<meta property="og:description" content="You are the far messenger. A daily practice from the far messengers: calm under pressure, deeper rest, and a good relationship with stress. Start at First Light, free.">
 <meta property="og:url" content="https://ancestralpeaks.com/">
 <meta property="og:image" content="https://ancestralpeaks.com/media/world/share-home-1200x630.jpg">
 <meta property="og:image:width" content="1200">
@@ -773,7 +773,7 @@ html.founding-open .join .founding-block{display:block}
 @media (hover:none){.tsq-row:hover .tsq-track{animation-play-state:running}}
 .bb .bb-page{transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1)}
 </style>
-<link rel="stylesheet" href="/next/next.css?v=25">
+<link rel="stylesheet" href="/next/next.css?v=26">
 <style>
 /* the four-doors home: the crossing film fills the billboard behind the lit screen */
 .tsq.bb #bbFilm{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
@@ -861,6 +861,22 @@ html.founding-open .join .founding-block{display:block}
   </div>
 </section>
 
+<section class="band dark wf-band" id="welcome-film" aria-labelledby="wf-h">
+  <div class="in">
+    <h2 id="wf-h">The welcome film</h2>
+    <p class="lede">Five minutes. Press play when you&rsquo;re ready.</p>
+    <div class="film-box wf">
+      <video playsinline preload="none" poster="/media/welcome/welcome-v9-poster-1920x1080.jpg" src="https://members.ancestralpeaks.com/p/site/media/welcome/welcome-v12b-1600x900.mp4" aria-label="The welcome film, five minutes"></video>
+      <button class="wf-play" type="button"><span class="tri" aria-hidden="true"></span><span>Play the welcome film</span></button>
+    </div>
+    <p class="wf-note">No sound until you press play.</p>
+    <div class="wf-end" hidden>
+      <p class="lede">If that story lands, First Light is the free two-minute morning letter. First name and email only.</p>
+      <div class="acts"><a class="btn gold" href="/begin/">Start at First Light <span class="arrow" aria-hidden="true">&rarr;</span></a><a class="quiet wf-back" href="#books-h">Back to the page</a></div>
+    </div>
+  </div>
+</section>
+
 <section class="band sand" aria-labelledby="books-h">
   <div class="in home-books">
     <h2 id="books-h">His books.</h2>
@@ -911,6 +927,17 @@ html.founding-open .join .founding-block{display:block}
 <script src="/shared/media-guard.js?v=1"></script>
 <script>AP.sound.register('creek', document.createElement('audio').canPlayType('audio/mp4; codecs="mp4a.40.2"') ? '/media/sound/peaks-opening.m4a' : '/media/sound/peaks-opening.mp3');</script>
 <script src="/next/next.js?v=8"></script>
+<script>
+/* 12/18: the welcome film on the home plays only on a tap; its end card appears only after it ends. */
+(function(){
+  var b=document.getElementById('welcome-film'); if(!b) return;
+  var v=b.querySelector('video'), p=b.querySelector('.wf-play'), e=b.querySelector('.wf-end');
+  p.addEventListener('click',function(){ v.controls=true; p.hidden=true; e.hidden=true; v.muted=false; var r=v.play(); if(r&&r.catch) r.catch(function(){}); });
+  v.addEventListener('ended',function(){ e.hidden=false; });
+  v.addEventListener('play',function(){ e.hidden=true; p.hidden=true; });
+  b.querySelector('.wf-back').addEventListener('click',function(){ e.hidden=true; });
+})();
+</script>
 <script>
 
 /* THE SAMPLE HOME, 12/9: tap a host and they say something else. Nothing here plays sound. */
