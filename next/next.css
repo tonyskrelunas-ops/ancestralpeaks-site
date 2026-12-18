@@ -364,3 +364,15 @@
 .nx .whole-idea img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
 .nx .whole-idea figcaption{position:absolute;left:0;right:0;bottom:0;padding:2.4rem 1rem .9rem;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.62));color:#fff;font-family:var(--display);font-weight:700;font-size:clamp(1rem,.9rem + .4vw,1.25rem)}
 @media (max-width:700px){.nx .whole-idea{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:80%;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-inline:max(16px,env(safe-area-inset-left,0px))}.nx .whole-idea figure{scroll-snap-align:center}}
+
+/* 12/18 Tony: "we arent making the point of what the pictures mean": every scene carries its meaning in one line */
+.nx .scene figcaption{display:grid;gap:.35rem}
+.nx .scene figcaption strong{font:inherit}
+.nx .scene figcaption span{font-family:var(--text);font-weight:400;font-size:clamp(.95rem,.88rem + .3vw,1.12rem);line-height:1.45;max-width:40rem;color:rgba(255,255,255,.92)}
+.nx .whole-idea-head{background:var(--stone);padding:clamp(28px,4vw,48px) max(var(--gutter,20px),env(safe-area-inset-left,0px)) 0}
+.nx .whole-idea-head h2,.nx .whole-idea-head p{max-width:1180px;margin-left:auto;margin-right:auto}
+.nx .whole-idea-head p{margin-top:.8rem;max-width:40rem;margin-left:auto;margin-right:auto}
+@media (min-width:1240px){.nx .whole-idea-head p{margin-left:calc((100% - 1180px)/2);}.nx .whole-idea-head h2{margin-left:calc((100% - 1180px)/2)}}
+@media (max-width:700px){.nx .scene figcaption{padding-top:4.5rem;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.75) 45%)}}
+.nx .whole-idea-head,.nx .whole-idea-head h2,.nx .whole-idea-head p{color:var(--ink)}
+.nx .whole-idea-head .lede{color:rgba(38,39,35,.88)}
