@@ -229,3 +229,8 @@
 .nx .ring b{background:url(/media/next/breath-pebbles.jpg) center/cover;box-shadow:0 0 0 2px rgba(209,166,60,.9),0 0 40px rgba(209,166,60,.35);filter:brightness(.75)}
 .nx .ring span{text-shadow:0 1px 10px rgba(0,0,0,.7)}
 .nx .ring small{text-shadow:0 1px 6px rgba(0,0,0,.8)}
+/* 12/17 evening: the billboard lines no longer overlap as they turn: the old one leaves before the new one arrives */
+.tsq.bb .bb-page{transition:opacity .35s ease, transform .35s ease}
+.tsq.bb .bb-page.on{transition:opacity .7s ease .45s, transform .7s ease .45s}
+/* the safety line on light cards and bands */
+.nx .room .safety,.nx .paper .safety,.nx .sand .safety,.nx .stone .safety{color:rgba(38,39,35,.78);font-size:.88rem;line-height:1.45;margin-top:.5rem}
