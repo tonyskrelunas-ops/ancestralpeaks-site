@@ -400,3 +400,10 @@
 .nx .mtn-f figcaption{background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.5) 60%)}
 .nx .scene figcaption{background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.48))}
 .nx .mtn-end .carry{font-size:clamp(1.15rem,1.02rem + .6vw,1.45rem);line-height:1.5;color:#fff;max-width:40rem}
+
+/* 12/18 crew pass (Tony: "it needs to evoke that"; "dont use my pics"): the door openings carry one full-screen first-class picture, its meaning in the lede */
+.nx .phero.full{min-height:min(92svh,900px)}
+.nx .phero.full .shade{background:linear-gradient(180deg,rgba(16,11,13,.38) 0%,rgba(16,11,13,0) 24%,rgba(16,11,13,0) 44%,rgba(16,11,13,.74) 100%)}
+.nx .phero.full .lede{max-width:36rem;text-shadow:0 1px 12px rgba(0,0,0,.35)}
+.nx .ill-mean{font-size:.88rem;line-height:1.45;color:rgba(38,39,35,.72);margin-top:.5rem}
+.nx .dark .ill-mean{color:rgba(255,255,255,.72)}
