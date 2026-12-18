@@ -399,3 +399,4 @@
 /* 12/18 Tony: "add color to the pics": lighter caption shade so the color shows */
 .nx .mtn-f figcaption{background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.5) 60%)}
 .nx .scene figcaption{background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.48))}
+.nx .mtn-end .carry{font-size:clamp(1.15rem,1.02rem + .6vw,1.45rem);line-height:1.5;color:#fff;max-width:40rem}
