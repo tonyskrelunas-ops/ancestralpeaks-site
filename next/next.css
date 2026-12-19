@@ -455,3 +455,9 @@
 }
 /* 12/19 Gemini: Start Free in gold on the laptop bar too */
 .ap-bar a.ap-free,.ap-bar a.ap-free:hover{color:var(--gold,#D1A63C)!important;font-weight:700}
+/* 12/19 Tony, on Austėja on the tee: "Where are the other folks in the picture". On a phone the wide pictures were cut to a tall slice,
+   which left out the woman watching and the caddie. A phone now shows each picture whole, with its words just below it. */
+@media (max-width:700px){
+  .nx .scene img{aspect-ratio:auto;max-height:none;object-fit:contain}
+  .nx .scene figcaption{position:static;padding:16px max(var(--gutter,20px),env(safe-area-inset-left,0px)) 24px;background:#14110e}
+}
