@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en" data-root="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Put Peaks on your phone · Ancestral Peaks</title>
+<meta name="description" content="Put Ancestral Peaks on your phone in three taps. Free, and nothing to download.">
+<link rel="stylesheet" href="/shared/site.css?v=1208p">
+<link rel="stylesheet" href="/css/doors.css?v=68">
+<script>window.AP_NO_GATE = true; document.documentElement.dataset.noinit = '1';</script>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#100B0D">
+<link rel="apple-touch-icon" href="/app/apple-touch-icon.png">
+<!-- 12/19/2026, Tony (through Emma): "We also need to guide how the icon can be on their phone". The 12/10 draft, now with an address of
+     its own on the test site (GO-LIVE: /phone/), linked from the new home under the phone and from the menu; the steps checked against
+     iOS 26 (Safari: the three dots, Share, Add to Home Screen, Open as Web App), Chrome on iPhone and Chrome on Android.
+     PUT PEAKS ON YOUR PHONE. A hidden draft for Tony, 12/10/2026. Second version the same evening, on his words: "Make it easy",
+     "We need to make it simple", "If im confused others will be". One screen: three taps, three lines, the phone's own buttons drawn
+     beside the words. The page reads the phone and shows only what that phone needs. Linked from nowhere. -->
+<style>
+.ph{background:radial-gradient(120% 70% at 50% 0%,#2a1a14 0%,#100B0D 60%);color:#F3EFE5;font-family:var(--text,system-ui,-apple-system,sans-serif);min-height:100svh}
+.ph *{box-sizing:border-box}
+.ph [hidden]{display:none!important}
+.ph-in{max-width:30rem;margin:0 auto;padding:calc(var(--bar-h,72px) + 1.4rem) 18px calc(10rem + env(safe-area-inset-bottom,0px))}
+.ph-k{margin:0 0 .45rem;font-size:.76rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#D1A63C;text-align:center}
+.ph h1{margin:0 0 1.1rem;font-family:var(--display,Georgia,serif);font-weight:700;font-size:clamp(2.5rem,11vw,3.6rem);line-height:1;color:#fff;text-align:center}
+.ph-rows{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ph-row{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:14px 16px;border-radius:18px;background:#1B1417;border:1px solid rgba(255,255,255,.11)}
+.ph-n{display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:50%;background:#D1A63C;color:#100B0D;font-weight:800;font-size:1.3rem}
+.ph-t{font-size:1.32rem;line-height:1.15;font-weight:700;color:#fff}
+.ph-s{display:block;margin-top:.22rem;font-size:.98rem;font-weight:400;line-height:1.3;color:rgba(243,239,229,.74)}
+.ph-i{width:46px;height:46px;display:grid;place-items:center;border-radius:12px;background:rgba(209,166,60,.12);border:1.5px solid #D1A63C;color:#D1A63C}
+.ph-i svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ph-i.word{width:auto;padding:0 .8em;font-weight:700;font-size:1rem}
+@media (prefers-reduced-motion:no-preference){.ph-row:first-child .ph-i{animation:phPulse 2.2s ease-in-out infinite}}
+@keyframes phPulse{0%,100%{box-shadow:0 0 0 0 rgba(209,166,60,.45)}50%{box-shadow:0 0 0 9px rgba(209,166,60,0)}}
+.ph-done{margin:1.1rem 0 0;display:flex;justify-content:center;align-items:center;gap:.55em;font-size:1.12rem;color:#fff}
+.ph-done img{width:30px;height:30px;border-radius:8px;display:block;flex:none}
+.ph-big{display:block;width:100%;min-height:62px;margin:0 0 12px;border:0;border-radius:999px;background:#A4431F;color:#fff;font:700 1.2rem/1 var(--text,system-ui,sans-serif);cursor:pointer;box-shadow:0 16px 34px -16px rgba(164,67,31,.95);text-align:center;text-decoration:none;padding:21px 18px}
+.ph-first{margin:0 0 14px;padding:16px;border-radius:18px;border:1.5px solid #D1A63C;background:rgba(209,166,60,.08);text-align:center}
+.ph-first p{margin:0 0 .8rem;font-size:1.12rem;font-weight:700;color:#fff}
+.ph-first .ph-big{margin:0}
+.ph-help{margin:1.3rem 0 0;text-align:center;font-size:.98rem;line-height:1.5;color:rgba(243,239,229,.72)}
+.ph-help a,.ph-help button{color:#fff;font:inherit;font-weight:600;background:none;border:0;border-bottom:1.5px solid #D1A63C;padding:0 0 1px;text-decoration:none;cursor:pointer}
+.ph-big:focus-visible,.ph-help a:focus-visible,.ph-help button:focus-visible{outline:2px solid #D1A63C;outline-offset:3px}
+.ph-in-app{margin:0 0 14px;padding:16px 18px;border-radius:18px;border:1px dashed rgba(209,166,60,.6);text-align:center;font-size:1.1rem}
+</style>
+</head>
+<body>
+<header data-ap-nav data-active="/phone/"></header>
+
+<main class="ph" id="top">
+  <div class="ph-in">
+    <p class="ph-k">Put Peaks on your phone</p>
+    <h1 id="ph-h">Three taps.</h1>
+
+    <p class="ph-in-app" id="ph-in-app" hidden><b>It is already here.</b> You opened Peaks from your home screen.</p>
+
+    <!-- shown only when this is an iPhone page that is not open in Safari itself -->
+    <div class="ph-first" id="ph-first" hidden>
+      <p>First, open this page in Safari.</p>
+      <a class="ph-big" id="ph-safari" href="x-safari-https://ancestralpeaks.com/phone/">Open in Safari</a>
+    </div>
+
+    <!-- iPhone -->
+    <ol class="ph-rows" id="ph-ios" aria-label="On an iPhone, in Safari">
+      <li class="ph-row">
+        <span class="ph-n">1</span>
+        <span class="ph-t">Tap Share<span class="ph-s" id="ph-where">The square with the arrow, at the bottom of the screen.</span></span>
+        <span class="ph-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 15V3M7.500 7.500L12 3l4.500 4.500M6 11v9h12v-9"/></svg></span>
+      </li>
+      <li class="ph-row">
+        <span class="ph-n">2</span>
+        <span class="ph-t">Tap Add to Home Screen<span class="ph-s">Slide the list up to find it.</span></span>
+        <span class="ph-i" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.500v7M8.500 12h7"/></svg></span>
+      </li>
+      <li class="ph-row">
+        <span class="ph-n">3</span>
+        <span class="ph-t">Tap Add<span class="ph-s">At the top right.</span></span>
+        <span class="ph-i word" aria-hidden="true">Add</span>
+      </li>
+    </ol>
+
+    <!-- Android -->
+    <div id="ph-and" hidden>
+      <button type="button" class="ph-big" id="ph-add" hidden>Add Peaks to this phone</button>
+      <ol class="ph-rows" id="ph-and-rows" aria-label="On an Android phone, in Chrome">
+        <li class="ph-row">
+          <span class="ph-n">1</span>
+          <span class="ph-t">Tap the three dots<span class="ph-s">At the top right of Chrome.</span></span>
+          <span class="ph-i" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="5.500" r="1.200" fill="currentColor"/><circle cx="12" cy="12" r="1.200" fill="currentColor"/><circle cx="12" cy="18.500" r="1.200" fill="currentColor"/></svg></span>
+        </li>
+        <li class="ph-row">
+          <span class="ph-n">2</span>
+          <span class="ph-t">Tap Add to Home screen<span class="ph-s">On some phones it says Install app, or Install and create shortcut.</span></span>
+          <span class="ph-i" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.500v7M8.500 12h7"/></svg></span>
+        </li>
+        <li class="ph-row">
+          <span class="ph-n">3</span>
+          <span class="ph-t">Tap Install<span class="ph-s">That is all.</span></span>
+          <span class="ph-i word" aria-hidden="true">Install</span>
+        </li>
+      </ol>
+    </div>
+
+    <p class="ph-done"><img src="/app/icon-192.png" alt="">Peaks is now on your home screen.</p>
+
+    <p class="ph-help" id="ph-help-ios">No “Add to Home Screen” in the list? This page is open inside another app. <a id="ph-safari2" href="x-safari-https://ancestralpeaks.com/phone/">Open it in Safari</a> and start again.</p>
+    <p class="ph-help">Free, and nothing to download. The first time you open Peaks from your home screen, sign in once.</p>
+    <p class="ph-help"><button type="button" id="ph-switch">I have an Android phone</button></p>
+  </div>
+</main>
+
+<footer data-ap-foot></footer>
+<script src="/shared/site.js?v=1208p"></script>
+<script src="/js/doors-menu.js?v=10"></script><!-- GO-LIVE: becomes /js/doors-menu.js -->
+<script src="/js/doors.js?v=8"></script>
+<script src="/app/pwa.js?v=1126t" defer></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var ua = navigator.userAgent, isAndroid = /android/i.test(ua), isIOS = /iphone|ipad|ipod/i.test(ua);
+  var here = location.host + location.pathname;
+  $('ph-safari').href = $('ph-safari2').href = 'x-safari-https://' + here;
+
+  /* which phone: the page chooses, and one plain line lets a person switch */
+  var showing = 'ios';
+  function show(which) {
+    showing = which; var a = which === 'and';
+    $('ph-ios').hidden = a; $('ph-and').hidden = !a; $('ph-help-ios').hidden = a;
+    $('ph-switch').textContent = a ? 'I have an iPhone' : 'I have an Android phone';
+  }
+  $('ph-switch').addEventListener('click', function () { show(showing === 'and' ? 'ios' : 'and'); });
+  show(isAndroid ? 'and' : 'ios');
+
+  /* already opened from the home screen */
+  var standalone = false; try { standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) {}
+  if (standalone) { $('ph-in-app').hidden = false; $('ph-h').textContent = 'Done.'; }
+
+  if (isIOS && !standalone) {
+    var chrome = /crios/i.test(ua), firefox = /fxios/i.test(ua), realSafari = /safari/i.test(ua) && !chrome && !firefox && !/edgios|opios|gsa\//i.test(ua);
+    /* inside another app's own browser (Instagram, Facebook, Gmail, the Google app and the like) there is no Add to Home Screen: say so first */
+    if (!realSafari && !chrome) $('ph-first').hidden = false;
+    if (chrome) $('ph-where').textContent = 'The square with the arrow, beside the web address at the top.';
+    else {
+      /* the newest iPhones keep Share behind the three dots at the bottom of Safari */
+      var v = (ua.match(/Version\/(\d+)/) || [])[1];
+      /* 12/10/2026, from Tony's own iPhone: the three dots at the bottom right open a little menu, and Share is its first line. So these
+         phones get four lines: the dots, Share, Add to Home Screen, Add. */
+      if (v && Number(v) >= 26) {
+        var first = document.createElement('li'); first.className = 'ph-row';
+        first.innerHTML = '<span class="ph-n">1</span><span class="ph-t">Tap the three dots<span class="ph-s">At the bottom right of the screen.</span></span>' +
+          '<span class="ph-i" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="5.500" cy="12" r="1.300" fill="currentColor"/><circle cx="12" cy="12" r="1.300" fill="currentColor"/><circle cx="18.500" cy="12" r="1.300" fill="currentColor"/></svg></span>';
+        var rows = $('ph-ios'); rows.insertBefore(first, rows.firstChild);
+        Array.prototype.forEach.call(rows.querySelectorAll('.ph-n'), function (n, i) { n.textContent = String(i + 1); });
+        $('ph-where').textContent = 'The first line of the little menu.';
+        rows.querySelectorAll('.ph-s')[2].textContent = 'Slide the list up to find it. If it is not there, tap More.';
+        rows.querySelectorAll('.ph-s')[3].textContent = 'At the top right. Leave Open as Web App on.';
+        $('ph-h').textContent = 'Four taps.';
+      }
+    }
+  }
+
+  /* Android: where Chrome allows it, one button does everything */
+  var add = $('ph-add'), ask = null;
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault(); ask = e; add.hidden = false; $('ph-and-rows').hidden = true; if (showing === 'and') $('ph-h').textContent = 'One tap.';
+  });
+  add.addEventListener('click', function () { if (!ask) return; ask.prompt(); ask = null; });
+  window.addEventListener('appinstalled', function () { add.hidden = true; $('ph-h').textContent = 'Done.'; });
+})();
+</script>
+</body>
+</html>

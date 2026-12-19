@@ -44,6 +44,9 @@
 <meta property="og:image:width" content="2000">
 <meta property="og:image:height" content="960">
 <meta name="twitter:card" content="summary_large_image">
+<!-- 12/19 go-live: the new home's look (doors.css, rooms.css and the doors menu); every form, checkout link, plan and member door unchanged -->
+<link rel="stylesheet" href="/css/doors.css?v=1219">
+<link rel="stylesheet" href="/css/rooms.css?v=1219">
 </head>
 <body>
 <header data-ap-nav data-light="1" data-active="/first-light/"></header>
@@ -79,6 +82,9 @@
   }).catch(function(){});
 })();
 </script>
+<script>document.documentElement.dataset.noinit = '1';   /* 12/19: the room starts after the doors menu */</script>
 <script src="../shared/site.js?v=1127a" defer></script>
+<script src="/js/doors-menu.js?v=1219" defer></script>
+<script src="/js/rooms-init.js?v=1219" defer></script>
 </body>
 </html>

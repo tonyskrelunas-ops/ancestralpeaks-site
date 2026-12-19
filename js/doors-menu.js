@@ -1,0 +1,102 @@
+/* THE MENU, IN ONE PLACE (12/17/2026). DeepSeek's menu, chosen by Tony through Austėja:
+     phone bar:   The Story · For You · Start Free (gold, centre) · Sessions · Join   (12/19: Tony, "I own the site and even for me .. what is this?";
+                  the council: Fable's five tabs, named by what you get, Gemini's flush dock; More came off the bar, the menu at the top holds every room)
+     laptop bar:  the mark (Home) · The Story · For You · Start Free (gold) · Sessions · Join · More, and "First Light" on the right (same order as the phone)
+   It keeps the site's own menu machinery in /shared/site.js unchanged: the visitor and member welcome, "What do you need today?",
+   every room, and the foot. The four doors are added to it as the first group.
+   Load it right after /shared/site.js. TO GO LIVE: change the addresses in DOORS below (see "GO LIVE — the exact steps" in Dropbox). */
+(function(){
+  if (!window.AP) return;
+  var DOORS = window.AP_DOORS = {
+    home:     '/',          // live: '/'
+    story:    '/story/',    // live: '/story/'
+    change:   '/change/',      // live: '/change/'
+    practice: '/path/',    // live: '/path/'
+    tools:    '/now/',      // live: '/now/'
+    join:     '/join/',
+    start:    '/begin/'          // "Start free": First Light, the free start
+  };
+
+  AP.BEGIN = DOORS.start;
+
+  // the menu: the four doors first, then every room as the site already lists them; only the doors and Membership sit on the laptop bar
+  var doors = [
+    { href: DOORS.story,    label: 'The vitality of a Far Messenger', short: 'The Story', group: 'The four doors', bar: true, ic: 'journey',  desc: 'They crossed desert and ocean carrying a people’s knowledge. How they lived, and how they arrived whole.' },
+    { href: DOORS.change,   label: 'How it can transform your life',  short: 'For You', group: 'The four doors', bar: true, ic: 'mountain', desc: 'For the hard day, the night before, the year you leave home, and your work.' },
+    { href: DOORS.practice, label: 'Purpose and resilience',          short: 'Start Free', group: 'The four doors', bar: true, ic: 'practice', desc: 'First Light each morning, and the eleven-minute Morning Water the day you sign up. Free.' },
+    { href: DOORS.tools,    label: 'Tools for the moment',            short: 'Sessions', group: 'The four doors', bar: true, ic: 'listen',   desc: 'For tonight, or the hour before: sound, meditation, recovery and workouts.' }
+  ];
+  // 12/18 Tony: "The menu too doesnt seem to evoke wnating to learn more.. and they dont do the content justice", then "we still keep it to a few but better explain".
+  // STUDY 20 (DeepSeek, Gemini, Fable): the same rooms, names and order; only each room's line names what is really inside. Test site only.
+  var DESC = {
+    '/journey-west/':    'Guided meditations, sound baths and walking journeys, with Nalu. It opens on a round sound sanctuary in the high desert.',
+    '/practice/':        'In for four, hold for four, out for six, hold for four, over the creek. A minute and a half. Most people start here.',
+    '/heal-the-healer/': 'For the people who carry others. Six guides laid out as one day, from Peak State through Mile 95 to Basecamp.',
+    '/mountain-within/': 'Three short films: Leaving Home, The Hard Day, A Good Relationship with Stress.',
+    '/workouts/':        'The Push and the long workouts, recorded in a Tokyo training room, with music and a coach on the beat.',
+    '/weeks/':           'One training a week, in order. Week one is waiting.',
+    '/listen/#with-you': 'A coach in your ear for the workout, the long road and the night.',
+    '/listen/':          'Every session and voice note in one place. Press play and put the phone down.',
+    '/reading/':         'Why it works: the writings, the science and the research behind the day.',
+    '/films/':           'The novels as short films. Begin with Settle Yourself First.',
+    '/books/':           'Three ways into the novels: The Walk Home, Sit at the Fire, Arrive Whole.',
+    '/stone-breath/':    'The book as twenty-two days, read aloud. One day at a sitting.',
+    '/play/':            'Koi-Koi, Vakaronė, The Elders’ Table and more, and a story by the fire to end the day.',
+    '/work/':            'Tony and his team, for your team, company or board.',
+    '/':                 'The front door.',
+    '/gift/':            'A year of Peaks for someone carrying a lot.'
+  };
+  var rooms = (AP.pages || []).filter(function(p){ return !doors.some(function(d){ return d.href === p.href; }) && p.href !== '/stone-breath/'; }).map(function(p){
+    var q = {}; for (var k in p) q[k] = p[k];
+    if (DESC[p.href]) q.desc = DESC[p.href];
+    q.bar = p.href === DOORS.join ? 'new' : false;          // Membership stays on the bar until someone is a member
+    if (p.href === DOORS.join) q.short = 'Join';            // 12/19 Gemini: one word on phone and laptop
+    return q;
+  });
+  // 12/19 Tony: "We also need to guide how the icon can be on their phone": the guide sits in the menu beside Home and Membership
+  rooms.push({ href: '/phone/', label: 'Put Peaks on your phone', group: 'Home and membership', bar: false, ic: 'home', desc: 'Three taps, and Peaks sits on your home screen like an app.' });   // GO-LIVE: '/phone/'
+  AP.pages = doors.concat(rooms);
+
+  // the laptop bar: "Start free" on the right, More in place of Menu, and the mark leads home
+  var nav = AP.nav;
+  AP.nav = function(host, opts){
+    var h = nav.call(AP, host, opts);
+    if (!h) return h;
+    var mark = h.querySelector('.ap-mark'); if (mark) mark.href = AP.href(DOORS.home);
+    var btn = h.querySelector('.acts .btn'); if (btn) { btn.href = AP.href(DOORS.start); btn.innerHTML = 'First Light <span class="arrow">&rarr;</span>'; btn.classList.add('ap-start'); }
+    var more = h.querySelector('.ap-burger b'); if (more) more.textContent = 'More';
+    // 12/19 Gemini: on the laptop too, Start Free is the one gold link, as on the phone
+    [].forEach.call(h.querySelectorAll('a'), function(a){ if (a.getAttribute('href') === AP.href(DOORS.practice)) a.classList.add('ap-free'); });
+    return h;
+  };
+
+  // on a page that opens with a film, the opening holds one button: the bar's "Start free" waits for the first scroll (the bar turns solid)
+  if (document.querySelector('[data-bar-wait]') || document.readyState === 'loading') {
+    var st = document.createElement('style');
+    st.textContent = '.bar-wait .ap-bar:not(.solid) .ap-start{visibility:hidden}.nx .ap-bar .acts{margin-top:0;flex-wrap:nowrap}';
+    document.head.appendChild(st);
+    document.addEventListener('DOMContentLoaded', function(){ if (document.querySelector('[data-bar-wait]')) document.documentElement.classList.add('bar-wait'); });
+  }
+
+  // the phone bar (12/19): The Story · For You · Start Free (gold, centre) · Sessions · Join; docked flush to the foot on a phone (next.css)
+  AP.thumb = function(){
+    if (document.querySelector('.ap-thumb') || !document.querySelector('[data-ap-nav]')) return;
+    var active = document.querySelector('[data-ap-nav]').dataset.active || '', I = AP.icons || {};
+    var member = AP.who && AP.who().kind === 'member';
+    var items = [[DOORS.story, 'The Story', I.journey], [DOORS.change, 'For You', I.mountain], [DOORS.practice, 'Start Free', I.practice, 'join'],
+                 [DOORS.tools, 'Sessions', I.listen], [DOORS.join, 'Join', I.key, 'key']];
+    var bar = document.createElement('nav'); bar.className = 'ap-thumb ap-doors-bar'; bar.setAttribute('aria-label', 'The four doors');
+    bar.innerHTML = items.map(function(x){ return '<a href="' + AP.href(x[0]) + '"' + (x[0] === active ? ' aria-current="page"' : '') + (x[3] ? ' class="' + x[3] + '"' : '') + '>' + (x[2] || '') + '<span>' + x[1] + '</span></a>'; }).join('');
+    bar.style.gridTemplateColumns = 'repeat(5,minmax(0,1fr))';
+    document.body.appendChild(bar); document.documentElement.classList.add('has-thumb');
+    // on a page that opens with a film ([data-bar-wait] on the opening), the bar waits for the first scroll, so the opening holds one button
+    // on a laptop-width screen the header already holds the menu, so the floating bar waits for the first scroll on every page (it sat on the first heading)
+    var wait = document.querySelector('[data-bar-wait]') || (window.matchMedia && matchMedia('(min-width: 900px)').matches);
+    if (wait) {
+      bar.style.transition = 'transform .45s ease, opacity .45s ease';
+      var show = function(){ var on = (window.scrollY || document.documentElement.scrollTop) > Math.min(innerHeight * .35, 260);
+        bar.style.transform = on ? '' : 'translate(-50%, 140%)'; bar.style.opacity = on ? '' : '0'; bar.style.pointerEvents = on ? '' : 'none'; };
+      addEventListener('scroll', show, { passive: true }); show();
+    }
+  };
+})();

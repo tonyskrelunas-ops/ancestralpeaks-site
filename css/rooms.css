@@ -1,0 +1,17 @@
+/* THE NEW HOME'S LOOK FOR EVERY ROOM, a test layer (12/19/2026). Tony: "Check how the menus work a few pages in", "I have a feeling that
+   we lose the great vibe of home page a few pages in", "And all the artwork theme" (Emma's site walk: 38 rooms two taps in still wear the
+   12/10 look). A room takes it with two lines: next/next.css + this file in the head, and /js/doors-menu.js right after /shared/site.js
+   (the five tabs, the doors menu, the laptop bar). Nothing here touches a form, a Payhip link, a plan or a member door, and no words change. */
+
+/* the gold button of the new home, in place of the brick one */
+.btn.earth{background:var(--gold,#D1A63C)!important;color:var(--night,#100B0D)!important;border-color:transparent!important;font-weight:700}
+.btn.earth:hover,.btn.earth:focus-visible{background:#E2BB58!important;color:var(--night,#100B0D)!important}
+
+/* the dated strip at the top keeps its words, in the new home's night and gold */
+.ap-season{background:#100B0D!important;color:#F3D488!important;border-bottom:1px solid rgba(209,166,60,.45)}
+.ap-season b{color:#F3D488}
+
+/* the sign-up box (his 45-second rule, unchanged): the new home's opening picture behind it, the gold button inside */
+.ap-gate{background:linear-gradient(180deg,rgba(12,8,10,.66),rgba(12,8,10,.9)),url(/media/next/opening-crossing-p.jpg) 50% 0/cover no-repeat}
+@media (min-aspect-ratio:1/1){.ap-gate{background-image:linear-gradient(180deg,rgba(12,8,10,.6),rgba(12,8,10,.88)),url(/media/next/opening-crossing-l.jpg)}}
+.ap-gate-card{background:rgba(22,16,18,.86);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-color:rgba(209,166,60,.28)}

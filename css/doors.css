@@ -1,0 +1,536 @@
+/* THE FOUR DOORS, a test site (12/17/2026). Tony after his call with two CEOs who are Peaks members: "we already have it all ..
+   we woudl just reoganize.. then they can go deepr in number 3 and 4". Hidden from search. Built on the site's own look
+   (shared/site.css: Bricolage Grotesque and Figtree, the night, the stone, the gold); gold is kept for the free start only. */
+.nx{--pad:clamp(56px,8vw,112px)}
+.nx main{display:block}
+.nx .in{max-width:1180px;margin:0 auto;padding-inline:max(var(--gutter),env(safe-area-inset-left,0px)) max(var(--gutter),env(safe-area-inset-right,0px))}
+.nx .band{padding-block:var(--pad)}
+.nx .dark{background:var(--night);color:#F2EEE8}
+.nx .dark h2,.nx .dark h3{color:#fff}
+.nx .stone{background:var(--stone);color:var(--ink)}
+.nx .paper{background:#F6F4EF;color:var(--ink)}
+.nx h2{font-size:clamp(2.1rem,1.4rem + 3.2vw,3.9rem);line-height:1;letter-spacing:-.03em}
+.nx h3{font-size:clamp(1.3rem,1.1rem + .8vw,1.7rem);line-height:1.08;letter-spacing:-.02em}
+.nx .lede{font-size:clamp(1.08rem,1rem + .45vw,1.32rem);line-height:1.55;max-width:38rem;margin-top:1.1rem}
+.nx .dark .lede{color:rgba(255,255,255,.84)}
+.nx p{max-width:40rem}
+.btn.gold{background:var(--gold);color:var(--night);font-weight:700}
+.btn.gold:hover{background:#E2BB58;color:var(--night)}
+.nx .quiet{color:inherit;font-weight:600;text-decoration:none;border-bottom:1.5px solid currentColor;padding-bottom:2px}
+.nx .dark .quiet{border-color:rgba(255,255,255,.55)}
+.nx .quiet:hover{opacity:.8}
+.nx .acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:2rem}
+
+/* the opening: one slow, silent film, one line, one button */
+.nx .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;background:var(--night);color:#fff;overflow:hidden;isolation:isolate}
+.nx .hero .film{position:absolute;inset:0;z-index:-2}
+.nx .hero .film video,.nx .hero .film img{width:100%;height:100%;object-fit:cover;display:block}
+.nx .hero .shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(16,11,13,.35) 0%,rgba(16,11,13,0) 28%,rgba(16,11,13,.25) 55%,rgba(16,11,13,.86) 100%),linear-gradient(90deg,rgba(16,11,13,.55) 0%,rgba(16,11,13,0) 65%)}
+.nx .hero .copy{padding-block:calc(var(--bar-h) + 40px) clamp(48px,9vh,96px)}
+.nx .hero .hello{font-weight:600;color:rgba(255,255,255,.86);margin-bottom:1rem}
+.nx .hero h1{font-size:clamp(2.7rem,1.6rem + 5.6vw,6.2rem);line-height:.95;letter-spacing:-.035em;max-width:12ch;color:#fff}
+.nx .hero .lede{color:rgba(255,255,255,.9);max-width:34rem}
+
+/* who they were */
+.nx .story{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
+.nx .story figure{margin:0;border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:#000}
+.nx .story figure img{width:100%;height:100%;object-fit:cover;display:block}
+.nx .line{margin-top:1.6rem;padding-left:1rem;border-left:3px solid var(--gold);font-family:var(--display);font-weight:600;font-size:clamp(1.25rem,1.05rem + .9vw,1.7rem);line-height:1.2;letter-spacing:-.015em;color:#fff;max-width:30rem}
+.nx .stone .line,.nx .paper .line{color:var(--ink)}
+.nx .line.long{font-family:var(--text);font-weight:500;font-size:clamp(1.08rem,1rem + .45vw,1.3rem);line-height:1.6;letter-spacing:0;max-width:40rem}
+.nx .from{margin-top:.6rem;font-size:.92rem;color:rgba(255,255,255,.66)}
+.nx .stone .from,.nx .paper .from{color:rgba(38,39,35,.66)}
+
+/* the four doors */
+.nx .doors-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 40px;margin-bottom:clamp(28px,4vw,48px)}
+.nx .doors-head p{margin:0;max-width:26rem}
+.nx .doors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+.nx .door{display:flex;flex-direction:column;text-decoration:none;color:inherit;min-width:0}
+.nx .door figure{margin:0;aspect-ratio:4/5;border-radius:12px;overflow:hidden;background:#cfd4d6}
+.nx .door figure img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.nx .door:hover figure img{transform:scale(1.035)}
+.nx .door h3{margin-top:1rem}
+.nx .door p{margin:.5rem 0 .8rem;font-size:1rem;line-height:1.5;color:rgba(38,39,35,.82)}
+.nx .door .go{margin-top:auto;font-weight:700;font-size:.98rem}
+.nx .door .go span{border-bottom:1.5px solid currentColor;padding-bottom:1px}
+
+/* one breath, right now */
+.nx .breathe{display:grid;grid-template-columns:1fr minmax(280px,420px);gap:clamp(28px,5vw,72px);align-items:center}
+.nx .pacer{display:grid;justify-items:center;gap:18px;text-align:center}
+.nx .ring{position:relative;width:min(300px,72vw);aspect-ratio:1;display:grid;place-items:center}
+.nx .ring i{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(255,255,255,.22)}
+.nx .ring b{position:absolute;inset:18%;border-radius:50%;background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.26),rgba(68,102,90,.55) 70%);transform:scale(.62);transition-property:transform;transition-timing-function:cubic-bezier(.45,.05,.55,.95)}
+.nx .ring span{position:relative;font-family:var(--display);font-weight:700;font-size:1.5rem;color:#fff}
+.nx .ring small{position:absolute;bottom:22%;font-size:.95rem;color:rgba(255,255,255,.72)}
+.nx .pacer .btn{min-width:13rem;justify-content:center}
+.nx .pacer .done{color:rgba(255,255,255,.86);max-width:24rem}
+
+/* the free start and the offer */
+.nx .offer{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:clamp(14px,2vw,24px);margin-top:clamp(28px,4vw,44px)}
+.nx .offer.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.nx .card{background:#fff;border-radius:14px;padding:clamp(22px,2.6vw,32px);display:flex;flex-direction:column;gap:.7rem;min-width:0}
+.nx .card h3{font-size:clamp(1.3rem,1.1rem + .7vw,1.6rem)}
+.nx .card p{margin:0;line-height:1.5;color:rgba(38,39,35,.85)}
+.nx .card .price{font-family:var(--display);font-weight:700;font-size:1.25rem;color:var(--ink)}
+.nx .card .acts{margin-top:auto;padding-top:.6rem}
+.nx .card.first{background:var(--night);color:#F2EEE8}
+.nx .card.first h3{color:#fff}
+.nx .card.first p{color:rgba(255,255,255,.84)}
+
+/* the close: this morning's First Light */
+.nx .close{position:relative;color:#fff;background:var(--night);overflow:hidden;isolation:isolate}
+.nx .close img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.nx .close .shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(16,11,13,.82) 0%,rgba(16,11,13,.45) 55%,rgba(16,11,13,.2) 100%)}
+.nx .close .lede{color:rgba(255,255,255,.9)}
+.nx .close .morning{font-family:var(--display);font-weight:600;font-size:clamp(1.3rem,1.05rem + 1vw,1.9rem);line-height:1.25;max-width:34rem;margin-top:1.2rem}
+
+/* a door's own page */
+.nx .phero{position:relative;min-height:min(78svh,720px);display:flex;align-items:flex-end;color:#fff;background:var(--night);overflow:hidden;isolation:isolate}
+.nx .phero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.nx .phero .shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(16,11,13,.4) 0%,rgba(16,11,13,0) 30%,rgba(16,11,13,.85) 100%)}
+.nx .phero .copy{padding-block:calc(var(--bar-h) + 40px) clamp(40px,7vh,80px)}
+.nx .phero .which{font-weight:600;color:rgba(255,255,255,.8);margin-bottom:.8rem}
+.nx .phero h1{font-size:clamp(2.5rem,1.6rem + 4.6vw,5.4rem);line-height:.96;letter-spacing:-.035em;max-width:14ch;color:#fff}
+.nx .phero .lede{color:rgba(255,255,255,.9)}
+.nx .rooms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,22px);margin-top:clamp(24px,3.5vw,40px)}
+.nx .room{display:flex;flex-direction:column;gap:.55rem;background:#fff;border-radius:14px;padding:clamp(20px,2.4vw,28px);text-decoration:none;color:var(--ink);min-width:0;transition:transform .25s ease,box-shadow .25s ease}
+.nx .room:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(16,11,13,.08)}
+.nx .dark .room{background:rgba(255,255,255,.06);color:#F2EEE8}
+.nx .room h3{font-size:clamp(1.2rem,1.05rem + .5vw,1.45rem)}
+.nx .room p{margin:0;font-size:1rem;line-height:1.5;opacity:.86}
+.nx .room .tag{align-self:flex-start;font-size:.85rem;font-weight:700;border-radius:999px;padding:.25em .75em;background:rgba(68,102,90,.14);color:var(--creek)}
+.nx .dark .room .tag{background:rgba(209,166,60,.18);color:var(--gold)}
+.nx .room .go{margin-top:auto;padding-top:.4rem;font-weight:700;font-size:.95rem}
+.nx .room .go span{border-bottom:1.5px solid currentColor;padding-bottom:1px}
+.nx .room img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:9px;display:block;margin-bottom:.4rem}
+.nx .rooms.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.nx .nextdoor{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 32px}
+.nx .nextdoor p{margin:0}
+.nx .film-box{margin-top:clamp(24px,3vw,36px);border-radius:14px;overflow:hidden;background:#000;aspect-ratio:16/9;max-width:980px}
+.nx .film-box video{width:100%;height:100%;display:block;background:#000}
+
+@media (max-width:1000px){
+  .nx .rooms.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nx .doors{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nx .offer,.nx .offer.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nx .rooms{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .nx .story,.nx .breathe{grid-template-columns:1fr}
+  .nx .story figure{order:-1}
+  .nx .rooms,.nx .rooms.four,.nx .offer,.nx .offer.four{grid-template-columns:1fr}
+  .nx .door figure{aspect-ratio:4/3}
+}
+@media (max-width:420px){
+  .nx .doors{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  .nx .door figure img{transition:none}
+}
+
+/* 12/17 Austėja: warmth and the senses (Fable's picture review): warm sand and ember bands, one dark moment per page */
+.nx .sand{background:#EFE3D0;color:var(--ink)}
+.nx .sand .line{color:var(--ink)}
+.nx .sand .from{color:rgba(38,39,35,.66)}
+.nx .ember{background:linear-gradient(180deg,#5A2E1F 0%,#3A1D15 100%);color:#F7EDE2}
+.nx .ember h2{color:#fff}
+.nx .ember .lede{color:rgba(255,255,255,.86)}
+.nx .ember .quiet{border-color:rgba(255,255,255,.55)}
+.nx .ember .ring b{background:radial-gradient(circle at 50% 40%,rgba(255,226,170,.55),rgba(209,166,60,.55) 70%)}
+.nx .senses{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:clamp(10px,1.6vw,18px);margin-top:clamp(28px,4vw,48px)}
+.nx .senses figure{margin:0;border-radius:12px;overflow:hidden;aspect-ratio:3/4;background:#d9c9b0;min-width:0}
+.nx .senses figure:nth-child(2){aspect-ratio:auto}
+.nx .senses img{width:100%;height:100%;object-fit:cover;display:block}
+.nx .faces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,30px) clamp(18px,3vw,40px);margin-top:clamp(28px,4vw,48px)}
+.nx .faces>div{min-width:0;border-top:3px solid var(--gold);padding-top:1rem}
+.nx .faces p{margin-top:.6rem;line-height:1.55;color:rgba(38,39,35,.85)}
+.nx .creed{list-style:none;margin:clamp(24px,3vw,40px) 0 0;padding:0;display:grid;gap:.9rem;max-width:44rem;counter-reset:c}
+.nx .creed li{font-family:var(--display);font-weight:600;font-size:clamp(1.15rem,1rem + .6vw,1.5rem);line-height:1.3;letter-spacing:-.01em;padding-left:2.6rem;position:relative}
+.nx .creed li::before{counter-increment:c;content:counter(c);position:absolute;left:0;top:.1em;font-size:.85em;color:#9A6B1F;font-variant-numeric:tabular-nums}
+.nx .creed li.last{margin-top:.6rem}
+.nx .creed li.last::before{content:""}
+@media (max-width:900px){.nx .faces{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.nx .faces{grid-template-columns:1fr}.nx .senses{grid-template-columns:1fr 1fr}.nx .senses figure:nth-child(2){grid-column:1/-1;order:-1;aspect-ratio:16/9}}
+
+/* 12/17 site lead: colors from his country (Tony: "even the colors need to be assessed"; the pages were "so dark").
+   Limestone #F6F4EF, Slickrock #E3CBB7, Creek #D6E0DC (both nudged after Gemini), Juniper #22372E (one dark moment a page), Red Rock #A4431F rules,
+   Meadow Gold #D1A63C on the free start only. Night stays under photographs and in the footer. See TEAM color assessment. */
+.nx .sand{background:#E3CBB7}
+.nx .stone{background:#D6E0DC}
+.nx .dark,.nx .ember,.nx .card.first{background:#22372E;color:#F2EEE8}
+.nx .ember .ring b{background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.3),rgba(111,152,138,.6) 70%)}
+.nx .line,.nx .faces>div{border-color:#A4431F}
+.nx .dark .line{border-color:rgba(255,255,255,.5)}
+.nx .creed li::before{color:#8F3A1B}
+.nx .stone .from,.nx .paper .from,.nx .sand .from{color:rgba(38,39,35,.8)}
+.nx .dark .room .tag{background:rgba(255,255,255,.14);color:#F2EEE8}
+.nx .paper .btn.light,.nx .sand .btn.light,.nx .stone .btn.light{background:var(--ink);color:#fff}
+
+/* 12/17 site lead: who is behind it (Tony: "the visitor needs to know im also wriing books galore and researching this and teaching this") */
+.nx .behind figure{aspect-ratio:4/5}
+.nx .behind .work{display:grid;gap:1.1rem;margin-top:1.6rem}
+.nx .behind .work h3{font-size:clamp(1.1rem,1rem + .4vw,1.3rem)}
+.nx .behind .work p{margin-top:.3rem;line-height:1.55;color:rgba(38,39,35,.88)}
+.nx .behind .covers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.6vw,16px);margin-top:1.6rem;max-width:26rem}
+.nx .behind .covers a{display:block;border-radius:6px;overflow:hidden;box-shadow:0 6px 18px rgba(16,11,13,.18)}
+.nx .behind .covers img{width:100%;display:block;aspect-ratio:2/3;object-fit:cover}
+.nx .btn.gold{background:#C4962E}
+.nx .btn.gold:hover{background:#D6A93F}
+
+/* 12/17: Tony, "they are guided by all of nature and ancestors" (new line, for his judgment) */
+.nx .hero .guide{margin-top:.9rem;font-family:var(--display);font-weight:600;font-size:clamp(1.15rem,1rem + .7vw,1.55rem);line-height:1.25;color:#fff;max-width:26rem;text-shadow:0 1px 12px rgba(0,0,0,.35)}
+
+/* 12/17: what Peaks is (Tony: "thats what this site is about.. coordinating a tool set for whole wellness") and the reader */
+.nx .what{grid-template-columns:1.25fr .75fr}
+.nx .what .day3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-top:1.6rem}
+.nx .what .day3>div{border-top:3px solid #A4431F;padding-top:.8rem;min-width:0}
+.nx .what .day3 h3{font-size:clamp(1.02rem,.95rem + .3vw,1.18rem)}
+.nx .what .day3 p{margin-top:.35rem;line-height:1.45;color:rgba(38,39,35,.88)}
+.nx .what figure.reader{aspect-ratio:auto;background:none;border-radius:0;overflow:visible;margin:0;max-width:20rem;justify-self:center}
+.nx .what figure.reader img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:6px;box-shadow:0 14px 34px rgba(16,11,13,.22)}
+.nx .what figcaption{margin-top:1rem;line-height:1.5;color:var(--ink)}
+.nx .what .rline{display:block;margin-top:.7rem;font-family:var(--display);font-weight:600;font-size:1.02rem;line-height:1.3}
+.nx .behind .covers{grid-template-columns:repeat(4,minmax(0,1fr));max-width:32rem}
+.nx .behind .covers span{display:block;border-radius:6px;overflow:hidden;box-shadow:0 6px 18px rgba(16,11,13,.18)}
+@media (max-width:760px){.nx .what .day3{grid-template-columns:1fr}.nx .what figure.reader{order:0;max-width:14rem}}
+.nx .what figure.reader{max-width:22rem}
+.nx .behind .covers{grid-template-columns:repeat(5,minmax(0,1fr));max-width:40rem}
+.nx .behind .covers .tile{aspect-ratio:2/3;background:#22372E;color:#F2EEE8;display:flex;flex-direction:column;justify-content:center;padding:.6rem;text-align:center;box-shadow:0 6px 18px rgba(16,11,13,.18)}
+.nx .behind .covers .tile b{font-family:var(--display);font-weight:700;font-size:clamp(.95rem,.8rem + .5vw,1.2rem);line-height:1.05;color:#fff}
+.nx .behind .covers .tile small{display:block;margin-top:.5rem;font-size:.66rem;line-height:1.3;opacity:.85}
+@media (max-width:620px){.nx .behind .covers{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* 12/17: the breath's safety line (Study 7) */
+.nx .safety{margin-top:.8rem;font-size:.92rem;line-height:1.5;color:rgba(255,255,255,.78);max-width:30rem}
+.nx .creds{margin-top:clamp(22px,3vw,34px);padding-top:1rem;border-top:2px solid #A4431F;font-size:.98rem;line-height:1.5;color:var(--ink)}
+.nx .welcome-link{margin-top:1rem}
+@media (max-width:760px){.nx .what{grid-template-columns:1fr}}
+/* 12/17 evening: his own book illustrations (ink on white), set on the light bands, one per section */
+.nx .ill{display:block;width:100%;max-width:620px;height:auto;margin:0 0 1.6rem;mix-blend-mode:multiply}
+.nx .ill-ring{max-width:240px;margin:1.4rem 0 .4rem}
+.nx .ill-wide{max-width:560px}
+.nx .ill-small{max-width:220px;margin:.4rem 0 .6rem}
+.nx .ill-card{background:#F6F4EF;object-fit:contain !important}
+.nx .dark .story figure:has(.ill-card),.nx .story figure:has(.ill-card){background:#F6F4EF}
+.inside.doors4 .room .pic{background:#F6F4EF}
+.inside.doors4 .room .pic img{object-fit:contain;padding:6% 4%}
+/* 12/17 evening: First Light and the Change page top as light bands carrying his drawings */
+.nx .fl-light .fl-title{color:var(--ink)}
+.nx .fl-light .lede,.nx .fl-light .morning{color:var(--ink)}
+.nx .phero.ill-top{background:#E3CBB7;color:var(--ink);min-height:auto;flex-direction:column;align-items:stretch;padding-top:calc(var(--bar-h,64px) + 18px)}
+.nx .phero.ill-top picture{display:block;position:static}
+.nx .phero.ill-top img{position:static;inset:auto;z-index:auto;width:min(980px,100%);height:auto;object-fit:contain;mix-blend-mode:multiply;margin:0 auto;display:block}
+.nx .phero.ill-top .shade{display:none}
+.nx .phero.ill-top .copy{padding-block:clamp(10px,2vw,24px) clamp(36px,6vh,64px)}
+.nx .phero.ill-top h1,.nx .phero.ill-top .which,.nx .phero.ill-top .lede{color:var(--ink)}
+.nx .room img.ill-card{background:#F6F4EF;object-fit:contain}
+/* 12/17 evening (Study 6): the breath as a felt moment: a gold ring over the Oak Creek pebbles, the count in place of "Ready", brighter as it fills */
+.nx .ring i{border:2px solid rgba(209,166,60,.85);box-shadow:0 0 34px rgba(209,166,60,.22)}
+.nx .ring b{background:url(/media/next/breath-pebbles.jpg) center/cover;box-shadow:0 0 0 2px rgba(209,166,60,.9),0 0 40px rgba(209,166,60,.35);filter:brightness(.75)}
+.nx .ring span{text-shadow:0 1px 10px rgba(0,0,0,.7)}
+.nx .ring small{text-shadow:0 1px 6px rgba(0,0,0,.8)}
+/* 12/17 evening: the billboard lines no longer overlap as they turn: the old one leaves before the new one arrives */
+.tsq.bb .bb-page{transition:opacity .35s ease, transform .35s ease}
+.tsq.bb .bb-page.on{transition:opacity .7s ease .45s, transform .7s ease .45s}
+/* the safety line on light cards and bands */
+.nx .room .safety,.nx .paper .safety,.nx .sand .safety,.nx .stone .safety{color:rgba(38,39,35,.78);font-size:.88rem;line-height:1.45;margin-top:.5rem}
+/* 12/17, Tony: "i like deep seeks recommendations" (STUDY 11): his drawings captioned with their book; his book lines at the doors; the keepers below */
+.nx .ill-fig{margin:0 0 1.4rem;max-width:min(46%,420px)}
+.nx .ill-fig .ill{margin:0;max-width:100%}
+.nx .ill-fig figcaption,.nx .ill-cap{font-size:.82rem;color:rgba(38,39,35,.66);margin-top:.35rem;text-align:left}
+@media (max-width:620px){.nx .ill-fig{max-width:78%}}
+.nx .phero.ill-top img{width:min(720px,92%)}
+.nx .phero.ill-top .ill-cap{width:min(720px,92%);margin:.2rem auto 0}
+.inside.doors4 .bookline{font-family:var(--display,inherit);font-weight:700;font-size:1.08rem;line-height:1.28;color:#fff;margin:.2rem 0 .7rem}
+.inside.doors4 .bookline span{display:block;margin-top:.35rem;font-family:inherit;font-weight:500;font-size:.8rem;color:rgba(255,255,255,.62)}
+.inside.doors4 .keepers{margin-top:clamp(26px,3vw,40px);border-top:1px solid rgba(255,255,255,.14);padding-top:1.2rem}
+.inside.doors4 .keepers .eyebrow{margin:0 0 .8rem}
+.inside.doors4 .keepers-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.inside.doors4 .keeper{display:flex;align-items:center;gap:.7rem;min-width:0}
+.inside.doors4 .keeper p{margin:0;font-size:.86rem;line-height:1.35;color:rgba(255,255,255,.78)}
+.inside.doors4 .keeper b{color:#fff}
+.inside.doors4 .kface{flex:0 0 52px;width:52px;height:52px;display:block}
+.inside.doors4 .kface svg,.inside.doors4 .kface img{width:52px;height:52px;border-radius:50%;display:block}
+.inside.doors4 .kface i{display:none}
+@media (max-width:760px){.inside.doors4 .keepers-row{grid-template-columns:1fr 1fr}}
+.price small{font-size:.62em;font-weight:600;opacity:.8}
+.nx .ill-fig ~ .from{margin-bottom:clamp(26px,4vw,44px)}
+/* 12/17 evening, Tony's choices: the guided weekend, the group offer, the foodway band, the coming books */
+.nx .incl{margin:.2rem 0 0;padding:0;list-style:none;display:grid;gap:.45rem}
+.nx .incl li{position:relative;padding-left:1.3rem;line-height:1.45}
+.nx .incl li::before{content:"";position:absolute;left:0;top:.6em;width:.55rem;height:.55rem;border-radius:50%;background:var(--gold)}
+.nx .card .incl li{color:rgba(38,39,35,.85)}
+.nx .dark .incl{margin:1.2rem 0 .4rem;font-size:clamp(1.05rem,1rem + .3vw,1.2rem)}
+.nx .card.group{background:#22372E;color:#F2EEE8;box-shadow:0 0 0 2px var(--gold) inset}
+.nx .card.group h3{color:#fff}
+.nx .card.group p{color:rgba(255,255,255,.86)}
+.nx .card.group .price{color:var(--gold);font-size:1.12rem;line-height:1.35}
+.nx .card.group .tag{margin:0;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.nx .band .in > .price{font-family:var(--display);font-weight:700;font-size:clamp(1.2rem,1.05rem + .6vw,1.5rem);margin:1rem 0;color:var(--ink)}
+.nx .foodway .reads{margin-top:1rem;line-height:1.6}
+.nx .foodway .reads a{margin-right:.2rem}
+.nx .coming{margin-top:clamp(22px,3vw,34px);padding-top:clamp(16px,2vw,22px);border-top:1px solid rgba(38,39,35,.18);display:grid;gap:.6rem;max-width:44rem}
+.nx .coming .eyebrow{margin:0}
+.nx .coming p{margin:0;line-height:1.5}
+.nx .coming b{display:block}
+.nx .card .btn{white-space:normal;text-align:center;max-width:100%;line-height:1.25}
+.nx .foodway .ill-card{background:transparent !important;mix-blend-mode:multiply;box-shadow:none}
+/* 12/17 7:30 pm: the group offer with weight, the weekend's three steps */
+.nx .offer.four{grid-template-columns:repeat(3,minmax(0,1fr))}
+.nx .card.group{grid-column:1/-1;display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(18px,3vw,40px);align-items:start;padding:clamp(26px,3.4vw,44px)}
+.nx .card.group h3{font-size:clamp(1.6rem,1.2rem + 1.4vw,2.4rem);margin:.3rem 0 .8rem}
+.nx .card.group .g-head p,.nx .card.group .g-side p{margin:0 0 .75rem}
+.nx .card.group .g-lead{font-size:1.12rem;color:#fff !important;font-weight:600}
+.nx .card.group .proof{font-size:.95rem;padding-left:.8rem;border-left:2px solid var(--gold)}
+.nx .card.group .acts{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;align-items:center}
+.nx .card.group .acts .quiet{color:#fff}
+.nx .unfolds{margin-top:.5rem}
+.nx .unfolds .eyebrow{margin:0 0 .4rem;font-size:.78rem}
+.nx .unfolds ol{margin:0;padding-left:1.2rem;display:grid;gap:.4rem}
+.nx .unfolds li{line-height:1.45;font-size:.95rem}
+.nx .card .unfolds li{color:rgba(38,39,35,.85)}
+.nx .lede.proof{padding-left:.9rem;border-left:2px solid var(--gold)}
+@media (max-width:1100px){.nx .offer.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.nx .offer.four{grid-template-columns:1fr}.nx .card.group{grid-template-columns:1fr}}
+/* 12/17: how a team retreat with Tony works */
+.nx .tr-top{padding-top:clamp(120px,14vw,170px)}
+.nx .tr-top h1{font-size:clamp(2.2rem,1.5rem + 3vw,4rem);line-height:1;letter-spacing:-.03em;margin:.4rem 0 1rem;color:#fff}
+.nx .tr-seq{display:grid;gap:clamp(26px,4vw,48px);margin-top:clamp(22px,3vw,36px);max-width:980px}
+.nx .tr-slide{margin:0}
+.nx .tr-slide img,.nx .tr-slide video{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.18);background:#1B4D2E}
+.nx .tr-slide figcaption{margin-top:.7rem;max-width:44rem;line-height:1.5;font-size:1.02rem}
+.nx .dark .acts .quiet{color:#fff}
+.nx .dark .price{color:var(--gold)}
+.nx .tr-slide.tall img{max-width:620px}
+.nx .tr-slide figcaption{font-size:1rem !important}
+.nx .faces .pface{display:block;height:clamp(96px,9vw,120px);width:auto;max-width:100%;mix-blend-mode:multiply;margin:0 0 .9rem}
+
+/* 12/18: the shorter home, Meet Tony, the team roster */
+.nx .bb-note{margin:.7rem 0 0;color:rgba(255,255,255,.86);font-size:.98rem;line-height:1.4}
+.nx .home-books .covers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.6vw,18px);margin-top:1.4rem;max-width:36rem}
+.nx .home-books .covers a,.nx .home-books .covers span{display:block;border-radius:6px;overflow:hidden;box-shadow:0 6px 18px rgba(16,11,13,.18)}
+.nx .home-books .covers img{width:100%;display:block;aspect-ratio:2/3;object-fit:cover}
+.nx .home-links{margin-top:1.2rem;display:flex;flex-wrap:wrap;gap:.4rem .9rem;align-items:center}
+.nx .tony-short .lede{max-width:40rem}
+.nx .behind .proofs{margin-top:1.4rem}
+.nx .tr-roster{list-style:none;padding:0;margin:1.2rem 0 1rem;display:grid;gap:.55rem;max-width:44rem}
+.nx .tr-roster li{border-left:3px solid var(--gold);padding-left:.8rem;font-size:clamp(1.02rem,.98rem + .25vw,1.15rem);line-height:1.45}
+.nx .lived-day{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(20px,4vw,56px);align-items:center;margin-top:clamp(20px,3vw,36px)}
+.nx .lived-ill{margin:0}.nx .lived-ill img{width:100%;height:auto;display:block;mix-blend-mode:multiply}
+.nx .lived-ill figcaption{font-size:.85rem;opacity:.75;margin-top:.4rem}
+.nx .lived-steps{margin:.8rem 0 0;padding-left:1.3rem;display:grid;gap:.65rem}
+.nx .lived-steps li{line-height:1.5;font-size:clamp(1.02rem,.98rem + .25vw,1.15rem)}
+.nx .lived-three{margin-top:clamp(28px,4vw,44px)}
+.nx .lived-three .room .q{margin-top:.8rem;font-family:var(--display);font-weight:600;line-height:1.3}
+.nx .lived-three .room .src{margin-top:.2rem;font-size:.85rem;opacity:.75}
+.nx .lived-three .room .try{margin-top:.9rem}
+@media (max-width:760px){.nx .lived-day{grid-template-columns:1fr}.nx .lived-ill{max-width:22rem}}
+/* 12/18: the welcome film on the home */
+.nx .wf{position:relative;margin-left:auto;margin-right:auto}
+.nx .wf-band h2,.nx .wf-band .lede,.nx .wf-band .wf-note{text-align:center;margin-left:auto;margin-right:auto}
+.nx .wf-play{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;border:0;cursor:pointer;background:rgba(10,8,7,.28);color:#fff;font:inherit;font-weight:600;font-size:clamp(1rem,.95rem + .3vw,1.2rem)}
+.nx .wf-play .tri{width:clamp(64px,8vw,88px);height:clamp(64px,8vw,88px);border-radius:50%;background:rgba(255,255,255,.92);position:relative;box-shadow:0 8px 28px rgba(0,0,0,.35)}
+.nx .wf-play .tri:after{content:"";position:absolute;left:54%;top:50%;transform:translate(-50%,-50%);border-style:solid;border-width:14px 0 14px 23px;border-color:transparent transparent transparent #A4431F}
+.nx .wf-play:hover .tri{background:#fff}
+.nx .wf-note{margin-top:.8rem;font-size:.9rem;opacity:.78}
+.nx .wf-end{max-width:44rem;margin:1.4rem auto 0;text-align:center}
+.nx .wf-end .acts{justify-content:center}
+.nx .foodway figure{background:transparent !important;box-shadow:none !important}
+.nx .band.dark .in > .price,.nx .band.dark .price{color:var(--gold)}
+
+/* 12/18 Tony: "It misses the point" / "before the race.. at mile 75, before the speech" / STUDY 19 (DeepSeek, Gemini, Fable): the moments, what it is, who it comes from */
+.nx .why-band .moments{list-style:none;margin:0;padding:0;display:grid;gap:.12em;font-family:var(--display);font-weight:700;font-size:clamp(2.3rem,1.5rem + 3.6vw,4.4rem);line-height:1.02;letter-spacing:-.03em;color:var(--ink)}
+.nx .why-band .moments li:nth-child(2){color:#A4431F}
+.nx .why-band .moments-more{margin-top:1rem;font-family:var(--display);font-weight:600;font-size:clamp(1.05rem,.95rem + .5vw,1.3rem);color:rgba(38,39,35,.7)}
+.nx .why-band .lede{margin-top:clamp(22px,3vw,34px)}
+.nx .why-last{margin-top:1.4rem;font-family:var(--display);font-weight:700;font-size:clamp(1.3rem,1.1rem + .9vw,1.8rem);line-height:1.15;color:var(--ink)}
+.nx .kicker{font:700 .78rem/1.3 var(--text);letter-spacing:.16em;text-transform:uppercase;color:#A4431F;margin:0 0 .8rem}
+.nx .well{margin:1.4rem 0 1.2rem;padding-left:1rem;border-left:3px solid #A4431F;display:grid;gap:.35rem}
+.nx .well p{margin:0;font-family:var(--display);font-weight:600;font-size:clamp(1.15rem,1rem + .6vw,1.45rem);line-height:1.3;color:var(--ink)}
+.nx .well p.aside{font-family:var(--text);font-weight:400;font-size:1rem;color:rgba(38,39,35,.7)}
+.nx .ember .fig-note{margin-top:1rem;font-size:.9rem;color:rgba(255,255,255,.7)}
+.nx .tony-short .cred{margin-top:.8rem;font-size:.98rem;color:rgba(38,39,35,.75)}
+.nx .why-band .day-line{margin-top:.9rem;font-family:var(--display);font-weight:600;font-size:clamp(1.02rem,.95rem + .4vw,1.22rem);color:#A4431F}
+
+/* 12/18 Tony: "we have major art work.. running scenes, councils": one full-width scene from the books' world on each door page */
+.nx .scene{margin:0;position:relative;background:#14110e}
+.nx .scene img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;max-height:86vh}
+.nx .scene figcaption{position:absolute;left:0;right:0;bottom:0;padding:clamp(28px,5vw,56px) max(var(--gutter,20px),env(safe-area-inset-left,0px)) clamp(14px,2.4vw,24px);background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.6));color:#fff;font-family:var(--display);font-weight:700;font-size:clamp(1.05rem,.9rem + .8vw,1.6rem);letter-spacing:-.01em}
+@media (max-width:700px){.nx .scene img{aspect-ratio:4/5;max-height:80vh}}
+
+/* 12/18 Tony's whole idea in three real-looking pictures: "a world class olympian and at the same time having lamb stew on a sheep pelt ... tomorrow you fly to tokyo for a race" */
+.nx .whole-idea{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1vw,14px);padding:clamp(8px,1vw,14px);background:var(--stone)}
+.nx .whole-idea figure{margin:0;position:relative;border-radius:10px;overflow:hidden;background:#14110e}
+.nx .whole-idea img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.nx .whole-idea figcaption{position:absolute;left:0;right:0;bottom:0;padding:2.4rem 1rem .9rem;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.62));color:#fff;font-family:var(--display);font-weight:700;font-size:clamp(1rem,.9rem + .4vw,1.25rem)}
+@media (max-width:700px){.nx .whole-idea{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:80%;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-inline:max(16px,env(safe-area-inset-left,0px))}.nx .whole-idea figure{scroll-snap-align:center}}
+
+/* 12/18 Tony: "we arent making the point of what the pictures mean": every scene carries its meaning in one line */
+.nx .scene figcaption{display:grid;gap:.35rem}
+.nx .scene figcaption strong{font:inherit}
+.nx .scene figcaption span{font-family:var(--text);font-weight:400;font-size:clamp(.95rem,.88rem + .3vw,1.12rem);line-height:1.45;max-width:40rem;color:rgba(255,255,255,.92)}
+.nx .whole-idea-head{background:var(--stone);padding:clamp(28px,4vw,48px) max(var(--gutter,20px),env(safe-area-inset-left,0px)) 0}
+.nx .whole-idea-head h2,.nx .whole-idea-head p{max-width:1180px;margin-left:auto;margin-right:auto}
+.nx .whole-idea-head p{margin-top:.8rem;max-width:40rem;margin-left:auto;margin-right:auto}
+@media (min-width:1240px){.nx .whole-idea-head p{margin-left:calc((100% - 1180px)/2);}.nx .whole-idea-head h2{margin-left:calc((100% - 1180px)/2)}}
+@media (max-width:700px){.nx .scene figcaption{padding-top:4.5rem;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.75) 45%)}}
+.nx .whole-idea-head,.nx .whole-idea-head h2,.nx .whole-idea-head p{color:var(--ink)}
+.nx .whole-idea-head .lede{color:rgba(38,39,35,.88)}
+.nx .why-band .truth{font-size:clamp(1.15rem,1.02rem + .6vw,1.45rem);line-height:1.5;color:var(--ink)}
+.nx .whole-idea figcaption{display:grid;gap:.3rem;padding-top:4rem;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.72) 50%)}
+.nx .whole-idea figcaption strong{font:inherit}
+.nx .whole-idea figcaption span{font-family:var(--text);font-weight:400;font-size:.95rem;line-height:1.4;color:rgba(255,255,255,.92)}
+.nx .whole-idea-head .mw-link{margin-top:.6rem;padding-bottom:.4rem}
+
+/* 12/18 Tony: "now you take that with you" / "thats waht the mtn within is all about" / "it needs to evoke that": one picture at a time, full screen, few words */
+.nx .mtn{background:#0f0d0b;color:#fff}
+.nx .mtn-f{margin:0;position:relative;height:min(92svh,900px);overflow:hidden}
+.nx .mtn-f img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%);display:block;transition:transform 6s ease-out,opacity 1.4s ease}
+.nx .mtn.go .mtn-f:not(.seen) img{opacity:0;transform:scale(1.06)}
+.nx .mtn-f figcaption{position:absolute;left:0;right:0;bottom:0;display:grid;gap:.5rem;padding:6rem max(var(--gutter,20px),env(safe-area-inset-left,0px)) clamp(28px,5vw,56px);background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.66) 55%);transition:opacity 1.2s ease .6s,transform 1.2s ease .6s}
+.nx .mtn.go .mtn-f:not(.seen) figcaption{opacity:0;transform:translateY(12px)}
+.nx .mtn-f figcaption strong{font-family:var(--display);font-weight:700;font-size:clamp(1.8rem,1.2rem + 2.6vw,3.4rem);line-height:1.02;letter-spacing:-.02em}
+.nx .mtn-f figcaption span{font-size:clamp(1rem,.92rem + .35vw,1.2rem);line-height:1.45;max-width:36rem;color:rgba(255,255,255,.9)}
+.nx .mtn-end{padding:clamp(48px,7vw,96px) max(var(--gutter,20px),env(safe-area-inset-left,0px));max-width:1180px;margin:0 auto}
+.nx .mtn-end h2{color:#fff}
+.nx .mtn-end .lede{color:rgba(255,255,255,.88);max-width:36rem}
+.nx .mtn-end .quiet{color:#fff}
+@media (prefers-reduced-motion:reduce){.nx .mtn-f img,.nx .mtn-f figcaption{transition:none;opacity:1;transform:none}}
+/* 12/18 Tony: "add color to the pics": lighter caption shade so the color shows */
+.nx .mtn-f figcaption{background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.5) 60%)}
+.nx .scene figcaption{background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.48))}
+.nx .mtn-end .carry{font-size:clamp(1.15rem,1.02rem + .6vw,1.45rem);line-height:1.5;color:#fff;max-width:40rem}
+
+/* 12/18 crew pass (Tony: "it needs to evoke that"; "dont use my pics"): the door openings carry one full-screen first-class picture, its meaning in the lede */
+.nx .phero.full{min-height:min(92svh,900px)}
+.nx .phero.full .shade{background:linear-gradient(180deg,rgba(16,11,13,.38) 0%,rgba(16,11,13,0) 24%,rgba(16,11,13,0) 44%,rgba(16,11,13,.74) 100%)}
+.nx .phero.full .lede{max-width:36rem;text-shadow:0 1px 12px rgba(0,0,0,.35)}
+.nx .ill-mean{font-size:.88rem;line-height:1.45;color:rgba(38,39,35,.72);margin-top:.5rem}
+.nx .dark .ill-mean{color:rgba(255,255,255,.72)}
+/* 12/18 Tony: "there are many of me at canyons" / "and in circles" / "and presenting" / "what ever evokes the most of everything we are building" */
+.nx .tony-life .tl-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.2vw,16px);margin-top:clamp(20px,3vw,32px)}
+.nx .tony-life figure{margin:0;position:relative;border-radius:12px;overflow:hidden;background:#14110e}
+.nx .tony-life img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+.nx .tony-life figcaption{position:absolute;left:0;right:0;bottom:0;padding:2.2rem .9rem .8rem;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.6));color:#fff;font-family:var(--display);font-weight:700;font-size:clamp(.95rem,.88rem + .3vw,1.12rem)}
+@media (max-width:760px){.nx .tony-life .tl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.nx .tony-life .tl-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:760px){.nx .tony-life .tl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nx .tony-life figure:first-child{grid-column:1/-1}.nx .tony-life figure:first-child img{aspect-ratio:4/3}}
+.nx .tony-life .tl-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.nx .tony-life .tl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:761px){.nx .tony-life figure:first-child,.nx .tony-life figure:last-child{grid-column:span 2}.nx .tony-life figure:first-child img,.nx .tony-life figure:last-child img{aspect-ratio:3/2}}
+@media (min-width:761px){.nx .tony-life figure:last-child{grid-column:1/-1}.nx .tony-life figure:last-child img{aspect-ratio:21/9}}
+
+/* 12/18 Tony: "only share stone breath and far messengers .. point them to a book page" and the phone film "These are not taking up words" */
+.nx .home-books .covers.two{grid-template-columns:repeat(2,minmax(0,220px));justify-content:start}
+.nx .phone-film .in{text-align:center}
+.nx .phone-film .kicker{color:var(--gold)}
+.nx .phone-film .pf-frame{margin:1rem auto 0;max-width:min(360px,80vw);border-radius:28px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5);background:#000}
+.nx .phone-film video{display:block;width:100%;height:auto;aspect-ratio:9/16}
+/* 12/18 Tony on a phone: "You can see him on phone" (the son at the elders' table was cropped out). On phones the mountain-within pictures show whole, never cropped, with the words just below. */
+@media (max-width:700px){
+  .nx .mtn-f{height:auto}
+  .nx .mtn-f img{height:auto;aspect-ratio:auto;object-fit:contain}
+  .nx .mtn-f figcaption{position:static;background:#0f0d0b;padding:.9rem max(16px,env(safe-area-inset-left,0px)) 1.6rem}
+  .nx .mtn.go .mtn-f:not(.seen) figcaption{transform:none}
+}
+
+/* 12/18 Tony: "add the other 2 below.. make sure it looks elegant": four covers, two by two, the same size, even gaps */
+.nx .home-books .covers.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2.4vw,24px);max-width:30rem}
+.nx .home-books .covers.two a{border-radius:6px;box-shadow:0 10px 26px rgba(16,11,13,.22);transition:transform .25s ease}
+.nx .home-books .covers.two a:hover{transform:translateY(-3px)}
+@media (min-width:900px){.nx .home-books .covers.two{grid-template-columns:repeat(4,minmax(0,1fr));max-width:52rem}}
+.nx .why-band .beyond{font-weight:600;color:var(--ink)}
+.nx .why-band .beyond .quiet{margin-left:.6rem;font-weight:600}
+.nx .mtn-f video{width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%);display:block}
+@media (max-width:700px){.nx .mtn-f video{height:auto;aspect-ratio:16/9;object-fit:cover}}
+
+/* the phone bar, 12/19 (Tony: "what is this?"; the council): five tabs named by what you get, Start Free in gold at the centre,
+   the key on Join in gold; docked flush to the foot of a phone like an app's tab bar, with a soft shadow so nothing reads as cut */
+.ap-thumb.ap-doors-bar{width:min(560px,calc(100vw - 20px))}
+.ap-thumb.ap-doors-bar a.key svg{stroke:var(--gold,#D1A63C)}
+@media (max-width:899px){
+  html.has-thumb .ap-thumb.ap-doors-bar{bottom:0;width:100vw;border-radius:22px 22px 0 0;border-bottom:0;border-left:0;border-right:0;
+    padding:6px 8px calc(8px + env(safe-area-inset-bottom,0px));box-shadow:0 -12px 28px -10px rgba(16,11,13,.45)}
+  html.has-thumb .ap-thumb.ap-doors-bar a{padding-inline:0}
+}
+/* 12/19 Gemini: Start Free in gold on the laptop bar too */
+.ap-bar a.ap-free,.ap-bar a.ap-free:hover{color:var(--gold,#D1A63C)!important;font-weight:700}
+/* 12/19 Tony, on Austėja on the tee: "Where are the other folks in the picture". On a phone the wide pictures were cut to a tall slice,
+   which left out the woman watching and the caddie. A phone now shows each picture whole, with its words just below it. */
+@media (max-width:700px){
+  .nx .scene img{aspect-ratio:auto;max-height:none;object-fit:contain}
+  .nx .scene figcaption{position:static;padding:16px max(var(--gutter,20px),env(safe-area-inset-left,0px)) 24px;background:#14110e}
+}
+/* 12/19: the two links under "It builds who you are" never break across lines */
+.nx .why-band .beyond .quiet{white-space:nowrap;display:inline-block}
+/* 12/19: "How the app works": the phone sits; one tap plays the twenty seconds with the voice */
+.nx .pf-tap{position:relative}
+.nx .pf-play{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:7px;width:max-content;max-width:86%;padding:16px 22px 14px;border:0;border-radius:20px;background:rgba(16,11,13,.8);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font:inherit;font-family:var(--display);font-weight:700;font-size:1.02rem;line-height:1.2;cursor:pointer;box-shadow:0 12px 34px rgba(0,0,0,.45)}
+.nx .pf-play .pf-dot{width:56px;height:56px;border-radius:50%;background:var(--gold,#D1A63C);color:#100B0D;display:grid;place-items:center;padding-left:3px;box-shadow:0 0 0 0 rgba(209,166,60,.6);animation:pfPulse 2.4s ease-out infinite}
+.nx .pf-play small{font-family:var(--text);font-weight:500;font-size:.8rem;opacity:.75}
+.nx .pf-tap.playing .pf-play{display:none}
+@keyframes pfPulse{0%{box-shadow:0 0 0 0 rgba(209,166,60,.55)}70%{box-shadow:0 0 0 16px rgba(209,166,60,0)}100%{box-shadow:0 0 0 0 rgba(209,166,60,0)}}
+@media (prefers-reduced-motion:reduce){.nx .pf-play .pf-dot{animation:none}}
+/* 12/19 (Emma, before go-live): the score badge sits on the right, so the gold "Start at First Light" button stands alone at every width */
+html[data-scene] .ap-scene-chip{left:auto;right:max(var(--gutter,20px),env(safe-area-inset-right,0px))}
+/* 12/19: "Put Peaks on your phone", under the phone on the new home; big, plain, nothing near the gold button */
+.nx .pf-phone{display:inline-flex;align-items:center;gap:.7rem;margin-top:1.5rem;color:#fff;text-decoration:none;font-family:var(--display);font-weight:700;font-size:clamp(1.25rem,1.1rem + .6vw,1.55rem);line-height:1.15;border-bottom:2px solid var(--gold,#D1A63C);padding-bottom:.35rem}
+.nx .pf-phone img{width:40px;height:40px;border-radius:10px;flex:none;display:block}
+.nx .pf-phone .arrow{color:var(--gold,#D1A63C)}
+.nx .pf-phone:hover{opacity:.88}
+
+/* 12/19: "Take one breath now" as one clear button under the phone (Tony: "the button is much more professional and prominent"); it opens the breathing room */
+.nx .pf-breath{display:flex;align-items:center;gap:16px;width:min(520px,100%);margin:2rem auto 0;padding:16px 22px 16px 16px;border-radius:999px;background:#F6F1E7;color:#100B0D;text-decoration:none;text-align:left;box-shadow:0 18px 40px -18px rgba(0,0,0,.6);transition:transform .2s ease,box-shadow .2s ease}
+.nx .pf-breath:hover{transform:translateY(-1px);box-shadow:0 22px 46px -18px rgba(0,0,0,.65)}
+.nx .pf-breath .pf-bt{flex:1;min-width:0;display:grid;gap:4px}
+.nx .pf-breath b{font-family:var(--display);font-weight:800;font-size:clamp(1.25rem,1.1rem + .7vw,1.6rem);line-height:1.05;letter-spacing:-.01em}
+.nx .pf-breath small{font-size:.86rem;line-height:1.35;color:rgba(16,11,13,.66)}
+.nx .pf-breath .arrow{font-size:1.4rem;color:#A4431F}
+.nx .pf-ring{flex:none;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:#100B0D}
+.nx .pf-ring i{display:block;width:26px;height:26px;border-radius:50%;border:2px solid var(--gold,#D1A63C);animation:pfBreath 18s ease-in-out infinite}
+@keyframes pfBreath{0%{transform:scale(.62)}22%{transform:scale(1)}44%{transform:scale(1)}78%{transform:scale(.62)}100%{transform:scale(.62)}}
+@media (prefers-reduced-motion:reduce){.nx .pf-ring i{animation:none}}
+/* 12/19: "Take one breath now" in the opening, a light pill the size of the gold button, right under it (the council) */
+.bb .bb-breath-row{margin-top:.9rem}
+.bb .bb-breath{display:inline-flex;align-items:center;gap:.7rem;background:#F6F1E7;color:#100B0D;font-weight:700;border:0}
+.bb .bb-breath:hover{background:#fff;color:#100B0D}
+.bb .bb-breath .pf-ring{width:30px;height:30px;margin:-4px 0 -4px -6px}
+.bb .bb-breath .pf-ring i{width:15px;height:15px;border-width:1.5px}
+.bb .bb-breath .arrow{color:#A4431F}
+.bb .pf-ring{flex:none;display:grid;place-items:center;border-radius:50%;background:#100B0D}
+.bb .pf-ring i{display:block;border-radius:50%;border:1.5px solid var(--gold,#D1A63C);animation:pfBreath 18s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.bb .pf-ring i{animation:none}}
+/* 12/19: "Before you go in": the far messengers' settling exercise, offered with honour before the four doors; they have the option */
+.settle-first{position:relative;isolation:isolate;padding:clamp(72px,10vw,128px) max(20px,env(safe-area-inset-right,0px)) clamp(72px,10vw,128px) max(20px,env(safe-area-inset-left,0px));background:#100B0D;color:#F3EFE5;text-align:center;overflow:hidden}
+.settle-first::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(16,11,13,.78),rgba(16,11,13,.6) 45%,rgba(16,11,13,.88)),url(/media/next/now-creek-boulders-1600.jpg) 50% 50%/cover no-repeat}
+.settle-first .sf-in{max-width:40rem;margin:0 auto}
+.settle-first .sf-k{margin:0 0 1rem;font-size:.78rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#D1A63C}
+.settle-first .sf-line{margin:0 auto;max-width:30rem;font-size:clamp(1.08rem,1rem + .4vw,1.3rem);line-height:1.5;color:rgba(243,239,229,.86)}
+.settle-first h2{margin:.9rem auto 0;max-width:36rem;font-family:var(--display);font-weight:800;font-size:clamp(1.9rem,1.3rem + 2.6vw,3.2rem);line-height:1.06;letter-spacing:-.02em;color:#fff;text-wrap:balance}
+.settle-first .sf-acts{display:grid;justify-items:center;gap:1.1rem;margin-top:2.1rem}
+.settle-first .sf-go{display:inline-flex;align-items:center;gap:14px;padding:14px 24px 14px 14px;border-radius:999px;background:#F6F1E7;color:#100B0D;text-decoration:none;text-align:left;box-shadow:0 20px 44px -20px rgba(0,0,0,.8);transition:transform .2s ease}
+.settle-first .sf-go:hover{transform:translateY(-1px)}
+.settle-first .sf-go b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(1.05rem,1rem + .35vw,1.25rem);line-height:1.15}
+.settle-first .sf-go small{display:block;margin-top:3px;font-size:.84rem;color:rgba(16,11,13,.64)}
+.settle-first .pf-ring{flex:none;width:52px;height:52px;display:grid;place-items:center;border-radius:50%;background:#100B0D}
+.settle-first .pf-ring i{display:block;width:24px;height:24px;border-radius:50%;border:2px solid var(--gold,#D1A63C);animation:pfBreath 18s ease-in-out infinite}
+.settle-first .sf-skip{color:rgba(243,239,229,.8);font-weight:600;text-decoration:none;border-bottom:1.5px solid rgba(209,166,60,.6);padding-bottom:2px}
+@media (prefers-reduced-motion:reduce){.settle-first .pf-ring i{animation:none}}
+/* 12/19 Emma's design hand on "Before you go in" (Tony: "Let Emma have a hand in designing"): the creek shows first, the reason line
+   carries weight, one bold action in his own words, a thin gold ring breathing on the cream */
+.settle-first{display:flex;flex-direction:column;justify-content:flex-end}
+.settle-first::before{background:linear-gradient(180deg,rgba(16,11,13,.05) 0%,rgba(16,11,13,.05) 38%,rgba(16,11,13,.72) 62%,rgba(16,11,13,.92) 100%),url(/media/next/now-creek-boulders-1600.jpg) 50% 30%/cover no-repeat}
+@media (max-width:700px){.settle-first{min-height:90svh;padding-top:40svh;padding-bottom:64px}}
+@media (min-width:701px){.settle-first{min-height:78vh;padding-top:30vh}.settle-first .sf-in{max-width:56rem}}
+.settle-first .sf-line{max-width:none;color:#fff;font-weight:400;font-size:22px;line-height:1.35;text-shadow:0 1px 14px rgba(0,0,0,.6)}
+@media (min-width:701px){.settle-first .sf-line{font-size:28px;white-space:nowrap}}
+.settle-first h2{text-shadow:0 2px 20px rgba(0,0,0,.5)}
+@media (min-width:701px){.settle-first h2{font-size:56px;max-width:44rem}}
+.settle-first .sf-go{min-height:72px;max-width:min(560px,100%);gap:16px;padding:12px 26px 12px 18px}
+.settle-first .sf-go b{font-size:20px;line-height:1.15}
+.settle-first .sf-go small{font-size:14px}
+.settle-first .sf-ring{flex:none;width:40px;height:40px;display:grid;place-items:center}
+.settle-first .sf-ring i{display:block;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--gold,#D1A63C);animation:pfBreath 18s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.settle-first .sf-ring i{animation:none}}
+/* 12/19: phones get the lighter creek picture (800 px), so the band shows its water quickly on a mobile line */
+@media (max-width:700px){.settle-first::before{background:linear-gradient(180deg,rgba(16,11,13,.05) 0%,rgba(16,11,13,.05) 38%,rgba(16,11,13,.72) 62%,rgba(16,11,13,.92) 100%),url(/media/next/now-creek-boulders-800.jpg) 50% 30%/cover no-repeat}}
