@@ -419,3 +419,10 @@
 @media (max-width:760px){.nx .tony-life .tl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:761px){.nx .tony-life figure:first-child,.nx .tony-life figure:last-child{grid-column:span 2}.nx .tony-life figure:first-child img,.nx .tony-life figure:last-child img{aspect-ratio:3/2}}
 @media (min-width:761px){.nx .tony-life figure:last-child{grid-column:1/-1}.nx .tony-life figure:last-child img{aspect-ratio:21/9}}
+
+/* 12/18 Tony: "only share stone breath and far messengers .. point them to a book page" and the phone film "These are not taking up words" */
+.nx .home-books .covers.two{grid-template-columns:repeat(2,minmax(0,220px));justify-content:start}
+.nx .phone-film .in{text-align:center}
+.nx .phone-film .kicker{color:var(--gold)}
+.nx .phone-film .pf-frame{margin:1rem auto 0;max-width:min(360px,80vw);border-radius:28px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5);background:#000}
+.nx .phone-film video{display:block;width:100%;height:auto;aspect-ratio:9/16}

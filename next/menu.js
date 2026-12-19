@@ -45,7 +45,7 @@
     '/':                 'The front door.',
     '/gift/':            'A year of Peaks for someone carrying a lot.'
   };
-  var rooms = (AP.pages || []).filter(function(p){ return !doors.some(function(d){ return d.href === p.href; }); }).map(function(p){
+  var rooms = (AP.pages || []).filter(function(p){ return !doors.some(function(d){ return d.href === p.href; }) && p.href !== '/stone-breath/'; }).map(function(p){
     var q = {}; for (var k in p) q[k] = p[k];
     if (DESC[p.href]) q.desc = DESC[p.href];
     q.bar = p.href === DOORS.join ? 'new' : false;          // Membership stays on the bar until someone is a member
@@ -79,7 +79,7 @@
     var active = document.querySelector('[data-ap-nav]').dataset.active || '', I = AP.icons || {};
     var member = AP.who && AP.who().kind === 'member';
     var items = [[DOORS.practice, 'Begin', I.practice], [DOORS.tools, 'Tools', I.listen], [DOORS.change, 'Change', I.mountain], [DOORS.story, 'Story', I.journey],
-                 member ? ['/stone-breath/', 'Edition', I.edition] : [DOORS.join, 'Join', I.key, 'join']];
+                 [DOORS.join, 'Join', I.key, 'join']];
     var bar = document.createElement('nav'); bar.className = 'ap-thumb ap-doors-bar'; bar.setAttribute('aria-label', 'The four doors');
     bar.innerHTML = items.map(function(x){ return '<a href="' + AP.href(x[0]) + '"' + (x[0] === active ? ' aria-current="page"' : '') + (x[3] ? ' class="' + x[3] + '"' : '') + '>' + (x[2] || '') + '<span>' + x[1] + '</span></a>'; }).join('')
       + '<button type="button" class="menu" aria-label="More: every room">' + (I.menu || '') + '<span>More</span></button>';
