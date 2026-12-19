@@ -453,4 +453,5 @@
     padding:6px 8px calc(8px + env(safe-area-inset-bottom,0px));box-shadow:0 -12px 28px -10px rgba(16,11,13,.45)}
   html.has-thumb .ap-thumb.ap-doors-bar a{padding-inline:0}
 }
-
+/* 12/19 Gemini: Start Free in gold on the laptop bar too */
+.ap-bar a.ap-free,.ap-bar a.ap-free:hover{color:var(--gold,#D1A63C)!important;font-weight:700}

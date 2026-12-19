@@ -1,7 +1,7 @@
 /* THE MENU, IN ONE PLACE (12/17/2026). DeepSeek's menu, chosen by Tony through Austėja:
      phone bar:   The Story · For You · Start Free (gold, centre) · Sessions · Join   (12/19: Tony, "I own the site and even for me .. what is this?";
                   the council: Fable's five tabs, named by what you get, Gemini's flush dock; More came off the bar, the menu at the top holds every room)
-     laptop bar:  the mark (Home) · The Story · For You · Start Free · Sessions · Membership · More, and "First Light" on the right (same order as the phone)
+     laptop bar:  the mark (Home) · The Story · For You · Start Free (gold) · Sessions · Join · More, and "First Light" on the right (same order as the phone)
    It keeps the site's own menu machinery in /shared/site.js unchanged: the visitor and member welcome, "What do you need today?",
    every room, and the foot. The four doors are added to it as the first group.
    Load it right after /shared/site.js. TO GO LIVE: change the addresses in DOORS below (see "GO LIVE — the exact steps" in Dropbox). */
@@ -50,7 +50,7 @@
     var q = {}; for (var k in p) q[k] = p[k];
     if (DESC[p.href]) q.desc = DESC[p.href];
     q.bar = p.href === DOORS.join ? 'new' : false;          // Membership stays on the bar until someone is a member
-    if (p.href === DOORS.join) q.short = 'Membership';
+    if (p.href === DOORS.join) q.short = 'Join';            // 12/19 Gemini: one word on phone and laptop
     return q;
   });
   AP.pages = doors.concat(rooms);
@@ -63,6 +63,8 @@
     var mark = h.querySelector('.ap-mark'); if (mark) mark.href = AP.href(DOORS.home);
     var btn = h.querySelector('.acts .btn'); if (btn) { btn.href = AP.href(DOORS.start); btn.innerHTML = 'First Light <span class="arrow">&rarr;</span>'; btn.classList.add('ap-start'); }
     var more = h.querySelector('.ap-burger b'); if (more) more.textContent = 'More';
+    // 12/19 Gemini: on the laptop too, Start Free is the one gold link, as on the phone
+    [].forEach.call(h.querySelectorAll('a'), function(a){ if (a.getAttribute('href') === AP.href(DOORS.practice)) a.classList.add('ap-free'); });
     return h;
   };
 
