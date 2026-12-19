@@ -39,6 +39,15 @@
 .br .note{margin:1rem auto 0;max-width:26rem;font-size:.86rem;line-height:1.45;color:rgba(243,239,229,.62)}
 .br .done{margin:1.4rem auto 0;max-width:26rem;font-size:1.05rem;line-height:1.5;color:#fff}
 .br .done a{color:#fff;font-weight:700;border-bottom:1.5px solid #D1A63C;text-decoration:none}
+@media (max-width:700px){
+  .br-in{padding-top:calc(var(--bar-h,72px) + .8rem)}
+  .br h1{font-size:clamp(2.1rem,9vw,2.8rem)}
+  .br .sub{font-size:.98rem;margin-top:.6rem}
+  .br-pick{margin-top:1.1rem}.br-pick button{padding:10px 8px}
+  .br-ring{width:min(50vw,230px);margin-top:1.3rem}
+  .br-ring small{bottom:-1.9rem}
+  .br-go{margin-top:2.7rem;padding:16px 26px}
+}
 </style>
 </head>
 <body>
@@ -49,7 +58,7 @@
   <div class="br-in">
     <p class="k">Guided, with music</p>
     <h1>Take one breath now.</h1>
-    <p class="sub">Ninety seconds over the creek. Choose a breath, press begin, and follow the voice. Free, no sign-up.</p>
+    <p class="sub">Ninety seconds over the creek. Choose a breath and follow the voice. Free, no sign-up.</p>
     <div class="br-pick" role="group" aria-label="Choose a breath">
       <button type="button" data-t="stone" aria-pressed="true"><b>The Stone Breath</b><small>In four, hold four, out six, rest four</small></button>
       <button type="button" data-t="long" aria-pressed="false"><b>The Long Exhale</b><small>In four, out seven</small></button>
