@@ -471,3 +471,5 @@
 .nx .pf-tap.playing .pf-play{display:none}
 @keyframes pfPulse{0%{box-shadow:0 0 0 0 rgba(209,166,60,.55)}70%{box-shadow:0 0 0 16px rgba(209,166,60,0)}100%{box-shadow:0 0 0 0 rgba(209,166,60,0)}}
 @media (prefers-reduced-motion:reduce){.nx .pf-play .pf-dot{animation:none}}
+/* 12/19 (Emma, before go-live): the score badge sits on the right, so the gold "Start at First Light" button stands alone at every width */
+html[data-scene] .ap-scene-chip{left:auto;right:max(var(--gutter,20px),env(safe-area-inset-right,0px))}
