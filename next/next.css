@@ -439,3 +439,7 @@
 .nx .home-books .covers.two a{border-radius:6px;box-shadow:0 10px 26px rgba(16,11,13,.22);transition:transform .25s ease}
 .nx .home-books .covers.two a:hover{transform:translateY(-3px)}
 @media (min-width:900px){.nx .home-books .covers.two{grid-template-columns:repeat(4,minmax(0,1fr));max-width:52rem}}
+/* 12/18 Tony: "Just. 4 / Like on a book shelf even": the four covers in one row, standing on a shelf */
+.nx .home-books .covers.two{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,1.6vw,18px);max-width:52rem;align-items:end;position:relative;padding:0 clamp(6px,1.4vw,14px) clamp(12px,2vw,18px);margin-top:1.6rem}
+.nx .home-books .covers.two::after{content:"";position:absolute;left:0;right:0;bottom:0;height:clamp(12px,2vw,18px);border-radius:3px;background:linear-gradient(180deg,#8a5a3a 0%,#6b4329 55%,#4e2f1c 100%);box-shadow:0 10px 18px rgba(40,24,14,.35)}
+.nx .home-books .covers.two a{border-radius:2px 4px 4px 2px;box-shadow:-2px 0 0 rgba(0,0,0,.12) inset,0 8px 14px rgba(16,11,13,.28);position:relative;z-index:1}
