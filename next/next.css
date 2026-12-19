@@ -500,3 +500,19 @@ html[data-scene] .ap-scene-chip{left:auto;right:max(var(--gutter,20px),env(safe-
 .bb .pf-ring{flex:none;display:grid;place-items:center;border-radius:50%;background:#100B0D}
 .bb .pf-ring i{display:block;border-radius:50%;border:1.5px solid var(--gold,#D1A63C);animation:pfBreath 18s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.bb .pf-ring i{animation:none}}
+/* 12/19: "Before you go in": the far messengers' settling exercise, offered with honour before the four doors; they have the option */
+.settle-first{position:relative;isolation:isolate;padding:clamp(72px,10vw,128px) max(20px,env(safe-area-inset-right,0px)) clamp(72px,10vw,128px) max(20px,env(safe-area-inset-left,0px));background:#100B0D;color:#F3EFE5;text-align:center;overflow:hidden}
+.settle-first::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(16,11,13,.78),rgba(16,11,13,.6) 45%,rgba(16,11,13,.88)),url(/media/next/now-creek-boulders-1600.jpg) 50% 50%/cover no-repeat}
+.settle-first .sf-in{max-width:40rem;margin:0 auto}
+.settle-first .sf-k{margin:0 0 1rem;font-size:.78rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#D1A63C}
+.settle-first .sf-line{margin:0 auto;max-width:30rem;font-size:clamp(1.08rem,1rem + .4vw,1.3rem);line-height:1.5;color:rgba(243,239,229,.86)}
+.settle-first h2{margin:.9rem auto 0;max-width:36rem;font-family:var(--display);font-weight:800;font-size:clamp(1.9rem,1.3rem + 2.6vw,3.2rem);line-height:1.06;letter-spacing:-.02em;color:#fff;text-wrap:balance}
+.settle-first .sf-acts{display:grid;justify-items:center;gap:1.1rem;margin-top:2.1rem}
+.settle-first .sf-go{display:inline-flex;align-items:center;gap:14px;padding:14px 24px 14px 14px;border-radius:999px;background:#F6F1E7;color:#100B0D;text-decoration:none;text-align:left;box-shadow:0 20px 44px -20px rgba(0,0,0,.8);transition:transform .2s ease}
+.settle-first .sf-go:hover{transform:translateY(-1px)}
+.settle-first .sf-go b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(1.05rem,1rem + .35vw,1.25rem);line-height:1.15}
+.settle-first .sf-go small{display:block;margin-top:3px;font-size:.84rem;color:rgba(16,11,13,.64)}
+.settle-first .pf-ring{flex:none;width:52px;height:52px;display:grid;place-items:center;border-radius:50%;background:#100B0D}
+.settle-first .pf-ring i{display:block;width:24px;height:24px;border-radius:50%;border:2px solid var(--gold,#D1A63C);animation:pfBreath 18s ease-in-out infinite}
+.settle-first .sf-skip{color:rgba(243,239,229,.8);font-weight:600;text-decoration:none;border-bottom:1.5px solid rgba(209,166,60,.6);padding-bottom:2px}
+@media (prefers-reduced-motion:reduce){.settle-first .pf-ring i{animation:none}}

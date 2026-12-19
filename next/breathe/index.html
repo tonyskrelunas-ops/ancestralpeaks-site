@@ -39,6 +39,11 @@
 .br .note{margin:1rem auto 0;max-width:26rem;font-size:.86rem;line-height:1.45;color:rgba(243,239,229,.62)}
 .br .done{margin:1.4rem auto 0;max-width:26rem;font-size:1.05rem;line-height:1.5;color:#fff}
 .br .done a{color:#fff;font-weight:700;border-bottom:1.5px solid #D1A63C;text-decoration:none}
+.br .done p{margin:.5rem 0 0}
+.br .done .reveal{font-family:var(--display);font-weight:800;font-size:clamp(1.6rem,6vw,2.2rem);line-height:1.05;color:#fff}
+.br .done .why{color:rgba(243,239,229,.86)}
+.br .done .links{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem 1.4rem;margin-top:1rem}
+.br .done a.in{display:inline-block;padding:14px 26px;border:0;border-radius:999px;background:#D1A63C;color:#100B0D;font-family:var(--display);font-weight:800}
 @media (max-width:700px){
   .br-in{padding-top:calc(var(--bar-h,72px) + .8rem)}
   .br h1{font-size:clamp(2.1rem,9vw,2.8rem)}
@@ -66,7 +71,12 @@
     <div class="br-ring" aria-live="polite"><i></i><b></b><span>Ready</span><small></small></div>
     <button class="br-go" type="button">Begin, with the guide</button>
     <p class="note">Sound on. Breathe gently, through the nose if you can. If you feel light-headed, stop and breathe normally. Not for while driving or in water.</p>
-    <p class="done" hidden>That was one sitting, stored. Tomorrow morning, First Light brings you the next one, free, in two minutes. <a href="/begin/">Begin with First Light</a></p>
+    <div class="done" hidden>
+      <p class="reveal" hidden>That was the Stone Breath.</p>
+      <p class="why" hidden>The far messengers always settled their nerves first. This is one of their ways, from the book <i>Stone Breath</i>.</p>
+      <p class="then">That was one sitting, stored. Tomorrow morning, First Light brings you the next one, free, in two minutes.</p>
+      <p class="links"><a class="in" href="/next/#doors">Now, go in &rarr;</a> <a href="/begin/">Begin with First Light</a></p>
+    </div>
   </div>
 </main>
 <footer data-ap-foot></footer>
@@ -79,9 +89,18 @@
   /* the same schedule the two tracks were built from (build_tracks.py) */
   var T = {
     stone: { src: '/media/next/breath-stone.m4a', t0: 7.0, rounds: 5, ph: [['Breathe in', 4, 'in'], ['Hold', 4, 'hold'], ['Breathe out', 6, 'out'], ['Rest', 4, 'rest']], end: 97.5 },
-    long:  { src: '/media/next/breath-long.m4a',  t0: 7.2, rounds: 8, ph: [['Breathe in', 4, 'in'], ['And out, slowly', 7, 'out']], end: 95.7 }
+    long:  { src: '/media/next/breath-long.m4a',  t0: 7.2, rounds: 8, ph: [['Breathe in', 4, 'in'], ['And out, slowly', 7, 'out']], end: 95.7 },
+    /* 12/19 Tony: "a small far messenger settling exercise", "And then share that it was stone breath": the stone breath, named only at the end */
+    settle: { src: '/media/next/breath-settle.m4a', t0: 7.6, rounds: 5, ph: [['Breathe in', 4, 'in'], ['Hold', 4, 'hold'], ['Breathe out', 6, 'out'], ['Rest', 4, 'rest']], end: 98.1 }
   };
-  var pick = 'stone', a = new Audio(), running = false, clock0 = 0, useClock = false, raf = 0;
+  var settle = /[?&]settle\b/.test(location.search);
+  if (settle) {
+    document.querySelector('.br .k').textContent = 'Before you go in';
+    document.querySelector('.br h1').textContent = 'A small far messenger settling exercise.';
+    document.querySelector('.br .sub').textContent = 'Ninety seconds, guided, with music. Sit tall and follow the voice.';
+    document.querySelector('.br-pick').hidden = true; document.title = 'A small far messenger settling exercise · Ancestral Peaks';
+  }
+  var pick = settle ? 'settle' : 'stone', a = new Audio(), running = false, clock0 = 0, useClock = false, raf = 0;
   a.preload = 'none';
   var ring = document.querySelector('.br-ring b'), word = document.querySelector('.br-ring span'), cnt = document.querySelector('.br-ring small');
   var go = document.querySelector('.br-go'), done = document.querySelector('.br .done'), btns = document.querySelectorAll('.br-pick button');
@@ -98,7 +117,7 @@
       scale = p[2] === 'in' ? LO + (HI - LO) * f : p[2] === 'hold' ? HI : p[2] === 'out' ? HI - (HI - LO) * f : LO;
       word.textContent = p[0]; cnt.textContent = 'Round ' + (r + 1) + ' of ' + t.rounds + '  ·  ' + Math.max(1, Math.ceil(p[1] - w));
     } else {
-      word.textContent = 'Well done'; cnt.textContent = ''; done.hidden = false;
+      word.textContent = 'Well done'; cnt.textContent = ''; done.hidden = false; var st = pick !== 'long'; done.querySelector('.reveal').hidden = !st; done.querySelector('.why').hidden = !st;
       if (s > t.end + 3 || (a.ended && !useClock)) { stop(true); return; }
     }
     ring.style.transform = 'scale(' + scale.toFixed(3) + ')';
