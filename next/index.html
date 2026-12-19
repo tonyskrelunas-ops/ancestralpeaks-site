@@ -912,7 +912,7 @@ html.founding-open .join .founding-block{display:block}
     <!-- 12/19 Tony: "I like the idea .. of tapping to see how the app works.. we can add voice adio.. its our 17 second pitch", "Cna be 20 seca",
          then "the one where the phone sits", "thats where the pitch is". The phone sits; a tap plays the twenty seconds with the voice. -->
     <div class="pf-frame pf-tap" id="pfTap">
-      <video id="pfPitch" src="/media/next/phone-pitch-v4.mp4" poster="/media/next/phone-pitch-v4-poster.jpg" playsinline preload="metadata" aria-label="Ancestral Peaks on a phone: the woman at sea, his grandfather and the flock, his hand with the stone, the stream, the runners at blue hour, with a voice"></video>
+      <video id="pfPitch" src="/media/next/phone-pitch-v5.mp4" poster="/media/next/phone-pitch-v5-poster.jpg" playsinline preload="metadata" aria-label="Ancestral Peaks on a phone: his hand with the stone, the woman at sea, his grandfather and the flock, the stream, the runners at blue hour, with a voice"></video>
       <button class="pf-play" type="button" aria-label="Tap to see how the app works, twenty seconds, with sound"><span class="pf-dot" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="pf-say">Tap to see how the app works</span><small>20 seconds &middot; sound on</small></button>
     </div>
     <script>(function () {
@@ -921,7 +921,7 @@ html.founding-open .join .founding-block{display:block}
       b.addEventListener('click', function () { v.muted = false; try { v.currentTime = 0; } catch (e) {} box.classList.add('playing'); var p = v.play(); if (p && p.catch) p.catch(function () { box.classList.remove('playing'); }); });
       v.addEventListener('click', function () { if (!v.paused) v.pause(); });
       v.addEventListener('pause', function () { box.classList.remove('playing'); if (!v.ended) say.textContent = 'Tap to keep watching'; });
-      v.addEventListener('ended', function () { box.classList.remove('playing'); say.textContent = 'Watch again'; try { v.currentTime = 1.5; } catch (e) {} });
+      v.addEventListener('ended', function () { box.classList.remove('playing'); say.textContent = 'Watch again'; try { v.currentTime = 1.0; } catch (e) {} });
     })();</script>
   </div>
 </section>
