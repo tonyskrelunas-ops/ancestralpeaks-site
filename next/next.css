@@ -532,3 +532,5 @@ html[data-scene] .ap-scene-chip{left:auto;right:max(var(--gutter,20px),env(safe-
 .settle-first .sf-ring{flex:none;width:40px;height:40px;display:grid;place-items:center}
 .settle-first .sf-ring i{display:block;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--gold,#D1A63C);animation:pfBreath 18s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.settle-first .sf-ring i{animation:none}}
+/* 12/19: phones get the lighter creek picture (800 px), so the band shows its water quickly on a mobile line */
+@media (max-width:700px){.settle-first::before{background:linear-gradient(180deg,rgba(16,11,13,.05) 0%,rgba(16,11,13,.05) 38%,rgba(16,11,13,.72) 62%,rgba(16,11,13,.92) 100%),url(/media/next/now-creek-boulders-800.jpg) 50% 30%/cover no-repeat}}
