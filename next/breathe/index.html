@@ -97,9 +97,9 @@
   var settle = /[?&]settle\b/.test(location.search);
   if (settle) {
     document.querySelector('.br .k').textContent = 'Before you go in';
-    document.querySelector('.br h1').textContent = 'A small far messenger settling exercise.';
+    document.querySelector('.br h1').textContent = 'A small settling exercise, the far messenger way.';
     document.querySelector('.br .sub').textContent = 'Ninety seconds, guided, with music. Sit tall and follow the voice.';
-    document.querySelector('.br-pick').hidden = true; document.title = 'A small far messenger settling exercise · Ancestral Peaks';
+    document.querySelector('.br-pick').hidden = true; document.title = 'A small settling exercise, the far messenger way · Ancestral Peaks';
   }
   var pick = settle ? 'settle' : 'stone', a = new Audio(), running = false, clock0 = 0, useClock = false, raf = 0;
   a.preload = 'none';
