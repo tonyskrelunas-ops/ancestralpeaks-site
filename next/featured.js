@@ -33,9 +33,9 @@
     var go = (q && f.test ? f.test : f.href) + (f.href.indexOf('#') < 0 ? keep : ''), until = 'Open to everyone through ' + day(f.end);
     var here = location.pathname.replace(/\/+$/, '/') === (q && f.test ? f.test : f.href.split('#')[0]);
     var slot = document.querySelector('[data-featured-slot]');
-    if (slot) slot.innerHTML = '<a class="ap-fslot" href="' + esc(go) + '"><img src="' + esc(f.img) + '" alt=""><span class="t"><span class="k">Featured room · ' + esc(until.replace('Open to everyone', 'open to everyone')) + '</span><b>' + esc(f.room) + '</b><p>' + esc(f.line) + '</p><span class="go">Go in</span></span></a>';
+    if (slot) slot.innerHTML = '<a class="ap-fslot" href="' + esc(go) + '"><img src="' + esc(f.img) + '" alt=""><span class="t"><span class="k">Featured room · ' + esc(until.replace('Open to everyone', 'open to everyone')) + '</span><b>' + esc(f.head || f.room) + '</b><p>' + esc((f.card || f.line) + ' No sign-up needed.') + '</p><span class="go">Go in</span></span></a>';
     if (here) {
-      var rb = document.createElement('div'); rb.className = 'ap-ribbon'; rb.textContent = 'Featured room · ' + until.replace('Open to everyone', 'open to everyone');
+      var rb = document.createElement('div'); rb.className = 'ap-ribbon'; rb.textContent = 'Featured room · ' + until.replace('Open to everyone', 'open to everyone') + ', no sign-up needed';
       var hd = document.querySelector('header[data-ap-nav]'); (hd && hd.nextSibling) ? hd.parentNode.insertBefore(rb, hd.nextSibling) : document.body.insertBefore(rb, document.body.firstChild);
       var jl = document.createElement('p'); jl.className = 'ap-joinline'; jl.innerHTML = 'Every room, every day: $24 a month.<a href="/join/">Join &rarr;</a>';
       var ft = document.querySelector('footer'); ft ? ft.parentNode.insertBefore(jl, ft) : document.body.appendChild(jl);
@@ -49,7 +49,7 @@
     function show() {
       if (blocked()) { setTimeout(show, 2000); return; }   // never at the same time as the sign-up box
       var c = document.createElement('aside'); c.className = 'ap-feat'; c.setAttribute('aria-label', "Today's featured room");
-      c.innerHTML = '<img src="' + esc(f.img) + '" alt=""><div><p class="k">Today\'s featured room</p><b>' + esc(f.room) + '</b><span class="u">' + esc(until) + '</span></div><a class="go" href="' + esc(go) + '">Go in</a><button class="x" type="button" aria-label="Close">&times;</button>';
+      c.innerHTML = '<img src="' + esc(f.img) + '" alt=""><div><p class="k">Today\'s featured room</p><b>' + esc(f.head || f.room) + '</b><span class="u">' + esc((f.card || until + '.') + ' No sign-up needed.') + '</span></div><a class="go" href="' + esc(go) + '">Go in</a><button class="x" type="button" aria-label="Close">&times;</button>';
       document.body.appendChild(c); place(c); addEventListener('scroll', function () { place(c); }, { passive: true }); addEventListener('resize', function () { place(c); });
       requestAnimationFrame(function () { requestAnimationFrame(function () { c.classList.add('on'); }); });
       function done() { ls('ap.feat.closed', f.id); c.classList.remove('on'); setTimeout(function () { c.remove(); }, 600); }

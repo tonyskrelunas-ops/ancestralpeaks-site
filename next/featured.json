@@ -1,12 +1,73 @@
 {
  "about": "THE FEATURED ROOM (test, 12/19/2026). Every two days one room opens to everyone. Dates are Arizona days, start and end both included; it switches itself at midnight Arizona. Tony: \"a featured room every two days\", \"there's stuff in the back that I really really like\". The back of the house first.",
  "rooms": [
-  {"id":"2026-12-21-game-room","start":"2026-12-21","end":"2026-12-22","room":"The Game Room","href":"/play/","test":"/next/r/play/","img":"/media/img/fire-moon-800.jpg","line":"The family tables, the Elders' Table and The Crossing: banter, teasing and good company."},
-  {"id":"2026-12-23-story-room","start":"2026-12-23","end":"2026-12-24","room":"The Story Room","href":"/play/fireside/","img":"/play/fireside/scene-poster.jpg","line":"Stories by the fire, with the elders' presence and the laughter that heals."},
-  {"id":"2026-12-25-stone-breath","start":"2026-12-25","end":"2026-12-26","room":"Stone Breath, chapter one","href":"/stone-breath/","img":"/stone-breath/cover.jpg","line":"The first chapter of Stone Breath, read in full, as a Christmas gift."},
-  {"id":"2026-12-27-heal-the-healer","start":"2026-12-27","end":"2026-12-28","room":"Heal the Healer","href":"/heal-the-healer/","img":"/media/world/alps-headlamps-1600.jpg","line":"For the ones who carry others: one guide, open in full."},
-  {"id":"2026-12-29-films","start":"2026-12-29","end":"2026-12-30","room":"Films from the books","href":"/films/","img":"/films/media/poster-hand-stone-1920.jpg","line":"The novels as short films."},
-  {"id":"2026-12-31-story-room","start":"2026-12-31","end":"2027-01-01","room":"The Story Room","href":"/play/fireside/","img":"/play/fireside/scene-poster.jpg","line":"Stories by the fire for the turn of the year, and the laughter that heals."},
-  {"id":"2027-01-02-voice-notes","start":"2027-01-02","end":"2027-01-03","room":"The Listening Room's voice notes","href":"/listen/#notes","img":"/media/welcome/welcome-crossings-poster-1920x1080.jpg","line":"Ten short voice notes, about a minute each, for the moment you are in."}
+  {
+   "id": "2026-12-21-game-room",
+   "start": "2026-12-21",
+   "end": "2026-12-22",
+   "room": "The Game Room",
+   "href": "/play/crossing/",
+   "test": "/next/r/play/",
+   "img": "/media/img/fire-moon-800.jpg",
+   "line": "The family tables, the Elders' Table and The Crossing: banter, teasing and good company.",
+   "head": "The Game Room is open",
+   "card": "Play The Crossing in full, free through Tuesday."
+  },
+  {
+   "id": "2026-12-23-story-room",
+   "start": "2026-12-23",
+   "end": "2026-12-24",
+   "room": "The Story Room",
+   "href": "/play/fireside/",
+   "img": "/play/fireside/scene-poster.jpg",
+   "line": "Stories by the fire, with the elders' presence and the laughter that heals.",
+   "head": "Stories by the fire",
+   "card": "Sit with the elders. Laugh a little. Free through Thursday."
+  },
+  {
+   "id": "2026-12-25-stone-breath",
+   "start": "2026-12-25",
+   "end": "2026-12-26",
+   "room": "Stone Breath, chapter one",
+   "href": "/stone-breath/",
+   "img": "/stone-breath/cover.jpg",
+   "line": "The first chapter of Stone Breath, read in full, as a Christmas gift."
+  },
+  {
+   "id": "2026-12-27-heal-the-healer",
+   "start": "2026-12-27",
+   "end": "2026-12-28",
+   "room": "Heal the Healer",
+   "href": "/heal-the-healer/",
+   "img": "/media/world/alps-headlamps-1600.jpg",
+   "line": "For the ones who carry others: one guide, open in full."
+  },
+  {
+   "id": "2026-12-29-films",
+   "start": "2026-12-29",
+   "end": "2026-12-30",
+   "room": "Films from the books",
+   "href": "/films/",
+   "img": "/films/media/poster-hand-stone-1920.jpg",
+   "line": "The novels as short films."
+  },
+  {
+   "id": "2026-12-31-story-room",
+   "start": "2026-12-31",
+   "end": "2027-01-01",
+   "room": "The Story Room",
+   "href": "/play/fireside/",
+   "img": "/play/fireside/scene-poster.jpg",
+   "line": "Stories by the fire for the turn of the year, and the laughter that heals."
+  },
+  {
+   "id": "2027-01-02-voice-notes",
+   "start": "2027-01-02",
+   "end": "2027-01-03",
+   "room": "The Listening Room's voice notes",
+   "href": "/listen/#notes",
+   "img": "/media/welcome/welcome-crossings-poster-1920x1080.jpg",
+   "line": "Ten short voice notes, about a minute each, for the moment you are in."
+  }
  ]
 }
