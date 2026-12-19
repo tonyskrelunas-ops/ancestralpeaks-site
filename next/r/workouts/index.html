@@ -140,11 +140,12 @@
 }
 .wk main{padding-bottom:calc(80px + 120px + env(safe-area-inset-bottom,0px))}   /* the last workout's player stands clear of the floating menu */
 </style>
+<!-- 12/19: the new home's look (doors.css, rooms.css and the doors menu); every form, checkout link, plan and member door unchanged -->
+<link rel="stylesheet" href="/css/doors.css?v=1219">
+<link rel="stylesheet" href="/css/rooms.css?v=1219">
 <meta name="robots" content="noindex, nofollow">
-<!-- TEST COPY of workouts/index.html in the new home's look (12/19/2026). Only the look changes: next.css, rooms.css and the doors menu.
-     Every form, checkout link, plan, member door and word is the live page's own. -->
-<link rel="stylesheet" href="/next/next.css?v=64">
-<link rel="stylesheet" href="/next/rooms.css?v=1">
+<style>/* 12/19 Emma: the home's display face on every page title */
+.wk-hero h1{font-family:var(--display),"Bricolage Grotesque",system-ui,sans-serif!important;font-weight:800!important;letter-spacing:-.02em}</style>
 </head>
 <body class="store wk">
 
@@ -316,7 +317,7 @@
 <script src="/shared/vendor/ScrollTrigger.min.js?v=1108e"></script>
 <script src="/shared/vendor/lenis.min.js?v=1108e"></script>
 <script src="/shared/site.js?v=1205w"></script>
-<script src="/next/menu.js?v=10"></script><!-- the five tabs and the doors menu -->
+<script src="/js/doors-menu.js?v=1219"></script>
 <script>
 /* 12/5 Tony: "The long carry just reset". Each workout remembers where you are on this phone: a reload, a dropped connection or a
    page the phone closed in the background picks up at the same minute. Lock-screen controls jump 15 seconds. */
