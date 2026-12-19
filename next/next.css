@@ -461,3 +461,5 @@
   .nx .scene img{aspect-ratio:auto;max-height:none;object-fit:contain}
   .nx .scene figcaption{position:static;padding:16px max(var(--gutter,20px),env(safe-area-inset-left,0px)) 24px;background:#14110e}
 }
+/* 12/19: the two links under "It builds who you are" never break across lines */
+.nx .why-band .beyond .quiet{white-space:nowrap;display:inline-block}
