@@ -127,7 +127,10 @@
  .arrive .film{position:relative;inset:auto;height:58svh;min-height:340px}
  .arrive .film::after{background:linear-gradient(180deg,rgba(16,11,13,.5) 0%,rgba(16,11,13,0) 28%,rgba(16,11,13,0) 66%,#14110f 100%)}
  .arrive canvas.field,.arrive .today,.arrive .lede,.arrive .acts,.arrive .copy>.label,.arrive .copy>.fine:last-child{display:none}
- .arrive .copy{padding:30px var(--gutter) 44px}
+ .arrive .copy{padding:62px var(--gutter) 44px}
+ .lr-play-k{display:none!important}
+ .mcard .pv{background:rgba(255,255,255,.08)!important;color:#fff!important;border-color:rgba(255,255,255,.26)!important}
+ .mcard .pv .tm{color:rgba(255,255,255,.6)!important}
  .arrive h1{font-size:clamp(2.6rem,11.5vw,3.25rem);max-width:none;line-height:.98}
  .arrive .lr-lede{display:block;margin-top:.85rem;font-size:1.125rem;line-height:1.45;color:rgba(255,255,255,.86);max-width:30ch}
  .arrive .copy>.fine{font-size:.95rem!important;color:rgba(255,255,255,.7)!important;margin-top:1.3rem}
@@ -152,7 +155,7 @@
  .mgroup .rcopy h3{font-size:clamp(2.4rem,10.5vw,3rem)}
  .mgroup .rcards{margin-top:0;padding:4px var(--gutter) 30px}
  .mcards{grid-template-columns:1fr;gap:0}
- .mcard{background:transparent;border-radius:0;box-shadow:none;border-top:1px solid rgba(255,255,255,.13);padding:18px 0 8px;color:#fff;overflow:visible}
+ .mcard{display:block!important;grid-template-columns:none!important;background:transparent;border-radius:0;box-shadow:none;border-top:1px solid rgba(255,255,255,.13);padding:18px 0 8px;color:#fff;overflow:visible}
  .mcard:first-child{border-top:0}
  .mcard .pic{display:none}
  .mcard .tx{padding:0;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;row-gap:.3rem;align-items:baseline}
