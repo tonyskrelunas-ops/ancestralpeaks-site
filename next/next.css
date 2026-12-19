@@ -473,3 +473,9 @@
 @media (prefers-reduced-motion:reduce){.nx .pf-play .pf-dot{animation:none}}
 /* 12/19 (Emma, before go-live): the score badge sits on the right, so the gold "Start at First Light" button stands alone at every width */
 html[data-scene] .ap-scene-chip{left:auto;right:max(var(--gutter,20px),env(safe-area-inset-right,0px))}
+/* 12/19: "Put Peaks on your phone", under the phone on the new home; big, plain, nothing near the gold button */
+.nx .pf-phone{display:inline-flex;align-items:center;gap:.7rem;margin-top:1.5rem;color:#fff;text-decoration:none;font-family:var(--display);font-weight:700;font-size:clamp(1.25rem,1.1rem + .6vw,1.55rem);line-height:1.15;border-bottom:2px solid var(--gold,#D1A63C);padding-bottom:.35rem}
+.nx .pf-phone img{width:40px;height:40px;border-radius:10px;flex:none;display:block}
+.nx .pf-phone .arrow{color:var(--gold,#D1A63C)}
+.nx .pf-phone:hover{opacity:.88}
+

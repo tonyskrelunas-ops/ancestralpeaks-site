@@ -53,6 +53,8 @@
     if (p.href === DOORS.join) q.short = 'Join';            // 12/19 Gemini: one word on phone and laptop
     return q;
   });
+  // 12/19 Tony: "We also need to guide how the icon can be on their phone": the guide sits in the menu beside Home and Membership
+  rooms.push({ href: '/next/phone/', label: 'Put Peaks on your phone', group: 'Home and membership', bar: false, ic: 'home', desc: 'Three taps, and Peaks sits on your home screen like an app.' });   // GO-LIVE: '/phone/'
   AP.pages = doors.concat(rooms);
 
   // the laptop bar: "Start free" on the right, More in place of Menu, and the mark leads home

@@ -773,7 +773,7 @@ html.founding-open .join .founding-block{display:block}
 @media (hover:none){.tsq-row:hover .tsq-track{animation-play-state:running}}
 .bb .bb-page{transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1)}
 </style>
-<link rel="stylesheet" href="/next/next.css?v=63">
+<link rel="stylesheet" href="/next/next.css?v=64">
 <style>
 /* the four-doors home: the crossing film fills the billboard behind the lit screen */
 .tsq.bb #bbFilm{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
@@ -923,6 +923,8 @@ html.founding-open .join .founding-block{display:block}
       v.addEventListener('pause', function () { box.classList.remove('playing'); if (!v.ended) say.textContent = 'Tap to keep watching'; });
       v.addEventListener('ended', function () { box.classList.remove('playing'); say.textContent = 'Watch again'; try { v.currentTime = 1.0; } catch (e) {} });
     })();</script>
+    <!-- 12/19 Tony: "We also need to guide how the icon can be on their phone" -->
+    <a class="pf-phone" href="/next/phone/"><img src="/app/icon-192.png" alt="" width="40" height="40"><span>Put Peaks on your phone</span><span class="arrow" aria-hidden="true">&rarr;</span></a>
   </div>
 </section>
 
@@ -984,7 +986,7 @@ html.founding-open .join .founding-block{display:block}
 </main>
 <footer data-ap-foot></footer>
 <script src="/shared/site.js?v=1208p"></script>
-<script src="/next/menu.js?v=9"></script><!-- GO-LIVE: becomes /js/doors-menu.js -->
+<script src="/next/menu.js?v=10"></script><!-- GO-LIVE: becomes /js/doors-menu.js -->
 <script src="/shared/media-guard.js?v=1"></script>
 <script>AP.sound.register('creek', document.createElement('audio').canPlayType('audio/mp4; codecs="mp4a.40.2"') ? '/media/sound/peaks-opening.m4a' : '/media/sound/peaks-opening.mp3');</script>
 <script src="/next/next.js?v=8"></script>
