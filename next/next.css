@@ -426,3 +426,10 @@
 .nx .phone-film .kicker{color:var(--gold)}
 .nx .phone-film .pf-frame{margin:1rem auto 0;max-width:min(360px,80vw);border-radius:28px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5);background:#000}
 .nx .phone-film video{display:block;width:100%;height:auto;aspect-ratio:9/16}
+/* 12/18 Tony on a phone: "You can see him on phone" (the son at the elders' table was cropped out). On phones the mountain-within pictures show whole, never cropped, with the words just below. */
+@media (max-width:700px){
+  .nx .mtn-f{height:auto}
+  .nx .mtn-f img{height:auto;aspect-ratio:auto;object-fit:contain}
+  .nx .mtn-f figcaption{position:static;background:#0f0d0b;padding:.9rem max(16px,env(safe-area-inset-left,0px)) 1.6rem}
+  .nx .mtn.go .mtn-f:not(.seen) figcaption{transform:none}
+}
