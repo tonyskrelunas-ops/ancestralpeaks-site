@@ -433,3 +433,9 @@
   .nx .mtn-f figcaption{position:static;background:#0f0d0b;padding:.9rem max(16px,env(safe-area-inset-left,0px)) 1.6rem}
   .nx .mtn.go .mtn-f:not(.seen) figcaption{transform:none}
 }
+
+/* 12/18 Tony: "add the other 2 below.. make sure it looks elegant": four covers, two by two, the same size, even gaps */
+.nx .home-books .covers.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2.4vw,24px);max-width:30rem}
+.nx .home-books .covers.two a{border-radius:6px;box-shadow:0 10px 26px rgba(16,11,13,.22);transition:transform .25s ease}
+.nx .home-books .covers.two a:hover{transform:translateY(-3px)}
+@media (min-width:900px){.nx .home-books .covers.two{grid-template-columns:repeat(4,minmax(0,1fr));max-width:52rem}}
