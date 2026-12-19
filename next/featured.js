@@ -21,7 +21,7 @@
     + '.ap-feat .x{position:absolute;top:-10px;right:-6px;width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:#14110f;color:#fff;font-size:18px;line-height:1;cursor:pointer;display:grid;place-items:center}'
     + '@media (min-width:900px){.ap-feat{left:auto;right:24px;bottom:24px;width:380px}}'
     + '@media (prefers-reduced-motion:reduce){.ap-feat{transition:none}}'
-    + '.ap-ribbon{background:#D1A63C;color:#14110f;text-align:center;font:700 .95rem/1.3 var(--text,Figtree,Arial,sans-serif);padding:10px 16px;position:relative;z-index:5}'
+    + '.ap-ribbon{background:#D1A63C;color:#14110f;text-align:center;font:700 .9rem/1.3 var(--text,Figtree,Arial,sans-serif);padding:8px 16px;position:fixed;left:0;right:0;top:0;z-index:40;box-shadow:0 8px 20px -12px rgba(0,0,0,.6)}'
     + '.ap-joinline{background:#14110f;color:#fff;text-align:center;padding:28px 16px;font:500 1.05rem/1.4 var(--text,Figtree,Arial,sans-serif);border-top:1px solid rgba(209,166,60,.3)}.ap-joinline a{color:#F0D27F;font-weight:700;margin-left:.4em}'
     + '.ap-fslot{display:grid;grid-template-columns:minmax(0,1fr);gap:0;border-radius:18px;overflow:hidden;background:#1e1a17;border:1px solid rgba(209,166,60,.35);margin:0 0 22px;color:#fff;text-decoration:none}'
     + '.ap-fslot img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}.ap-fslot .t{padding:16px 18px 18px}.ap-fslot .k{color:#F0D27F;font-weight:700;font-size:.85rem}'
@@ -36,12 +36,14 @@
     if (slot) slot.innerHTML = '<a class="ap-fslot" href="' + esc(go) + '"><img src="' + esc(f.img) + '" alt=""><span class="t"><span class="k">Featured room · ' + esc(until.replace('Open to everyone', 'open to everyone')) + '</span><b>' + esc(f.head || f.room) + '</b><p>' + esc((f.card || f.line) + ' No sign-up needed.') + '</p><span class="go">Go in</span></span></a>';
     if (here) {
       var rb = document.createElement('div'); rb.className = 'ap-ribbon'; rb.textContent = 'Featured room · ' + until.replace('Open to everyone', 'open to everyone') + ', no sign-up needed';
-      var hd = document.querySelector('header[data-ap-nav]'); (hd && hd.nextSibling) ? hd.parentNode.insertBefore(rb, hd.nextSibling) : document.body.insertBefore(rb, document.body.firstChild);
+      document.body.appendChild(rb);   // held just under the header, wherever the header sits
+      var pin = function () { var h = document.querySelector('header[data-ap-nav]') || document.querySelector('header'), b = 0; if (h) { var r = h.getBoundingClientRect(); b = Math.max(0, Math.round(r.bottom)); } rb.style.top = b + 'px'; };
+      pin(); addEventListener('scroll', function () { requestAnimationFrame(pin); }, { passive: true }); addEventListener('resize', pin); setTimeout(pin, 800);
       var jl = document.createElement('p'); jl.className = 'ap-joinline'; jl.innerHTML = 'Every room, every day: $24 a month.<a href="/join/">Join &rarr;</a>';
       var ft = document.querySelector('footer'); ft ? ft.parentNode.insertBefore(jl, ft) : document.body.appendChild(jl);
       return;   // inside the room, no card
     }
-    if (ls('ap.feat.closed') === f.id) return;
+    if (slot || ls('ap.feat.closed') === f.id) return;   // Tools already shows it at the top
     var t0 = 0; try { t0 = +sessionStorage.getItem('ap.feat.t0'); if (!t0) { t0 = Date.now(); sessionStorage.setItem('ap.feat.t0', String(t0)); } } catch (e) { t0 = Date.now(); }
     var at = q ? 4000 : Math.max(0, 45000 - (Date.now() - t0));   // the test link shows it after 4 s
     function blocked() { return document.querySelector('.ap-gate') || document.documentElement.classList.contains('gated'); }

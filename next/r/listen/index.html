@@ -393,6 +393,6 @@ function go(){document.querySelectorAll('.mcard').forEach(function(c){if(c.query
 var ch=document.getElementById('mchips'),hd=document.getElementById('room');if(ch&&hd&&!document.querySelector('.lr-chipbar')&&matchMedia('(max-width:760px)').matches){var b=document.createElement('div');b.className='lr-chipbar';hd.after(b);b.appendChild(ch)}top()}
 addEventListener('scroll',function(){requestAnimationFrame(top)},{passive:true});document.addEventListener('click',function(e){var w=e.target.closest('.mcard .tx .what');if(!w||!matchMedia('(max-width:760px)').matches)return;var c=w.closest('.mcard'),d=c&&c.querySelector('details.more');if(d){d.open=!d.open;c.classList.toggle('lr-open',d.open)}});addEventListener('resize',top);
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();setTimeout(go,1500)})();</script>
-<script src="/next/featured.js?v=1" defer></script>
+<script src="/next/featured.js?v=2" defer></script>
 </body>
 </html>
