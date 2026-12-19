@@ -87,11 +87,17 @@
 <meta property="og:site_name" content="Ancestral Peaks">
 <meta property="og:url" content="https://ancestralpeaks.com/peak-state/">
 <meta name="twitter:card" content="summary_large_image">
+<!-- 12/19: the new home's look (doors.css, rooms.css and the doors menu); every form, checkout link, plan and member door unchanged -->
+<link rel="stylesheet" href="/css/doors.css?v=1219">
+<link rel="stylesheet" href="/css/rooms.css?v=1219">
 <meta name="robots" content="noindex, nofollow">
-<!-- TEST COPY of peak-state/index.html in the new home's look (12/19/2026). Only the look changes: next.css, rooms.css and the doors menu.
-     Every form, checkout link, plan, member door and word is the live page's own. -->
-<link rel="stylesheet" href="/next/next.css?v=64">
-<link rel="stylesheet" href="/next/rooms.css?v=1">
+<style>/* GROUP A on a phone (Emma's design direction, 12/19): the film's play is the one gold button; "Begin free" a light pill */
+@media (max-width:760px){
+ .ps-go .pl{background:#D1A63C!important;border:0!important;box-shadow:0 0 0 8px rgba(209,166,60,.22),0 18px 40px -12px rgba(0,0,0,.7);-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+ .ps-go .pl svg{fill:#14110f!important}
+ .ps-listen .play svg{fill:#D1A63C}
+ a.btn.earth[href$="begin/?for=morning"]{background:#f6f1ea!important;color:#14110f!important;border-color:#f6f1ea!important}
+}</style>
 </head>
 <body class="ps-page">
 
@@ -177,7 +183,7 @@
 <audio id="au" preload="none"></audio>
 <!-- 12/9/2026, Tony: "it never asked me for even a free membership to explore.. its supposed to come on", "we cant have people just roam my site": the sign-up wall is on for this page too (it was switched off here) -->
 <script src="/shared/site.js?v=1208p"></script>
-<script src="/next/menu.js?v=10"></script><!-- the five tabs and the doors menu -->
+<script src="/js/doors-menu.js?v=1219"></script>
 <script src="/js/peaks-hq.js?v=1126r"></script>
 <script>
 AP.init();
