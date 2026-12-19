@@ -777,6 +777,13 @@ html.founding-open .join .founding-block{display:block}
 <style>
 /* the four-doors home: the crossing film fills the billboard behind the lit screen */
 .tsq.bb #bbFilm{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+/* 12/19 Tony: "It take 5 seconds for things to start". The opening's picture is part of the page itself (a tiny blurred copy, then the
+   sharp one), so the first paint already shows the scene; the film fades in over it only once it is really playing (never black). */
+.tsq.bb#open{background:#1b1f27 url(/media/next/opening-crossing-p.jpg) 50% 0/cover no-repeat}
+.tsq.bb#open{background-image:url(/media/next/opening-crossing-p.jpg),url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD//gAQTGF2YzYzLjI0LjEwMAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAArABgDASIAAhEBAxEB/8QAGgAAAgMBAQAAAAAAAAAAAAAAAAIDBAcFBv/EACcQAAIBAwMDAwUAAAAAAAAAAAECAAMRIQQSMQUGEyJBUVJhcZGh/8QAFgEBAQEAAAAAAAAAAAAAAAAAAQIA/8QAGREBAQEAAwAAAAAAAAAAAAAAABEBEiFR/9oADAMBAAIRAxEAPwD3qrH9KKSxAA9zM8r9+6jihpkX7sbzh6/uHqHUSRX1DbPoXAh2I0TXd29N0dQ01ZqzDnZx+4TKd5J5hGGIgjMMcR/EQpNxL3gUYBvFqUB4zbm2JPIxVNMjn8wk4puqhTm0I1iGu7v6Ft/ZYpUmI3M5J98yehSQUrhRe15HuO618fEjd8OHsGIGLwikkGEFP//Z)}
+@media (min-aspect-ratio:1/1){.tsq.bb#open{background-image:url(/media/next/opening-crossing-l.jpg),url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD//gAQTGF2YzYzLjI0LjEwMAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAYACoDASIAAhEBAxEB/8QAGwAAAQUBAQAAAAAAAAAAAAAAAAECBAYHBQP/xAAmEAACAgEDAwMFAAAAAAAAAAABAgARAwQFUQYSEyExUiNxgZGh/8QAFwEBAQEBAAAAAAAAAAAAAAAAAQACA//EABcRAQEBAQAAAAAAAAAAAAAAAAABETH/2gAMAwEAAhEDEQA/ALOu6aBffUYx+Yrb/tWEW+sxCuDcyA5GJ9WJP3j0xPkF0QOZCRom59c6bEpTb8Zyv83FD9TmYestyzPRdFB+KypeLtIBsE8z1xAqbuBaTpepVTB9Zu5+Y09U+vsJQRqGqrieduf7DFrlIO0XJmHM5UIiljCE1eKJSqSLyEE8V7RWwirAhCctbN8I5jPCeYQjLRY//9k=)}}
+.tsq.bb#open #bbFilm{opacity:.01;transition:opacity .9s ease}
+.tsq.bb#open #bbFilm.on{opacity:1}
 .tsq.bb{height:auto;min-height:clamp(560px,92svh,860px);display:flex;flex-direction:column}
 .tsq.bb .bb-in{justify-content:flex-end;padding-bottom:clamp(28px,6vh,64px)}
 .tsq.bb .bb-top{font-size:clamp(2.3rem,1.5rem + 3.6vw,4.4rem);line-height:1;letter-spacing:-.03em}
@@ -792,7 +799,7 @@ html.founding-open .join .founding-block{display:block}
 <main>
 
 <section class="tsq bb" id="open" data-bar-wait data-scene="creek" data-scene-label="Peaks Opening, an original score" aria-label="Ancestral Peaks: what it is, what is inside, and how to begin">
-  <video id="bbFilm" class="tsq-photo on" muted loop playsinline preload="auto" aria-hidden="true" poster="/media/next/opening-crossing-p.jpg" data-pl="/media/next/opening-crossing-l.jpg" data-l="/media/next/opening-crossing-l.mp4" data-p="/media/next/opening-crossing-p2.mp4"></video>
+  <video id="bbFilm" class="tsq-photo" muted loop playsinline preload="auto" aria-hidden="true" poster="/media/next/opening-crossing-p.jpg" data-pl="/media/next/opening-crossing-l.jpg" data-l="/media/next/opening-crossing-l.mp4" data-p="/media/next/opening-crossing-p2.mp4"></video>
   <div class="tsq-haze" aria-hidden="true"></div>
   <div class="bb-in">
     <div class="bb-screen">
@@ -1032,6 +1039,7 @@ html.founding-open .join .founding-block{display:block}
     var wide = false; try { wide = matchMedia('(min-aspect-ratio: 1/1)').matches; } catch (e) {}
     if (wide) v.poster = v.getAttribute('data-pl');
     v.muted = true; v.defaultMuted = true; v.src = v.getAttribute(wide ? 'data-l' : 'data-p');
+    v.addEventListener('playing', function () { v.classList.add('on'); });   // 12/19: the film shows only once it plays; the picture holds till then
     var go = function () { v._want = true; try { v.playbackRate = 0.8; } catch (e) {} var p = v.play(); if (p && p.catch) p.catch(function () {}); };
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) go(); else { v._want = false; v.pause(); } }); }, { threshold: 0.05 }).observe(v);
     else go();
@@ -1070,7 +1078,7 @@ html.founding-open .join .founding-block{display:block}
     };
     /* 12/10 4:25 pm, Tony: "the banner needs to get going .. it takes awhile.. the visitor wont wait for it". The first turn comes two and a
        half seconds after the page opens, and then one every four and a half seconds. */
-    setTimeout(function () { turn(); setInterval(turn, 4500); }, 2500);
+    setTimeout(function () { turn(); setInterval(turn, 4500); }, 1800);   // 12/19 "It take 5 seconds for things to start": the first turn sooner
   }
 })();
 
