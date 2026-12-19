@@ -1,6 +1,7 @@
 /* THE MENU, IN ONE PLACE (12/17/2026). DeepSeek's menu, chosen by Tony through Austėja:
-     phone bar:   Begin · Tools · Change · Story · Join · More   (DeepSeek's final, STUDY 10)   (hidden on the opening film; it rises after the first scroll)
-     laptop bar:  the mark (Home) · Story · Change · Begin · Tools · Membership · More, and "First Light" on the right (12/18; it leads to the same free start, /begin/)
+     phone bar:   The Story · For You · Start Free (gold, centre) · Sessions · Join   (12/19: Tony, "I own the site and even for me .. what is this?";
+                  the council: Fable's five tabs, named by what you get, Gemini's flush dock; More came off the bar, the menu at the top holds every room)
+     laptop bar:  the mark (Home) · The Story · For You · Start Free · Sessions · Membership · More, and "First Light" on the right (same order as the phone)
    It keeps the site's own menu machinery in /shared/site.js unchanged: the visitor and member welcome, "What do you need today?",
    every room, and the foot. The four doors are added to it as the first group.
    Load it right after /shared/site.js. TO GO LIVE: change the addresses in DOORS below (see "GO LIVE — the exact steps" in Dropbox). */
@@ -20,10 +21,10 @@
 
   // the menu: the four doors first, then every room as the site already lists them; only the doors and Membership sit on the laptop bar
   var doors = [
-    { href: DOORS.story,    label: 'The vitality of a Far Messenger', short: 'Story',    group: 'The four doors', bar: true, ic: 'journey',  desc: 'They crossed desert and ocean carrying a people’s knowledge. How they lived, and how they arrived whole.' },
-    { href: DOORS.change,   label: 'How it can transform your life',  short: 'Change',   group: 'The four doors', bar: true, ic: 'mountain', desc: 'For the hard day, the night before, the year you leave home, and your work.' },
-    { href: DOORS.practice, label: 'Purpose and resilience',          short: 'Begin', group: 'The four doors', bar: true, ic: 'practice', desc: 'First Light each morning, and the eleven-minute Morning Water the day you sign up. Free.' },
-    { href: DOORS.tools,    label: 'Tools for the moment',            short: 'Tools',    group: 'The four doors', bar: true, ic: 'listen',   desc: 'For tonight, or the hour before: sound, meditation, recovery and workouts.' }
+    { href: DOORS.story,    label: 'The vitality of a Far Messenger', short: 'The Story', group: 'The four doors', bar: true, ic: 'journey',  desc: 'They crossed desert and ocean carrying a people’s knowledge. How they lived, and how they arrived whole.' },
+    { href: DOORS.change,   label: 'How it can transform your life',  short: 'For You', group: 'The four doors', bar: true, ic: 'mountain', desc: 'For the hard day, the night before, the year you leave home, and your work.' },
+    { href: DOORS.practice, label: 'Purpose and resilience',          short: 'Start Free', group: 'The four doors', bar: true, ic: 'practice', desc: 'First Light each morning, and the eleven-minute Morning Water the day you sign up. Free.' },
+    { href: DOORS.tools,    label: 'Tools for the moment',            short: 'Sessions', group: 'The four doors', bar: true, ic: 'listen',   desc: 'For tonight, or the hour before: sound, meditation, recovery and workouts.' }
   ];
   // 12/18 Tony: "The menu too doesnt seem to evoke wnating to learn more.. and they dont do the content justice", then "we still keep it to a few but better explain".
   // STUDY 20 (DeepSeek, Gemini, Fable): the same rooms, names and order; only each room's line names what is really inside. Test site only.
@@ -73,18 +74,16 @@
     document.addEventListener('DOMContentLoaded', function(){ if (document.querySelector('[data-bar-wait]')) document.documentElement.classList.add('bar-wait'); });
   }
 
-  // the phone bar: Begin · Tools · Change · Story · Join (gold; a member's place holds their Stone Breath edition) · More
+  // the phone bar (12/19): The Story · For You · Start Free (gold, centre) · Sessions · Join; docked flush to the foot on a phone (next.css)
   AP.thumb = function(){
     if (document.querySelector('.ap-thumb') || !document.querySelector('[data-ap-nav]')) return;
     var active = document.querySelector('[data-ap-nav]').dataset.active || '', I = AP.icons || {};
     var member = AP.who && AP.who().kind === 'member';
-    var items = [[DOORS.practice, 'Begin', I.practice], [DOORS.tools, 'Tools', I.listen], [DOORS.change, 'Change', I.mountain], [DOORS.story, 'Story', I.journey],
-                 [DOORS.join, 'Join', I.key, 'join']];
+    var items = [[DOORS.story, 'The Story', I.journey], [DOORS.change, 'For You', I.mountain], [DOORS.practice, 'Start Free', I.practice, 'join'],
+                 [DOORS.tools, 'Sessions', I.listen], [DOORS.join, 'Join', I.key, 'key']];
     var bar = document.createElement('nav'); bar.className = 'ap-thumb ap-doors-bar'; bar.setAttribute('aria-label', 'The four doors');
-    bar.innerHTML = items.map(function(x){ return '<a href="' + AP.href(x[0]) + '"' + (x[0] === active ? ' aria-current="page"' : '') + (x[3] ? ' class="' + x[3] + '"' : '') + '>' + (x[2] || '') + '<span>' + x[1] + '</span></a>'; }).join('')
-      + '<button type="button" class="menu" aria-label="More: every room">' + (I.menu || '') + '<span>More</span></button>';
-    bar.style.gridTemplateColumns = 'repeat(6,minmax(0,1fr))'; bar.style.width = 'min(560px,calc(100vw - 20px))';
-    bar.querySelector('button').addEventListener('click', function(){ var b = document.querySelector('.ap-burger'); if (b) b.click(); });
+    bar.innerHTML = items.map(function(x){ return '<a href="' + AP.href(x[0]) + '"' + (x[0] === active ? ' aria-current="page"' : '') + (x[3] ? ' class="' + x[3] + '"' : '') + '>' + (x[2] || '') + '<span>' + x[1] + '</span></a>'; }).join('');
+    bar.style.gridTemplateColumns = 'repeat(5,minmax(0,1fr))';
     document.body.appendChild(bar); document.documentElement.classList.add('has-thumb');
     // on a page that opens with a film ([data-bar-wait] on the opening), the bar waits for the first scroll, so the opening holds one button
     // on a laptop-width screen the header already holds the menu, so the floating bar waits for the first scroll on every page (it sat on the first heading)

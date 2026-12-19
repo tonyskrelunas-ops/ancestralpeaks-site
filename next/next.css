@@ -443,3 +443,14 @@
 .nx .why-band .beyond .quiet{margin-left:.6rem;font-weight:600}
 .nx .mtn-f video{width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%);display:block}
 @media (max-width:700px){.nx .mtn-f video{height:auto;aspect-ratio:16/9;object-fit:cover}}
+
+/* the phone bar, 12/19 (Tony: "what is this?"; the council): five tabs named by what you get, Start Free in gold at the centre,
+   the key on Join in gold; docked flush to the foot of a phone like an app's tab bar, with a soft shadow so nothing reads as cut */
+.ap-thumb.ap-doors-bar{width:min(560px,calc(100vw - 20px))}
+.ap-thumb.ap-doors-bar a.key svg{stroke:var(--gold,#D1A63C)}
+@media (max-width:899px){
+  html.has-thumb .ap-thumb.ap-doors-bar{bottom:0;width:100vw;border-radius:22px 22px 0 0;border-bottom:0;border-left:0;border-right:0;
+    padding:6px 8px calc(8px + env(safe-area-inset-bottom,0px));box-shadow:0 -12px 28px -10px rgba(16,11,13,.45)}
+  html.has-thumb .ap-thumb.ap-doors-bar a{padding-inline:0}
+}
+
