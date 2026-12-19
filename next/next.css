@@ -463,3 +463,11 @@
 }
 /* 12/19: the two links under "It builds who you are" never break across lines */
 .nx .why-band .beyond .quiet{white-space:nowrap;display:inline-block}
+/* 12/19: "How the app works": the phone sits; one tap plays the twenty seconds with the voice */
+.nx .pf-tap{position:relative}
+.nx .pf-play{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:7px;width:max-content;max-width:86%;padding:16px 22px 14px;border:0;border-radius:20px;background:rgba(16,11,13,.8);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font:inherit;font-family:var(--display);font-weight:700;font-size:1.02rem;line-height:1.2;cursor:pointer;box-shadow:0 12px 34px rgba(0,0,0,.45)}
+.nx .pf-play .pf-dot{width:56px;height:56px;border-radius:50%;background:var(--gold,#D1A63C);color:#100B0D;display:grid;place-items:center;padding-left:3px;box-shadow:0 0 0 0 rgba(209,166,60,.6);animation:pfPulse 2.4s ease-out infinite}
+.nx .pf-play small{font-family:var(--text);font-weight:500;font-size:.8rem;opacity:.75}
+.nx .pf-tap.playing .pf-play{display:none}
+@keyframes pfPulse{0%{box-shadow:0 0 0 0 rgba(209,166,60,.55)}70%{box-shadow:0 0 0 16px rgba(209,166,60,0)}100%{box-shadow:0 0 0 0 rgba(209,166,60,0)}}
+@media (prefers-reduced-motion:reduce){.nx .pf-play .pf-dot{animation:none}}

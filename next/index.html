@@ -773,7 +773,7 @@ html.founding-open .join .founding-block{display:block}
 @media (hover:none){.tsq-row:hover .tsq-track{animation-play-state:running}}
 .bb .bb-page{transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1)}
 </style>
-<link rel="stylesheet" href="/next/next.css?v=61">
+<link rel="stylesheet" href="/next/next.css?v=62">
 <style>
 /* the four-doors home: the crossing film fills the billboard behind the lit screen */
 .tsq.bb #bbFilm{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
@@ -906,12 +906,23 @@ html.founding-open .join .founding-block{display:block}
   </div>
 </section>
 
-<section class="band dark phone-film" aria-label="Stone Breath, mile 95">
+<section class="band dark phone-film" aria-label="How the app works">
   <div class="in">
-    <p class="kicker">Stone Breath, mile 95</p>
-    <div class="pf-frame">
-      <video src="/media/next/stone-phone-film-v4.mp4" poster="/media/next/stone-phone-film-v4-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Ancestral Peaks on a phone: the story, the Stone Breath, and how to begin free"></video>
+    <p class="kicker">How the app works</p>
+    <!-- 12/19 Tony: "I like the idea .. of tapping to see how the app works.. we can add voice adio.. its our 17 second pitch", "Cna be 20 seca",
+         then "the one where the phone sits", "thats where the pitch is". The phone sits; a tap plays the twenty seconds with the voice. -->
+    <div class="pf-frame pf-tap" id="pfTap">
+      <video id="pfPitch" src="/media/next/how-the-app-works-20s.mp4" poster="/media/next/how-the-app-works-20s-poster.jpg" playsinline preload="metadata" aria-label="How the Ancestral Peaks app works, twenty seconds, with a voice"></video>
+      <button class="pf-play" type="button" aria-label="Tap to see how the app works, twenty seconds, with sound"><span class="pf-dot" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="pf-say">Tap to see how the app works</span><small>20 seconds &middot; sound on</small></button>
     </div>
+    <script>(function () {
+      var box = document.getElementById('pfTap'), v = document.getElementById('pfPitch'); if (!box || !v) return;
+      var b = box.querySelector('.pf-play'), say = box.querySelector('.pf-say');
+      b.addEventListener('click', function () { v.muted = false; try { v.currentTime = 0; } catch (e) {} box.classList.add('playing'); var p = v.play(); if (p && p.catch) p.catch(function () { box.classList.remove('playing'); }); });
+      v.addEventListener('click', function () { if (!v.paused) v.pause(); });
+      v.addEventListener('pause', function () { box.classList.remove('playing'); if (!v.ended) say.textContent = 'Tap to keep watching'; });
+      v.addEventListener('ended', function () { box.classList.remove('playing'); say.textContent = 'Watch again'; try { v.currentTime = 0.9; } catch (e) {} });
+    })();</script>
   </div>
 </section>
 
