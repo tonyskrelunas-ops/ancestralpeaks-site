@@ -115,11 +115,59 @@
 <meta property="og:image:width" content="1920">
 <meta property="og:image:height" content="1080">
 <meta name="twitter:card" content="summary_large_image">
+<!-- 12/19: the new home's look (doors.css, rooms.css and the doors menu); every form, checkout link, plan and member door unchanged -->
+<link rel="stylesheet" href="/css/doors.css?v=1219">
+<link rel="stylesheet" href="/css/rooms.css?v=1219">
 <meta name="robots" content="noindex, nofollow">
-<!-- TEST COPY of listen/index.html in the new home's look (12/19/2026). Only the look changes: next.css, rooms.css and the doors menu.
-     Every form, checkout link, plan, member door and word is the live page's own. -->
-<link rel="stylesheet" href="/next/next.css?v=64">
-<link rel="stylesheet" href="/next/rooms.css?v=1">
+<style>/* GROUP A, the Listening Room on a phone (Emma's design direction 12/19; Gemini's note: the round gold play button
+   overlapping the picture's lower edge, a sticky row of moments, full-width rows: title left, length right, one line beneath) */
+.lr-play,.lr-lede{display:none}
+@media (max-width:760px){
+ .arrive{display:block;min-height:0;background:#14110f}
+ .arrive .film{position:relative;inset:auto;height:58svh;min-height:340px}
+ .arrive .film::after{background:linear-gradient(180deg,rgba(16,11,13,.5) 0%,rgba(16,11,13,0) 28%,rgba(16,11,13,0) 66%,#14110f 100%)}
+ .arrive canvas.field,.arrive .today,.arrive .lede,.arrive .acts,.arrive .copy>.label,.arrive .copy>.fine:last-child{display:none}
+ .arrive .copy{padding:30px var(--gutter) 44px}
+ .arrive h1{font-size:clamp(2.6rem,11.5vw,3.25rem);max-width:none;line-height:.98}
+ .arrive .lr-lede{display:block;margin-top:.85rem;font-size:1.125rem;line-height:1.45;color:rgba(255,255,255,.86);max-width:30ch}
+ .arrive .copy>.fine{font-size:.95rem!important;color:rgba(255,255,255,.7)!important;margin-top:1.3rem}
+ .arrive .copy>.fine a{color:#fff!important}
+ .lr-play{display:grid;place-items:center;position:absolute;z-index:4;right:var(--gutter);top:calc(max(58svh,340px) - 46px);width:92px;height:92px;border-radius:50%;border:0;padding:0;cursor:pointer;
+  background:#D1A63C;color:#14110f;box-shadow:0 0 0 8px rgba(209,166,60,.2),0 18px 40px -12px rgba(0,0,0,.7);-webkit-tap-highlight-color:transparent}
+ .lr-play svg{width:38px;height:38px;margin-left:5px}
+ .lr-play:active{transform:scale(.96)}
+ .lr-play-k{position:absolute;z-index:4;right:var(--gutter);top:calc(max(58svh,340px) + 54px);width:92px;text-align:center;font:600 .8rem/1.2 var(--text);color:rgba(255,255,255,.7)}
+ .moments-head{background:#14110f;color:#fff}
+ .moments-head .label{color:#C9A75A}
+ .moments-head h2{color:#fff;font-size:clamp(2.2rem,9.5vw,2.8rem)}
+ .moments-head #mLede{color:rgba(255,255,255,.75);font-size:1rem}
+ .lr-chipbar{position:sticky;top:var(--lr-top,64px);z-index:6;background:rgba(20,17,15,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding:10px 0 10px var(--gutter);border-bottom:1px solid rgba(255,255,255,.08)}
+ .lr-chipbar .mchips{flex-wrap:nowrap;overflow-x:auto;margin:0;gap:.45rem;padding-right:var(--gutter);scrollbar-width:none}
+ .lr-chipbar .mchips::-webkit-scrollbar{display:none}
+ .lr-chipbar .mchip{flex:0 0 auto;min-height:40px;padding:.6em 1em;font-size:.95rem;background:transparent;color:#fff;border-color:rgba(255,255,255,.28)}
+ .lr-chipbar .mchip[aria-pressed="true"]{background:#D1A63C;border-color:#D1A63C;color:#14110f}
+ .mgroup{background:#14110f}
+ .mgroup .entry{min-height:44svh}
+ .mgroup .rcopy{padding-bottom:26px}
+ .mgroup .rcopy h3{font-size:clamp(2.4rem,10.5vw,3rem)}
+ .mgroup .rcards{margin-top:0;padding:4px var(--gutter) 30px}
+ .mcards{grid-template-columns:1fr;gap:0}
+ .mcard{background:transparent;border-radius:0;box-shadow:none;border-top:1px solid rgba(255,255,255,.13);padding:18px 0 8px;color:#fff;overflow:visible}
+ .mcard:first-child{border-top:0}
+ .mcard .pic{display:none}
+ .mcard .tx{padding:0;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;row-gap:.3rem;align-items:baseline}
+ .mcard .tx .acc{grid-column:1/-1;color:#C9A75A;font-size:.7rem}
+ .mcard .tx .acc .n{color:rgba(255,255,255,.45)}
+ .mcard .tx h4{grid-column:1;color:#fff;font-size:1.45rem;line-height:1.08}
+ .mcard .tx .len{grid-column:2;grid-row:2;color:rgba(255,255,255,.72);font-weight:600;font-size:1rem;white-space:nowrap}
+ .mcard .tx .what{grid-column:1/-1;font-size:1rem;line-height:1.45;color:rgba(255,255,255,.78)}
+ .mcard .acts{padding:12px 0 2px}
+ .mcard .door-link{color:#F0D27F}
+ .mcard .more{padding:2px 0 10px}
+ .mcard .more summary{color:rgba(255,255,255,.7)}
+ .mcard .more summary::before{color:#D1A63C}
+ .mcard .more p{color:rgba(255,255,255,.8)}
+}</style>
 </head>
 <body class="store">
 
@@ -138,9 +186,11 @@
     </picture>
   </div>
   <canvas class="field" id="roomField" aria-hidden="true"></canvas>
+  <button class="lr-play" type="button" data-full="morning-water" aria-label="Play Morning Water, eleven minutes, free"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg></button><span class="lr-play-k" aria-hidden="true">Play · 11 min</span>
   <div class="copy">
     <p class="label" style="color:rgba(255,255,255,.75)">Ancestral Peaks</p>
     <h1 data-words="60">The Listening Room.</h1>
+    <p class="lr-lede">Begin with Morning Water: eleven minutes, open to everyone, no sign-up.</p>
     <p class="lede reveal"><b>Every session and voice note in the room is here to see and to sample.</b> Each one shows its length and what is in it, and anyone can play thirty seconds of it. Morning Water is open to everyone, and three more sessions and three voice notes open in full when you leave your first name and email. Members hear the whole room.</p>
     <div class="acts reveal">
       <a class="btn earth" href="#free">Begin with Morning Water, free <span class="arrow">→</span></a>
@@ -293,7 +343,7 @@
 <script src="/shared/vendor/ScrollTrigger.min.js?v=1108e"></script>
 <script src="/shared/vendor/lenis.min.js?v=1108e"></script>
 <script src="/shared/site.js?v=1208p"></script>
-<script src="/next/menu.js?v=10"></script><!-- the five tabs and the doors menu -->
+<script src="/js/doors-menu.js?v=1219"></script>
 <script src="/media/sessions.js?v=12102002"></script>
 <script src="/js/peaks-capture.js?v=1125c"></script>
 <script src="/js/peaks-field.js?v=1108e"></script>
@@ -309,5 +359,11 @@
 <script src="/js/peaks-hq.js?v=1126r" defer></script>
 <script src="/js/peaks-welcome.js?v=1126t" defer></script>
 <script src="/js/peaks-hosts.js?v=1209" defer></script>   <!-- 12/9: a host from the books, as on the home page -->
+<script>/* GROUP A on a phone: the length beside each title, the moments in a bar that stays at the top while you scroll */
+(function(){function top(){var h=document.querySelector('header[data-ap-nav]')||document.querySelector('header');var b=h?Math.max(0,Math.round(h.getBoundingClientRect().bottom)):0;document.documentElement.style.setProperty('--lr-top',b+'px')}
+function go(){document.querySelectorAll('.mcard').forEach(function(c){if(c.querySelector('.tx .len'))return;var m=c.querySelector('.mins'),h=c.querySelector('.tx h4');if(m&&h){var s=document.createElement('span');s.className='len';s.textContent=m.textContent.replace(/\s+/g,' ').trim();h.after(s)}});
+var ch=document.getElementById('mchips'),hd=document.getElementById('room');if(ch&&hd&&!document.querySelector('.lr-chipbar')&&matchMedia('(max-width:760px)').matches){var b=document.createElement('div');b.className='lr-chipbar';hd.after(b);b.appendChild(ch)}top()}
+addEventListener('scroll',function(){requestAnimationFrame(top)},{passive:true});addEventListener('resize',top);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();setTimeout(go,1500)})();</script>
 </body>
 </html>
