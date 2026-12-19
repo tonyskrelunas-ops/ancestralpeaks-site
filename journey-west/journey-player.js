@@ -92,11 +92,11 @@
       q.gift = !!k.gift && ((cfg.gifts || []).indexOf(p.id) > -1 || (!member() && thanked(k.gift.before)));
       q.tasteLabel = k.tasteLabel || ''; q.tasteNote = k.tasteNote || '';
       if (q.gift) {
-        q.whole = true; q.mem = false; q.signup = true; q.parts = [{ src: k.gift.src, start: 0, length: k.gift.length }]; q.total = k.gift.length; q.words = null; q.length = k.gift.length;
+        q.whole = true; q.mem = false; q.signup = true; q.parts = [{ src: k.gift.src || '', thanks: k.gift.thanks || null, giftLink: (cfg.gifts || []).indexOf(p.id) > -1, start: 0, length: k.gift.length }]; q.total = k.gift.length; q.words = null; q.length = k.gift.length;
       } else if (q.free) {
         q.parts = [{ src: k.src, start: 0, length: k.length }]; q.total = k.length; q.words = k.words || null;
       } else if (q.whole) {
-        q.parts = [{ src: full.src, lib: q.signup ? null : q.lib, sealed: k.sealed || null, fallback: (k.gift && k.gift.src) || '', start: 0, length: full.length }]; q.total = full.length; q.words = full.words || null; q.length = full.length;
+        q.parts = [{ src: full.src, lib: q.signup ? null : q.lib, sealed: k.sealed || null, fallback: (k.gift && k.gift.src) || '', thanks: (k.gift && k.gift.thanks) || null, start: 0, length: full.length }]; q.total = full.length; q.words = full.words || null; q.length = full.length;
       } else if (q.taste) {
         q.parts = [{ src: k.src, start: 0, length: k.length }]; q.total = k.length; q.words = k.words || null;
         if (full) q.length = full.length;
@@ -133,12 +133,33 @@
     return sealing;
   }
   JP.unseal = unseal;
+  /* 12/18/2026 THE FULL RECORDINGS STAY PROTECTED (Tony: "well figure out how to protect the full recordings"; "accept the early
+     signups"; "only early signups have a bit more access yes .. but from today on .. its limited unless i give you a special link").
+     A thank-you session marked {thanks: id} in journey.json has no address on the site any more. The device asks the members' service
+     with what it already holds (its sign-up day, its member sign-in, or the Museum of Proof gift link it opened) and is handed a link
+     from the members' library that ends in eight hours, as a member's does. Who hears what is exactly as before. */
+  var thanksGot = {};
+  function thanksApi() { return ((window.PeaksMembers && window.PeaksMembers.API) || 'https://members.ancestralpeaks.com') + '/api/thanks'; }
+  function thanksLink(piece, giftLink) {
+    var g = thanksGot[piece];
+    if (g && g.exp - Date.now() > 45 * 60000) return Promise.resolve(g.url);
+    var f = stored('ap.free'), me = stored('ap.member'), h = { 'Content-Type': 'application/json' };
+    if (me && me.s) h.Authorization = 'Bearer ' + me.s;
+    return fetch(thanksApi(), { method: 'POST', headers: h, credentials: 'omit',
+                               body: JSON.stringify({ piece: piece, at: (f && f.at) || 0, gift: !!giftLink }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { if (j && j.ok && j.url) { thanksGot[piece] = j; return j.url; } return ''; }, function () { return ''; });
+  }
   /* the file to play: a sealed session from the private folder; a members' piece from the members' library (a signed link); else the page's own file */
   function source(part) {
     var M = window.PeaksMembers;
     // 12/13: if the members' route gives nothing on this device, a session that has a gift file plays from it (the same recording)
-    if (part.sealed) return unseal().then(function (m) { return (m && m[part.sealed]) || part.fallback || ''; });
+    if (part.sealed) return unseal().then(function (m) {
+      var u = m && m[part.sealed]; if (u) return u;
+      return part.thanks ? thanksLink(part.thanks).then(function (t) { return t || part.fallback || ''; }) : (part.fallback || '');   // 12/18
+    });
     if (part.lib && M && M.on && M.get) return M.get(part.lib).then(function (u) { return u || url(part.src); }, function () { return url(part.src); });
+    if (part.thanks) return thanksLink(part.thanks, part.giftLink).then(function (u) { return u || (part.src ? url(part.src) : ''); });   // 12/18
     return Promise.resolve(url(part.src));
   }
   function stationAt(p, t) { var s = null; (p.stations || []).forEach(function (x) { if (t >= x.start - 0.05) s = x; }); return s; }
