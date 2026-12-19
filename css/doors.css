@@ -534,3 +534,18 @@ html[data-scene] .ap-scene-chip{left:auto;right:max(var(--gutter,20px),env(safe-
 @media (prefers-reduced-motion:reduce){.settle-first .sf-ring i{animation:none}}
 /* 12/19: phones get the lighter creek picture (800 px), so the band shows its water quickly on a mobile line */
 @media (max-width:700px){.settle-first::before{background:linear-gradient(180deg,rgba(16,11,13,.05) 0%,rgba(16,11,13,.05) 38%,rgba(16,11,13,.72) 62%,rgba(16,11,13,.92) 100%),url(/media/next/now-creek-boulders-800.jpg) 50% 30%/cover no-repeat}}
+
+/* 12/19: "Everything has to be findable": every room, one tap away, at the top of Tools */
+.every-room{background:#100B0D;color:#F3EFE5}
+.every-room h2{color:#fff;margin:0 0 1.2rem}
+.every-room .er-list{display:grid;grid-template-columns:1fr;border-top:1px solid rgba(255,255,255,.12)}
+@media (min-width:900px){.every-room .er-list{grid-template-columns:1fr 1fr;column-gap:2.4rem}}
+.every-room .er-row{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:16px 2px;border-bottom:1px solid rgba(255,255,255,.12);color:#fff;text-decoration:none}
+.every-room .er-row b{font-family:var(--display);font-weight:800;font-size:1.18rem;line-height:1.15}
+.every-room .er-row span{grid-column:1;font-size:.92rem;color:rgba(243,239,229,.7)}
+.every-room .er-row i{grid-column:2;grid-row:1 / span 2;font-style:normal;color:#D1A63C;font-size:1.3rem}
+.every-room .er-row:hover b{color:#F3D488}
+/* 12/19 Emma, from his own phone: the phone film sits on the band itself: no box, no shadow, the band's own green behind the phone */
+.nx .phone-film{background:#20342B}
+.nx .phone-film .pf-frame{border-radius:0;box-shadow:none;background:transparent;max-width:min(400px,92vw);margin-top:1.4rem}
+.nx .phone-film .pf-phone{margin-top:.6rem}
