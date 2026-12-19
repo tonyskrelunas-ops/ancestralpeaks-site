@@ -490,3 +490,13 @@ html[data-scene] .ap-scene-chip{left:auto;right:max(var(--gutter,20px),env(safe-
 .nx .pf-ring i{display:block;width:26px;height:26px;border-radius:50%;border:2px solid var(--gold,#D1A63C);animation:pfBreath 18s ease-in-out infinite}
 @keyframes pfBreath{0%{transform:scale(.62)}22%{transform:scale(1)}44%{transform:scale(1)}78%{transform:scale(.62)}100%{transform:scale(.62)}}
 @media (prefers-reduced-motion:reduce){.nx .pf-ring i{animation:none}}
+/* 12/19: "Take one breath now" in the opening, a light pill the size of the gold button, right under it (the council) */
+.bb .bb-breath-row{margin-top:.9rem}
+.bb .bb-breath{display:inline-flex;align-items:center;gap:.7rem;background:#F6F1E7;color:#100B0D;font-weight:700;border:0}
+.bb .bb-breath:hover{background:#fff;color:#100B0D}
+.bb .bb-breath .pf-ring{width:30px;height:30px;margin:-4px 0 -4px -6px}
+.bb .bb-breath .pf-ring i{width:15px;height:15px;border-width:1.5px}
+.bb .bb-breath .arrow{color:#A4431F}
+.bb .pf-ring{flex:none;display:grid;place-items:center;border-radius:50%;background:#100B0D}
+.bb .pf-ring i{display:block;border-radius:50%;border:1.5px solid var(--gold,#D1A63C);animation:pfBreath 18s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.bb .pf-ring i{animation:none}}

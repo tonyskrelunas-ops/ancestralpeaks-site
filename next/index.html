@@ -773,7 +773,7 @@ html.founding-open .join .founding-block{display:block}
 @media (hover:none){.tsq-row:hover .tsq-track{animation-play-state:running}}
 .bb .bb-page{transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1)}
 </style>
-<link rel="stylesheet" href="/next/next.css?v=65">
+<link rel="stylesheet" href="/next/next.css?v=66">
 <style>
 /* the four-doors home: the crossing film fills the billboard behind the lit screen */
 .tsq.bb #bbFilm{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
@@ -816,6 +816,10 @@ html.founding-open .join .founding-block{display:block}
       <div class="bb-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
       <div class="bb-acts"><a class="btn gold" href="/begin/" data-offer="doors-top-start">Start at First Light <span class="arrow" aria-hidden="true">&rarr;</span></a></div>
       <p class="bb-note">A two-minute morning letter. First name and email. Free.</p>
+      <!-- 12/19 Tony: "Maybe the breath button can take them to the breathing section.. so then the button is much more professional and prominent?";
+           the council (Emma, DeepSeek): a light pill the size of the gold one, right under it, on the first screen; one button, one place -->
+      <div class="bb-acts bb-breath-row"><a class="btn bb-breath" href="/next/breathe/"><span class="pf-ring" aria-hidden="true"><i></i></span>Take one breath now <span class="arrow" aria-hidden="true">&rarr;</span></a></div>
+      <p class="bb-note">Guided, with music. Ninety seconds. Free, no sign-up.</p>
     </div>
   </div>
   </section>
@@ -911,8 +915,6 @@ html.founding-open .join .founding-block{display:block}
       v.addEventListener('pause', function () { box.classList.remove('playing'); if (!v.ended) say.textContent = 'Tap to keep watching'; });
       v.addEventListener('ended', function () { box.classList.remove('playing'); say.textContent = 'Watch again'; try { v.currentTime = 1.0; } catch (e) {} });
     })();</script>
-    <!-- 12/19 Tony: "Maybe the breath button can take them to the breathing section.. so then the button is much more professional and prominent?" -->
-    <a class="pf-breath" href="/practice/"><span class="pf-ring" aria-hidden="true"><i></i></span><span class="pf-bt"><b>Take one breath now</b><small>Five rounds over the creek &middot; about a minute and a half &middot; free, no sign-up</small></span><span class="arrow" aria-hidden="true">&rarr;</span></a>
     <!-- 12/19 Tony: "We also need to guide how the icon can be on their phone" -->
     <a class="pf-phone" href="/next/phone/"><img src="/app/icon-192.png" alt="" width="40" height="40"><span>Put Peaks on your phone</span><span class="arrow" aria-hidden="true">&rarr;</span></a>
   </div>
