@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Today's featured room · Ancestral Peaks</title>
+<style>body{margin:0;min-height:100svh;display:grid;place-items:center;background:#14110f;color:#fff;font:17px/1.5 Figtree,"Helvetica Neue",Arial,sans-serif;text-align:center;padding:24px}a{color:#F0D27F;font-weight:700}</style>
+</head>
+<body>
+<p>Opening today's featured room&hellip;<br><a href="/now/">Every room, one tap away &rarr;</a></p>
+<script>/* THE FEATURED ROOM's one permanent address (test): always opens the room that is open today (Gemini's note, 12/19). */
+(function(){var q=(location.search.match(/[?&]fdate=(\d{4}-\d\d-\d\d)/)||[])[1],t=q||new Date(Date.now()-7*36e5).toISOString().slice(0,10);
+fetch('/next/featured.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(j){var f=(j.rooms||[]).filter(function(r){return r.start<=t&&t<=r.end})[0];
+location.replace(f?((q&&f.test?f.test:f.href)+(q&&f.href.indexOf('#')<0?'?fdate='+q:'')):'/now/')}).catch(function(){location.replace('/now/')})})();</script>
+</body>
+</html>
