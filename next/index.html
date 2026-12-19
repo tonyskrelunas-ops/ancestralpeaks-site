@@ -5,8 +5,8 @@
      Test site, hidden from search. To go live: see "GO LIVE — the exact steps (12-17).txt" in Dropbox, peaks-four-doors-2026-12-17. -->
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow"><!-- GO-LIVE: remove this line -->
-<link rel="preload" as="image" href="/media/next/opening-crossing-l.jpg" media="(min-aspect-ratio:1/1)">
-<link rel="preload" as="image" href="/media/next/opening-crossing-p.jpg" media="(max-aspect-ratio:1/1)">
+<link rel="preload" as="image" href="/media/next/opening-crossing-l.jpg" media="(min-aspect-ratio:1/1)" fetchpriority="high">
+<link rel="preload" as="image" href="/media/next/opening-crossing-p.jpg" media="(max-aspect-ratio:1/1)" fetchpriority="high">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>You are the far messenger · Ancestral Peaks</title>
 <meta name="description" content="You are the far messenger. A daily practice from the far messengers: calm under pressure, deeper rest, and a good relationship with stress. Start at First Light, free.">
@@ -800,6 +800,12 @@ html.founding-open .join .founding-block{display:block}
 
 <section class="tsq bb" id="open" data-bar-wait data-scene="creek" data-scene-label="Peaks Opening, an original score" aria-label="Ancestral Peaks: what it is, what is inside, and how to begin">
   <video id="bbFilm" class="tsq-photo" muted loop playsinline preload="auto" aria-hidden="true" poster="/media/next/opening-crossing-p.jpg" data-pl="/media/next/opening-crossing-l.jpg" data-l="/media/next/opening-crossing-l.mp4" data-p="/media/next/opening-crossing-p2.mp4"></video>
+  <script>/* 12/19 (Tony: "It take 5 seconds for things to start"; the council: the film must not wait behind the site's scripts): the film is
+     asked for here, the moment the page reaches it, and shows only once it is really playing */
+  (function () { var v = document.getElementById('bbFilm'); if (!v) return; var w = false; try { w = matchMedia('(min-aspect-ratio: 1/1)').matches; } catch (e) {}
+    if (w) v.poster = v.getAttribute('data-pl'); v.muted = true; v.defaultMuted = true;
+    v.addEventListener('playing', function () { v.classList.add('on'); });
+    v.src = v.getAttribute(w ? 'data-l' : 'data-p'); try { v.playbackRate = 0.8; } catch (e) {} var p = v.play(); if (p && p.catch) p.catch(function () {}); })();</script>
   <div class="tsq-haze" aria-hidden="true"></div>
   <div class="bb-in">
     <div class="bb-screen">
@@ -1038,7 +1044,8 @@ html.founding-open .join .founding-block{display:block}
   if (v) {
     var wide = false; try { wide = matchMedia('(min-aspect-ratio: 1/1)').matches; } catch (e) {}
     if (wide) v.poster = v.getAttribute('data-pl');
-    v.muted = true; v.defaultMuted = true; v.src = v.getAttribute(wide ? 'data-l' : 'data-p');
+    if (!v.getAttribute('src')) { v.muted = true; v.defaultMuted = true; v.src = v.getAttribute(wide ? 'data-l' : 'data-p'); }   // 12/19: normally already asked for at the top
+    if (!v.paused && v.readyState > 2) v.classList.add('on');
     v.addEventListener('playing', function () { v.classList.add('on'); });   // 12/19: the film shows only once it plays; the picture holds till then
     var go = function () { v._want = true; try { v.playbackRate = 0.8; } catch (e) {} var p = v.play(); if (p && p.catch) p.catch(function () {}); };
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) go(); else { v._want = false; v.pause(); } }); }, { threshold: 0.05 }).observe(v);
