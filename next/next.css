@@ -439,3 +439,5 @@
 .nx .home-books .covers.two a{border-radius:6px;box-shadow:0 10px 26px rgba(16,11,13,.22);transition:transform .25s ease}
 .nx .home-books .covers.two a:hover{transform:translateY(-3px)}
 @media (min-width:900px){.nx .home-books .covers.two{grid-template-columns:repeat(4,minmax(0,1fr));max-width:52rem}}
+.nx .why-band .beyond{font-weight:600;color:var(--ink)}
+.nx .why-band .beyond .quiet{margin-left:.6rem;font-weight:600}
