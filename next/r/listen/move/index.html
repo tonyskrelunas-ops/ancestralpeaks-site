@@ -27,11 +27,48 @@
 <meta property="og:image:width" content="2200">
 <meta property="og:image:height" content="2933">
 <meta name="twitter:card" content="summary_large_image">
+<!-- 12/19: the new home's look (doors.css, rooms.css and the doors menu); every form, checkout link, plan and member door unchanged -->
+<link rel="stylesheet" href="/css/doors.css?v=1219">
+<link rel="stylesheet" href="/css/rooms.css?v=1219">
 <meta name="robots" content="noindex, nofollow">
-<!-- TEST COPY of listen/move/index.html in the new home's look (12/19/2026). Only the look changes: next.css, rooms.css and the doors menu.
-     Every form, checkout link, plan, member door and word is the live page's own. -->
-<link rel="stylesheet" href="/next/next.css?v=64">
-<link rel="stylesheet" href="/next/rooms.css?v=1">
+<style>/* GROUP A on a phone (Emma's design direction and council notes, 12/19) */
+.lr-play{display:none}
+@media (max-width:760px){
+ .arrive{display:block;min-height:0;background:#14110f}
+ .arrive .film{position:relative;inset:auto;height:58svh;min-height:340px}
+ .arrive .film::after{background:linear-gradient(180deg,rgba(16,11,13,.5) 0%,rgba(16,11,13,0) 28%,rgba(16,11,13,0) 66%,#14110f 100%)}
+ .arrive canvas.field,.arrive .acts{display:none}
+ .arrive .copy{padding:62px var(--gutter) 40px}
+ .arrive h1{font-size:clamp(2.6rem,11.5vw,3.25rem);max-width:none;line-height:.98}
+ .arrive .lede{font-size:0!important;margin-top:.8rem}
+ .arrive .lede b{font-size:1.125rem;font-weight:500;color:rgba(255,255,255,.88);line-height:1.45}
+ .arrive .crumb a{color:rgba(255,255,255,.75)}
+ .arrive .coach-tabs{margin-top:1.3rem}
+ .lr-play{display:grid;place-items:center;position:absolute;z-index:4;left:50%;transform:translateX(-50%);top:calc(max(58svh,340px) - 46px);width:92px;height:92px;border-radius:50%;border:0;padding:0;cursor:pointer;
+  background:#D1A63C;color:#14110f;box-shadow:0 0 0 8px rgba(209,166,60,.2),0 18px 40px -12px rgba(0,0,0,.7);-webkit-tap-highlight-color:transparent}
+ .lr-play svg{width:38px;height:38px;margin-left:5px}
+ .lr-play .pa{display:none;margin-left:0}.lr-play.on .pl{display:none}.lr-play.on .pa{display:block}
+ .lr-play:active{transform:translateX(-50%) scale(.96)}
+ .sittings{background:#14110f;color:#fff}
+ .sittings .head h2{color:#fff;font-size:clamp(2.2rem,9.5vw,2.8rem)}
+ .sittings .head p{color:rgba(255,255,255,.72);font-size:1rem}
+ #coachRows h3.when{color:#C9A75A;border-color:rgba(255,255,255,.13)}
+ #coachRows .rows{gap:0}
+ #coachRows .srow{display:block!important;background:transparent;border:0;border-top:1px solid rgba(255,255,255,.13);padding:18px 0 14px;box-shadow:none;border-radius:0}
+ #coachRows .srow:first-child{border-top:0}
+ #coachRows .srow .th{display:none}
+ #coachRows .srow .tx{padding:0;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;row-gap:.3rem;align-items:baseline}
+ #coachRows .srow .tx>*{grid-column:1/-1}
+ #coachRows .srow .kick{color:#C9A75A;font-size:.78rem}
+ #coachRows .srow .tx h3{grid-column:1;color:#fff;font-size:1.45rem;line-height:1.08;margin:0}
+ #coachRows .srow .tx .len{grid-column:2;grid-row:2;color:rgba(255,255,255,.72);font-weight:600;font-size:1rem;white-space:nowrap}
+ #coachRows .srow .blurb{color:rgba(255,255,255,.78);font-size:1rem;line-height:1.45}
+ #coachRows .srow .acts{flex-direction:column;align-items:flex-start;gap:10px;margin-top:10px}
+ #coachRows .pv{background:rgba(255,255,255,.08)!important;color:#fff!important;border-color:rgba(255,255,255,.26)!important}
+ #coachRows .pv .tm{color:rgba(255,255,255,.6)!important}
+ #coachRows .pv .ic{background:transparent!important;border:2px solid #D1A63C;color:#D1A63C!important}
+ #coachRows a{color:#F0D27F;font-size:.9rem;font-weight:600}
+}</style>
 </head>
 <body class="store coach">
 
@@ -39,6 +76,7 @@
 
 <section class="arrive coach-top" id="top" data-scene="dawn" data-scene-label="first light">
   <div class="film"><img src="/media/img/peaks-trail-2200.jpg" srcset="/media/img/peaks-trail-1100.jpg 1000w, /media/img/peaks-trail-2200.jpg 2000w" sizes="100vw" alt="The trail through the pines toward the Peaks" style="object-position:50% 60%"></div>
+  <button class="lr-play" type="button" aria-label="Hear thirty seconds of the first piece"><svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg><svg class="pa" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4v15H6zm8 0h4v15h-4z" fill="currentColor"/></svg></button>
   <div class="copy">
     <p class="crumb"><a href="/">The Listening Room</a></p>
     <h1 data-words="60">Listen while you move.</h1>
@@ -138,7 +176,7 @@
 <script src="/shared/vendor/ScrollTrigger.min.js?v=1108e"></script>
 <script src="/shared/vendor/lenis.min.js?v=1108e"></script>
 <script src="/shared/site.js?v=1208p"></script>
-<script src="/next/menu.js?v=10"></script><!-- the five tabs and the doors menu -->
+<script src="/js/doors-menu.js?v=1219"></script>
 <script src="/media/sessions.js?v=12102002"></script>
 <script src="/js/peaks-capture.js?v=1125c"></script>
 <script src="/js/peaks-field.js?v=1108e"></script>
@@ -150,5 +188,12 @@
   AP.init();
 </script>
 <script src="/shared/media-guard.js?v=1" defer></script>
+<script>/* GROUP A on a phone: the big gold button presses the first piece's own 30-second button; the length beside each title */
+(function(){function first(){return document.querySelector('#coachRows .pv')}
+var b=document.querySelector('.lr-play');if(b){var f0=first();if(f0){var h=f0.closest('.srow');var t=h&&h.querySelector('h3');if(t)b.setAttribute('aria-label','Hear thirty seconds of '+t.textContent)}
+b.addEventListener('click',function(){var f=first();if(f)f.click()});
+setInterval(function(){var f=first();b.classList.toggle('on',!!(f&&f.getAttribute('aria-pressed')==='true'))},400)}
+function go(){document.querySelectorAll('#coachRows .srow').forEach(function(r){if(r.querySelector('.tx .len'))return;var d=r.querySelector('.th .dur'),h=r.querySelector('.tx h3');if(d&&h){var s=document.createElement('span');s.className='len';s.textContent=d.textContent.replace(/\s+/g,' ').trim();h.after(s)}})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();setTimeout(go,1500)})();</script>
 </body>
 </html>
