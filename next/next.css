@@ -441,3 +441,5 @@
 @media (min-width:900px){.nx .home-books .covers.two{grid-template-columns:repeat(4,minmax(0,1fr));max-width:52rem}}
 .nx .why-band .beyond{font-weight:600;color:var(--ink)}
 .nx .why-band .beyond .quiet{margin-left:.6rem;font-weight:600}
+.nx .mtn-f video{width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%);display:block}
+@media (max-width:700px){.nx .mtn-f video{height:auto;aspect-ratio:16/9;object-fit:cover}}
