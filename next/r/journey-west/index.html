@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en" data-root="">
 <head>
+<base href="/journey-west/">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Meditation, Sound and Breath · Ancestral Peaks</title>
@@ -194,11 +195,28 @@
 #meditations,#walking,#sessions,#breath-sessions{scroll-margin-top:calc(var(--bar-h,72px) + 20px)}
 @media (max-width:899px){.ms-ways__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ms-way__tx{padding:11px 12px 13px}.ms-way__tx b{font-size:1.08rem}.ms-way__tx span{font-size:.88rem}}
 </style>
+<!-- 12/19: the new home's look (doors.css, rooms.css and the doors menu); every form, checkout link, plan and member door unchanged -->
+<link rel="stylesheet" href="/css/doors.css?v=1219">
+<link rel="stylesheet" href="/css/rooms.css?v=1219">
 <meta name="robots" content="noindex, nofollow">
-<!-- TEST COPY of journey-west/index.html in the new home's look (12/19/2026). Only the look changes: next.css, rooms.css and the doors menu.
-     Every form, checkout link, plan, member door and word is the live page's own. -->
-<link rel="stylesheet" href="/next/next.css?v=64">
-<link rel="stylesheet" href="/next/rooms.css?v=1">
+<style>/* GROUP A on a phone (Emma's design direction and council notes, 12/19) */
+.lr-play,.lr-lede{display:none}
+@media (max-width:760px){
+ .jw-hero{display:block;min-height:0;background:#14110f}
+ .jw-hero::after{display:none}
+ .jw-hero__bg{position:relative;inset:auto;height:58svh;min-height:340px;z-index:0}
+ .jw-hero__bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,11,13,.5) 0%,rgba(16,11,13,0) 28%,rgba(16,11,13,0) 66%,#14110f 100%)}
+ .jw-hero__copy{padding:62px var(--padx) 40px}
+ .jw-hero .label{display:none}
+ .jw-hero h1{font-size:clamp(2.5rem,11vw,3.2rem);line-height:.98;margin-top:0;text-shadow:none}
+ .jw-hero .jw-lede,.jw-hero .jw-acts .btn.earth{display:none}
+ .jw-hero .lr-lede{display:block;margin-top:.8rem;font-size:1.125rem;line-height:1.45;color:rgba(255,255,255,.86);max-width:30ch}
+ .jw-hero .jw-acts{margin-top:1.3rem}
+ .lr-play{display:grid;place-items:center;position:absolute;z-index:4;left:50%;transform:translateX(-50%);top:calc(max(58svh,340px) - 46px);width:92px;height:92px;border-radius:50%;border:0;padding:0;cursor:pointer;
+  background:#D1A63C;color:#14110f;box-shadow:0 0 0 8px rgba(209,166,60,.2),0 18px 40px -12px rgba(0,0,0,.7);-webkit-tap-highlight-color:transparent}
+ .lr-play svg{width:38px;height:38px;margin-left:5px}
+ .lr-play:active{transform:translateX(-50%) scale(.96)}
+}</style>
 </head>
 <body class="jw">
 
@@ -210,13 +228,15 @@
        sanctuary of timber and red sandstone in the Arizona high desert at first light, a ring of cushions, the bowls, the gong, the drums and flutes.
        The red rock photograph that was here is kept in versions/index-2026-12-10-before-the-room.html. -->
   <div class="jw-hero__bg jw-room"><picture><source media="(max-aspect-ratio: 3/4)" srcset="/journey-west/img/room-tall-1080.jpg"><source media="(max-width: 1200px)" srcset="/journey-west/img/room-wide-1600.jpg"><img src="/journey-west/img/room-wide-2400.jpg" fetchpriority="high" decoding="async" alt="A round sanctuary of timber and red sandstone, a ring of cushions on woven mats, singing bowls, a gong and drums, and a round window onto red rock at sunrise"></picture></div>
+  <button class="lr-play" type="button" aria-label="Begin the Journey West"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg></button>
   <div class="jw-hero__copy">
     <p class="label">Resilience and Human Performance</p>
     <h1 class="ms-h1">Meditation, Sound and Breath.</h1>
+    <p class="lr-lede">Guided by Freya and Nalu. Press play to begin the Journey West.</p>
     <p class="jw-lede">Guided by Freya and Nalu. At the heart of it is the Journey West, a far messenger’s road toward evening, walked with your eyes closed. Around it, sound sessions in the sound of real places, and the breath the runners carried.</p>
     <div class="jw-acts">
       <button class="btn earth" type="button" data-jp-play="journey-west" data-jp-at="0" data-jp-scroll="1">Begin the Journey West <span class="arrow" aria-hidden="true">→</span></button>
-      <a class="btn ghost" href="#start">Start with three minutes</a>
+      <a class="btn ghost" href="/next/r/journey-west/#start">Start with three minutes</a>
     </div>
     <p class="jw-safe">Listen only when you can be still. Not while driving.</p>
       <div class="pk-host" data-host="nalu"></div>
@@ -230,10 +250,10 @@
     <h2 id="ways-h">Four ways in.</h2>
     <p class="ms-ways__sub">Choose how you want to settle today.</p>
     <div class="ms-ways__grid">
-      <a class="ms-way" href="#meditations" data-rail="railMed"><span class="ms-way__pic"><img src="/media/img/valley-sunset-900.jpg" alt="" loading="lazy" decoding="async"></span><span class="ms-way__tx"><b>Meditations</b><span>Guided journeys with Freya and Nalu, eyes closed.</span><small data-tally>5 sessions &middot; 9 to 38 min</small></span></a>
-      <a class="ms-way" href="#walking" data-rail="railWalk"><span class="ms-way__pic"><img src="/media/home/week1-ridge-first-light-900.jpg" alt="" loading="lazy" decoding="async"></span><span class="ms-way__tx"><b>Walking</b><span>Meditations to walk with, eyes open.</span><small data-tally>5 sessions &middot; 5 to 15 min</small></span></a>
-      <a class="ms-way" href="#sessions" data-rail="railSound"><span class="ms-way__pic"><img src="/journey-west/img/sound/sess-sound-bath-1200.jpg" alt="" loading="lazy" decoding="async"></span><span class="ms-way__tx"><b>Sound baths and journeys</b><span>Bowls, gongs, drums and flute, in the sound of real places.</span><small data-tally>8 sessions &middot; 10 to 29 min</small></span></a>
-      <a class="ms-way" href="#breath-sessions" data-rail="railBreath"><span class="ms-way__pic"><img src="/media/img/hand-stone-800.jpg" alt="" loading="lazy" decoding="async"></span><span class="ms-way__tx"><b>Breath</b><span>The stone breath, carried where you need it.</span><small data-tally>4 sessions &middot; 3 to 13 min</small></span></a>
+      <a class="ms-way" href="/next/r/journey-west/#meditations" data-rail="railMed"><span class="ms-way__pic"><img src="/media/img/valley-sunset-900.jpg" alt="" loading="lazy" decoding="async"></span><span class="ms-way__tx"><b>Meditations</b><span>Guided journeys with Freya and Nalu, eyes closed.</span><small data-tally>5 sessions &middot; 9 to 38 min</small></span></a>
+      <a class="ms-way" href="/next/r/journey-west/#walking" data-rail="railWalk"><span class="ms-way__pic"><img src="/media/home/week1-ridge-first-light-900.jpg" alt="" loading="lazy" decoding="async"></span><span class="ms-way__tx"><b>Walking</b><span>Meditations to walk with, eyes open.</span><small data-tally>5 sessions &middot; 5 to 15 min</small></span></a>
+      <a class="ms-way" href="/next/r/journey-west/#sessions" data-rail="railSound"><span class="ms-way__pic"><img src="/journey-west/img/sound/sess-sound-bath-1200.jpg" alt="" loading="lazy" decoding="async"></span><span class="ms-way__tx"><b>Sound baths and journeys</b><span>Bowls, gongs, drums and flute, in the sound of real places.</span><small data-tally>8 sessions &middot; 10 to 29 min</small></span></a>
+      <a class="ms-way" href="/next/r/journey-west/#breath-sessions" data-rail="railBreath"><span class="ms-way__pic"><img src="/media/img/hand-stone-800.jpg" alt="" loading="lazy" decoding="async"></span><span class="ms-way__tx"><b>Breath</b><span>The stone breath, carried where you need it.</span><small data-tally>4 sessions &middot; 3 to 13 min</small></span></a>
     </div>
   </div>
 </section>
@@ -259,7 +279,7 @@
         <span class="ms-step__t"><small>Rest</small><b>The Long Exhale, for the night</b><span class="ms-step__m"><span data-snd-len="the-long-exhale" data-len-play>13 min</span><span class="ms-chip ms-chip--line" data-ms-chip="the-long-exhale">Free with sign-up</span></span></span>
         <span class="snd-disc" aria-hidden="true"><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg></span></button></li>
     </ol>
-    <p class="ms-start__levels">Free now, free with your name, or everything as a member. <a href="#members">How it opens <span aria-hidden="true">→</span></a></p>
+    <p class="ms-start__levels">Free now, free with your name, or everything as a member. <a href="/next/r/journey-west/#members">How it opens <span aria-hidden="true">→</span></a></p>
     <div id="jpReader" aria-labelledby="jpTitle"></div>
   </div>
 </section>
@@ -268,9 +288,9 @@
 <section class="ms-sec ms-sand" id="journey" data-bar="light">
   <div class="ms-wrap">
     <nav class="ms-rooms" aria-label="The three rooms">
-      <a href="#meditations"><span class="n">I</span><b>Meditations</b><small>The Journey West and East, the eagle’s flight, gratitude, and five walks</small></a>
-      <a href="#sound"><span class="n">II</span><b>Sound</b><small>Eight sound sessions, the eleven instruments and the places</small></a>
-      <a href="#breath"><span class="n">III</span><b>Breath</b><small>The stone breath, free to everyone, and three more</small></a>
+      <a href="/next/r/journey-west/#meditations"><span class="n">I</span><b>Meditations</b><small>The Journey West and East, the eagle’s flight, gratitude, and five walks</small></a>
+      <a href="/next/r/journey-west/#sound"><span class="n">II</span><b>Sound</b><small>Eight sound sessions, the eleven instruments and the places</small></a>
+      <a href="/next/r/journey-west/#breath"><span class="n">III</span><b>Breath</b><small>The stone breath, free to everyone, and three more</small></a>
     </nav>
     <div class="ms-head" id="meditations">
       <p class="ms-kick">Room one</p>
@@ -517,19 +537,19 @@
 <ul class="snd-places ms-rail ms-places" id="railPlaces" role="list" aria-label="The places">
   <li class="snd-place">
     <img src="/journey-west/img/sound/place-japan-800.jpg" srcset="/journey-west/img/sound/place-japan-800.jpg 800w, /journey-west/img/sound/place-japan-1600.jpg 1600w" sizes="(min-width:900px) 50vw, 80vw" width="1600" height="1067" loading="lazy" decoding="async" alt="Cloud drifting between forested mountain ridges after summer rain, near Ogizawa on the Tateyama Kurobe Alpine Route, Japan">
-    <div><p class="ms-place-k">Japan</p><h3 class="snd-h3">Rain in the mountains</h3><p class="snd-p">A mountain river at Takayama, in the Japanese Alps. <a href="#sessions" data-jp-play="place-japan" data-jp-scroll="1">Play the session <span aria-hidden="true">→</span></a></p></div>
+    <div><p class="ms-place-k">Japan</p><h3 class="snd-h3">Rain in the mountains</h3><p class="snd-p">A mountain river at Takayama, in the Japanese Alps. <a href="/next/r/journey-west/#sessions" data-jp-play="place-japan" data-jp-scroll="1">Play the session <span aria-hidden="true">→</span></a></p></div>
   </li>
   <li class="snd-place">
     <img src="/media/img/river-peaks-900.jpg" width="900" height="600" loading="lazy" decoding="async" alt="A clear river running past pine forest below snowy peaks">
-    <div><p class="ms-place-k">The Rocky Mountains</p><h3 class="snd-h3">High country</h3><p class="snd-p">A mountain stream, and the wind in the pines. <a href="#sessions" data-jp-play="place-mountains" data-jp-scroll="1">Play the session <span aria-hidden="true">→</span></a></p></div>
+    <div><p class="ms-place-k">The Rocky Mountains</p><h3 class="snd-h3">High country</h3><p class="snd-p">A mountain stream, and the wind in the pines. <a href="/next/r/journey-west/#sessions" data-jp-play="place-mountains" data-jp-scroll="1">Play the session <span aria-hidden="true">→</span></a></p></div>
   </li>
   <li class="snd-place">
     <img src="/media/img/pacific-waves-800.jpg" width="800" height="600" loading="lazy" decoding="async" alt="Slow waves running up a wide sandy Pacific beach under a blue sky">
-    <div><p class="ms-place-k">California</p><h3 class="snd-h3">The coast</h3><p class="snd-p">Slow waves at Stinson Beach. <a href="#sessions" data-jp-play="place-coast" data-jp-scroll="1">Play the session <span aria-hidden="true">→</span></a></p></div>
+    <div><p class="ms-place-k">California</p><h3 class="snd-h3">The coast</h3><p class="snd-p">Slow waves at Stinson Beach. <a href="/next/r/journey-west/#sessions" data-jp-play="place-coast" data-jp-scroll="1">Play the session <span aria-hidden="true">→</span></a></p></div>
   </li>
   <li class="snd-place">
     <img src="/journey-west/img/sound/place-baltic-800.jpg" srcset="/journey-west/img/sound/place-baltic-800.jpg 800w, /journey-west/img/sound/place-baltic-1600.jpg 1600w" sizes="(min-width:900px) 34vw, 80vw" width="1600" height="1067" loading="lazy" decoding="async" alt="Grass-covered dunes above the water in Curonian Spit National Park, near Nida, Lithuania">
-    <div><p class="ms-place-k">The Baltic Sea</p><h3 class="snd-h3">The Baltic shore</h3><p class="snd-p">Small waves on the Baltic shore, and the wind in the pines. <a href="#sessions" data-jp-play="place-baltic" data-jp-scroll="1">Play the session <span aria-hidden="true">→</span></a></p></div>
+    <div><p class="ms-place-k">The Baltic Sea</p><h3 class="snd-h3">The Baltic shore</h3><p class="snd-p">Small waves on the Baltic shore, and the wind in the pines. <a href="/next/r/journey-west/#sessions" data-jp-play="place-baltic" data-jp-scroll="1">Play the session <span aria-hidden="true">→</span></a></p></div>
   </li>
   <li class="snd-place">
     <img src="/journey-west/img/sound/place-southwest-800.jpg" srcset="/journey-west/img/sound/place-southwest-800.jpg 800w, /journey-west/img/sound/place-southwest-1600.jpg 1600w" sizes="(min-width:900px) 34vw, 80vw" width="1600" height="1067" loading="lazy" decoding="async" alt="Red rock buttes under evening cloud, seen from a slickrock rise near Sedona, Arizona">
@@ -737,7 +757,7 @@
 <script src="/shared/vendor/ScrollTrigger.min.js?v=1108e"></script>
 <script src="/shared/vendor/lenis.min.js?v=1108e"></script>
 <script src="/shared/site.js?v=1208p"></script>
-<script src="/next/menu.js?v=10"></script><!-- the five tabs and the doors menu -->
+<script src="/js/doors-menu.js?v=1219"></script>
 <script src="/js/peaks-members.js?v=1126s"></script>
 <script src="/journey-west/journey-player.js?v=1218a"></script>
 <script src="/journey-west/sound.js?v=1204d"></script>
@@ -825,5 +845,7 @@
 })();
 </script>
 <script src="/js/peaks-hosts.js?v=1209" defer></script>   <!-- 12/9: a host from the books, as on the home page -->
+<script>/* GROUP A on a phone: the big gold button presses the page's own "Begin the Journey West" */
+(function(){var b=document.querySelector('.lr-play');if(b)b.addEventListener('click',function(){var g=document.querySelector('.jw-acts .btn.earth');if(g)g.click()})})();</script>
 </body>
 </html>
