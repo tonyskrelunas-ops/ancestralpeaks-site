@@ -189,7 +189,7 @@
 </script>
 <script src="/shared/media-guard.js?v=1" defer></script>
 <script>/* GROUP A on a phone: the big gold button presses the first piece's own 30-second button; the length beside each title */
-(function(){function first(){return document.querySelector('#coachRows .pv')}
+(function(){if(matchMedia('(max-width:760px)').matches)document.querySelectorAll('section.sittings[data-bar="light"]').forEach(function(x){x.setAttribute('data-bar','dark')});function first(){return document.querySelector('#coachRows .pv')}
 var b=document.querySelector('.lr-play');if(b){var f0=first();if(f0){var h=f0.closest('.srow');var t=h&&h.querySelector('h3');if(t)b.setAttribute('aria-label','Hear thirty seconds of '+t.textContent)}
 b.addEventListener('click',function(){var f=first();if(f)f.click()});
 setInterval(function(){var f=first();b.classList.toggle('on',!!(f&&f.getAttribute('aria-pressed')==='true'))},400)}
