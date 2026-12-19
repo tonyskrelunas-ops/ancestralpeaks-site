@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Two guided breaths, ninety seconds each, with music: the stone breath and the long exhale. Free, no sign-up.">
 <link rel="stylesheet" href="/shared/site.css?v=1208p">
-<link rel="stylesheet" href="/next/next.css?v=66">
+<link rel="stylesheet" href="/next/next.css?v=67">
 <script>window.AP_NO_GATE = true; document.documentElement.dataset.noinit = '1';</script>
 <!-- TAKE ONE BREATH NOW (12/19/2026). Tony: "Maybe the breath button can take them to the breathing section.. so then the button is much
      more professional and prominent?", "There they have at least 2 breathing options.. the stone breath and rhe one where its 4 in and 7 or
@@ -43,6 +43,9 @@
 .br .done p{margin:.5rem 0 0}
 .br .done .reveal{font-family:var(--display);font-weight:800;font-size:clamp(1.6rem,6vw,2.2rem);line-height:1.05;color:#fff}
 .br .done .why{color:rgba(243,239,229,.86)}
+.br .sb{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;text-align:left;margin:0 auto;max-width:28rem}
+.br .sb-cover img{display:block;width:84px;height:auto;border-radius:4px;box-shadow:0 12px 28px -10px rgba(0,0,0,.8)}
+.br .done a.book{font-weight:600;border-bottom-color:rgba(209,166,60,.6);white-space:nowrap}
 .br .done .links{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem 1.4rem;margin-top:1rem}
 .br .done a.in{display:inline-block;padding:14px 26px;border:0;border-radius:999px;background:#D1A63C;color:#100B0D;font-family:var(--display);font-weight:800}
 @media (max-width:700px){
@@ -73,8 +76,13 @@
     <button class="br-go" type="button">Begin, with the guide</button>
     <p class="note">Sound on. Breathe gently, through the nose if you can. If you feel light-headed, stop and breathe normally. Not for while driving or in water.</p>
     <div class="done" hidden>
-      <p class="reveal" hidden>That was the Stone Breath.</p>
-      <p class="why" hidden>The far messengers always settled their nerves first. This is one of their ways, from the book <i>Stone Breath</i>.</p>
+      <div class="sb" hidden>
+        <a class="sb-cover" href="https://ancestralwatch.com/series/stone-breath/"><img src="/media/img/cover-stone-breath-cover-600.jpg" alt="Stone Breath, the cover" width="96" loading="lazy"></a>
+        <div>
+          <p class="reveal">That was the Stone Breath.</p>
+          <p class="why">The far messengers always settled their nerves first. This is one of their ways, from the book <i>Stone Breath</i>. <a class="book" href="https://ancestralwatch.com/series/stone-breath/">The book &rarr;</a></p>
+        </div>
+      </div>
       <p class="then">That was one sitting, stored. Tomorrow morning, First Light brings you the next one, free, in two minutes.</p>
       <p class="links"><a class="in" href="/next/#doors">Now, go in &rarr;</a> <a href="/begin/">Begin with First Light</a></p>
     </div>
@@ -118,7 +126,7 @@
       scale = p[2] === 'in' ? LO + (HI - LO) * f : p[2] === 'hold' ? HI : p[2] === 'out' ? HI - (HI - LO) * f : LO;
       word.textContent = p[0]; cnt.textContent = 'Round ' + (r + 1) + ' of ' + t.rounds + '  ·  ' + Math.max(1, Math.ceil(p[1] - w));
     } else {
-      word.textContent = 'Well done'; cnt.textContent = ''; done.hidden = false; var st = pick !== 'long'; done.querySelector('.reveal').hidden = !st; done.querySelector('.why').hidden = !st;
+      word.textContent = 'Well done'; cnt.textContent = ''; done.hidden = false; var st = pick !== 'long'; done.querySelector('.sb').hidden = !st;
       if (s > t.end + 3 || (a.ended && !useClock)) { stop(true); return; }
     }
     ring.style.transform = 'scale(' + scale.toFixed(3) + ')';

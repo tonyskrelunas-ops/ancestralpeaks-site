@@ -516,3 +516,19 @@ html[data-scene] .ap-scene-chip{left:auto;right:max(var(--gutter,20px),env(safe-
 .settle-first .pf-ring i{display:block;width:24px;height:24px;border-radius:50%;border:2px solid var(--gold,#D1A63C);animation:pfBreath 18s ease-in-out infinite}
 .settle-first .sf-skip{color:rgba(243,239,229,.8);font-weight:600;text-decoration:none;border-bottom:1.5px solid rgba(209,166,60,.6);padding-bottom:2px}
 @media (prefers-reduced-motion:reduce){.settle-first .pf-ring i{animation:none}}
+/* 12/19 Emma's design hand on "Before you go in" (Tony: "Let Emma have a hand in designing"): the creek shows first, the reason line
+   carries weight, one bold action in his own words, a thin gold ring breathing on the cream */
+.settle-first{display:flex;flex-direction:column;justify-content:flex-end}
+.settle-first::before{background:linear-gradient(180deg,rgba(16,11,13,.05) 0%,rgba(16,11,13,.05) 38%,rgba(16,11,13,.72) 62%,rgba(16,11,13,.92) 100%),url(/media/next/now-creek-boulders-1600.jpg) 50% 30%/cover no-repeat}
+@media (max-width:700px){.settle-first{min-height:90svh;padding-top:40svh;padding-bottom:64px}}
+@media (min-width:701px){.settle-first{min-height:78vh;padding-top:30vh}.settle-first .sf-in{max-width:56rem}}
+.settle-first .sf-line{max-width:none;color:#fff;font-weight:400;font-size:22px;line-height:1.35;text-shadow:0 1px 14px rgba(0,0,0,.6)}
+@media (min-width:701px){.settle-first .sf-line{font-size:28px;white-space:nowrap}}
+.settle-first h2{text-shadow:0 2px 20px rgba(0,0,0,.5)}
+@media (min-width:701px){.settle-first h2{font-size:56px;max-width:44rem}}
+.settle-first .sf-go{min-height:72px;max-width:min(560px,100%);gap:16px;padding:12px 26px 12px 18px}
+.settle-first .sf-go b{font-size:20px;line-height:1.15}
+.settle-first .sf-go small{font-size:14px}
+.settle-first .sf-ring{flex:none;width:40px;height:40px;display:grid;place-items:center}
+.settle-first .sf-ring i{display:block;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--gold,#D1A63C);animation:pfBreath 18s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.settle-first .sf-ring i{animation:none}}
