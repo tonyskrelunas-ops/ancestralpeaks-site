@@ -1,5 +1,5 @@
 {
- "about": "THE FEATURED ROOM (test, 12/19/2026). Every two days one room opens to everyone. Dates are Arizona days, start and end both included; it switches itself at midnight Arizona. Tony: \"a featured room every two days\", \"there's stuff in the back that I really really like\". The back of the house first.",
+ "about": "THE FEATURED ROOM (test, 12/19/2026). Every two days one room opens to everyone. Dates are Arizona days, start and end both included; it switches itself at midnight Arizona. Tony: \"a featured room every two days\", \"there's stuff in the back that I really really like\". The back of the house first. Through Jan 31 the back of the house leads: Heal the Healer, the Listening Room, the games and the stories, with the Elders' Table, the films, the Song Room and the Grounding Room mixed in.",
  "rooms": [
   {
    "id": "2026-12-21-game-room",
@@ -68,6 +68,148 @@
    "href": "/listen/#notes",
    "img": "/media/welcome/welcome-crossings-poster-1920x1080.jpg",
    "line": "Ten short voice notes, about a minute each, for the moment you are in."
+  },
+  {
+   "id": "2027-01-04-heal-the-healer",
+   "start": "2027-01-04",
+   "end": "2027-01-05",
+   "room": "Heal the Healer",
+   "href": "/heal-the-healer/",
+   "img": "/heal-the-healer/loops/summit-sunrise-poster.jpg",
+   "line": "For the ones who look after everyone else. Come in and be cared for a while.",
+   "head": "Heal the Healer is open"
+  },
+  {
+   "id": "2027-01-06-song-room",
+   "start": "2027-01-06",
+   "end": "2027-01-07",
+   "room": "The Song Room",
+   "href": "/songs/",
+   "test": "/next/r/songs/",
+   "img": "/media/art/jp-cherry-720.jpg",
+   "line": "Sakura and the old Lithuanian rounds: sing and breathe, the best healing there is.",
+   "head": "The Song Room is open"
+  },
+  {
+   "id": "2027-01-08-story-room",
+   "start": "2027-01-08",
+   "end": "2027-01-09",
+   "room": "The Story Room",
+   "href": "/play/fireside/",
+   "img": "/play/fireside/scene-poster.jpg",
+   "line": "Sit with the elders a while. If the story is right, the medicine is carried.",
+   "head": "Stories by the fire"
+  },
+  {
+   "id": "2027-01-10-game-room",
+   "start": "2027-01-10",
+   "end": "2027-01-11",
+   "room": "The Game Room",
+   "href": "/play/",
+   "test": "/next/r/play/",
+   "img": "/media/img/fire-moon-800.jpg",
+   "line": "Games made over the centuries so a family can come together and laugh.",
+   "head": "The Game Room is open"
+  },
+  {
+   "id": "2027-01-12-listening-room",
+   "start": "2027-01-12",
+   "end": "2027-01-13",
+   "room": "The Listening Room",
+   "href": "/listen/",
+   "img": "/media/welcome/welcome-crossings-poster-1920x1080.jpg",
+   "line": "Every session and voice note, for the moment you are in.",
+   "head": "The Listening Room is open"
+  },
+  {
+   "id": "2027-01-14-grounding-room",
+   "start": "2027-01-14",
+   "end": "2027-01-15",
+   "room": "The Grounding Room",
+   "href": "/grounding/",
+   "test": "/next/r/grounding/",
+   "img": "/media/img/redwoods-1600.jpg",
+   "line": "Where are your feet right now? The ground, the sky, the birds, the wind and the water.",
+   "head": "The Grounding Room is open"
+  },
+  {
+   "id": "2027-01-16-heal-the-healer",
+   "start": "2027-01-16",
+   "end": "2027-01-17",
+   "room": "Heal the Healer",
+   "href": "/heal-the-healer/",
+   "img": "/media/world/alps-headlamps-1600.jpg",
+   "line": "For the ones who carry others: the guides are here for the long days.",
+   "head": "Heal the Healer is open"
+  },
+  {
+   "id": "2027-01-18-elders-table",
+   "start": "2027-01-18",
+   "end": "2027-01-19",
+   "room": "The Elders' Table",
+   "href": "/play/elders-table/",
+   "img": "/media/img/fire-circle-1600.jpg",
+   "line": "The banter, the jokes, a bit of pressure: that's where the healing is.",
+   "head": "The Elders' Table is open"
+  },
+  {
+   "id": "2027-01-20-story-room",
+   "start": "2027-01-20",
+   "end": "2027-01-21",
+   "room": "The Story Room",
+   "href": "/play/fireside/",
+   "img": "/media/img/fire-moon-1600.jpg",
+   "line": "Bedtime stories by the fire, with the elders' presence and the laughter that heals.",
+   "head": "Stories by the fire"
+  },
+  {
+   "id": "2027-01-22-listening-room",
+   "start": "2027-01-22",
+   "end": "2027-01-23",
+   "room": "The Listening Room",
+   "href": "/listen/",
+   "img": "/media/img/peaks-morning-1000.jpg",
+   "line": "The voice notes and the long sessions, ready when you are.",
+   "head": "The Listening Room is open"
+  },
+  {
+   "id": "2027-01-24-films",
+   "start": "2027-01-24",
+   "end": "2027-01-25",
+   "room": "Films from the books",
+   "href": "/films/",
+   "img": "/films/media/poster-hand-stone-1920.jpg",
+   "line": "The novels as short films."
+  },
+  {
+   "id": "2027-01-26-game-room",
+   "start": "2027-01-26",
+   "end": "2027-01-27",
+   "room": "The Game Room",
+   "href": "/play/crossing/",
+   "img": "/books/the-far-messengers/media/open-water.jpg",
+   "line": "The Crossing and the family tables: banter, teasing and good company.",
+   "head": "The Game Room is open"
+  },
+  {
+   "id": "2027-01-28-heal-the-healer",
+   "start": "2027-01-28",
+   "end": "2027-01-29",
+   "room": "Heal the Healer",
+   "href": "/heal-the-healer/",
+   "img": "/heal-the-healer/loops/summit-sunrise-poster.jpg",
+   "line": "For the ones who look after everyone. This room is for you.",
+   "head": "Heal the Healer is open"
+  },
+  {
+   "id": "2027-01-30-story-room",
+   "start": "2027-01-30",
+   "end": "2027-01-31",
+   "room": "The Story Room",
+   "href": "/play/fireside/",
+   "img": "/play/fireside/scene-poster.jpg",
+   "line": "Stories by the fire to close the month, and the laughter that heals.",
+   "head": "Stories by the fire"
   }
  ]
 }
