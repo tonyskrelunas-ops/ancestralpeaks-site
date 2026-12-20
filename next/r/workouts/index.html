@@ -146,6 +146,35 @@
 <meta name="robots" content="noindex, nofollow">
 <style>/* 12/19 Emma: the home's display face on every page title */
 .wk-hero h1{font-family:var(--display),"Bricolage Grotesque",system-ui,sans-serif!important;font-weight:800!important;letter-spacing:-.02em}</style>
+<style>/* THE WORKOUT ROOM IN FOUR AREAS (test, 12/19) */
+.wa-oldlede{display:none}
+.wa-settle{margin:.7rem 0 0;font-size:1.05rem;color:rgba(255,255,255,.82)}
+.wk-hero h1{max-width:14ch}
+#wkPick,.wk-jump,.wk-free{display:none!important}
+.wa{margin:0 0 8px}
+.wa-switch{display:flex;gap:6px;padding:5px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);width:max-content;max-width:100%;margin:6px 0 18px}
+.wa-switch button{appearance:none;border:0;border-radius:999px;padding:.65em 1.1em;min-height:44px;font:700 .95rem var(--text);color:#fff;background:transparent;cursor:pointer}
+.wa-switch button[aria-pressed="true"]{background:#D1A63C;color:#14110f}
+.wa-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 22px}
+.wa-now{display:flex;flex-direction:column;gap:6px;text-align:left;padding:16px;border-radius:16px;background:#1e1a17;border:1px solid rgba(209,166,60,.35);color:#fff;cursor:pointer;font:inherit}
+.wa-now .k{font-size:.8rem;font-weight:700;color:#F0D27F}
+.wa-now b{font-family:var(--display);font-weight:800;font-size:1.15rem;line-height:1.1}
+.wa-now span{font-size:.88rem;color:rgba(255,255,255,.7)}
+.wa-now .pl{width:40px;height:40px;border-radius:50%;border:2px solid #D1A63C;color:#D1A63C;display:grid;place-items:center;margin-bottom:4px}
+.wa-now .pl svg{width:16px;height:16px;fill:currentColor;margin-left:2px}
+.wa-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.wa-tile{appearance:none;display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;padding:16px;border-radius:18px;background:#1e1a17;border:1px solid rgba(255,255,255,.12);color:#fff;cursor:pointer;font:inherit;min-height:150px}
+.wa-tile[aria-pressed="true"]{border-color:#D1A63C;box-shadow:0 0 0 1px #D1A63C inset}
+.wa-tile svg{width:48px;height:48px;padding:5.5px;border-radius:14px;box-sizing:border-box;color:#D1A63C;background:rgba(209,166,60,.1);border:1px solid rgba(209,166,60,.28)}
+.wa-tile b{font-family:var(--display);font-weight:800;font-size:1.2rem;line-height:1.08}
+.wa-tile span{font-size:.86rem;color:rgba(255,255,255,.7)}
+.wa-area{margin-top:26px;scroll-margin-top:110px}
+.wa-area>h2{margin:0 0 4px}
+.wa-area>.wa-sub{margin:0 0 14px;color:rgba(255,255,255,.7)}
+.wa-area[hidden]{display:none}
+.wa-hide{display:none!important}
+@media (min-width:900px){.wa-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.wa-two{max-width:760px}}
+</style>
 </head>
 <body class="store wk">
 
@@ -156,8 +185,9 @@
   <video class="wk-film" muted loop playsinline preload="none" aria-hidden="true"></video>
   <div class="wk-in">
     <p class="wk-k">Ancestral Peaks · workouts</p>
-    <h1>The Push.</h1>
-    <p class="wk-lede">Music made for the feet, and a coach on the beat. Pick your length, press play, put the phone away, and go.</p>
+    <h1>What do you have in you today?</h1>
+    <p class="wa-settle">Settle yourself first, then do the work.</p>
+    <p class="wk-lede wa-oldlede">Music made for the feet, and a coach on the beat. Pick your length, press play, put the phone away, and go.</p>
   </div>
 </section>
 
@@ -502,5 +532,57 @@
 })();
 </script>
 <script src="/js/peaks-hosts.js?v=1209" defer></script>   <!-- 12/9: a host from the books, as on the home page -->
+<script>/* THE WORKOUT ROOM IN FOUR AREAS (test, 12/19): the cards are moved, never rebuilt. */
+(function(){
+  var main=document.querySelector('main'); if(!main) return;
+  var SVG=function(d){ return '<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>'; };
+  var IC={short:'<circle cx="16" cy="18" r="9"/><path d="M16 18l4-4M13 5h6M16 5v4"/>',
+          long:'<path d="M13 6L6 26M19 6l7 20M16 9v3M16 16v3M16 23v3"/>',
+          strength:'<path d="M11 13a5 5 0 0 1 10 0"/><path d="M9 13h14l1.5 4a8 8 0 0 1-17 0z"/><path d="M12 27h8"/>',
+          music:'<ellipse cx="16" cy="9" rx="10" ry="3.5"/><path d="M6 9v12c0 2 4.5 3.5 10 3.5s10-1.5 10-3.5V9"/><path d="M10 13l2 9M22 13l-2 9"/>'};
+  var cards=[].slice.call(main.querySelectorAll('.wk-card')).map(function(c){
+    var h=c; while(h&&!(h.tagName==='H2'&&h.id)) h=h.previousElementSibling;
+    var kind=h?h.id:'push', t=((c.querySelector('h3')||{}).textContent||'').trim();
+    var m=((c.querySelector('.wk-len')||{}).textContent||'0:00').split(':'), min=(+m[0])+(+m[1]||0)/60;
+    var music=kind==='music', strength=/Strength and Intervals|Iron/.test(t);
+    var area=music&&!/Iron/.test(t)?(min<20?'short':'long'):(strength?'strength':(min<20?'short':'long'));
+    if(music&&/Iron/.test(t)) area='strength';
+    if(/Out the Door/.test(t)) area='short';
+    c.classList.remove('wk-out');
+    return {el:c,t:t,min:min,music:music,area:area,door:/Out the Door/.test(t)};
+  });
+  cards.sort(function(a,b){ return (b.door-a.door)||(a.min-b.min); });
+  // the old sections' headings, bands and lines step aside (the cards themselves are moved below)
+  [].forEach.call(main.querySelectorAll('h2[id], .wk-band, .wk-sub, .wk-none'),function(e){ e.classList.add('wa-hide'); });
+  var A=[{id:'short',name:'Short',sub:'15 minutes or less'},{id:'long',name:'Long',sub:'30 minutes to an hour'},{id:'strength',name:'Strength and Intervals',sub:'The gym, the garage, the hard rounds'},{id:'music',name:'Music only',sub:'No voice, just the beat'}];
+  var hour=new Date().getHours(), pick=hour<11?/Out the Door/:(hour<17?/The Push · Drum$/:/The Night Run/);
+  var now=cards.filter(function(c){ return !c.music&&pick.test(c.t); })[0];
+  var box=document.createElement('div'); box.className='wa';
+  box.innerHTML='<div class="wa-switch" role="group" aria-label="With a coach, or music only"><button type="button" data-m="coach" aria-pressed="true">With a coach</button><button type="button" data-m="music" aria-pressed="false">Music only</button></div>'
+   +'<div class="wa-two"><button type="button" class="wa-now" id="waNow"><span class="pl"><svg viewBox="0 0 24 24"><path d="M7 4.8v14.4L18.8 12z"/></svg></span><span class="k">Just press play</span><b>'+(now?now.t:'')+'</b><span>'+(hour<11?'For this morning':hour<17?'For the middle of the day':'For this evening')+'</span></button>'
+   +'<button type="button" class="wa-now" id="waNew"><span class="pl"><svg viewBox="0 0 24 24"><path d="M7 4.8v14.4L18.8 12z"/></svg></span><span class="k">New this week</span><b>The Push · Intervals</b><span>30 min · arrives Monday</span></button></div>'
+   +'<div class="wa-tiles">'+A.map(function(a){ var n=cards.filter(function(c){ return a.id==='music'?c.music:(c.area===a.id&&!c.music); }).length;
+      return '<button type="button" class="wa-tile" data-a="'+a.id+'" aria-pressed="false">'+SVG(IC[a.id])+'<b>'+a.name+'</b><span>'+a.sub+' · '+n+'</span></button>'; }).join('')+'</div>';
+  var anchor=main.querySelector('.pk-host')||main.firstChild; main.insertBefore(box, anchor?anchor.nextSibling:null);
+  var areas={}; A.forEach(function(a){ var d=document.createElement('section'); d.className='wa-area'; d.id='wa-'+a.id; d.hidden=true; d.innerHTML='<h2>'+a.name+'</h2><p class="wa-sub">'+a.sub+'</p>'; areas[a.id]=d; });
+  var note=main.querySelector('.wk-note'); A.forEach(function(a){ main.insertBefore(areas[a.id], note||null); });
+  var mode='coach', open=null;
+  function draw(){
+    cards.forEach(function(c){ var home=open==='music'?(c.music?areas.music:null):(c.area===open&&(c.music===(mode==='music')||(c.area==='strength'&&mode==='music'&&!cards.some(function(x){return x.area==='strength'&&x.music;})))?areas[open]:null);
+      if(home){ home.appendChild(c.el); c.el.classList.remove('wa-hide'); } else c.el.classList.add('wa-hide'); });
+    A.forEach(function(a){ areas[a.id].hidden=(a.id!==open); });
+    [].forEach.call(box.querySelectorAll('.wa-tile'),function(t){ t.setAttribute('aria-pressed',String(t.getAttribute('data-a')===open)); });
+    [].forEach.call(box.querySelectorAll('.wa-switch button'),function(b){ b.setAttribute('aria-pressed',String(b.getAttribute('data-m')===(open==='music'?'music':mode))); });
+  }
+  box.addEventListener('click',function(e){
+    var t=e.target.closest('.wa-tile'), sw=e.target.closest('.wa-switch button');
+    if(t){ open=t.getAttribute('data-a'); if(open==='music') mode='music'; draw(); areas[open].scrollIntoView({behavior:'smooth',block:'start'}); return; }
+    if(sw){ mode=sw.getAttribute('data-m'); if(open==='music'&&mode==='coach') open='short'; if(mode==='music'&&!open) open='music'; draw(); return; }
+    if(e.target.closest('#waNow')&&now){ open=now.area; mode='coach'; draw(); now.el.scrollIntoView({behavior:'smooth',block:'center'}); var g=now.el.querySelector('.wk-go'); if(g) setTimeout(function(){ g.click(); },600); return; }
+    if(e.target.closest('#waNew')){ open='strength'; mode='coach'; draw(); areas.strength.scrollIntoView({behavior:'smooth',block:'start'}); }
+  });
+  draw();
+})();
+</script>
 </body>
 </html>
