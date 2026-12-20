@@ -951,6 +951,11 @@ AP.gate = function(){
   }
   // Tony's own pass, like tribeawaken.com/?member: open any page with ?member once on a device and it never asks there
   if (/[?&]member\b/.test(location.search)) { try { localStorage.setItem('ap.free', JSON.stringify({ name: 'Member', at: Date.now(), pass: true })); } catch (e) {} return; }
+  // 12/20, Tony: "we let them linger a bit longer in the featured room": in that day's featured room the sign-up waits two minutes
+  const here = Date.now(); let feat = false;
+  try { const q = (location.search.match(/[?&]fdate=(\d{4}-\d\d-\d\d)/) || [])[1], day = q || new Date(Date.now() - 7 * 36e5).toISOString().slice(0, 10);
+    fetch('/next/featured.json', { cache: 'no-cache' }).then(r => r.json()).then(j => { const f = (j.rooms || []).find(r => r.start <= day && day <= r.end); if (!f) return;
+      const p = location.pathname.replace(/\/+$/, '/'); if (p === f.href.split('#')[0] || (f.test && p === f.test)) feat = true; }).catch(() => {}); } catch (e) {}
   // the home page (11/10, Tony): the opening and the welcome film are free to watch; the 30 seconds start only once the
   // visitor has scrolled past the section after the welcome film. Every other page counts from the visitor's first page.
   const after = document.querySelector('#welcome-film + section');
@@ -970,7 +975,7 @@ AP.gate = function(){
     // 11/25: nor over someone filling in the First Light form on the home page
     if (document.activeElement && document.activeElement.closest && document.activeElement.closest('.fl-form')) return true;
     return [...document.querySelectorAll('video,audio')].some(m => !m.paused && !m.ended && !m.muted); } catch (e) { return false; } }
-  function due(){ if (busy()) { setTimeout(due, 3000); return; } show(); }
+  function due(){ if (feat && Date.now() - here < 120000) { setTimeout(due, 120000 - (Date.now() - here)); return; } if (busy()) { setTimeout(due, 3000); return; } show(); }
   function capture(){ return new Promise(res => { if (window.PeaksCapture) return res(window.PeaksCapture);
     const sc = document.createElement('script'); sc.src = AP.href('/js/peaks-capture.js?v=1125c'); sc.onload = () => res(window.PeaksCapture || null); sc.onerror = () => res(null); document.head.appendChild(sc); }); }
   function show(){

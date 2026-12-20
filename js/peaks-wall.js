@@ -14,7 +14,12 @@
   if (get('ap.free') || get('ap.member') || get('ap.free.ended')) return;
   var first = Date.now(); try { var f = +ls.getItem('ap.first'); if (f) first = f; else ls.setItem('ap.first', String(first)); } catch (e) {}
   function busy() { try { return Array.prototype.some.call(d.querySelectorAll('video,audio'), function (m) { return !m.paused && !m.ended && !m.muted; }); } catch (e) { return false; } }
-  function due() { if (get('ap.free') || get('ap.member')) return; if (busy()) { setTimeout(due, 3000); return; } show(); }
+  // 12/20, Tony: "we let them linger a bit longer in the featured room": in that day's featured room the sign-up waits two minutes
+  var here = Date.now(), feat = false;
+  try { var q = (location.search.match(/[?&]fdate=(\d{4}-\d\d-\d\d)/) || [])[1], day = q || new Date(Date.now() - 7 * 36e5).toISOString().slice(0, 10);
+    fetch('/next/featured.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) { var f = (j.rooms || []).filter(function (r) { return r.start <= day && day <= r.end; })[0]; if (!f) return;
+      var p = location.pathname.replace(/\/+$/, '/'); if (p === f.href.split('#')[0] || (f.test && p === f.test)) feat = true; }).catch(function () {}); } catch (e) {}
+  function due() { if (get('ap.free') || get('ap.member')) return; if (feat && Date.now() - here < 120000) { setTimeout(due, 120000 - (Date.now() - here)); return; } if (busy()) { setTimeout(due, 3000); return; } show(); }
   setTimeout(due, Math.max(0, WAIT - (Date.now() - first)));
   function capture() { return new Promise(function (res) { if (window.PeaksCapture) return res(window.PeaksCapture);
     var sc = d.createElement('script'); sc.src = '/js/peaks-capture.js?v=1125c'; sc.onload = function () { res(window.PeaksCapture || null); }; sc.onerror = function () { res(null); }; d.head.appendChild(sc); }); }
