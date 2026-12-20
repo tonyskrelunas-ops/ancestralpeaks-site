@@ -146,13 +146,19 @@
 #sCF:not(.ar-on){display:none!important}
 #sFM:not(.ar-on){display:none!important}
 </style>
+<style>/* 12/19 night: thanks to the land, the ancestors and the far messengers, small, under the header */
+.ack-top{position:absolute;left:0;right:0;top:118px;z-index:3;margin:0;padding:0 var(--gutter,20px);text-align:center;font:500 .8rem/1.45 var(--text,Figtree,sans-serif);color:rgba(240,210,127,.88);text-shadow:0 1px 10px rgba(0,0,0,.75);pointer-events:none;text-wrap:balance}
+.ack-host{position:relative}
+@media (min-width:900px){.ack-top{top:96px;font-size:.86rem}}
+</style>
 </head>
 <body>
 
 <header data-ap-nav data-active="/books/" data-menu-image="/media/img/oakcreek-rim-1000.jpg"></header>
 
 <!-- ARRIVAL: his Oak Creek water, and the three books standing in it -->
-<section class="hero" id="top" data-scene="creek" data-scene-label="the creek">
+<section class="hero ack-host" id="top" data-scene="creek" data-scene-label="the creek">
+<p class="ack-top">With thanks to the land, the ancestors who lived here before us, and the far messengers of the past. May they guide and lift us this day.</p>
   <div class="bg">
     <div class="ap-loop" data-src="/media/video/v-pebbles.mp4" data-poster="/media/video/v-pebbles-poster.jpg"></div>
     <canvas class="ap-particles" data-kind="ripples" data-n="6" data-opacity=".55"></canvas>

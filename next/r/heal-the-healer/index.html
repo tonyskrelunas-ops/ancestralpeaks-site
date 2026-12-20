@@ -59,13 +59,19 @@ img.hh-art{object-fit:contain!important;background:#F1E6D0!important;padding:10p
 /* 12/19 night: the parts stay folded from the first moment, on any line */
 #now:not(.la-on),#line:not(.la-on),#who:not(.la-on),#day:not(.la-on),#hhfree:not(.la-on),#rest:not(.la-on),#five:not(.la-on),#keeper:not(.la-on),#members:not(.la-on){display:none!important}
 </style>
+<style>/* 12/19 night: thanks to the land, the ancestors and the far messengers, small, under the header */
+.ack-top{position:absolute;left:0;right:0;top:118px;z-index:3;margin:0;padding:0 var(--gutter,20px);text-align:center;font:500 .8rem/1.45 var(--text,Figtree,sans-serif);color:rgba(240,210,127,.88);text-shadow:0 1px 10px rgba(0,0,0,.75);pointer-events:none;text-wrap:balance}
+.ack-host{position:relative}
+@media (min-width:900px){.ack-top{top:96px;font-size:.86rem}}
+</style>
 </head>
 <body class="store coach hh">
 
 <header data-ap-nav data-active="/heal-the-healer/" data-menu-image="/media/world/alps-headlamps-1100.jpg"></header>
 
 <!-- HIS OWN WORDS FIRST: headlamps in the dark -->
-<section class="arrive coach-top hh-top" id="top">
+<section class="arrive coach-top hh-top ack-host" id="top">
+<p class="ack-top">With thanks to the land, the ancestors who lived here before us, and the far messengers of the past. May they guide and lift us this day.</p>
   <div class="film"><picture>
     <source type="image/webp" srcset="/media/world/alps-headlamps-1100.webp 1100w, /media/world/alps-headlamps-1600.webp 1600w" sizes="100vw">
     <img src="/media/world/alps-headlamps-1600.jpg" srcset="/media/world/alps-headlamps-1100.jpg 1100w, /media/world/alps-headlamps-1600.jpg 1600w" sizes="100vw" alt="Headlamps coming down the Swiss Alps before dawn." style="object-position:50% 58%" fetchpriority="high">

@@ -191,12 +191,18 @@
 .wa-now>.ph img{width:100%;height:100%;object-fit:contain;display:block;padding:6px 8px 4px;box-sizing:border-box}
 .wa-now>.pl{position:relative;margin-top:-26px;background:#1e1a17}
 </style>
+<style>/* 12/19 night: thanks to the land, the ancestors and the far messengers, small, under the header */
+.ack-top{position:absolute;left:0;right:0;top:118px;z-index:3;margin:0;padding:0 var(--gutter,20px);text-align:center;font:500 .8rem/1.45 var(--text,Figtree,sans-serif);color:rgba(240,210,127,.88);text-shadow:0 1px 10px rgba(0,0,0,.75);pointer-events:none;text-wrap:balance}
+.ack-host{position:relative}
+@media (min-width:900px){.ack-top{top:96px;font-size:.86rem}}
+</style>
 </head>
 <body class="store wk">
 
 <header data-ap-nav data-active="/workouts/" data-menu-image="/media/img/oakcreek-rim-2000.jpg"></header>
 
-<section class="wk-hero">
+<section class="wk-hero ack-host">
+<p class="ack-top">With thanks to the land, the ancestors who lived here before us, and the far messengers of the past. May they guide and lift us this day.</p>
   <picture class="wk-room"><source media="(max-aspect-ratio: 3/4)" srcset="/workouts/img/room-tall-1080.jpg"><source media="(max-width: 1200px)" srcset="/workouts/img/room-wide-1600.jpg"><img src="/workouts/img/room-wide-2400.jpg" alt="A training room of pale wood and tatami mats, a samurai's armor seated by a wall of glass, and mountains in morning mist beyond it" fetchpriority="high" decoding="async"></picture>
   <video class="wk-film" muted loop playsinline preload="none" aria-hidden="true"></video>
   <div class="wk-in">

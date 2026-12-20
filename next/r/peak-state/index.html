@@ -99,15 +99,21 @@
  .ps-listen .play{background:conic-gradient(#D1A63C calc(var(--p,0)*1turn),rgba(209,166,60,.5) 0)!important}
  a.btn.earth[href$="begin/?for=morning"]{background:#f6f1ea!important;color:#14110f!important;border-color:#f6f1ea!important}
 }</style>
+<style>/* 12/19 night: thanks to the land, the ancestors and the far messengers, small, under the header */
+.ack-top{position:absolute;left:0;right:0;top:118px;z-index:3;margin:0;padding:0 var(--gutter,20px);text-align:center;font:500 .8rem/1.45 var(--text,Figtree,sans-serif);color:rgba(240,210,127,.88);text-shadow:0 1px 10px rgba(0,0,0,.75);pointer-events:none;text-wrap:balance}
+.ack-host{position:relative}
+@media (min-width:900px){.ack-top{top:96px;font-size:.86rem}}
+</style>
 </head>
 <body class="ps-page">
 
 <header data-ap-nav data-active="/peak-state/"></header>
 
-<section class="ps" id="top">
+<section class="ps ack-host" id="top">
+<p class="ack-top">With thanks to the land, the ancestors who lived here before us, and the far messengers of the past. May they guide and lift us this day.</p>
   <div class="bg">
-    <img src="/media/next/family-toward-loop-poster.jpg" alt="" fetchpriority="high">
-    <video id="loop" muted loop playsinline preload="none" poster="/media/next/family-toward-loop-poster.jpg" aria-label="A family running toward you on a mountain trail at blue hour, headlamps lit"></video>
+    <img src="/heal-the-healer/loops/summit-sunrise-poster.jpg" alt="" fetchpriority="high">
+    <video id="loop" muted loop playsinline preload="none" poster="/heal-the-healer/loops/summit-sunrise-poster.jpg" aria-label="A man at rest on a summit above the clouds at sunrise"></video>
   </div>
   <div class="in">
     <p class="k">Free · a four-minute film</p>
@@ -265,7 +271,7 @@ AP.init();
   var save = navigator.connection && navigator.connection.saveData;
   if (!calm && !save && 'IntersectionObserver' in window) {
     new IntersectionObserver(function(es){ es.forEach(function(e){
-      if (e.isIntersecting) { if (!loop.src) loop.src = '/media/next/family-toward-loop.mp4'; loop.play().catch(function(){}); } else loop.pause();
+      if (e.isIntersecting) { if (!loop.src) loop.src = '/heal-the-healer/loops/summit-sunrise.mp4'; loop.play().catch(function(){}); } else loop.pause();
     }); }).observe(loop);
   }
 })();

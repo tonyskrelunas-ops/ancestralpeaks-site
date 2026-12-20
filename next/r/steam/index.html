@@ -63,12 +63,19 @@
 .st .care{margin-top:2rem;padding:14px 16px;border-radius:14px;background:#1e1a17;border:1px solid rgba(209,166,60,.35)}
 .st a{color:#F0D27F}
 </style>
+<style>/* 12/19 night: thanks to the land, the ancestors and the far messengers, small, under the header */
+.ack-top{position:absolute;left:0;right:0;top:118px;z-index:3;margin:0;padding:0 var(--gutter,20px);text-align:center;font:500 .8rem/1.45 var(--text,Figtree,sans-serif);color:rgba(240,210,127,.88);text-shadow:0 1px 10px rgba(0,0,0,.75);pointer-events:none;text-wrap:balance}
+.ack-host{position:relative}
+@media (min-width:900px){.ack-top{top:96px;font-size:.86rem}}
+main.st>.ack-top{position:static;padding:0 var(--gutter,20px) 6px;text-shadow:none;color:rgba(240,210,127,.88)!important}   /* the guide has no picture at the top: the line sits in the flow, above its title */
+</style>
 </head>
 <body class="store steam">
 
 <header data-ap-nav data-active="/heal-the-healer/" data-menu-image="/media/img/fire-moon-1600.jpg"></header>
 
-<main class="st" id="top">
+<main class="st ack-host" id="top">
+<p class="ack-top">With thanks to the land, the ancestors who lived here before us, and the far messengers of the past. May they guide and lift us this day.</p>
  <div class="st-in">
   <p class="k">A guide for the steam</p>
   <h1>The Steam.</h1>
