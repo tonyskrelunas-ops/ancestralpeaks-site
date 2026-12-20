@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Stored for later · Tony</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Figtree:wght@400;600;700&display=swap">
+<style>
+/* Tony's private shelf (12/19 evening): "we can even replace and store some of the current stuff for future unveiling", "store then where i can
+   see them", "Maybe on my private page". Unlinked and noindex. Nothing here is taken off the site: these are PROPOSED until his OK on the list. */
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#14110f;color:#f6f1ea;font:17px/1.55 Figtree,"Helvetica Neue",Arial,sans-serif;padding:max(28px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) 60px max(18px,env(safe-area-inset-left))}
+main{max-width:760px;margin:0 auto}
+h1{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(2.2rem,9vw,3.2rem);line-height:1.02;margin:.2rem 0 .6rem;letter-spacing:-.02em}
+.k{color:#F0D27F;font-weight:700;font-size:.95rem;margin:0}
+.lede{color:rgba(246,241,234,.78);margin:0 0 26px}
+.it{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center;padding:14px 0;border-top:1px solid rgba(246,241,234,.12)}
+.it img{width:96px;height:72px;object-fit:cover;border-radius:12px;background:#2a221a}
+.it b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.2rem;line-height:1.1}
+.it span{display:block;font-size:.9rem;color:rgba(246,241,234,.72);margin-top:3px}
+.it .tag{display:inline-block;margin-top:6px;font-size:.78rem;font-weight:700;color:#14110f;background:#D1A63C;border-radius:999px;padding:.15em .6em}
+.it a{display:inline-flex;align-items:center;gap:.4em;margin-top:8px;color:#F0D27F;font-weight:700;text-decoration:none;min-height:36px}
+.note{margin-top:28px;font-size:.92rem;color:rgba(246,241,234,.7)}
+</style>
+</head>
+<body>
+<main>
+  <p class="k">Your private shelf</p>
+  <h1>Stored for later.</h1>
+  <p class="lede">Pieces that can step aside to make room for the new ones, kept whole with their art and their words, to be unveiled later as new. Each plays where it lives now. Nothing comes off the site until you say yes to this exact list.</p>
+  <div id="list"></div>
+  <p class="note">Proposed on Saturday, December 19, 2026. The first four step aside only when their new versions go live: the same piece, grounded, with a teaching and the thanks.</p>
+</main>
+<script>
+{
+const S=[
+ ['Rain in the Mountains of Japan','A mountain river in the Japanese Alps. Its new version opens with grounding and a Japanese teaching.','/journey-west/img/sound/place-japan-800.jpg','/journey-west/','Steps aside when its remix goes live'],
+ ['The Baltic Shore','Small waves on the Baltic shore and wind in the pines. Its new version carries a Lithuanian teaching.','/journey-west/img/sound/place-baltic-800.jpg','/journey-west/','Steps aside when its remix goes live'],
+ ['The Forest Walk','Forest bathing, as Japan names it. Its new version is grounded and closes with the thanks and the breath.','/media/img/peaks-trail-1100.jpg','/journey-west/','Steps aside when its remix goes live'],
+ ['Morning Water, as it is today','The free gift. Its new version adds the thanks and the quiet before its breath.','/media/img/flagstaff-waterfall-photo-800.jpg','/listen/','Steps aside when its remix goes live'],
+ ['The Eagle Journey, the Long Flight','Nalu guides the whole flight. It overlaps The Eagle Journey.','/journey-west/img/sound/sess-long-flight-1200.jpg','/journey-west/','Proposed'],
+ ['The Full Crossing','Your own long work, the deep end of the journey. It overlaps The Whole Crossing.','/media/img/corn-sunset-900.jpg','/journey-west/','Proposed'],
+ ['Grateful for What Is','Six rounds on the drum. It overlaps The Abundance Meditation and A Sound Bath for Abundance.','/media/img/corn-sunset-900.jpg','/journey-west/','Proposed'],
+ ['Embers and Stars','The fire low and far water. It overlaps The Drum and the Land; a good winter unveiling.','/media/img/fire-moon-800.jpg','/journey-west/','Proposed']];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('list').innerHTML=S.map(s=>`<div class="it"><img src="${esc(s[2])}" alt="" loading="lazy"><div><b>${esc(s[0])}</b><span>${esc(s[1])}</span><span class="tag">${esc(s[4])}</span><br><a href="${esc(s[3])}">Play it where it lives &rarr;</a></div></div>`).join('');
+}
+</script>
+</body>
+</html>
