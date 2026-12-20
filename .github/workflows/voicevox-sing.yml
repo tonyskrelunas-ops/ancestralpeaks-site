@@ -1,0 +1,32 @@
+# VOICEVOX singing test (12/19/2026). Tony: "Create a voice", "Or cant we use a cloud version". Runs the official VOICEVOX engine
+# (Docker, CPU) on GitHub's servers, sings the old free melodies with Namine Ritsu, and returns only the finished audio as the
+# run's artifact. Runs on pushes to the voicevox-sing branch only; nothing here touches the site or its publish.
+name: VOICEVOX sing (test)
+on:
+  push:
+    branches: [voicevox-sing]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/voicevox
+          sparse-checkout-cone-mode: false
+      - name: Start the VOICEVOX engine
+        run: |
+          docker run -d --name vv -p 50021:50021 voicevox/voicevox_engine:cpu-latest
+          for i in $(seq 1 90); do curl -sf localhost:50021/version && break; sleep 5; done
+          echo; curl -s localhost:50021/singers | head -c 2000
+      - name: Sing
+        run: python3 .github/voicevox/sing.py
+      - name: Make phone-size copies
+        run: for f in out/*.wav; do ffmpeg -loglevel error -y -i "$f" -b:a 192k "${f%.wav}.mp3"; done; ls -la out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voicevox-samples
+          path: out/
