@@ -7,7 +7,7 @@ def get(p): return json.load(urllib.request.urlopen(E + p))
 def post(p, body, raw=False):
     r = urllib.request.urlopen(urllib.request.Request(E + p, data=json.dumps(body).encode(), headers={'Content-Type': 'application/json'}, method='POST'))
     return r.read() if raw else json.load(r)
-VOICES = {'ritsu': ('波音リツ', 3009), 'ryusei': ('青山龍星', 3084), 'himari': ('冥鳴ひまり', 3014), 'tsumugi': ('春日部つむぎ', 3008)}
+VOICES = {'ritsu': ('波音リツ', 3009), 'himari': ('冥鳴ひまり', 3014), 'tsumugi': ('春日部つむぎ', 3008), 'suzumatsu': ('雀松朱司', 3052), 'kigashima': ('麒ヶ島宗麟', 3053), 'kurono': ('玄野武宏', 3011), 'kenzaki': ('剣崎雌雄', 3021), 'jii': ('ちび式じい', 3042)}
 singers = get('/singers')
 for key, (name, sid) in VOICES.items():
     sp = [s for s in singers if s['name'] == name][0]
@@ -34,12 +34,13 @@ L = {1: [(A4,'さ',1),(A4,'く',1),(B4,'ら',2),(A4,'さ',1),(A4,'く',1),(B4,'�
      5: [(E4,'に',1),(C4,'お',1),(E4,'い',1),(F4,'ぞ',1),(E4,'い',1),(E4,'ず',.5),(C4,'う',.5),(B3,'る',2)],
      6: [(A4,'い',1),(A4,'ざ',1),(B4,'や',2),(A4,'い',1),(A4,'ざ',1),(B4,'や',2)],
      7: [(E4,'み',1),(F4,'に',1),(B4,'ゆ',.5),(A4,'う',.5),(F4,'か',1),(E4,'ん',4)]}
-for i, seq in L.items():
-    sing('sakura-L%d-ritsu' % i, seq, 66, 'ritsu')
-    sing('sakura-L%d-ryusei' % i, seq, 66, 'ryusei', shift=-12)
-    sing('sakura-L%d-hum' % i, [(k, 'ん', b) for k, l, b in seq], 60, 'ritsu')
-    sing('sakura-L%d-ritsu-slow' % i, seq, 50, 'ritsu')            # long, slow and calm, near a resting heart
-    sing('sakura-L%d-ryusei-slow' % i, seq, 50, 'ryusei', shift=-12)
+for i, seq in L.items():                 # this run: a woman's answer (Himari) and the candidate men, each an octave down
+    sing('sakura-L%d-himari' % i, seq, 66, 'himari')
+    sing('sakura-L%d-himari-slow' % i, seq, 50, 'himari')
+    for man in ('suzumatsu', 'kigashima', 'kurono', 'kenzaki', 'jii'):
+        try: sing('sakura-L%d-%s' % (i, man), seq, 66, man, shift=-12)
+        except Exception as e: print('could not sing', man, e)
+raise SystemExit(0)
 # a sutartine: sadūto (sa-du-to) and tatato, the parts a second apart, and a third voice on lylio
 DU = 'どぅ'
 try: post('/sing_frame_audio_query?speaker=%d' % TEACHER, {'notes': notes([(67, DU, 1)], 96)})
