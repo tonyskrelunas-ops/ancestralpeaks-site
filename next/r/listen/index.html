@@ -460,5 +460,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   setTimeout(function(){ draw(); art(); show(); },1600);
 })();
 </script>
+<script>/* la-darkbar: the header stays dark over the night tile band (12/19) */
+(function(){ var h=document.querySelector('[data-ap-nav]'), b=document.getElementById('la'); if(!h||!b) return;
+  function f(){ var r=b.getBoundingClientRect(), y=h.getBoundingClientRect().bottom||70; if(r.top<=y&&r.bottom>=y) h.classList.remove('on-light'); }
+  addEventListener('scroll',function(){ requestAnimationFrame(f); },{passive:true}); setInterval(f,600); })();
+</script>
 </body>
 </html>

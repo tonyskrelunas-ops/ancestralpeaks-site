@@ -52,6 +52,10 @@
 .la-hide{display:none!important}
 @media (min-width:900px){.la-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.la-big{max-width:760px}}
 </style>
+<style>/* the six guides wear his engravings in place of photographs (Tony: "No i dont want pics") */
+img.hh-art{object-fit:contain!important;background:#F1E6D0!important;padding:10px;box-sizing:border-box}
+.hh-artwrap video{display:none!important}
+</style>
 </head>
 <body class="store coach hh">
 
@@ -269,6 +273,22 @@
   });
   show();
 })();
+</script>
+<script>/* the six guides in his engravings (test, 12/19) */
+(function(){
+  var M={'dark-trail':'g1-dawn','fog-trail':'g2-oak','runner-headlamps':'g3-runner_mesa','summit-sunrise':'g4-runner_ridge','snow-steps':'g5-bridge','night-headlamps':'g6-three_fires','blue-hour-trail':'g1-dawn'};
+  function art(k){ return '/heal-the-healer/img/art/'+M[k]+'-720.jpg'; }
+  function swap(){
+    [].forEach.call(document.querySelectorAll('#now img, #pieces img, #dayStrip img'),function(im){ if(im.classList.contains('hh-art')) return; var u=(im.getAttribute('src')||'')+' '+(im.getAttribute('srcset')||''); for(var k in M){ if(u.indexOf(k)>=0){ im.removeAttribute('srcset'); im.src=art(k); im.classList.add('hh-art'); if(im.parentNode) im.parentNode.classList.add('hh-artwrap'); return; } } });
+    [].forEach.call(document.querySelectorAll('#now video, #pieces video'),function(v){ if(v.dataset.hhArt) return; var u=(v.getAttribute('src')||'')+' '+(v.getAttribute('poster')||'')+' '+(v.dataset.src||''); for(var k in M){ if(u.indexOf(k)>=0){ v.dataset.hhArt='1'; try{ v.pause(); }catch(e){} var im=document.createElement('img'); im.className='hh-art'; im.alt=''; im.src=art(k); im.style.cssText='position:absolute;inset:0;width:100%;height:100%'; if(v.parentNode){ v.parentNode.classList.add('hh-artwrap'); if(getComputedStyle(v.parentNode).position==='static') v.parentNode.style.position='relative'; v.parentNode.insertBefore(im,v); } return; } } });
+  }
+  swap(); new MutationObserver(swap).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
+<script>/* la-darkbar: the header stays dark over the night tile band (12/19) */
+(function(){ var h=document.querySelector('[data-ap-nav]'), b=document.getElementById('la'); if(!h||!b) return;
+  function f(){ var r=b.getBoundingClientRect(), y=h.getBoundingClientRect().bottom||70; if(r.top<=y&&r.bottom>=y) h.classList.remove('on-light'); }
+  addEventListener('scroll',function(){ requestAnimationFrame(f); },{passive:true}); setInterval(f,600); })();
 </script>
 </body>
 </html>
