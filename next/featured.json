@@ -1,5 +1,5 @@
 {
- "about": "THE FEATURED ROOM (test, 12/19/2026). Every two days one room opens to everyone. Dates are Arizona days, start and end both included; it switches itself at midnight Arizona. Tony: \"a featured room every two days\", \"there's stuff in the back that I really really like\". The back of the house first. Through Jan 31 the back of the house leads: Heal the Healer, the Listening Room, the games and the stories, with the Elders' Table, the films, the Song Room and the Grounding Room mixed in.",
+ "about": "THE FEATURED ROOM (test, 12/19/2026). Every two days one room opens to everyone. Dates are Arizona days, start and end both included; it switches itself at midnight Arizona. Tony: \"a featured room every two days\", \"there's stuff in the back that I really really like\". The back of the house first. Through Jan 31 the back of the house leads: Heal the Healer, the Listening Room, the games and the stories, with the films, the Song Room and the Grounding Room mixed in. 12/20 Tony: \"Game room we dont share the native 10\", \"It's only for paid\": the Elders' Table (Native 10) is never featured or named here.",
  "rooms": [
   {
    "id": "2026-12-20-song-room",
@@ -20,7 +20,7 @@
    "href": "/play/crossing/",
    "test": "/play/",
    "img": "/media/img/fire-moon-800.jpg",
-   "line": "The family tables, the Elders' Table and The Crossing: banter, teasing and good company.",
+   "line": "The Crossing, Koi-Koi and a Lithuanian evening: banter, teasing and good company.",
    "head": "The Game Room is open",
    "card": "Play The Crossing in full, free through Tuesday."
   },
@@ -154,14 +154,15 @@
    "head": "Heal the Healer is open"
   },
   {
-   "id": "2027-01-18-elders-table",
+   "id": "2027-01-18-song-room",
    "start": "2027-01-18",
    "end": "2027-01-19",
-   "room": "The Elders' Table",
-   "href": "/play/elders-table/",
-   "img": "/media/img/fire-circle-1600.jpg",
-   "line": "The banter, the jokes, a bit of pressure: that's where the healing is.",
-   "head": "The Elders' Table is open"
+   "room": "The Song Room",
+   "href": "/songs/",
+   "test": "/next/r/songs/",
+   "img": "/media/art/jp-cherry-720.jpg",
+   "line": "Old songs of Japan and Lithuania to sing and breathe, together.",
+   "head": "The Song Room is open"
   },
   {
    "id": "2027-01-20-story-room",
@@ -199,7 +200,7 @@
    "room": "The Game Room",
    "href": "/play/crossing/",
    "img": "/books/the-far-messengers/media/open-water.jpg",
-   "line": "The Crossing and the family tables: banter, teasing and good company.",
+   "line": "The Crossing and Open Water: banter, teasing and good company.",
    "head": "The Game Room is open"
   },
   {
