@@ -78,7 +78,10 @@
     if (hh>-1) rooms.splice(hh+1,0,steam); else rooms.push(steam); })();
   // 12/19 Tony: "We also need to guide how the icon can be on their phone": the guide sits in the menu beside Home and Membership
   rooms.push({ href: '/next/phone/', label: 'Put Peaks on your phone', group: 'Home and membership', bar: false, ic: 'home', desc: 'Three taps, and Peaks sits on your home screen like an app.' });   // GO-LIVE: '/phone/'
-  AP.pages = doors.concat(rooms);
+  // 12/20: Home at the very top of the menu too, so a reader who never taps the mark still finds it; it leaves the foot group
+  rooms = rooms.filter(function(r){ return r.href !== '/'; });
+  var homeTile = { href: DOORS.home, label: 'Home', group: '', bar: false, ic: 'home', desc: 'The front door.' };
+  AP.pages = [homeTile].concat(doors, rooms);
 
   // the laptop bar: "Start free" on the right, More in place of Menu, and the mark leads home
   var nav = AP.nav;
@@ -106,11 +109,16 @@
     if (document.querySelector('.ap-thumb') || !document.querySelector('[data-ap-nav]')) return;
     var active = document.querySelector('[data-ap-nav]').dataset.active || '', I = AP.icons || {};
     var member = AP.who && AP.who().kind === 'member';
-    var items = [[DOORS.story, 'The Story', I.journey], [DOORS.change, 'For You', I.mountain], [DOORS.practice, 'Start Free', I.practice, 'join'],
+    var items = [[DOORS.home, 'Home', I.home], [DOORS.story, 'The Story', I.journey], [DOORS.change, 'For You', I.mountain], [DOORS.practice, 'Start Free', I.practice, 'join'],
                  [DOORS.tools, 'Sessions', I.listen], [DOORS.join, 'Join', I.key, 'key']];
-    var bar = document.createElement('nav'); bar.className = 'ap-thumb ap-doors-bar'; bar.setAttribute('aria-label', 'The four doors');
+    var bar = document.createElement('nav'); bar.className = 'ap-thumb ap-doors-bar six'; bar.setAttribute('aria-label', 'Home and the four doors');
     bar.innerHTML = items.map(function(x){ return '<a href="' + AP.href(x[0]) + '"' + (x[0] === active ? ' aria-current="page"' : '') + (x[3] ? ' class="' + x[3] + '"' : '') + '>' + (x[2] || '') + '<span>' + x[1] + '</span></a>'; }).join('');
-    bar.style.gridTemplateColumns = 'repeat(5,minmax(0,1fr))';
+    bar.style.gridTemplateColumns = 'repeat(6,minmax(0,1fr))';
+    if (!document.getElementById('ap-six')) { var sx = document.createElement('style'); sx.id = 'ap-six';   // six tabs: every label on one line, every tap at least 44px, down to 320px
+      sx.textContent = '.ap-thumb.ap-doors-bar.six a{white-space:nowrap;min-width:0}'
+        + '@media (max-width:420px){.ap-thumb.ap-doors-bar.six{padding:5px 4px;gap:0}.ap-thumb.ap-doors-bar.six a{font-size:.6rem;letter-spacing:-.01em;min-height:46px}.ap-thumb.ap-doors-bar.six svg{width:19px;height:19px}}'
+        + '@media (max-width:350px){.ap-thumb.ap-doors-bar.six{width:calc(100vw - 12px)}.ap-thumb.ap-doors-bar.six a{font-size:.56rem;letter-spacing:-.02em}}';
+      document.head.appendChild(sx); }
     document.body.appendChild(bar); document.documentElement.classList.add('has-thumb');
     // on a page that opens with a film ([data-bar-wait] on the opening), the bar waits for the first scroll, so the opening holds one button
     // on a laptop-width screen the header already holds the menu, so the floating bar waits for the first scroll on every page (it sat on the first heading)
