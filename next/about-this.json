@@ -869,5 +869,21 @@
   "from": "Sakura, Sakura, a traditional Japanese song from the Edo period, sung for the cherry blossoms of spring. Sung here by VOICEVOX:麒ヶ島宗麟 and VOICEVOX:冥鳴ひまり, over a real recording of the night fields of Ina, in Japan.",
   "values": "rest, togetherness, letting go",
   "science": ""
+ },
+ "Sōran-bushi · sing and breathe": {
+  "room": "The Song Room",
+  "does": "About nine minutes: the thanks and a moment of quiet, the earth's heartbeat, then the refrain of the fishermen's song learned in two halves, the call and the answer. Then you sing with the crew, breathing in as you reach and singing as you pull; then you lead the call and the crew answers; then everyone together, rest, and thanks.",
+  "from": "Sōran-bushi is the work song of the herring fishermen of Hokkaido, sung as they hauled in the nets; the refrain here follows the score in the Japanese encyclopedia. Sung by VOICEVOX:麒ヶ島宗麟, VOICEVOX:雀松朱司, VOICEVOX:玄野武宏, VOICEVOX:冥鳴ひまり and VOICEVOX:波音リツ.",
+  "values": "working together, rhythm, strength shared",
+  "opens": "Sing it together: these songs are best sung grounded, well fed, and together with family and friends.",
+  "science": "In Pearce, Launay and Dunbar 2015 (Royal Society Open Science), adults in singing classes grew close to each other faster than those in crafts or creative writing classes."
+ },
+ "Lylio · a sutartinė round": {
+  "room": "The Song Room",
+  "does": "About nine minutes: the thanks and a moment of quiet, the earth's heartbeat, then two voices of a sutartinė learned on the old word lylio, and the round: the voices come in a bar apart, then all at once, then softer so you carry it. Rest in the quiet, and thanks.",
+  "from": "Sutartinės, the many-voiced songs of northeast Lithuania, sung mostly by women; lylio is one of their old refrain words. Sung here by VOICEVOX:波音リツ, VOICEVOX:冥鳴ひまり and VOICEVOX:春日部つむぎ, over a real cuckoo in the forest.",
+  "values": "agreement, harmony, listening",
+  "opens": "Sing it together: these songs are best sung grounded, well fed, and together with family and friends.",
+  "science": "In Kreutz et al. 2004 (Journal of Behavioral Medicine), an hour of choir singing raised secretory immunoglobulin A, a marker of immune defence, and lifted mood; listening to the same music did not raise it."
  }
 }
