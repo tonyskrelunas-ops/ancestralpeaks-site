@@ -196,5 +196,6 @@ setInterval(function(){var f=first();b.classList.toggle('on',!!(f&&f.getAttribut
 function go(){document.querySelectorAll('#coachRows .srow').forEach(function(r){if(r.querySelector('.tx .len'))return;var d=r.querySelector('.th .dur'),h=r.querySelector('.tx h3');if(d&&h){var s=document.createElement('span');s.className='len';s.textContent=d.textContent.replace(/\s+/g,' ').trim();h.after(s)}})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();setTimeout(go,1500)})();</script>
 <script src="/next/r/touches.js?v=2" defer></script>
+<script src="/next/r/about.js?v=1" defer></script>
 </body>
 </html>
