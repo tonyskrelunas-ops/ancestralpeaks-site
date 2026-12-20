@@ -24,8 +24,13 @@ jobs:
           echo; curl -s localhost:50021/singers | head -c 2000
       - name: Sing
         run: python3 .github/voicevox/sing.py
+      - name: Small copies to bring home (the Mac is on a phone's line)
+        if: always()
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          mkdir -p small && for f in out/*.wav; do ffmpeg -loglevel error -y -i "$f" -ac 1 -b:a 96k "small/$(basename "${f%.wav}").mp3"; done; ls -la small
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: voicevox-samples
-          path: out/
+          name: voicevox-small
+          path: small/
