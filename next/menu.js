@@ -31,7 +31,7 @@
     { href: DOORS.story,    label: 'The vitality of a Far Messenger', short: 'The Story', group: 'The four doors', bar: true, ic: 'journey',  desc: 'How they crossed desert and ocean, and arrived whole.' },
     { href: DOORS.change,   label: 'How it can transform your life',  short: 'For You', group: 'The four doors', bar: true, ic: 'mountain', desc: 'For the hard day, the night before, leaving home, and your work.' },
     { href: DOORS.practice, label: 'Purpose and resilience',          short: 'Start Free', group: 'The four doors', bar: true, ic: 'practice', desc: 'First Light each morning, and Morning Water when you sign up. Free.' },
-    { href: DOORS.tools,    label: 'Tools for the moment',            short: 'Sessions', group: 'The four doors', bar: true, ic: 'listen',   desc: 'For tonight or the hour before: sound, meditation, recovery, workouts.' }
+    { href: DOORS.tools,    label: 'Far Messenger tools for the day', short: 'Tools for the day', group: 'The four doors', bar: true, ic: 'listen',   desc: 'For tonight or the hour before: sound, meditation, recovery, workouts.' }
   ];
   // 12/18 Tony: "The menu too doesnt seem to evoke wnating to learn more.. and they dont do the content justice", then "we still keep it to a few but better explain".
   // STUDY 20 (DeepSeek, Gemini, Fable): the same rooms, names and order; only each room's line names what is really inside. Test site only.
@@ -112,12 +112,14 @@
     var member = AP.who && AP.who().kind === 'member';
     // 12/20 Tony: "shud we also have a home button at bottom.. 6 is still not crowded", then "Im ok w the join button too": six, Home first, Join kept
     var items = [[DOORS.home, 'Home', I.home], [DOORS.story, 'The Story', I.journey], [DOORS.change, 'For You', I.mountain], [DOORS.practice, 'Start Free', I.practice, 'join'],
-                 [DOORS.tools, 'Sessions', I.listen], [DOORS.join, 'Join', I.key, 'key']];
+                 [DOORS.tools, 'Tools for<br>the day', I.listen], [DOORS.join, 'Join', I.key, 'key']];   // 12/20 Tony: "we can do two lines.. far messenger tools for the day"
     var bar = document.createElement('nav'); bar.className = 'ap-thumb ap-doors-bar six'; bar.setAttribute('aria-label', 'Home and the four doors');
     bar.innerHTML = items.map(function(x){ return '<a href="' + AP.href(x[0]) + '"' + (x[0] === active ? ' aria-current="page"' : '') + (x[3] ? ' class="' + x[3] + '"' : '') + '>' + (x[2] || '') + '<span>' + x[1] + '</span></a>'; }).join('');
     bar.style.gridTemplateColumns = 'repeat(6,minmax(0,1fr))';
     if (!document.getElementById('ap-six')) { var sx = document.createElement('style'); sx.id = 'ap-six';   // the tabs: every label on one line, every tap at least 44px, down to 320px
-      sx.textContent = '.ap-thumb.ap-doors-bar.six a{white-space:nowrap;min-width:0}'
+      sx.textContent = '.ap-thumb.ap-doors-bar.six a{white-space:nowrap;min-width:0;justify-content:flex-start;padding-top:7px;padding-bottom:4px}'
+        + '.ap-thumb.ap-doors-bar.six a span{display:block;min-height:2.3em;line-height:1.15;text-align:center}'   // every label room for two lines, all on one line under the icons
+        + '@media (min-width:981px){.ap-thumb.ap-doors-bar.six a{justify-content:center;padding-top:0;padding-bottom:0}.ap-thumb.ap-doors-bar.six a span{min-height:0}.ap-thumb.ap-doors-bar.six a span br{display:none}}'
         + '@media (max-width:420px){.ap-thumb.ap-doors-bar.six{padding:5px 4px;gap:0}.ap-thumb.ap-doors-bar.six a{font-size:.6rem;letter-spacing:-.01em;min-height:46px}.ap-thumb.ap-doors-bar.six svg{width:19px;height:19px}}'
         + '@media (max-width:350px){.ap-thumb.ap-doors-bar.six{width:calc(100vw - 12px)}.ap-thumb.ap-doors-bar.six a{font-size:.56rem;letter-spacing:-.02em}}';
       document.head.appendChild(sx); }
@@ -134,11 +136,11 @@
   };
   // 12/20 THE WINTER SOLSTICE CARD. Tony: "an announcement that pops up introducing the totally upgraded user friendly website ... for a week or so..
   // some thing that pops up for like 10 seconds", and the words: "Its grounded, acknowledged of our surroundings, shares teachings and song".
-  // Calm, not blocking: 3 s after the first page, 10 s, then it leaves; an x; once per device; through Tue Jan 5, 2027 (Arizona days; Tony: "Make it through jan 5").
+  // Calm, not blocking: 3 s after the first page, 10 s, then it leaves; an x; once per device; through Sun Jan 10, 2027 (Arizona days; Tony: "Make it through jan 5", then "Make it thru jan 10").
   // Never with the sign-up box or the featured card, never over the bar. ?solstice=1 shows it for a check.
   (function(){
     var force = /[?&]solstice=1/.test(location.search), day = new Date(Date.now() - 7 * 36e5).toISOString().slice(0, 10);
-    if (!force && (day < '2026-12-20' || day > '2027-01-05' || ls('ap.solstice.seen'))) return;
+    if (!force && (day < '2026-12-20' || day > '2027-01-10' || ls('ap.solstice.seen'))) return;
     var tries = 0;
     function busy() { return document.querySelector('.ap-gate') || document.documentElement.classList.contains('gated') || document.documentElement.classList.contains('menu-open') || document.querySelector('.ap-feat.on'); }
     function place(c) { var bar = document.querySelector('.ap-thumb'), b = innerWidth < 900 ? 14 : 24;
