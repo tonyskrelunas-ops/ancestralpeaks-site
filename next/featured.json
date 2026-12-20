@@ -1,5 +1,5 @@
 {
- "about": "THE FEATURED ROOM (test, 12/19/2026). Every two days one room is featured: a visitor gets two minutes there to look around before the sign-up (Tony 12/20: \"only the featured room for 2 mins.. not free for a day unless they sign up but just that room\"). Dates are Arizona days, start and end both included; it switches itself at midnight Arizona. Tony: \"a featured room every two days\", \"there's stuff in the back that I really really like\". The back of the house first. Through Jan 31 the back of the house leads: Heal the Healer, the Listening Room, the games and the stories, with the films, the Song Room and the Grounding Room mixed in. 12/20 Tony: \"Game room we dont share the native 10\", \"It's only for paid\": the Elders' Table (Native 10) is never featured or named here.",
+ "about": "THE FEATURED ROOM (test, 12/19/2026). Every two days one room is featured: a visitor gets two minutes there to look around before the sign-up (Tony 12/20: \"only the featured room for 2 mins.. not free for a day unless they sign up but just that room\"). Dates are Arizona days, start and end both included; it switches itself at midnight Arizona. Tony: \"a featured room every two days\", \"there's stuff in the back that I really really like\". The back of the house first. Through Jan 31 the back of the house leads: Heal the Healer, the Listening Room, the games and the stories, with the films, the Song Room and the Grounding Room mixed in. 12/20 Tony: \"Game room we dont share the native 10\", \"It's only for paid\": the Elders' Table (Native 10) is never featured or named here. 12/20 Tony: \"Lets not feature game room till new years\", \"No game room free\": no Game Room before Jan 1; a featured day opens nothing, it gives two minutes to look.",
  "rooms": [
   {
    "id": "2026-12-20-song-room",
@@ -13,15 +13,15 @@
    "head": "The Song Room"
   },
   {
-   "id": "2026-12-21-game-room",
+   "id": "2026-12-21-grounding-room",
    "start": "2026-12-21",
    "end": "2026-12-22",
-   "room": "The Game Room",
-   "href": "/play/crossing/",
-   "test": "/play/",
-   "img": "/media/img/fire-moon-800.jpg",
-   "line": "The Crossing, Koi-Koi and a Lithuanian evening: banter, teasing and good company.",
-   "head": "The Game Room"
+   "room": "The Grounding Room",
+   "href": "/grounding/",
+   "test": "/next/r/grounding/",
+   "img": "/media/img/redwoods-1600.jpg",
+   "line": "Where are your feet right now? The ground, the sky, the birds, the wind and the water.",
+   "head": "The Grounding Room"
   },
   {
    "id": "2026-12-23-story-room",
