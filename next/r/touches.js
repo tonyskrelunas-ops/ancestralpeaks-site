@@ -2,7 +2,7 @@
    a one-tap save with a "Saved" line at the top of the room, and a slim "Pick up where you left off" bar above the five tabs.
    Kept on this phone only (localStorage): no account, no cookie sent, no tracking. Members and Tony play in full as before. */
 (function () {
-  var CARDS = '.wk-card, .mcard, .fcard, .srow, .hh-card, .ms-card, .fr-list li, .ar-row';
+  var CARDS = '.wk-card, .mcard, .fcard, .srow, .hh-card, .ms-card, .fr-list li, .ar-row, .sg-card';
   function ls(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || 'null'); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
   function key(src) { return String(src || '').split('?')[0].split('/').pop(); }
   function titleOf(c) { var h = c && c.querySelector('h3, h4, b, .t b'); return h ? h.textContent.replace(/\s+/g, ' ').trim() : ''; }
