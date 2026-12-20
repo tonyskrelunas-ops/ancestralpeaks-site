@@ -61,11 +61,11 @@
 .ov-arrive .copy .kicker{text-shadow:0 1px 3px rgba(0,0,0,.9),0 2px 16px rgba(0,0,0,.85)}
 .ov-arrive .copy h1,.ov-arrive .copy .lede{text-shadow:0 2px 6px rgba(0,0,0,.7),0 4px 30px rgba(0,0,0,.75)}
 </style>
+<!-- 12/19: the new home's look (doors.css, rooms.css and the doors menu); every form, checkout link, plan and member door unchanged -->
+<link rel="stylesheet" href="/css/doors.css?v=1219">
+<link rel="stylesheet" href="/css/rooms.css?v=1219">
 <meta name="robots" content="noindex, nofollow">
-<!-- TEST COPY of weeks/index.html in the new home's look (12/19/2026). Only the look changes: next.css, rooms.css and the doors menu.
-     Every form, checkout link, plan, member door and word is the live page's own. -->
-<link rel="stylesheet" href="/next/next.css?v=64">
-<link rel="stylesheet" href="/next/rooms.css?v=1">
+<link rel="stylesheet" href="/next/r/areas.css?v=1">
 </head>
 <body>
 
@@ -389,7 +389,7 @@
 <script src="/shared/vendor/ScrollTrigger.min.js?v=1108e"></script>
 <script src="/shared/vendor/lenis.min.js?v=1108e"></script>
 <script src="/shared/site.js?v=1127a"></script>
-<script src="/next/menu.js?v=10"></script><!-- the five tabs and the doors menu -->
+<script src="/js/doors-menu.js?v=1219"></script>
 <script src="/js/peaks-hq.js?v=1126r"></script>
 <script>
 (function(){
@@ -410,5 +410,14 @@
 </script>
 <script src="/shared/media-guard.js?v=1" defer></script>
 <script src="/js/peaks-hosts.js?v=1209" defer></script>   <!-- 12/9: a host from the books, as on the home page -->
+<script>window.AREAS={q:"Which week are you in?",qSel:".ov-arrive h1",after:"#top",hide:[".ov-intro"],
+ play:{title:"Week one: The Runner's Protocol",sub:"Every member begins with the first crossing",area:"w12",click:"#week-1"},
+ tiles:[
+  {id:"w12",name:"Weeks one and two",sub:"The Runner's Protocol, Build One House",ct:"2 trainings",art:"/media/art/lt-lt_talka-720.jpg",ic:"<path d=\"M5 26h6v-5h5v-5h5v-5h6\"/>",show:["#week-1","#week-2"]},
+  {id:"w34",name:"Weeks three and four",sub:"The ridge under your weather, one songline",ct:"2 trainings",art:"/media/art/jp-laurel-720.jpg",ic:"<path d=\"M3 26l9-14 5 7 3-4 9 11z\"/>",show:["#week-3","#week-4"]},
+  {id:"w56",name:"Weeks five and six",sub:"The middle of the road",ct:"2 trainings",art:"/media/art/lt-rye-720.jpg",ic:"<path d=\"M13 6L6 26M19 6l7 20M16 9v3M16 16v3M16 23v3\"/>",show:["#week-5","#week-6"]},
+  {id:"w78",name:"Weeks seven and eight",sub:"Arrive whole",ct:"2 trainings",art:"/media/art/jp-cherry-720.jpg",ic:"<circle cx=\"16\" cy=\"16\" r=\"9\"/><path d=\"M16 11v5l3 3\"/>",show:["#week-7","#week-8"]}]}
+;</script>
+<script src="/next/r/areas.js?v=1"></script>
 </body>
 </html>

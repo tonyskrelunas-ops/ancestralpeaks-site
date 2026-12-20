@@ -36,11 +36,11 @@
 @keyframes rrFire{0%{opacity:.55}18%{opacity:.85}31%{opacity:.6}47%{opacity:.95}63%{opacity:.7}79%{opacity:.9}100%{opacity:.55}}
 @media (max-aspect-ratio:3/4){.rr-room img{object-position:50% 55%}.rr-glow{background:radial-gradient(ellipse 40% 22% at 35% 58%,rgba(255,150,60,.30),rgba(255,150,60,0) 70%)}}
 </style>
+<!-- 12/19: the new home's look (doors.css, rooms.css and the doors menu); every form, checkout link, plan and member door unchanged -->
+<link rel="stylesheet" href="/css/doors.css?v=1219">
+<link rel="stylesheet" href="/css/rooms.css?v=1219">
 <meta name="robots" content="noindex, nofollow">
-<!-- TEST COPY of reading/index.html in the new home's look (12/19/2026). Only the look changes: next.css, rooms.css and the doors menu.
-     Every form, checkout link, plan, member door and word is the live page's own. -->
-<link rel="stylesheet" href="/next/next.css?v=64">
-<link rel="stylesheet" href="/next/rooms.css?v=1">
+<link rel="stylesheet" href="/next/r/areas.css?v=1">
 </head>
 <body class="store reading">
 
@@ -129,7 +129,7 @@
 <script src="/shared/vendor/ScrollTrigger.min.js?v=1108e"></script>
 <script src="/shared/vendor/lenis.min.js?v=1108e"></script>
 <script src="/shared/site.js?v=1208p"></script>
-<script src="/next/menu.js?v=10"></script><!-- the five tabs and the doors menu -->
+<script src="/js/doors-menu.js?v=1219"></script>
 <script src="/media/readings.js?v=1108e"></script>
 <script src="/js/peaks-field.js?v=1108e"></script>
 <script src="/js/peaks-voice.js?v=1108k"></script>
@@ -141,5 +141,12 @@
 </script>
 <script src="/shared/media-guard.js?v=1" defer></script>
 <script src="/js/peaks-hosts.js?v=1209" defer></script>   <!-- 12/9: a host from the books, as on the home page -->
+<script>window.AREAS={q:"What do you want to understand?",qSel:".arrive h1",after:"#top",
+ tiles:[
+  {id:"free",name:"Four pieces, free",sub:"Begin with what a far messenger is",art:"/media/art/lt-open_book-720.jpg",ic:"<path d=\"M16 9c-3-2-7-2-11-1v17c4-1 8-1 11 1 3-2 7-2 11-1V8c-4-1-8-1-11 1z\"/><path d=\"M16 9v17\"/>",show:["#free"]},
+  {id:"science",name:"The science shelf",sub:"The old tools, measured now",art:"/media/art/jp-jp_torii-720.jpg",ic:"<circle cx=\"16\" cy=\"16\" r=\"9\"/><path d=\"M16 11v5l3 3\"/>",show:["#science"]},
+  {id:"writings",name:"Longer writings",sub:"The essays and the research",art:"/media/art/lt-letter-720.jpg",ic:"<path d=\"M5 9h22v15H5z\"/><path d=\"M5 9l11 8 11-8\"/>",show:["#writings"]}]}
+;</script>
+<script src="/next/r/areas.js?v=1"></script>
 </body>
 </html>
