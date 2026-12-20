@@ -1,0 +1,22 @@
+/* THE ROOMS IN AREAS (test, 12/19 night): one template for every room. Tony: "Organize them so people don't feel overwhelmed",
+   "Lets create art like in council fire and stone breath" (his engravings on the book's cream), "They are already finished. We're just changing them." */
+.ar{padding:28px var(--gutter,20px) 34px;background:#14110f;color:#fff}
+.ar-big{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;width:100%;text-align:left;padding:18px;border-radius:18px;background:#1e1a17;border:1px solid #D1A63C;color:#fff;cursor:pointer;font:inherit;margin:0 0 22px}
+.ar-big .pl{width:64px;height:64px;border-radius:50%;background:#D1A63C;color:#14110f;display:grid;place-items:center;box-shadow:0 0 0 7px rgba(209,166,60,.18)}
+.ar-big .pl svg{width:26px;height:26px;fill:currentColor;margin-left:4px}
+.ar-big .k{display:block;font-size:.82rem;font-weight:700;color:#F0D27F}
+.ar-big b{display:block;font-family:var(--display);font-weight:800;font-size:1.45rem;line-height:1.08;margin-top:2px}
+.ar-big .u{display:block;font-size:.9rem;color:rgba(255,255,255,.72);margin-top:3px}
+.ar-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ar-tile{appearance:none;display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;padding:0 0 14px;border-radius:18px;background:#1e1a17;border:1px solid rgba(255,255,255,.12);color:#fff;cursor:pointer;font:inherit;overflow:hidden;text-decoration:none}
+.ar-tile:last-child:nth-child(odd){grid-column:1 / -1}
+.ar-tile[aria-pressed="true"]{border-color:#D1A63C;box-shadow:0 0 0 1px #D1A63C inset}
+.ar-tile .ph{display:block;width:100%;aspect-ratio:16/10;background:#F1E6D0;border-bottom:1px solid rgba(209,166,60,.45)}
+.ar-tile:last-child:nth-child(odd) .ph{aspect-ratio:2/1}
+.ar-tile .ph img{width:100%;height:100%;object-fit:contain;display:block;padding:6px 8px 4px;box-sizing:border-box}
+.ar-tile svg{width:48px;height:48px;padding:5.5px;border-radius:14px;box-sizing:border-box;color:#D1A63C;background:#2a221a;border:1px solid rgba(209,166,60,.5);position:relative;margin:-30px 0 0 12px;box-shadow:0 6px 16px -6px rgba(0,0,0,.7)}
+.ar-tile b{font-family:var(--display);font-weight:800;font-size:1.2rem;line-height:1.08;padding:0 14px}
+.ar-tile>span:not(.ph){font-size:.86rem;color:rgba(255,255,255,.7);padding:0 14px}
+.ar-tile .ct{color:#F0D27F!important;font-weight:700;margin-top:-2px}
+.ar-hide{display:none!important}
+@media (min-width:900px){.ar-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.ar-tile:last-child:nth-child(odd){grid-column:auto}.ar-tile:last-child:nth-child(odd) .ph{aspect-ratio:16/10}.ar-big{max-width:760px}}
