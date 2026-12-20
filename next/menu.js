@@ -18,30 +18,36 @@
   };
 
   AP.BEGIN = DOORS.start;
+  if (AP.icons) {
+    AP.icons.ground = '<svg viewBox="0 0 24 24"><path d="M3 13h18"/><path d="M12 13V6"/><path d="M12 9c-1.6-2.2-3.8-2.6-5.2-1.6 1.2 1.9 3.3 2.3 5.2 1.6zM12 8c1.5-2.4 3.7-3 5.2-2 -1.1 2-3.2 2.6-5.2 2z"/><path d="M12 13v6M12 15l-3 3M12 15l3 3M9.5 13.5 7 16M14.5 13.5 17 16" opacity=".7"/></svg>';
+    AP.icons.song = '<svg viewBox="0 0 24 24"><path d="M9 17.5V6l10-2.5v11.5"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/><path d="M9 9.5l10-2.5"/></svg>';
+    AP.icons.steam = '<svg viewBox="0 0 24 24"><path d="M8 4c-1.4 1.7 1.4 2.8 0 4.5s1.4 2.8 0 4.5M12 3c-1.4 1.7 1.4 2.8 0 4.5s1.4 2.8 0 4.5M16 4c-1.4 1.7 1.4 2.8 0 4.5s1.4 2.8 0 4.5"/><path d="M4 20h16"/><path d="M6 20a2 2 0 0 1 4 0M10 20a2 2 0 0 1 4 0M14 20a2 2 0 0 1 4 0"/></svg>';
+  }
+  (function(){ var st=document.createElement('style'); st.textContent='@media (max-width:599px){.ap-menu nav .ap-every a small{white-space:normal;overflow:visible;text-overflow:clip;text-wrap:pretty}}'; (document.head||document.documentElement).appendChild(st); })();
 
   // the menu: the four doors first, then every room as the site already lists them; only the doors and Membership sit on the laptop bar
   var doors = [
-    { href: DOORS.story,    label: 'The vitality of a Far Messenger', short: 'The Story', group: 'The four doors', bar: true, ic: 'journey',  desc: 'They crossed desert and ocean carrying a people’s knowledge. How they lived, and how they arrived whole.' },
-    { href: DOORS.change,   label: 'How it can transform your life',  short: 'For You', group: 'The four doors', bar: true, ic: 'mountain', desc: 'For the hard day, the night before, the year you leave home, and your work.' },
-    { href: DOORS.practice, label: 'Purpose and resilience',          short: 'Start Free', group: 'The four doors', bar: true, ic: 'practice', desc: 'First Light each morning, and the eleven-minute Morning Water the day you sign up. Free.' },
-    { href: DOORS.tools,    label: 'Tools for the moment',            short: 'Sessions', group: 'The four doors', bar: true, ic: 'listen',   desc: 'For tonight, or the hour before: sound, meditation, recovery and workouts.' }
+    { href: DOORS.story,    label: 'The vitality of a Far Messenger', short: 'The Story', group: 'The four doors', bar: true, ic: 'journey',  desc: 'How they crossed desert and ocean, and arrived whole.' },
+    { href: DOORS.change,   label: 'How it can transform your life',  short: 'For You', group: 'The four doors', bar: true, ic: 'mountain', desc: 'For the hard day, the night before, leaving home, and your work.' },
+    { href: DOORS.practice, label: 'Purpose and resilience',          short: 'Start Free', group: 'The four doors', bar: true, ic: 'practice', desc: 'First Light each morning, and Morning Water when you sign up. Free.' },
+    { href: DOORS.tools,    label: 'Tools for the moment',            short: 'Sessions', group: 'The four doors', bar: true, ic: 'listen',   desc: 'For tonight or the hour before: sound, meditation, recovery, workouts.' }
   ];
   // 12/18 Tony: "The menu too doesnt seem to evoke wnating to learn more.. and they dont do the content justice", then "we still keep it to a few but better explain".
   // STUDY 20 (DeepSeek, Gemini, Fable): the same rooms, names and order; only each room's line names what is really inside. Test site only.
   var DESC = {
-    '/journey-west/':    'Guided meditations, sound baths and walking journeys, with Nalu. It opens on a round sound sanctuary in the high desert.',
-    '/practice/':        'In for four, hold for four, out for six, hold for four, over the creek. A minute and a half. Most people start here.',
-    '/heal-the-healer/': 'For the people who carry others. Six guides laid out as one day, from Peak State through Mile 95 to Basecamp.',
-    '/mountain-within/': 'Three short films: Leaving Home, The Hard Day, A Good Relationship with Stress.',
-    '/workouts/':        'The Push and the long workouts, recorded in a Tokyo training room, with music and a coach on the beat.',
+    '/journey-west/':    'Guided meditations, sound baths and walking journeys, with Nalu.',
+    '/practice/':        'The stone breath over the creek, a minute and a half. Start here.',
+    '/heal-the-healer/': 'For those who carry others: six guides, laid out as one day.',
+    '/mountain-within/': 'Three short films: for leaving home, the hard day, and stress.',
+    '/workouts/':        'The Push and the long workouts, with music and a coach on the beat.',
     '/weeks/':           'One training a week, in order. Week one is waiting.',
     '/listen/#with-you': 'A coach in your ear for the workout, the long road and the night.',
-    '/listen/':          'Every session and voice note in one place. Press play and put the phone down.',
-    '/reading/':         'Why it works: the writings, the science and the research behind the day.',
+    '/listen/':          'Every session and voice note. Press play and put the phone down.',
+    '/reading/':         'Why it works: the writings, the science and the research.',
     '/films/':           'The novels as short films. Begin with Settle Yourself First.',
-    '/books/':           'Three ways into the novels: The Walk Home, Sit at the Fire, Arrive Whole.',
+    '/books/':           'Three ways in: The Walk Home, Sit at the Fire, Arrive Whole.',
     '/stone-breath/':    'The book as twenty-two days, read aloud. One day at a sitting.',
-    '/play/':            'Koi-Koi, Vakaronė, The Elders’ Table and more, and a story by the fire to end the day.',
+    '/play/':            'Koi-Koi, Vakaronė, The Elders’ Table, and a story to end the day.',
     '/work/':            'Tony and his team, for your team, company or board.',
     '/':                 'The front door.',
     '/gift/':            'A year of Peaks for someone carrying a lot.'
@@ -57,15 +63,19 @@
   (function(){ var pi=-1, li=-1; rooms.forEach(function(r,i){ if(r.href==='/play/') pi=i; }); if(pi<0) return;
     var play=rooms.splice(pi,1)[0]; rooms.forEach(function(r,i){ if(r.href==='/listen/') li=i; }); if(li<0){ rooms.splice(pi,0,play); return; }
     var fire={}; for (var k in play) fire[k]=play[k];
-    fire.href='/play/fireside/'; fire.label='Stories by the fire'; fire.desc='\u201cSo the storyteller\u2019s work is the deepest work.\u201d Stories told by the fire, and bedtime stories for the end of the day.';
-    play.desc='\u201cThe humor was not a break from the training. The humor was the training.\u201d The family tables and The Crossing.'; fire.group=play.group=rooms[li].group;
+    fire.href='/play/fireside/'; fire.label='Stories by the fire'; fire.desc='Stories told by the fire, and bedtime stories for the end of the day.';
+    play.desc='\u201cThe humor was the training.\u201d The family tables and The Crossing.'; fire.group=play.group=rooms[li].group;
     rooms.splice(li+1,0,fire,play);
     // and high in the menu: the three right under the four doors, as their own group
     var three=rooms.splice(li,3); three.forEach(function(r){ r.group='Listen, stories and games'; }); three[2].label='The Game Room'; three[0].label='The Listening Room';
     Array.prototype.unshift.apply(rooms,three);
     // 12/19 night: the Grounding Room, then the Song Room (Tony: "This being a whole new area .. songs"), first in the group   GO-LIVE: '/grounding/', '/songs/'
-    rooms.unshift({ href: '/next/r/grounding/', label: 'The Grounding Room', group: 'Listen, stories and games', bar: false, ic: 'listen', desc: 'Back to the earth: the ground, the sky, the birds, the wind and the water, with the flute and a steady drum.' },
-                  { href: '/next/r/songs/', label: 'The Song Room', group: 'Listen, stories and games', bar: false, ic: 'listen', desc: 'Sing and breathe: old songs of Japan and Lithuania, learned and sung together.' }); })();
+    rooms.unshift({ href: '/next/r/grounding/', label: 'The Grounding Room', group: 'Listen, stories and games', bar: false, ic: 'ground', desc: 'Back to the earth: the ground, the sky, the birds, wind and water.' },
+                  { href: '/next/r/songs/', label: 'The Song Room', group: 'Listen, stories and games', bar: false, ic: 'song', desc: 'Sing and breathe: old songs of Japan and Lithuania, sung together.' });
+    // 12/20: The Steam in Calm and restore, right after Heal the Healer   GO-LIVE: '/steam/'
+    var hh=-1; rooms.forEach(function(r,i){ if(r.href==='/heal-the-healer/') hh=i; });
+    var steam={ href: '/next/r/steam/', label: 'The Steam', group: 'Calm and restore', bar: false, ic: 'steam', desc: 'Heat, cool water, a breath and an old song, the old way.' };
+    if (hh>-1) rooms.splice(hh+1,0,steam); else rooms.push(steam); })();
   // 12/19 Tony: "We also need to guide how the icon can be on their phone": the guide sits in the menu beside Home and Membership
   rooms.push({ href: '/next/phone/', label: 'Put Peaks on your phone', group: 'Home and membership', bar: false, ic: 'home', desc: 'Three taps, and Peaks sits on your home screen like an app.' });   // GO-LIVE: '/phone/'
   AP.pages = doors.concat(rooms);
