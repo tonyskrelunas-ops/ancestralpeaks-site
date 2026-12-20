@@ -20,9 +20,10 @@
       C.tiles.forEach(function (t) { els(t).forEach(function (e) { var on = t.id === open; e.classList.toggle('ar-hide', !on); if (on) e.hidden = false; }); });
       $$('.ar-tile').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-a') === open)); });
     }
-    var tiles = C.tiles.map(function (t) {
+    var tiles = C.tiles.map(function (t, i) {
       var ct = typeof t.ct === 'function' ? t.ct() : t.ct;
-      var inner = '<span class="ph"><img src="' + esc(t.art) + '" alt="" loading="lazy" decoding="async"></span>' + SVG(t.ic || '<circle cx="16" cy="16" r="9"/>') +
+      var webp = /\/media\/art\/.+-720\.jpg$/.test(t.art) ? t.art.replace('-720.jpg', '-560.webp') : '';
+      var inner = '<span class="ph">' + (webp ? '<picture><source type="image/webp" srcset="' + esc(webp) + '">' : '') + '<img src="' + esc(t.art) + '" alt="" decoding="async"' + (i > 3 ? ' loading="lazy"' : ' fetchpriority="high"') + '>' + (webp ? '</picture>' : '') + '</span>' + SVG(t.ic || '<circle cx="16" cy="16" r="9"/>') +
         '<b>' + esc(t.name) + '</b><span>' + esc(t.sub || '') + '</span>' + (ct ? '<span class="ct">' + esc(ct) + '</span>' : '');
       return t.link ? '<a class="ar-tile" data-a="' + esc(t.id) + '" href="' + esc(t.link) + '">' + inner + '</a>'
                     : '<button type="button" class="ar-tile" data-a="' + esc(t.id) + '" aria-pressed="false">' + inner + '</button>';
