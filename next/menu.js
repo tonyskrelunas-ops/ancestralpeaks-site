@@ -59,7 +59,10 @@
     var fire={}; for (var k in play) fire[k]=play[k];
     fire.href='/play/fireside/'; fire.label='Stories by the fire'; fire.desc='A storyteller, the elders, the laughter. Stories told by the fire, and bedtime stories for the end of the day.';
     play.desc='The family tables, played with family and teased by the elders, and The Crossing.'; fire.group=play.group=rooms[li].group;
-    rooms.splice(li+1,0,fire,play); })();
+    rooms.splice(li+1,0,fire,play);
+    // and high in the menu: the three right under the four doors, as their own group
+    var three=rooms.splice(li,3); three.forEach(function(r){ r.group='Listen, stories and games'; }); three[2].label='The Game Room'; three[0].label='The Listening Room';
+    Array.prototype.unshift.apply(rooms,three); })();
   // 12/19 Tony: "We also need to guide how the icon can be on their phone": the guide sits in the menu beside Home and Membership
   rooms.push({ href: '/next/phone/', label: 'Put Peaks on your phone', group: 'Home and membership', bar: false, ic: 'home', desc: 'Three taps, and Peaks sits on your home screen like an app.' });   // GO-LIVE: '/phone/'
   AP.pages = doors.concat(rooms);
