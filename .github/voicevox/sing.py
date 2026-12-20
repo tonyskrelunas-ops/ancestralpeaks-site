@@ -30,9 +30,9 @@ A, B, C, E_, F = 69, 71, 72, 64, 65   # A minor, the miyako-bushi notes of Sakur
 sakura = [(A,'さ',1),(A,'く',1),(B,'ら',2), (A,'さ',1),(A,'く',1),(B,'ら',2),
           (A,'や',1),(B,'よ',1),(C,'い',1),(B,'の',1),(A,'そ',1),(B,'ら',.5),(A,'ら',.5),(F,'は',2),
           (E_,'み',1),(C,'わ',1),(E_,'た',1),(F,'す',1),(E_,'か',1),(E_,'ぎ',.5),(C,'ぎ',.5),(B-12+12,'り',2)]
-for vid in [v for v in [voice] if v is not None] or [3000]:
-    sing('sakura-ritsu', sakura, 66, vid)
+for vid in sorted({v for v in (voice, 3009) if v is not None}):
+    sing('sakura-ritsu-%d' % vid, sakura, 66, vid)
     G4, A4, F4 = 67, 69, 65
     upper = [(G4,'さ',1),(A4,'ど',1),(G4,'と',2),(A4,'た',1),(A4,'た',1),(G4,'と',2)] * 4
     lower = [(F4,'さ',1),(G4,'ど',1),(F4,'と',2),(G4,'た',1),(G4,'た',1),(F4,'と',2)] * 4
-    sing('sutartine-upper', upper, 96, vid); sing('sutartine-lower', lower, 96, vid)
+    sing('sutartine-upper-%d' % vid, upper, 96, vid); sing('sutartine-lower-%d' % vid, lower, 96, vid)
