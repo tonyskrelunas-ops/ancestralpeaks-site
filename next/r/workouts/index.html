@@ -168,6 +168,8 @@
 .wa-tile svg{width:48px;height:48px;padding:5.5px;border-radius:14px;box-sizing:border-box;color:#D1A63C;background:rgba(209,166,60,.1);border:1px solid rgba(209,166,60,.28)}
 .wa-tile b{font-family:var(--display);font-weight:800;font-size:1.2rem;line-height:1.08}
 .wa-tile span{font-size:.86rem;color:rgba(255,255,255,.7)}
+.wa-tile .ct{color:#F0D27F;font-weight:700;margin-top:-4px}
+.wk-tag.free{color:#F0D27F!important;border-color:rgba(209,166,60,.6)!important;background:rgba(209,166,60,.1)!important}
 .wa-area{margin-top:26px;scroll-margin-top:110px}
 .wa-area>h2{margin:0 0 4px;font-family:var(--display),"Bricolage Grotesque",sans-serif!important;font-weight:800;letter-spacing:-.02em;font-size:clamp(2rem,8vw,2.6rem)}
 .wk-card h3{font-family:var(--display),"Bricolage Grotesque",sans-serif!important;font-weight:800!important;letter-spacing:-.02em}
@@ -563,7 +565,7 @@
    +'<div class="wa-two"><button type="button" class="wa-now" id="waNow"><span class="pl"><svg viewBox="0 0 24 24"><path d="M7 4.8v14.4L18.8 12z"/></svg></span><span class="k">Just press play</span><b>'+(now?now.t:'')+'</b><span>'+(hour<11?'For this morning':hour<17?'For the middle of the day':'For this evening')+'</span></button>'
    +'<button type="button" class="wa-now" id="waNew"><span class="pl"><svg viewBox="0 0 24 24"><path d="M7 4.8v14.4L18.8 12z"/></svg></span><span class="k">New this week</span><b>The Push · Intervals</b><span>30 min · arrives Monday</span></button></div>'
    +'<div class="wa-tiles">'+A.map(function(a){ var n=cards.filter(function(c){ return a.id==='music'?c.music:(c.area===a.id&&!c.music); }).length;
-      return '<button type="button" class="wa-tile" data-a="'+a.id+'" aria-pressed="false">'+SVG(IC[a.id])+'<b>'+a.name+'</b><span>'+a.sub+' · '+n+'</span></button>'; }).join('')+'</div>';
+      return '<button type="button" class="wa-tile" data-a="'+a.id+'" aria-pressed="false">'+SVG(IC[a.id])+'<b>'+a.name+'</b><span>'+a.sub+'</span><span class="ct">'+n+(n===1?' workout':' workouts')+'</span></button>'; }).join('')+'</div>';
   var anchor=main.querySelector('.pk-host')||main.firstChild; main.insertBefore(box, anchor?anchor.nextSibling:null);
   var areas={}; A.forEach(function(a){ var d=document.createElement('section'); d.className='wa-area'; d.id='wa-'+a.id; d.hidden=true; d.innerHTML='<h2>'+a.name+'</h2><p class="wa-sub">'+a.sub+'</p>'; areas[a.id]=d; });
   var note=main.querySelector('.wk-note'); A.forEach(function(a){ main.insertBefore(areas[a.id], note||null); });
