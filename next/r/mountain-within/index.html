@@ -42,6 +42,12 @@
 <link rel="stylesheet" href="/css/rooms.css?v=1219">
 <meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="/next/r/areas.css?v=2">
+<style id="ar-shape">/* 12/19 night: the parts stay folded from the first paint, on any line (made from this room's plan below) */
+#films:not(.ar-on){display:none!important}
+#practice:not(.ar-on){display:none!important}
+#forwho:not(.ar-on){display:none!important}
+#guide:not(.ar-on){display:none!important}
+</style>
 </head>
 <body class="mw">
 
@@ -165,6 +171,15 @@
 
 <footer data-ap-foot></footer>
 
+<script>window.AREAS={after:"#top",
+ play:{title:"Two minutes. Try it now.",sub:"The practice for a hard day",area:"practice",click:"#practice"},
+ tiles:[
+  {id:"films",name:"Three films",sub:"Leaving Home, The Hard Day, A Good Relationship with Stress",ct:"3 films",art:"/media/art/jp-jp_bowl-720.jpg",ic:"<rect x=\"4\" y=\"8\" width=\"24\" height=\"16\" rx=\"2\"/><path d=\"M14 12.5v7l6-3.5z\"/>",show:["#films"]},
+  {id:"practice",name:"Two minutes, now",sub:"For the moment it is heavy",art:"/media/art/jp-laurel-720.jpg",ic:"<path d=\"M16 6c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z\"/>",show:["#practice"]},
+  {id:"far",name:"Far from home",sub:"For the one who left to make a life",art:"/media/art/lt-letter-720.jpg",ic:"<path d=\"M5 9h22v15H5z\"/><path d=\"M5 9l11 8 11-8\"/>",show:["#forwho"]},
+  {id:"guide",name:"The guide",sub:"A good relationship with stress",art:"/media/art/lt-oak_dusk-720.jpg",ic:"<path d=\"M16 9c-3-2-7-2-11-1v17c4-1 8-1 11 1 3-2 7-2 11-1V8c-4-1-8-1-11 1z\"/><path d=\"M16 9v17\"/>",show:["#guide"]}]}
+;</script>
+<script src="/next/r/areas.js?v=3"></script>
 <script src="/shared/vendor/gsap.min.js?v=1108e"></script>
 <script src="/shared/vendor/ScrollTrigger.min.js?v=1108e"></script>
 <script src="/shared/vendor/lenis.min.js?v=1108e"></script>
@@ -190,16 +205,8 @@ addEventListener('ap:ready', () => {
 }, { once: true });
 </script>
 <script src="/shared/media-guard.js?v=1" defer></script>
-<script>window.AREAS={after:"#top",
- play:{title:"Two minutes. Try it now.",sub:"The practice for a hard day",area:"practice",click:"#practice"},
- tiles:[
-  {id:"films",name:"Three films",sub:"Leaving Home, The Hard Day, A Good Relationship with Stress",ct:"3 films",art:"/media/art/jp-jp_bowl-720.jpg",ic:"<rect x=\"4\" y=\"8\" width=\"24\" height=\"16\" rx=\"2\"/><path d=\"M14 12.5v7l6-3.5z\"/>",show:["#films"]},
-  {id:"practice",name:"Two minutes, now",sub:"For the moment it is heavy",art:"/media/art/jp-laurel-720.jpg",ic:"<path d=\"M16 6c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z\"/>",show:["#practice"]},
-  {id:"far",name:"Far from home",sub:"For the one who left to make a life",art:"/media/art/lt-letter-720.jpg",ic:"<path d=\"M5 9h22v15H5z\"/><path d=\"M5 9l11 8 11-8\"/>",show:["#forwho"]},
-  {id:"guide",name:"The guide",sub:"A good relationship with stress",art:"/media/art/lt-oak_dusk-720.jpg",ic:"<path d=\"M16 9c-3-2-7-2-11-1v17c4-1 8-1 11 1 3-2 7-2 11-1V8c-4-1-8-1-11 1z\"/><path d=\"M16 9v17\"/>",show:["#guide"]}]}
-;</script>
-<script src="/next/r/areas.js?v=2"></script>
-<script src="/next/r/touches.js?v=2" defer></script>
+
+<script src="/next/r/touches.js?v=3" defer></script>
 <script src="/next/r/about.js?v=1" defer></script>
 </body>
 </html>

@@ -55,6 +55,9 @@
 <style>/* the six guides wear his engravings in place of photographs (Tony: "No i dont want pics") */
 img.hh-art{object-fit:contain!important;background:#F1E6D0!important;padding:10px;box-sizing:border-box}
 .hh-artwrap video{display:none!important}
+
+/* 12/19 night: the parts stay folded from the first moment, on any line */
+#now:not(.la-on),#line:not(.la-on),#who:not(.la-on),#day:not(.la-on),#hhfree:not(.la-on),#rest:not(.la-on),#five:not(.la-on),#keeper:not(.la-on),#members:not(.la-on){display:none!important}
 </style>
 </head>
 <body class="store coach hh">
@@ -81,6 +84,27 @@ img.hh-art{object-fit:contain!important;background:#F1E6D0!important;padding:10p
 </section>
 <div class="pk-band"><div class="pk-host" data-host="rasa"></div></div>
 <section class="la" id="la" aria-label="Heal the Healer, in four parts"></section>
+<script>/* HEAL THE HEALER IN FOUR AREAS (test, 12/19): its parts are shown and hidden, never rebuilt. */
+(function(){
+  var box=document.getElementById('la'); if(!box) return;
+  var SVG=function(d){ return '<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>'; };
+  var A=[{id:'day',name:"The day's six guides",sub:'One day, carried whole',ct:'6 guides',art:'day-four_mtns',ic:'<path d="M4 23h24"/><path d="M9 23a7 7 0 0 1 14 0"/><path d="M16 9v3M7 13l2 2M25 13l-2 2"/>',q:['#now','#line','#who','#day','#hhfree']},
+         {id:'rest',name:'Rest, and the hour you stop',sub:'The runner who never rests cannot run home',ct:'Set your hour',art:'rest-lake',ic:'<path d="M22 21a10 10 0 0 1-11-15 10 10 0 1 0 11 15z"/><path d="M23 7v4M21 9h4"/>',q:['#rest']},
+         {id:'people',name:'The people who carry you',sub:'Your five at mile 95, and a keeper to feed',ct:'Your five, and a keeper',art:'people-ring',ic:'<circle cx="16" cy="16" r="6"/><circle cx="16" cy="5" r="2"/><circle cx="16" cy="27" r="2"/><circle cx="5" cy="16" r="2"/><circle cx="27" cy="16" r="2"/>',q:['#five','#keeper']},
+         {id:'circle',name:'The Headlamp Circle',sub:'A circle of lamps to walk you home',ct:'For members',art:'circle-headlamps',ic:'<path d="M3 26l9-14 5 7 3-4 9 11z"/><circle cx="16" cy="9" r="2.4"/>',q:['#members']}];
+  box.innerHTML='<button type="button" class="la-big" id="laNow"><span class="pl"><svg viewBox="0 0 24 24"><path d="M7 4.8v14.4L18.8 12z"/></svg></span><span><span class="k">Just press play</span><b>The guide for this hour</b><span class="u">Short, and it begins with a small stone in the hand</span></span></button>'
+    +'<div class="la-tiles">'+A.map(function(a){ return '<button type="button" class="la-tile" data-a="'+a.id+'" aria-pressed="false"><span class="ph"><img src="/heal-the-healer/img/art/'+a.art+'-720.jpg" alt="" loading="lazy" decoding="async"></span>'+SVG(a.ic)+'<b>'+a.name+'</b><span>'+a.sub+'</span><span class="ct">'+a.ct+'</span></button>'; }).join('')+'</div>';
+  var open=null;
+  function show(){ A.forEach(function(a){ a.q.forEach(function(q){ var e=document.querySelector(q); if(e){ e.classList.toggle('la-hide',a.id!==open); e.classList.toggle('la-on',a.id===open); } }); });
+    [].forEach.call(box.querySelectorAll('.la-tile'),function(t){ t.setAttribute('aria-pressed',String(t.getAttribute('data-a')===open)); }); }
+  box.addEventListener('click',function(e){
+    var t=e.target.closest('.la-tile');
+    if(t){ open=t.getAttribute('data-a'); show(); var f=document.querySelector(A.filter(function(a){return a.id===open;})[0].q[0]); if(f) f.scrollIntoView({behavior:'smooth',block:'start'}); return; }
+    if(e.target.closest('#laNow')){ open='day'; show(); var n=document.getElementById('now'); if(n){ n.scrollIntoView({behavior:'smooth',block:'start'}); var b=document.querySelector('#nowCard .pv, #nowCard button'); if(b) setTimeout(function(){ b.click(); },700); } }
+  });
+  show();
+})();
+</script>
 
 <!-- RIGHT NOW: the hour picks the guide -->
 <section class="hh-now on-dark" id="now">
@@ -253,27 +277,7 @@ img.hh-art{object-fit:contain!important;background:#F1E6D0!important;padding:10p
 <script>AP.init();</script>
 <script src="/shared/media-guard.js?v=1" defer></script>
 <script src="/js/peaks-hosts.js?v=1209" defer></script>   <!-- 12/9: a host from the books, as on the home page -->
-<script>/* HEAL THE HEALER IN FOUR AREAS (test, 12/19): its parts are shown and hidden, never rebuilt. */
-(function(){
-  var box=document.getElementById('la'); if(!box) return;
-  var SVG=function(d){ return '<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>'; };
-  var A=[{id:'day',name:"The day's six guides",sub:'One day, carried whole',ct:'6 guides',art:'day-four_mtns',ic:'<path d="M4 23h24"/><path d="M9 23a7 7 0 0 1 14 0"/><path d="M16 9v3M7 13l2 2M25 13l-2 2"/>',q:['#now','#line','#who','#day','#hhfree']},
-         {id:'rest',name:'Rest, and the hour you stop',sub:'The runner who never rests cannot run home',ct:'Set your hour',art:'rest-lake',ic:'<path d="M22 21a10 10 0 0 1-11-15 10 10 0 1 0 11 15z"/><path d="M23 7v4M21 9h4"/>',q:['#rest']},
-         {id:'people',name:'The people who carry you',sub:'Your five at mile 95, and a keeper to feed',ct:'Your five, and a keeper',art:'people-ring',ic:'<circle cx="16" cy="16" r="6"/><circle cx="16" cy="5" r="2"/><circle cx="16" cy="27" r="2"/><circle cx="5" cy="16" r="2"/><circle cx="27" cy="16" r="2"/>',q:['#five','#keeper']},
-         {id:'circle',name:'The Headlamp Circle',sub:'A circle of lamps to walk you home',ct:'For members',art:'circle-headlamps',ic:'<path d="M3 26l9-14 5 7 3-4 9 11z"/><circle cx="16" cy="9" r="2.4"/>',q:['#members']}];
-  box.innerHTML='<button type="button" class="la-big" id="laNow"><span class="pl"><svg viewBox="0 0 24 24"><path d="M7 4.8v14.4L18.8 12z"/></svg></span><span><span class="k">Just press play</span><b>The guide for this hour</b><span class="u">Short, and it begins with a small stone in the hand</span></span></button>'
-    +'<div class="la-tiles">'+A.map(function(a){ return '<button type="button" class="la-tile" data-a="'+a.id+'" aria-pressed="false"><span class="ph"><img src="/heal-the-healer/img/art/'+a.art+'-720.jpg" alt="" loading="lazy" decoding="async"></span>'+SVG(a.ic)+'<b>'+a.name+'</b><span>'+a.sub+'</span><span class="ct">'+a.ct+'</span></button>'; }).join('')+'</div>';
-  var open=null;
-  function show(){ A.forEach(function(a){ a.q.forEach(function(q){ var e=document.querySelector(q); if(e) e.classList.toggle('la-hide',a.id!==open); }); });
-    [].forEach.call(box.querySelectorAll('.la-tile'),function(t){ t.setAttribute('aria-pressed',String(t.getAttribute('data-a')===open)); }); }
-  box.addEventListener('click',function(e){
-    var t=e.target.closest('.la-tile');
-    if(t){ open=t.getAttribute('data-a'); show(); var f=document.querySelector(A.filter(function(a){return a.id===open;})[0].q[0]); if(f) f.scrollIntoView({behavior:'smooth',block:'start'}); return; }
-    if(e.target.closest('#laNow')){ open='day'; show(); var n=document.getElementById('now'); if(n){ n.scrollIntoView({behavior:'smooth',block:'start'}); var b=document.querySelector('#nowCard .pv, #nowCard button'); if(b) setTimeout(function(){ b.click(); },700); } }
-  });
-  show();
-})();
-</script>
+
 <script>/* the six guides in his engravings (test, 12/19) */
 (function(){
   var M={'dark-trail':'g1-dawn','fog-trail':'g2-oak','runner-headlamps':'g3-runner_mesa','summit-sunrise':'g4-runner_ridge','snow-steps':'g5-bridge','night-headlamps':'g6-three_fires','blue-hour-trail':'g1-dawn'};
@@ -290,7 +294,7 @@ img.hh-art{object-fit:contain!important;background:#F1E6D0!important;padding:10p
   function f(){ var r=b.getBoundingClientRect(), y=h.getBoundingClientRect().bottom||70; if(r.top<=y&&r.bottom>=y) h.classList.remove('on-light'); }
   addEventListener('scroll',function(){ requestAnimationFrame(f); },{passive:true}); setInterval(f,600); })();
 </script>
-<script src="/next/r/touches.js?v=2" defer></script>
+<script src="/next/r/touches.js?v=3" defer></script>
 <script src="/next/r/about.js?v=1" defer></script>
 </body>
 </html>

@@ -226,6 +226,9 @@
 .fcard .pic img.la-art{object-fit:contain!important;padding:8px;box-sizing:border-box;transform:none!important}
 .fcard .pic video{display:none!important}
 @media (min-width:900px){.la-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.la-two{max-width:760px}}
+
+/* 12/19 night: the parts stay folded from the first moment, on any line */
+#free:not(.la-on),#morning:not(.la-on),#big-moment:not(.la-on),#on-the-road:not(.la-on),#hard-day:not(.la-on),#night:not(.la-on),#notes:not(.la-on){display:none!important}
 </style>
 </head>
 <body class="store">
@@ -265,6 +268,38 @@
   </a>
 </section>
 <section class="la" id="la" aria-label="The Listening Room, in four parts"></section>
+<script>/* THE LISTENING ROOM IN FOUR AREAS (test, 12/19): its parts are shown and hidden, never rebuilt. */
+(function(){
+  var box=document.getElementById('la'); if(!box) return;
+  var SVG=function(d){ return '<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>'; };
+  var A=[{id:'free',name:'Begin free',sub:'Morning Water and three more, free',art:'free-stone_breath',ic:'<path d="M16 6c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/>',parts:['#free']},
+         {id:'day',name:'For the day',sub:'Morning, a big moment, the road',art:'day-dawn',ic:'<path d="M4 23h24"/><path d="M9 23a7 7 0 0 1 14 0"/><path d="M16 9v3M7 13l2 2M25 13l-2 2"/>',parts:['#morning','#big-moment','#on-the-road']},
+         {id:'night',name:'Hard days and the night',sub:'When it is heavy, and for sleep',art:'night-oak_dusk',ic:'<path d="M22 21a10 10 0 0 1-11-15 10 10 0 1 0 11 15z"/><path d="M23 7v4M21 9h4"/>',parts:['#hard-day','#night']},
+         {id:'notes',name:'Voice notes',sub:'About a minute each',art:'notes-letter',ic:'<path d="M5 9h22v15H5z"/><path d="M5 9l11 8 11-8"/>',parts:['#notes']}];
+  function els(a){ return a.parts.map(function(q){ return document.querySelector(q); }).filter(Boolean); }
+  function count(a){ return a.id==='notes'?document.querySelectorAll('#notes .nrow, #notes li').length:els(a).reduce(function(n,e){ return n+e.querySelectorAll('.mcard, .fcard').length; },0); }
+  var hr=new Date().getHours(), nowSel=hr<11?'#freePair [data-id="morning-water"]':(hr<17?'#big-moment .mcard':'#night .mcard'), nowArea=hr<11?'free':(hr<17?'day':'night');
+  function draw(){
+    var now=document.querySelector(nowSel), nt=now?((now.querySelector('h3,h4')||{}).textContent||''):'';
+    box.innerHTML='<div class="la-two"><button type="button" class="la-now" id="laNow"><span class="pl"><svg viewBox="0 0 24 24"><path d="M7 4.8v14.4L18.8 12z"/></svg></span><span class="k">Just press play</span><b>'+(nt.replace(/[<>&]/g,'')||'The session for this hour')+'</b><span>'+(hr<11?'For this morning':hr<17?'For the middle of the day':'For this evening')+'</span></button>'
+      +'<button type="button" class="la-now" id="laNew"><span class="pl"><svg viewBox="0 0 24 24"><path d="M7 4.8v14.4L18.8 12z"/></svg></span><span class="k">New this week</span><b>The Long Breath Out</b><span>5 min · arrives Monday</span></button></div>'
+      +'<div class="la-tiles">'+A.map(function(a){ var n=count(a); return '<button type="button" class="la-tile" data-a="'+a.id+'" aria-pressed="false"><span class="ph"><img src="/listen/img/art/'+a.art+'-720.jpg" alt="" loading="lazy" decoding="async"></span>'+SVG(a.ic)+'<b>'+a.name+'</b><span>'+a.sub+'</span>'+(n?'<span class="ct">'+n+(a.id==='notes'?(n===1?' note':' notes'):(n===1?' session':' sessions'))+'</span>':'')+'</button>'; }).join('')+'</div>';
+  }
+  var open=null;
+  function show(){ A.forEach(function(a){ els(a).forEach(function(e){ var on=a.id===open; e.classList.toggle('la-hide',!on); e.classList.toggle('la-on',on); if(on) e.hidden=false; }); });
+    [].forEach.call(box.querySelectorAll('.la-tile'),function(t){ t.setAttribute('aria-pressed',String(t.getAttribute('data-a')===open)); }); }
+  // the free cards wear his engravings in place of photographs
+  function art(){ var M=['free-stone_breath','fc2-four_mtns','fc3-lake','fc4-oak']; [].forEach.call(document.querySelectorAll('#freePair .fcard .pic img'),function(im,i){ if(M[i]&&!im.classList.contains('la-art')){ im.src='/listen/img/art/'+M[i]+'-720.jpg'; im.classList.add('la-art'); } }); }
+  box.addEventListener('click',function(e){
+    var t=e.target.closest('.la-tile');
+    if(t){ open=t.getAttribute('data-a'); show(); var f=els(A.filter(function(a){return a.id===open;})[0])[0]; if(f) f.scrollIntoView({behavior:'smooth',block:'start'}); return; }
+    if(e.target.closest('#laNow')){ open=nowArea; show(); var n=document.querySelector(nowSel); if(n){ n.scrollIntoView({behavior:'smooth',block:'center'}); var b=n.querySelector('[data-full="morning-water"]')||n.querySelector('.pv'); if(b) setTimeout(function(){ b.click(); },600); } return; }
+    if(e.target.closest('#laNew')){ open='free'; show(); }
+  });
+  function go(){ draw(); art(); show(); }
+  go(); document.addEventListener('DOMContentLoaded',go); addEventListener('load',go); setTimeout(go,1600);
+})();
+</script>
 <div class="pk-band"><div class="pk-host" data-host="freya"></div></div>
 
 <!-- THE TWO FREE SESSIONS -->
@@ -427,45 +462,13 @@ var ch=document.getElementById('mchips'),hd=document.getElementById('room');if(c
 addEventListener('scroll',function(){requestAnimationFrame(top)},{passive:true});document.addEventListener('click',function(e){var w=e.target.closest('.mcard .tx .what');if(!w||!matchMedia('(max-width:760px)').matches)return;var c=w.closest('.mcard'),d=c&&c.querySelector('details.more');if(d){d.open=!d.open;c.classList.toggle('lr-open',d.open)}});addEventListener('resize',top);
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();setTimeout(go,1500)})();</script>
 <script src="/next/featured.js?v=2" defer></script>
-<script>/* THE LISTENING ROOM IN FOUR AREAS (test, 12/19): its parts are shown and hidden, never rebuilt. */
-(function(){
-  var box=document.getElementById('la'); if(!box) return;
-  var SVG=function(d){ return '<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>'; };
-  var A=[{id:'free',name:'Begin free',sub:'Morning Water and three more, free',art:'free-stone_breath',ic:'<path d="M16 6c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/>',parts:['#free']},
-         {id:'day',name:'For the day',sub:'Morning, a big moment, the road',art:'day-dawn',ic:'<path d="M4 23h24"/><path d="M9 23a7 7 0 0 1 14 0"/><path d="M16 9v3M7 13l2 2M25 13l-2 2"/>',parts:['#morning','#big-moment','#on-the-road']},
-         {id:'night',name:'Hard days and the night',sub:'When it is heavy, and for sleep',art:'night-oak_dusk',ic:'<path d="M22 21a10 10 0 0 1-11-15 10 10 0 1 0 11 15z"/><path d="M23 7v4M21 9h4"/>',parts:['#hard-day','#night']},
-         {id:'notes',name:'Voice notes',sub:'About a minute each',art:'notes-letter',ic:'<path d="M5 9h22v15H5z"/><path d="M5 9l11 8 11-8"/>',parts:['#notes']}];
-  function els(a){ return a.parts.map(function(q){ return document.querySelector(q); }).filter(Boolean); }
-  function count(a){ return a.id==='notes'?document.querySelectorAll('#notes .nrow, #notes li').length:els(a).reduce(function(n,e){ return n+e.querySelectorAll('.mcard, .fcard').length; },0); }
-  var hr=new Date().getHours(), nowSel=hr<11?'#freePair [data-id="morning-water"]':(hr<17?'#big-moment .mcard':'#night .mcard'), nowArea=hr<11?'free':(hr<17?'day':'night');
-  function draw(){
-    var now=document.querySelector(nowSel), nt=now?((now.querySelector('h3,h4')||{}).textContent||''):'';
-    box.innerHTML='<div class="la-two"><button type="button" class="la-now" id="laNow"><span class="pl"><svg viewBox="0 0 24 24"><path d="M7 4.8v14.4L18.8 12z"/></svg></span><span class="k">Just press play</span><b>'+nt.replace(/[<>&]/g,'')+'</b><span>'+(hr<11?'For this morning':hr<17?'For the middle of the day':'For this evening')+'</span></button>'
-      +'<button type="button" class="la-now" id="laNew"><span class="pl"><svg viewBox="0 0 24 24"><path d="M7 4.8v14.4L18.8 12z"/></svg></span><span class="k">New this week</span><b>The Long Breath Out</b><span>5 min · arrives Monday</span></button></div>'
-      +'<div class="la-tiles">'+A.map(function(a){ var n=count(a); return '<button type="button" class="la-tile" data-a="'+a.id+'" aria-pressed="false"><span class="ph"><img src="/listen/img/art/'+a.art+'-720.jpg" alt="" loading="lazy" decoding="async"></span>'+SVG(a.ic)+'<b>'+a.name+'</b><span>'+a.sub+'</span><span class="ct">'+n+(a.id==='notes'?(n===1?' note':' notes'):(n===1?' session':' sessions'))+'</span></button>'; }).join('')+'</div>';
-  }
-  var open=null;
-  function show(){ A.forEach(function(a){ els(a).forEach(function(e){ var on=a.id===open; e.classList.toggle('la-hide',!on); if(on) e.hidden=false; }); });
-    [].forEach.call(box.querySelectorAll('.la-tile'),function(t){ t.setAttribute('aria-pressed',String(t.getAttribute('data-a')===open)); }); }
-  // the free cards wear his engravings in place of photographs
-  function art(){ var M=['free-stone_breath','fc2-four_mtns','fc3-lake','fc4-oak']; [].forEach.call(document.querySelectorAll('#freePair .fcard .pic img'),function(im,i){ if(M[i]&&!im.classList.contains('la-art')){ im.src='/listen/img/art/'+M[i]+'-720.jpg'; im.classList.add('la-art'); } }); }
-  box.addEventListener('click',function(e){
-    var t=e.target.closest('.la-tile');
-    if(t){ open=t.getAttribute('data-a'); show(); var f=els(A.filter(function(a){return a.id===open;})[0])[0]; if(f) f.scrollIntoView({behavior:'smooth',block:'start'}); return; }
-    if(e.target.closest('#laNow')){ open=nowArea; show(); var n=document.querySelector(nowSel); if(n){ n.scrollIntoView({behavior:'smooth',block:'center'}); var b=n.querySelector('[data-full="morning-water"]')||n.querySelector('.pv'); if(b) setTimeout(function(){ b.click(); },600); } return; }
-    if(e.target.closest('#laNew')){ open='free'; show(); }
-  });
-  function go(){ draw(); art(); show(); }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',go); else go();
-  setTimeout(function(){ draw(); art(); show(); },1600);
-})();
-</script>
+
 <script>/* la-darkbar: the header stays dark over the night tile band (12/19) */
 (function(){ var h=document.querySelector('[data-ap-nav]'), b=document.getElementById('la'); if(!h||!b) return;
   function f(){ var r=b.getBoundingClientRect(), y=h.getBoundingClientRect().bottom||70; if(r.top<=y&&r.bottom>=y) h.classList.remove('on-light'); }
   addEventListener('scroll',function(){ requestAnimationFrame(f); },{passive:true}); setInterval(f,600); })();
 </script>
-<script src="/next/r/touches.js?v=2" defer></script>
+<script src="/next/r/touches.js?v=3" defer></script>
 <script src="/next/r/about.js?v=1" defer></script>
 </body>
 </html>

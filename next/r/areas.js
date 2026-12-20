@@ -3,28 +3,38 @@
    The room's own parts are shown and hidden, never rebuilt: every player, form, lock, member door and checkout stays as it is. */
 (function () {
   function run() {
-    var C = window.AREAS; if (!C || document.getElementById('ar')) return;
+    var C = window.AREAS; if (!C) return;
+    if (!document.getElementById('ar-shape')) {   /* 12/19 night: the room keeps its shape on a weak line: no waiting on the bigger files */
+      var css = [], parts = function (sel, on) { return String(sel).split(',').map(function (x) { return x.trim() + (on ? ':not(.ar-on)' : ''); }).join(','); };
+      (C.hide || []).forEach(function (h) { css.push(parts(h, false) + '{display:none!important}'); });
+      (C.tiles || []).forEach(function (t) { (t.show || []).forEach(function (h) { css.push(parts(h, true) + '{display:none!important}'); }); });
+      var st = document.createElement('style'); st.id = 'ar-shape'; st.textContent = css.join('\n'); (document.head || document.documentElement).appendChild(st);
+    }
+    if (C.q && C.qSel) { var h0 = document.querySelector(C.qSel); if (h0 && h0.textContent !== C.q) h0.textContent = C.q; }
+    if (C.line && C.lineSel) { var l0 = document.querySelector(C.lineSel); if (l0 && l0.textContent !== C.line) l0.textContent = C.line; }
+    if (document.getElementById('ar')) {   /* already built: bring the counts up to date as the room's parts arrive */
+      C.tiles.forEach(function (t) { if (typeof t.ct !== 'function') return; var e = document.querySelector('#ar .ar-tile[data-a="' + t.id + '"] .ct'), v = t.ct(); if (e && !/^0\b/.test(v)) { e.textContent = v; e.hidden = false; } });
+      return;
+    }
     function $(s) { return document.querySelector(s); }
     function $$(s) { return [].slice.call(document.querySelectorAll(s)); }
     function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
     var SVG = function (d) { return '<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>'; };
-    if (C.q && C.qSel) { var h = $(C.qSel); if (h) h.textContent = C.q; }
-    if (C.line && C.lineSel) { var l = $(C.lineSel); if (l) l.textContent = C.line; }
-    (C.hide || []).forEach(function (s) { $$(s).forEach(function (e) { e.classList.add('ar-hide'); }); });
+    /* the hidden parts are folded by the style above */
     var after = $(C.after); if (!after) return;
     var box = document.createElement('section'); box.className = 'ar'; box.id = 'ar'; box.setAttribute('aria-label', 'The room, in parts');
     after.parentNode.insertBefore(box, after.nextSibling);
     var open = null;
     function els(t) { var out = []; (t.show || []).forEach(function (s) { $$(s).forEach(function (e) { out.push(e); }); }); return out; }
     function show() {
-      C.tiles.forEach(function (t) { els(t).forEach(function (e) { var on = t.id === open; e.classList.toggle('ar-hide', !on); if (on) e.hidden = false; }); });
+      var onEls = []; C.tiles.forEach(function (t) { if (t.id === open) onEls = els(t); }); C.tiles.forEach(function (t) { els(t).forEach(function (e) { var on = onEls.indexOf(e) > -1; e.classList.toggle('ar-on', on); e.classList.remove('ar-hide'); if (on) e.hidden = false; }); });
       $$('.ar-tile').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-a') === open)); });
     }
     var tiles = C.tiles.map(function (t, i) {
       var ct = typeof t.ct === 'function' ? t.ct() : t.ct;
       var webp = /\/media\/art\/.+-720\.jpg$/.test(t.art) ? t.art.replace('-720.jpg', '-560.webp') : '';
       var inner = '<span class="ph">' + (webp ? '<picture><source type="image/webp" srcset="' + esc(webp) + '">' : '') + '<img src="' + esc(t.art) + '" alt="" decoding="async"' + (i > 3 ? ' loading="lazy"' : ' fetchpriority="high"') + '>' + (webp ? '</picture>' : '') + '</span>' + SVG(t.ic || '<circle cx="16" cy="16" r="9"/>') +
-        '<b>' + esc(t.name) + '</b><span>' + esc(t.sub || '') + '</span>' + (ct ? '<span class="ct">' + esc(ct) + '</span>' : '');
+        '<b>' + esc(t.name) + '</b><span>' + esc(t.sub || '') + '</span>' + (ct ? '<span class="ct"' + (/^0\b/.test(ct) ? ' hidden' : '') + '>' + esc(ct) + '</span>' : '');
       return t.link ? '<a class="ar-tile" data-a="' + esc(t.id) + '" href="' + esc(t.link) + '">' + inner + '</a>'
                     : '<button type="button" class="ar-tile" data-a="' + esc(t.id) + '" aria-pressed="false">' + inner + '</button>';
     }).join('');
@@ -44,6 +54,6 @@
     var hd = $('[data-ap-nav]');   // the header stays dark over the night tile band
     if (hd) { var f = function () { var r = box.getBoundingClientRect(), y = hd.getBoundingClientRect().bottom || 70; if (r.top <= y && r.bottom >= y) hd.classList.remove('on-light'); }; addEventListener('scroll', function () { requestAnimationFrame(f); }, { passive: true }); setInterval(f, 600); }
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
-  setTimeout(run, 1500);
+  run(); document.addEventListener('DOMContentLoaded', run); addEventListener('load', run);
+  setTimeout(run, 1500); setTimeout(run, 6000);
 })();

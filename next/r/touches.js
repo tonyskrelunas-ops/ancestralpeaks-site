@@ -42,7 +42,7 @@
     if (!here.length) { if (el) el.remove(); return; }
     if (!el) { el = document.createElement('p'); el.id = 'apSaved'; el.className = 'ap-saved'; box.insertBefore(el, box.firstChild); }
     el.innerHTML = '<b>Saved</b>';
-    here.slice(0, 4).forEach(function (t) { var a = document.createElement('a'); a.href = '#'; a.textContent = t; a.addEventListener('click', function (e) { e.preventDefault(); var c = [].filter.call(document.querySelectorAll(CARDS), function (x) { return titleOf(x) === t; })[0]; if (c) { var h = c.closest('.ar-hide'); [].forEach.call(document.querySelectorAll('.ar-hide'), function (x) { if (x.contains(c)) x.classList.remove('ar-hide'); }); c.scrollIntoView({ behavior: 'smooth', block: 'center' }); } }); el.appendChild(a); });
+    here.slice(0, 4).forEach(function (t) { var a = document.createElement('a'); a.href = '#'; a.textContent = t; a.addEventListener('click', function (e) { e.preventDefault(); var c = [].filter.call(document.querySelectorAll(CARDS), function (x) { return titleOf(x) === t; })[0]; if (c) { var h = c.closest('.ar-hide'); for (var p = c; p && p !== document.body; p = p.parentElement) { p.classList.remove('ar-hide', 'la-hide', 'wa-hide'); if (p.id) p.classList.add('ar-on', 'la-on'); if (p.classList.contains('wa-area')) p.hidden = false; } c.scrollIntoView({ behavior: 'smooth', block: 'center' }); } }); el.appendChild(a); });
   }
   // the events of every player on the page, heard once at the top
   document.addEventListener('ended', function (e) {

@@ -41,6 +41,11 @@
 <link rel="stylesheet" href="/css/rooms.css?v=1219">
 <meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="/next/r/areas.css?v=2">
+<style id="ar-shape">/* 12/19 night: the parts stay folded from the first paint, on any line (made from this room's plan below) */
+#free:not(.ar-on){display:none!important}
+#science:not(.ar-on){display:none!important}
+#writings:not(.ar-on){display:none!important}
+</style>
 </head>
 <body class="store reading">
 
@@ -125,6 +130,13 @@
 
 <footer data-ap-foot></footer>
 
+<script>window.AREAS={q:"What do you want to understand?",qSel:".arrive h1",after:"#top",
+ tiles:[
+  {id:"free",name:"Four pieces, free",sub:"Begin with what a far messenger is",art:"/media/art/lt-open_book-720.jpg",ic:"<path d=\"M16 9c-3-2-7-2-11-1v17c4-1 8-1 11 1 3-2 7-2 11-1V8c-4-1-8-1-11 1z\"/><path d=\"M16 9v17\"/>",show:["#free"]},
+  {id:"science",name:"The science shelf",sub:"The old tools, measured now",art:"/media/art/jp-jp_torii-720.jpg",ic:"<circle cx=\"16\" cy=\"16\" r=\"9\"/><path d=\"M16 11v5l3 3\"/>",show:["#science"]},
+  {id:"writings",name:"Longer writings",sub:"The essays and the research",art:"/media/art/lt-letter-720.jpg",ic:"<path d=\"M5 9h22v15H5z\"/><path d=\"M5 9l11 8 11-8\"/>",show:["#writings"]}]}
+;</script>
+<script src="/next/r/areas.js?v=3"></script>
 <script src="/shared/vendor/gsap.min.js?v=1108e"></script>
 <script src="/shared/vendor/ScrollTrigger.min.js?v=1108e"></script>
 <script src="/shared/vendor/lenis.min.js?v=1108e"></script>
@@ -141,14 +153,8 @@
 </script>
 <script src="/shared/media-guard.js?v=1" defer></script>
 <script src="/js/peaks-hosts.js?v=1209" defer></script>   <!-- 12/9: a host from the books, as on the home page -->
-<script>window.AREAS={q:"What do you want to understand?",qSel:".arrive h1",after:"#top",
- tiles:[
-  {id:"free",name:"Four pieces, free",sub:"Begin with what a far messenger is",art:"/media/art/lt-open_book-720.jpg",ic:"<path d=\"M16 9c-3-2-7-2-11-1v17c4-1 8-1 11 1 3-2 7-2 11-1V8c-4-1-8-1-11 1z\"/><path d=\"M16 9v17\"/>",show:["#free"]},
-  {id:"science",name:"The science shelf",sub:"The old tools, measured now",art:"/media/art/jp-jp_torii-720.jpg",ic:"<circle cx=\"16\" cy=\"16\" r=\"9\"/><path d=\"M16 11v5l3 3\"/>",show:["#science"]},
-  {id:"writings",name:"Longer writings",sub:"The essays and the research",art:"/media/art/lt-letter-720.jpg",ic:"<path d=\"M5 9h22v15H5z\"/><path d=\"M5 9l11 8 11-8\"/>",show:["#writings"]}]}
-;</script>
-<script src="/next/r/areas.js?v=2"></script>
-<script src="/next/r/touches.js?v=2" defer></script>
+
+<script src="/next/r/touches.js?v=3" defer></script>
 <script src="/next/r/about.js?v=1" defer></script>
 </body>
 </html>
