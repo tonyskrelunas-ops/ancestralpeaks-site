@@ -53,6 +53,13 @@
     if (p.href === DOORS.join) q.short = 'Join';            // 12/19 Gemini: one word on phone and laptop
     return q;
   });
+  // 12/19 Tony: "Stories and games are critical .. elders a story teller laughter teasing": stories by the fire and the games sit right after the Listening Room
+  (function(){ var pi=-1, li=-1; rooms.forEach(function(r,i){ if(r.href==='/play/') pi=i; }); if(pi<0) return;
+    var play=rooms.splice(pi,1)[0]; rooms.forEach(function(r,i){ if(r.href==='/listen/') li=i; }); if(li<0){ rooms.splice(pi,0,play); return; }
+    var fire={}; for (var k in play) fire[k]=play[k];
+    fire.href='/play/fireside/'; fire.label='Stories by the fire'; fire.desc='A storyteller, the elders, the laughter. Stories told by the fire, and bedtime stories for the end of the day.';
+    play.desc='The family tables, played with family and teased by the elders, and The Crossing.'; fire.group=play.group=rooms[li].group;
+    rooms.splice(li+1,0,fire,play); })();
   // 12/19 Tony: "We also need to guide how the icon can be on their phone": the guide sits in the menu beside Home and Membership
   rooms.push({ href: '/next/phone/', label: 'Put Peaks on your phone', group: 'Home and membership', bar: false, ic: 'home', desc: 'Three taps, and Peaks sits on your home screen like an app.' });   // GO-LIVE: '/phone/'
   AP.pages = doors.concat(rooms);
