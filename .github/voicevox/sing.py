@@ -7,7 +7,7 @@ def get(p): return json.load(urllib.request.urlopen(E + p))
 def post(p, body, raw=False):
     r = urllib.request.urlopen(urllib.request.Request(E + p, data=json.dumps(body).encode(), headers={'Content-Type': 'application/json'}, method='POST'))
     return r.read() if raw else json.load(r)
-VOICES = {'ritsu': ('波音リツ', 3009), 'himari': ('冥鳴ひまり', 3014), 'tsumugi': ('春日部つむぎ', 3008), 'kigashima': ('麒ヶ島宗麟', 3053), 'no7': ('No.7', 3029)}
+VOICES = {'ritsu': ('波音リツ', 3009), 'himari': ('冥鳴ひまり', 3014), 'tsumugi': ('春日部つむぎ', 3008), 'kigashima': ('麒ヶ島宗麟', 3053), 'suzumatsu': ('雀松朱司', 3052), 'kurono': ('玄野武宏', 3011)}
 singers = get('/singers')
 for key, (name, sid) in VOICES.items():
     sp = [s for s in singers if s['name'] == name][0]
@@ -34,6 +34,19 @@ L = {1: [(A4,'さ',1),(A4,'く',1),(B4,'ら',2),(A4,'さ',1),(A4,'く',1),(B4,'�
      5: [(E4,'に',1),(C4,'お',1),(E4,'い',1),(F4,'ぞ',1),(E4,'い',1),(E4,'ず',.5),(C4,'う',.5),(B3,'る',2)],
      6: [(A4,'い',1),(A4,'ざ',1),(B4,'や',2),(A4,'い',1),(A4,'ざ',1),(B4,'や',2)],
      7: [(E4,'み',1),(F4,'に',1),(B4,'ゆ',.5),(A4,'う',.5),(F4,'か',1),(E4,'ん',4)]}
+# SORAN-BUSHI, the refrain, from the LilyPond score in the Japanese Wikipedia article (A minor, 2/4): the herring fishermen's hauling song
+SA = [(67,'や',1),(69,'れ',.5),(72,'ん',.5),(76,'そ',1),(74,'ら',.5),(72,'ん',.5),(76,'そ',1),(74,'ら',.5),(72,'ん',.5)]
+SB = [(74,'そ',1),(72,'ら',.5),(67,'ん',.5),(69,'そ',1),(72,'ら',.5),(67,'ん',.5),(69,'そ',1),(69,'ら',.5),(69,'ん',.5),(69,'は',.5),(69,'い',.5),(69,'は',.5),(69,'い',.5)]
+for v, sh in (('kigashima', -12), ('suzumatsu', -12), ('kurono', -12), ('ritsu', 0), ('himari', 0)):
+    sing('soran-a-%s' % v, SA, 100, v, shift=sh); sing('soran-b-%s' % v, SB, 100, v, shift=sh)
+    sing('soran-full-%s' % v, SA + SB, 100, v, shift=sh)
+# LYLIO, a sutartine-style round on the old refrain word lylio: two voices a second apart, and a three-voice canon a bar apart
+P1 = [(72,'り',1),(72,'り',1),(71,'りょ',2),(72,'り',1),(71,'り',1),(71,'りょ',2)]
+P2 = [(71,'り',1),(71,'り',1),(69,'りょ',2),(71,'り',1),(69,'り',1),(69,'りょ',2)]
+sing('lylio-learn-1', P1, 84, 'ritsu'); sing('lylio-learn-2', P2, 84, 'ritsu')
+for nm, part, v in (('1', P1, 'ritsu'), ('2', P2, 'himari'), ('3', P1, 'tsumugi')):
+    sing('lylio-round-%s' % nm, part * 10, 84, v)
+raise SystemExit(0)
 for i, seq in L.items():                 # LONG AND SLOW: near a resting heart, the man an octave down
     sing('sakura-L%d-kigashima-slow' % i, seq, 50, 'kigashima', shift=-12)
     sing('sakura-L%d-himari-hum' % i, [(k, 'ん', b) for k, l, b in seq], 50, 'himari')
