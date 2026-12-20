@@ -36,7 +36,7 @@
     savedLine();
   }
   function savedLine() {
-    var box = document.getElementById('ar') || document.getElementById('la'); if (!box) return;
+    var box = document.getElementById('ar') || document.getElementById('la') || document.querySelector('.wa'); if (!box) return;
     var here = saved.filter(function (t) { return [].some.call(document.querySelectorAll(CARDS), function (c) { return titleOf(c) === t; }); });
     var el = document.getElementById('apSaved');
     if (!here.length) { if (el) el.remove(); return; }
