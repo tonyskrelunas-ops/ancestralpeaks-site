@@ -18,6 +18,7 @@
   };
 
   AP.BEGIN = DOORS.start;
+  function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
   if (AP.icons) {
     AP.icons.ground = '<svg viewBox="0 0 24 24"><path d="M3 13h18"/><path d="M12 13V6"/><path d="M12 9c-1.6-2.2-3.8-2.6-5.2-1.6 1.2 1.9 3.3 2.3 5.2 1.6zM12 8c1.5-2.4 3.7-3 5.2-2 -1.1 2-3.2 2.6-5.2 2z"/><path d="M12 13v6M12 15l-3 3M12 15l3 3M9.5 13.5 7 16M14.5 13.5 17 16" opacity=".7"/></svg>';
     AP.icons.song = '<svg viewBox="0 0 24 24"><path d="M9 17.5V6l10-2.5v11.5"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/><path d="M9 9.5l10-2.5"/></svg>';
@@ -109,12 +110,13 @@
     if (document.querySelector('.ap-thumb') || !document.querySelector('[data-ap-nav]')) return;
     var active = document.querySelector('[data-ap-nav]').dataset.active || '', I = AP.icons || {};
     var member = AP.who && AP.who().kind === 'member';
+    // 12/20 Tony: "shud we also have a home button at bottom.. 6 is still not crowded", then "Im ok w the join button too": six, Home first, Join kept
     var items = [[DOORS.home, 'Home', I.home], [DOORS.story, 'The Story', I.journey], [DOORS.change, 'For You', I.mountain], [DOORS.practice, 'Start Free', I.practice, 'join'],
                  [DOORS.tools, 'Sessions', I.listen], [DOORS.join, 'Join', I.key, 'key']];
     var bar = document.createElement('nav'); bar.className = 'ap-thumb ap-doors-bar six'; bar.setAttribute('aria-label', 'Home and the four doors');
     bar.innerHTML = items.map(function(x){ return '<a href="' + AP.href(x[0]) + '"' + (x[0] === active ? ' aria-current="page"' : '') + (x[3] ? ' class="' + x[3] + '"' : '') + '>' + (x[2] || '') + '<span>' + x[1] + '</span></a>'; }).join('');
     bar.style.gridTemplateColumns = 'repeat(6,minmax(0,1fr))';
-    if (!document.getElementById('ap-six')) { var sx = document.createElement('style'); sx.id = 'ap-six';   // six tabs: every label on one line, every tap at least 44px, down to 320px
+    if (!document.getElementById('ap-six')) { var sx = document.createElement('style'); sx.id = 'ap-six';   // the tabs: every label on one line, every tap at least 44px, down to 320px
       sx.textContent = '.ap-thumb.ap-doors-bar.six a{white-space:nowrap;min-width:0}'
         + '@media (max-width:420px){.ap-thumb.ap-doors-bar.six{padding:5px 4px;gap:0}.ap-thumb.ap-doors-bar.six a{font-size:.6rem;letter-spacing:-.01em;min-height:46px}.ap-thumb.ap-doors-bar.six svg{width:19px;height:19px}}'
         + '@media (max-width:350px){.ap-thumb.ap-doors-bar.six{width:calc(100vw - 12px)}.ap-thumb.ap-doors-bar.six a{font-size:.56rem;letter-spacing:-.02em}}';
@@ -130,4 +132,43 @@
       addEventListener('scroll', show, { passive: true }); show();
     }
   };
+  // 12/20 THE WINTER SOLSTICE CARD. Tony: "an announcement that pops up introducing the totally upgraded user friendly website ... for a week or so..
+  // some thing that pops up for like 10 seconds", and the words: "Its grounded, acknowledged of our surroundings, shares teachings and song".
+  // Calm, not blocking: 3 s after the first page, 10 s, then it leaves; an x; once per device; through Tue Jan 5, 2027 (Arizona days; Tony: "Make it through jan 5").
+  // Never with the sign-up box or the featured card, never over the bar. ?solstice=1 shows it for a check.
+  (function(){
+    var force = /[?&]solstice=1/.test(location.search), day = new Date(Date.now() - 7 * 36e5).toISOString().slice(0, 10);
+    if (!force && (day < '2026-12-20' || day > '2027-01-05' || ls('ap.solstice.seen'))) return;
+    var tries = 0;
+    function busy() { return document.querySelector('.ap-gate') || document.documentElement.classList.contains('gated') || document.documentElement.classList.contains('menu-open') || document.querySelector('.ap-feat.on'); }
+    function place(c) { var bar = document.querySelector('.ap-thumb'), b = innerWidth < 900 ? 14 : 24;
+      if (bar) { var r = bar.getBoundingClientRect(), st = getComputedStyle(bar); if (st.display !== 'none' && st.opacity !== '0' && r.height && r.top < innerHeight) b = Math.max(b, innerHeight - r.top + 12); }
+      c.style.bottom = b + 'px'; }
+    function show() {
+      if (busy()) { if (++tries < 15) setTimeout(show, 2000); return; }
+      var css = document.createElement('style');
+      css.textContent = '.ap-sol{position:fixed;z-index:9001;left:12px;right:12px;bottom:14px;padding:15px 46px 15px 18px;border-radius:18px;background:#F1E6D0 repeating-linear-gradient(0deg,rgba(59,78,56,.07) 0 1px,transparent 1px 6px);color:#2a211b;border:1px solid rgba(184,144,47,.55);box-shadow:0 22px 50px -18px rgba(0,0,0,.6);font-family:var(--text,Figtree,Arial,sans-serif);transform:translateY(24px);opacity:0;transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .6s,bottom .3s}'
+        + '.ap-sol.on{transform:none;opacity:1}'
+        + '.ap-sol .k{margin:0;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8a6a1f}'
+        + '.ap-sol hr{border:0;height:1px;width:48px;background:#B8902F;margin:7px 0 8px}'
+        + '.ap-sol b{display:block;font-family:var(--display,"Bricolage Grotesque",sans-serif);font-weight:800;font-size:1.22rem;line-height:1.1;color:#1d1712}'
+        + '.ap-sol .l{margin:.4rem 0 .55rem;font-size:.9rem;line-height:1.45;color:#3b3029}'
+        + '.ap-sol a{color:#6b4f12;font-weight:700;font-size:.92rem;text-decoration:none;border-bottom:1px solid rgba(107,79,18,.45)}'
+        + '.ap-sol .x{position:absolute;top:6px;right:6px;width:36px;height:36px;border-radius:50%;border:0;background:transparent;color:#5a4a3c;font-size:22px;line-height:1;cursor:pointer}'
+        + '@media (min-width:900px){.ap-sol{left:auto;right:24px;width:380px}}'
+        + '@media (prefers-reduced-motion:reduce){.ap-sol{transition:none}}';
+      document.head.appendChild(css);
+      var c = document.createElement('aside'); c.className = 'ap-sol'; c.setAttribute('aria-label', 'For the winter solstice');
+      c.innerHTML = '<p class="k">For the winter solstice</p><hr><b>Ancestral Peaks, made new.</b>'
+        + '<p class="l">Grounded, giving thanks to the land around us, and sharing the old teachings and song. Every room is easier to find.</p>'
+        + '<a href="' + AP.href(DOORS.tools) + '">Take a look &rarr;</a><button class="x" type="button" aria-label="Close">&times;</button>';
+      document.body.appendChild(c); place(c); ls('ap.solstice.seen', day);
+      var mv = function(){ place(c); }; addEventListener('scroll', mv, { passive: true }); addEventListener('resize', mv);
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){ c.classList.add('on'); }); });
+      var gone = false; function done() { if (gone) return; gone = true; c.classList.remove('on'); removeEventListener('scroll', mv); setTimeout(function(){ c.remove(); }, 700); }
+      c.querySelector('.x').addEventListener('click', done); setTimeout(done, 10000);
+    }
+    var start = function(){ setTimeout(show, 3000); };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  })();
 })();
