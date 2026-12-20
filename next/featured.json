@@ -1,5 +1,5 @@
 {
- "about": "THE FEATURED ROOM (test, 12/19/2026). Every two days one room opens to everyone. Dates are Arizona days, start and end both included; it switches itself at midnight Arizona. Tony: \"a featured room every two days\", \"there's stuff in the back that I really really like\". The back of the house first. Through Jan 31 the back of the house leads: Heal the Healer, the Listening Room, the games and the stories, with the films, the Song Room and the Grounding Room mixed in. 12/20 Tony: \"Game room we dont share the native 10\", \"It's only for paid\": the Elders' Table (Native 10) is never featured or named here.",
+ "about": "THE FEATURED ROOM (test, 12/19/2026). Every two days one room is featured: a visitor gets two minutes there to look around before the sign-up (Tony 12/20: \"only the featured room for 2 mins.. not free for a day unless they sign up but just that room\"). Dates are Arizona days, start and end both included; it switches itself at midnight Arizona. Tony: \"a featured room every two days\", \"there's stuff in the back that I really really like\". The back of the house first. Through Jan 31 the back of the house leads: Heal the Healer, the Listening Room, the games and the stories, with the films, the Song Room and the Grounding Room mixed in. 12/20 Tony: \"Game room we dont share the native 10\", \"It's only for paid\": the Elders' Table (Native 10) is never featured or named here.",
  "rooms": [
   {
    "id": "2026-12-20-song-room",
@@ -10,7 +10,7 @@
    "test": "/next/r/songs/",
    "img": "/media/art/jp-cherry-720.jpg",
    "line": "Old songs of Japan and Lithuania to sing and breathe, for the solstice.",
-   "head": "The Song Room is open"
+   "head": "The Song Room"
   },
   {
    "id": "2026-12-21-game-room",
@@ -21,8 +21,7 @@
    "test": "/play/",
    "img": "/media/img/fire-moon-800.jpg",
    "line": "The Crossing, Koi-Koi and a Lithuanian evening: banter, teasing and good company.",
-   "head": "The Game Room is open",
-   "card": "Play The Crossing in full, free through Tuesday."
+   "head": "The Game Room"
   },
   {
    "id": "2026-12-23-story-room",
@@ -32,8 +31,7 @@
    "href": "/play/fireside/",
    "img": "/play/fireside/scene-poster.jpg",
    "line": "Stories by the fire, with the elders' presence and the laughter that heals.",
-   "head": "Stories by the fire",
-   "card": "Sit with the elders. Laugh a little. Free through Thursday."
+   "head": "Stories by the fire"
   },
   {
    "id": "2026-12-25-stone-breath",
@@ -51,7 +49,7 @@
    "room": "Heal the Healer",
    "href": "/heal-the-healer/",
    "img": "/media/world/alps-headlamps-1600.jpg",
-   "line": "For the ones who carry others: one guide, open in full."
+   "line": "For the ones who carry others."
   },
   {
    "id": "2026-12-29-films",
@@ -88,7 +86,7 @@
    "href": "/heal-the-healer/",
    "img": "/heal-the-healer/loops/summit-sunrise-poster.jpg",
    "line": "For the ones who look after everyone else. Come in and be cared for a while.",
-   "head": "Heal the Healer is open"
+   "head": "Heal the Healer"
   },
   {
    "id": "2027-01-06-song-room",
@@ -99,7 +97,7 @@
    "test": "/next/r/songs/",
    "img": "/media/art/jp-cherry-720.jpg",
    "line": "Sakura and the old Lithuanian rounds: sing and breathe, the best healing there is.",
-   "head": "The Song Room is open"
+   "head": "The Song Room"
   },
   {
    "id": "2027-01-08-story-room",
@@ -120,7 +118,7 @@
    "test": "/play/",
    "img": "/media/img/fire-moon-800.jpg",
    "line": "Games made over the centuries so a family can come together and laugh.",
-   "head": "The Game Room is open"
+   "head": "The Game Room"
   },
   {
    "id": "2027-01-12-listening-room",
@@ -130,7 +128,7 @@
    "href": "/listen/",
    "img": "/media/welcome/welcome-crossings-poster-1920x1080.jpg",
    "line": "Every session and voice note, for the moment you are in.",
-   "head": "The Listening Room is open"
+   "head": "The Listening Room"
   },
   {
    "id": "2027-01-14-grounding-room",
@@ -141,7 +139,7 @@
    "test": "/next/r/grounding/",
    "img": "/media/img/redwoods-1600.jpg",
    "line": "Where are your feet right now? The ground, the sky, the birds, the wind and the water.",
-   "head": "The Grounding Room is open"
+   "head": "The Grounding Room"
   },
   {
    "id": "2027-01-16-heal-the-healer",
@@ -151,7 +149,7 @@
    "href": "/heal-the-healer/",
    "img": "/media/world/alps-headlamps-1600.jpg",
    "line": "For the ones who carry others: the guides are here for the long days.",
-   "head": "Heal the Healer is open"
+   "head": "Heal the Healer"
   },
   {
    "id": "2027-01-18-song-room",
@@ -162,7 +160,7 @@
    "test": "/next/r/songs/",
    "img": "/media/art/jp-cherry-720.jpg",
    "line": "Old songs of Japan and Lithuania to sing and breathe, together.",
-   "head": "The Song Room is open"
+   "head": "The Song Room"
   },
   {
    "id": "2027-01-20-story-room",
@@ -182,7 +180,7 @@
    "href": "/listen/",
    "img": "/media/img/peaks-morning-1000.jpg",
    "line": "The voice notes and the long sessions, ready when you are.",
-   "head": "The Listening Room is open"
+   "head": "The Listening Room"
   },
   {
    "id": "2027-01-24-films",
@@ -201,7 +199,7 @@
    "href": "/play/crossing/",
    "img": "/books/the-far-messengers/media/open-water.jpg",
    "line": "The Crossing and Open Water: banter, teasing and good company.",
-   "head": "The Game Room is open"
+   "head": "The Game Room"
   },
   {
    "id": "2027-01-28-heal-the-healer",
@@ -211,7 +209,7 @@
    "href": "/heal-the-healer/",
    "img": "/heal-the-healer/loops/summit-sunrise-poster.jpg",
    "line": "For the ones who look after everyone. This room is for you.",
-   "head": "Heal the Healer is open"
+   "head": "Heal the Healer"
   },
   {
    "id": "2027-01-30-story-room",
