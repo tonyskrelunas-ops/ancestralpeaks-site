@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en" data-root="..">
+<html lang="en" data-root="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Workouts | Ancestral Peaks</title>
 <meta name="description" content="The Push and the whole workouts: music made for the feet and a coach on the beat. Five minutes to a full hour, coached or music only. Ten open with a free sign-up; the rest are for members.">
-<link rel="stylesheet" href="../shared/vendor/lenis.css?v=1108e">
-<link rel="stylesheet" href="../shared/site.css?v=1126p">
+<link rel="stylesheet" href="/shared/vendor/lenis.css?v=1108e">
+<link rel="stylesheet" href="/shared/site.css?v=1126p">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#100B0D">
 <link rel="apple-touch-icon" href="/app/apple-touch-icon.png">
@@ -143,18 +143,72 @@
 <!-- 12/19: the new home's look (doors.css, rooms.css and the doors menu); every form, checkout link, plan and member door unchanged -->
 <link rel="stylesheet" href="/css/doors.css?v=1219">
 <link rel="stylesheet" href="/css/rooms.css?v=1219">
+<style>/* 12/19 Emma: the home's display face on every page title */
+.wk-hero h1{font-family:var(--display),"Bricolage Grotesque",system-ui,sans-serif!important;font-weight:800!important;letter-spacing:-.02em}</style>
+<style>/* THE WORKOUT ROOM IN FOUR AREAS (test, 12/19) */
+.wa-oldlede{display:none}
+.wa-settle{margin:.7rem 0 0;font-size:1.05rem;color:rgba(255,255,255,.82)}
+.wk-hero h1{max-width:14ch}
+#wkPick,.wk-jump,.wk-free{display:none!important}
+.wa{margin:0 0 8px}
+.wa-switch{display:flex;gap:6px;padding:5px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);width:max-content;max-width:100%;margin:6px 0 18px}
+.wa-switch button{appearance:none;border:0;border-radius:999px;padding:.65em 1.1em;min-height:44px;font:700 .95rem var(--text);color:#fff;background:transparent;cursor:pointer}
+.wa-switch button[aria-pressed="true"]{background:#D1A63C;color:#14110f}
+.wa-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 22px}
+.wa-now{display:flex;flex-direction:column;gap:6px;text-align:left;padding:16px;border-radius:16px;background:#1e1a17;border:1px solid rgba(209,166,60,.35);color:#fff;cursor:pointer;font:inherit}
+.wa-now .k{font-size:.8rem;font-weight:700;color:#F0D27F}
+.wa-now b{font-family:var(--display);font-weight:800;font-size:1.15rem;line-height:1.1}
+.wa-now span{font-size:.88rem;color:rgba(255,255,255,.7)}
+.wa-now .pl{width:40px;height:40px;border-radius:50%;border:2px solid #D1A63C;color:#D1A63C;display:grid;place-items:center;margin-bottom:4px}
+.wa-now .pl svg{width:16px;height:16px;fill:currentColor;margin-left:2px}
+.wa-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.wa-tile{appearance:none;display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;padding:16px;border-radius:18px;background:#1e1a17;border:1px solid rgba(255,255,255,.12);color:#fff;cursor:pointer;font:inherit;min-height:150px}
+.wa-tile[aria-pressed="true"]{border-color:#D1A63C;box-shadow:0 0 0 1px #D1A63C inset}
+.wa-tile svg{width:48px;height:48px;padding:5.5px;border-radius:14px;box-sizing:border-box;color:#D1A63C;background:#2a221a;border:1px solid rgba(209,166,60,.5);position:relative;margin:-30px 0 0 12px;box-shadow:0 6px 16px -6px rgba(0,0,0,.7)}
+.wa-tile{padding:0 0 14px!important;overflow:hidden;gap:6px!important}
+.wa-tile .ph{display:block;width:100%;aspect-ratio:16/10;overflow:hidden;background:#F1E6D0;border-bottom:1px solid rgba(209,166,60,.45)}   /* 12/19 Tony: "No i dont want pics", "Lets create art like in council fire and stone breath", "I have files and files of art": his Stone Breath chapter engravings, on the book's cream */
+.wa-tile .ph img{width:100%;height:100%;object-fit:contain;display:block;padding:6px 8px 4px;box-sizing:border-box}
+.wa-tile b,.wa-tile>span:not(.ph){padding:0 14px}
+.wa-tile b{font-family:var(--display);font-weight:800;font-size:1.2rem;line-height:1.08}
+.wa-tile span{font-size:.86rem;color:rgba(255,255,255,.7)}
+.wa-tile .ct{color:#F0D27F;font-weight:700;margin-top:-4px}
+.wk-tag.free{color:#F0D27F!important;border-color:rgba(209,166,60,.6)!important;background:rgba(209,166,60,.1)!important}
+.wa-area{margin-top:26px;scroll-margin-top:110px}
+.wa-area>h2{margin:0 0 4px;font-family:var(--display),"Bricolage Grotesque",sans-serif!important;font-weight:800;letter-spacing:-.02em;font-size:clamp(2rem,8vw,2.6rem)}
+.wk-card h3{font-family:var(--display),"Bricolage Grotesque",sans-serif!important;font-weight:800!important;letter-spacing:-.02em}
+.wa-area>.wa-sub{margin:0 0 14px;color:rgba(255,255,255,.7)}
+.wa-area[hidden]{display:none}
+.wa-hide{display:none!important}
+@media (min-width:900px){.wa-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.wa-two{max-width:760px}}
+</style>
+<script>document.documentElement.classList.add('wa-wait');setTimeout(function(){document.documentElement.classList.remove('wa-wait')},20000);</script>
+<style>/* 12/19 night: the room keeps its shape on any line */ .wa-wait main .wk-card,.wa-wait main h2[id],.wa-wait main .wk-band,.wa-wait main .wk-sub,.wa-wait main .wk-none{display:none!important}
+/* 12/19 night: the two top cards wear an engraving too (Emma: "so they match the tiles") */
+.wa-now{overflow:hidden}
+.wa-now>.ph{display:block;margin:-16px -16px 2px;aspect-ratio:16/9;background:#F1E6D0 repeating-linear-gradient(0deg,rgba(59,78,56,.07) 0 1px,transparent 1px 6px);border-bottom:1px solid rgba(209,166,60,.45)}
+.wa-now>.ph picture{display:block;width:100%;height:100%}
+.wa-now>.ph img{width:100%;height:100%;object-fit:contain;display:block;padding:6px 8px 4px;box-sizing:border-box}
+.wa-now>.pl{position:relative;margin-top:-26px;background:#1e1a17}
+</style>
+<style>/* 12/19 night: thanks to the land, the ancestors and the far messengers, small, under the header */
+.ack-top{position:absolute;left:0;right:0;top:118px;z-index:3;margin:0;padding:0 var(--gutter,20px);text-align:center;font:500 .8rem/1.45 var(--text,Figtree,sans-serif);color:rgba(240,210,127,.88);text-shadow:0 1px 10px rgba(0,0,0,.75);pointer-events:none;text-wrap:balance}
+.ack-host{position:relative}
+@media (min-width:900px){.ack-top{top:96px;font-size:.86rem}}
+</style>
 </head>
 <body class="store wk">
 
-<header data-ap-nav data-active="/workouts/" data-menu-image="../media/img/oakcreek-rim-2000.jpg"></header>
+<header data-ap-nav data-active="/workouts/" data-menu-image="/media/img/oakcreek-rim-2000.jpg"></header>
 
-<section class="wk-hero">
-  <picture class="wk-room"><source media="(max-aspect-ratio: 3/4)" srcset="img/room-tall-1080.jpg"><source media="(max-width: 1200px)" srcset="img/room-wide-1600.jpg"><img src="img/room-wide-2400.jpg" alt="A training room of pale wood and tatami mats, a samurai's armor seated by a wall of glass, and mountains in morning mist beyond it" fetchpriority="high" decoding="async"></picture>
+<section class="wk-hero ack-host">
+<p class="ack-top">With thanks to the land, the ancestors who lived here before us, and the far messengers of the past. May they guide and lift us this day.</p>
+  <picture class="wk-room"><source media="(max-aspect-ratio: 3/4)" srcset="/workouts/img/room-tall-1080.jpg"><source media="(max-width: 1200px)" srcset="/workouts/img/room-wide-1600.jpg"><img src="/workouts/img/room-wide-2400.jpg" alt="A training room of pale wood and tatami mats, a samurai's armor seated by a wall of glass, and mountains in morning mist beyond it" fetchpriority="high" decoding="async"></picture>
   <video class="wk-film" muted loop playsinline preload="none" aria-hidden="true"></video>
   <div class="wk-in">
     <p class="wk-k">Ancestral Peaks · workouts</p>
-    <h1>The Push.</h1>
-    <p class="wk-lede">Music made for the feet, and a coach on the beat. Pick your length, press play, put the phone away, and go.</p>
+    <h1>What do you have in you today?</h1>
+    <p class="wa-settle">Settle yourself first, then do the work.</p>
+    <p class="wk-lede wa-oldlede">Music made for the feet, and a coach on the beat. Pick your length, press play, put the phone away, and go.</p>
   </div>
 </section>
 
@@ -173,147 +227,199 @@
   </div>
   <p class="wk-free"><b>Ten of these open with a free sign-up</b>, from five minutes to fifteen. The thirty-five minutes, the Carry, Climb and River pushes, the forty-five minutes and the hour, the whole workouts and most of the music-only versions are for members.</p>
 
-  <figure class="wk-band" aria-hidden="true"><img src="img/band-push-1600.jpg" alt="" loading="lazy" decoding="async"></figure>
+  <figure class="wk-band" aria-hidden="true"><img src="/workouts/img/band-push-1600.jpg" alt="" loading="lazy" decoding="async"></figure>
   <h2 id="push">The Push</h2>
   <p class="wk-sub">A coach on the beat and pushes that grow. Pick your sound and your length, from five minutes to a full hour. The shorter ones are for the end of a run.</p>
 
-  <div class="wk-card has-sym"><div class="wk-cover"><span class="wk-pic"><img class="wk-sym" src="img/sym/push-carry-720.jpg" srcset="img/sym/push-carry-720.jpg 720w, img/sym/push-carry-1280.jpg 1280w" sizes="(min-width: 760px) 736px, 100vw" alt="" loading="lazy" decoding="async"></span><div class="wk-row"><h3>The Push · Carry</h3><span class="wk-len">29:59</span></div></div>
+  <div class="wk-card has-sym"><div class="wk-cover"><span class="wk-pic"><img class="wk-sym" src="/workouts/img/sym/push-carry-720.jpg" srcset="/workouts/img/sym/push-carry-720.jpg 720w, /workouts/img/sym/push-carry-1280.jpg 1280w" sizes="(min-width: 760px) 736px, 100vw" alt="" loading="lazy" decoding="async"></span><div class="wk-row"><h3>The Push · Carry</h3><span class="wk-len">29:59</span></div></div>
     <p>Frame drum and rattle, a carved log drum answering on the off-beat, and a low flute in the walking parts. Three pushes and a long steady middle. Every step is carried: the ones before you, and what matters.</p>
     <div class="wk-lock" data-wk="push-carry-30.m4a"><p><b>For members.</b> The long ones open with the membership.</p><p class="wk-lock-go"><a class="wk-btn" href="/join/">See the membership</a><a href="/member/">Members: sign in</a></p></div></div>
 
-  <div class="wk-card has-sym"><div class="wk-cover"><span class="wk-pic"><img class="wk-sym" src="img/sym/push-climb-720.jpg" srcset="img/sym/push-climb-720.jpg 720w, img/sym/push-climb-1280.jpg 1280w" sizes="(min-width: 760px) 736px, 100vw" alt="" loading="lazy" decoding="async"></span><div class="wk-row"><h3>The Push · Climb</h3><span class="wk-len">29:59</span></div></div>
+  <div class="wk-card has-sym"><div class="wk-cover"><span class="wk-pic"><img class="wk-sym" src="/workouts/img/sym/push-climb-720.jpg" srcset="/workouts/img/sym/push-climb-720.jpg 720w, /workouts/img/sym/push-climb-1280.jpg 1280w" sizes="(min-width: 760px) 736px, 100vw" alt="" loading="lazy" decoding="async"></span><div class="wk-row"><h3>The Push · Climb</h3><span class="wk-len">29:59</span></div></div>
     <p>Steel handpan over deep drums, a stomp-and-clap floor and a low pulse. Start low on the mountain and climb three times, each one higher. Discipline is calm, and so is world class.</p>
     <div class="wk-lock" data-wk="push-climb-30.m4a"><p><b>For members.</b> The long ones open with the membership.</p><p class="wk-lock-go"><a class="wk-btn" href="/join/">See the membership</a><a href="/member/">Members: sign in</a></p></div></div>
 
-  <div class="wk-card has-sym"><div class="wk-cover"><span class="wk-pic"><img class="wk-sym" src="img/sym/push-river-720.jpg" srcset="img/sym/push-river-720.jpg 720w, img/sym/push-river-1280.jpg 1280w" sizes="(min-width: 760px) 736px, 100vw" alt="" loading="lazy" decoding="async"></span><div class="wk-row"><h3>The Push · River</h3><span class="wk-len">30:00</span></div></div>
+  <div class="wk-card has-sym"><div class="wk-cover"><span class="wk-pic"><img class="wk-sym" src="/workouts/img/sym/push-river-720.jpg" srcset="/workouts/img/sym/push-river-720.jpg 720w, /workouts/img/sym/push-river-1280.jpg 1280w" sizes="(min-width: 760px) 736px, 100vw" alt="" loading="lazy" decoding="async"></span><div class="wk-row"><h3>The Push · River</h3><span class="wk-len">30:00</span></div></div>
     <p>Two kalimba lines weaving over a box drum, a shaker and a rolling bass. Start like a stream and ease into speed. Water never forces. There is enough.</p>
     <div class="wk-lock" data-wk="push-river-30.m4a"><p><b>For members.</b> The long ones open with the membership.</p><p class="wk-lock-go"><a class="wk-btn" href="/join/">See the membership</a><a href="/member/">Members: sign in</a></p></div></div>
 
-  <div class="wk-card has-sym"><div class="wk-cover"><span class="wk-pic"><img class="wk-sym" src="img/sym/push-45-720.jpg" srcset="img/sym/push-45-720.jpg 720w, img/sym/push-45-1280.jpg 1280w" sizes="(min-width: 760px) 736px, 100vw" alt="" loading="lazy" decoding="async"></span><div class="wk-row"><h3>The Push, forty-five minutes</h3><span class="wk-len">44:59</span></div></div>
+  <div class="wk-card has-sym"><div class="wk-cover"><span class="wk-pic"><img class="wk-sym" src="/workouts/img/sym/push-45-720.jpg" srcset="/workouts/img/sym/push-45-720.jpg 720w, /workouts/img/sym/push-45-1280.jpg 1280w" sizes="(min-width: 760px) 736px, 100vw" alt="" loading="lazy" decoding="async"></span><div class="wk-row"><h3>The Push, forty-five minutes</h3><span class="wk-len">44:59</span></div></div>
     <p>A journey in five sounds: the river to start, the steel climb, the long carry on the drums, then iron and the tide, iron again for the last push, and the river to come home. Four pushes in all.</p>
     <div class="wk-lock" data-wk="push-45.m4a"><p><b>For members.</b> The long ones open with the membership.</p><p class="wk-lock-go"><a class="wk-btn" href="/join/">See the membership</a><a href="/member/">Members: sign in</a></p></div></div>
 
-  <div class="wk-card has-sym"><div class="wk-cover"><span class="wk-pic"><img class="wk-sym" src="img/sym/push-60-720.jpg" srcset="img/sym/push-60-720.jpg 720w, img/sym/push-60-1280.jpg 1280w" sizes="(min-width: 760px) 736px, 100vw" alt="" loading="lazy" decoding="async"></span><div class="wk-row"><h3>The Push, one hour</h3><span class="wk-len">60:01</span></div></div>
+  <div class="wk-card has-sym"><div class="wk-cover"><span class="wk-pic"><img class="wk-sym" src="/workouts/img/sym/push-60-720.jpg" srcset="/workouts/img/sym/push-60-720.jpg 720w, /workouts/img/sym/push-60-1280.jpg 1280w" sizes="(min-width: 760px) 736px, 100vw" alt="" loading="lazy" decoding="async"></span><div class="wk-row"><h3>The Push, one hour</h3><span class="wk-len">60:01</span></div></div>
     <p>The long road. Few words, and long stretches where the music runs alone, through six sounds from the tide to iron and home again. Four pushes and two long steady stretches.</p>
     <div class="wk-lock" data-wk="push-60.m4a"><p><b>For members.</b> The long ones open with the membership.</p><p class="wk-lock-go"><a class="wk-btn" href="/join/">See the membership</a><a href="/member/">Members: sign in</a></p></div></div>
 
-  <div class="wk-card has-sym"><div class="wk-cover"><span class="wk-pic"><img class="wk-sym" src="img/sym/push-drum-720.jpg" srcset="img/sym/push-drum-720.jpg 720w, img/sym/push-drum-1280.jpg 1280w" sizes="(min-width: 760px) 736px, 100vw" alt="" loading="lazy" decoding="async"></span><div class="wk-row"><h3>The Push · Drum</h3><span class="wk-len">15:01</span></div></div>
+  <div class="wk-card has-sym"><div class="wk-cover"><span class="wk-pic"><img class="wk-sym" src="/workouts/img/sym/push-drum-720.jpg" srcset="/workouts/img/sym/push-drum-720.jpg 720w, /workouts/img/sym/push-drum-1280.jpg 1280w" sizes="(min-width: 760px) 736px, 100vw" alt="" loading="lazy" decoding="async"></span><div class="wk-row"><h3>The Push · Drum</h3><span class="wk-len">15:01</span></div></div>
     <p>Frame drum, rattle and a low flute over a deep pulse. A walk to begin, three pushes that grow, and the far messenger’s words: carry what matters, and arrive whole.</p>
     <audio controls preload="none" src="https://members.ancestralpeaks.com/p/workouts-2026-12-06/push-drum-15.m4a"></audio></div>
 
-  <div class="wk-card has-sym"><div class="wk-cover"><span class="wk-pic"><img class="wk-sym" src="img/sym/push-iron-b-720.jpg" srcset="img/sym/push-iron-b-720.jpg 720w, img/sym/push-iron-b-1280.jpg 1280w" sizes="(min-width: 760px) 736px, 100vw" alt="" loading="lazy" decoding="async"></span><div class="wk-row"><h3>The Push · Iron</h3><span class="wk-len">15:00</span></div></div>
+  <div class="wk-card has-sym"><div class="wk-cover"><span class="wk-pic"><img class="wk-sym" src="/workouts/img/sym/push-iron-b-720.jpg" srcset="/workouts/img/sym/push-iron-b-720.jpg 720w, /workouts/img/sym/push-iron-b-1280.jpg 1280w" sizes="(min-width: 760px) 736px, 100vw" alt="" loading="lazy" decoding="async"></span><div class="wk-row"><h3>The Push · Iron</h3><span class="wk-len">15:00</span></div></div>
     <p>Heavy kick, claps and a driving bass, for the treadmill, the bike or the rower. Three pushes that grow. World class is calm under load.</p>
     <audio controls preload="none" src="https://members.ancestralpeaks.com/p/workouts-2026-12-06/push-iron-15.m4a"></audio></div>
 
-  <div class="wk-card has-sym"><div class="wk-cover"><span class="wk-pic"><img class="wk-sym" src="img/sym/push-tide-720.jpg" srcset="img/sym/push-tide-720.jpg 720w, img/sym/push-tide-1280.jpg 1280w" sizes="(min-width: 760px) 736px, 100vw" alt="" loading="lazy" decoding="async"></span><div class="wk-row"><h3>The Push · Tide</h3><span class="wk-len">15:00</span></div></div>
+  <div class="wk-card has-sym"><div class="wk-cover"><span class="wk-pic"><img class="wk-sym" src="/workouts/img/sym/push-tide-720.jpg" srcset="/workouts/img/sym/push-tide-720.jpg 720w, /workouts/img/sym/push-tide-1280.jpg 1280w" sizes="(min-width: 760px) 736px, 100vw" alt="" loading="lazy" decoding="async"></span><div class="wk-row"><h3>The Push · Tide</h3><span class="wk-len">15:00</span></div></div>
     <p>A rolling pulse of marimba and plucked strings. Ease into speed, three pushes that grow, and the rhythm of water: there is enough.</p>
     <audio controls preload="none" src="https://members.ancestralpeaks.com/p/workouts-2026-12-06/push-tide-15.m4a"></audio></div>
 
-  <div class="wk-card has-sym"><div class="wk-cover"><span class="wk-pic"><img class="wk-sym" src="img/sym/push-35-720.jpg" srcset="img/sym/push-35-720.jpg 720w, img/sym/push-35-1280.jpg 1280w" sizes="(min-width: 760px) 736px, 100vw" alt="" loading="lazy" decoding="async"></span><div class="wk-row"><h3>The Push, thirty-five minutes</h3><span class="wk-len">34:59</span></div></div>
+  <div class="wk-card has-sym"><div class="wk-cover"><span class="wk-pic"><img class="wk-sym" src="/workouts/img/sym/push-35-720.jpg" srcset="/workouts/img/sym/push-35-720.jpg 720w, /workouts/img/sym/push-35-1280.jpg 1280w" sizes="(min-width: 760px) 736px, 100vw" alt="" loading="lazy" decoding="async"></span><div class="wk-row"><h3>The Push, thirty-five minutes</h3><span class="wk-len">34:59</span></div></div>
     <p>The long one. It starts on the tide, carries on the drum through a long steady stretch, turns to iron for the last two pushes, and comes home on the water. Four pushes in all.</p>
     <div class="wk-lock" data-wk2="push-35.m4a"><p><b>For members.</b> This one opens with the membership.</p><p class="wk-lock-go"><a class="wk-btn" href="/join/">See the membership</a><a href="/member/">Members: sign in</a></p></div></div>
 
-  <div class="wk-card has-sym"><div class="wk-cover"><span class="wk-pic"><img class="wk-sym" src="img/sym/last-two-miles-720.jpg" srcset="img/sym/last-two-miles-720.jpg 720w, img/sym/last-two-miles-1280.jpg 1280w" sizes="(min-width: 760px) 736px, 100vw" alt="" loading="lazy" decoding="async"></span><div class="wk-row"><h3>The Push, the last two miles</h3><span class="wk-len">14:29</span></div></div>
+  <div class="wk-card has-sym"><div class="wk-cover"><span class="wk-pic"><img class="wk-sym" src="/workouts/img/sym/last-two-miles-720.jpg" srcset="/workouts/img/sym/last-two-miles-720.jpg 720w, /workouts/img/sym/last-two-miles-1280.jpg 1280w" sizes="(min-width: 760px) 736px, 100vw" alt="" loading="lazy" decoding="async"></span><div class="wk-row"><h3>The Push, the last two miles</h3><span class="wk-len">14:29</span></div></div>
     <p>For the second half of a run, the follow-through. Three pushes that grow, short recoveries that keep your feet moving, and the coaching on the beat all the way through the finish.</p>
     <audio controls preload="none" src="https://members.ancestralpeaks.com/p/workouts-2026-12-05/push-last-two-miles.m4a"></audio></div>
 
-  <div class="wk-card has-sym"><div class="wk-cover"><span class="wk-pic"><img class="wk-sym" src="img/sym/push-6-720.jpg" srcset="img/sym/push-6-720.jpg 720w, img/sym/push-6-1280.jpg 1280w" sizes="(min-width: 760px) 736px, 100vw" alt="" loading="lazy" decoding="async"></span><div class="wk-row"><h3>The Push, six minutes</h3><span class="wk-len">6:18</span></div></div>
+  <div class="wk-card has-sym"><div class="wk-cover"><span class="wk-pic"><img class="wk-sym" src="/workouts/img/sym/push-6-720.jpg" srcset="/workouts/img/sym/push-6-720.jpg 720w, /workouts/img/sym/push-6-1280.jpg 1280w" sizes="(min-width: 760px) 736px, 100vw" alt="" loading="lazy" decoding="async"></span><div class="wk-row"><h3>The Push, six minutes</h3><span class="wk-len">6:18</span></div></div>
     <p>One long push. The settle, the groove, the push, and the cool-down. Finish strong.</p>
     <audio controls preload="none" src="https://members.ancestralpeaks.com/p/workouts-2026-12-05/push-6.m4a"></audio></div>
 
-  <div class="wk-card has-sym"><div class="wk-cover"><span class="wk-pic"><img class="wk-sym" src="img/sym/push-5-720.jpg" srcset="img/sym/push-5-720.jpg 720w, img/sym/push-5-1280.jpg 1280w" sizes="(min-width: 760px) 736px, 100vw" alt="" loading="lazy" decoding="async"></span><div class="wk-row"><h3>The Push, five minutes</h3><span class="wk-len">4:37</span></div></div>
+  <div class="wk-card has-sym"><div class="wk-cover"><span class="wk-pic"><img class="wk-sym" src="/workouts/img/sym/push-5-720.jpg" srcset="/workouts/img/sym/push-5-720.jpg 720w, /workouts/img/sym/push-5-1280.jpg 1280w" sizes="(min-width: 760px) 736px, 100vw" alt="" loading="lazy" decoding="async"></span><div class="wk-row"><h3>The Push, five minutes</h3><span class="wk-len">4:37</span></div></div>
     <p>For when five minutes is what you have. One easy minute, a build with a countdown, ninety seconds strong, and a long breath to come down.</p>
     <audio controls preload="none" src="https://members.ancestralpeaks.com/p/workouts-2026-12-05/push-4.m4a"></audio></div>
 
-  <figure class="wk-band" aria-hidden="true"><img src="img/band-whole-1600.jpg" alt="" loading="lazy" decoding="async"></figure>
+  <figure class="wk-band" aria-hidden="true"><img src="/workouts/img/band-whole-1600.jpg" alt="" loading="lazy" decoding="async"></figure>
   <h2 id="whole">The whole workouts</h2>
   <p class="wk-sub">Thirty to forty-five minutes, start to finish.</p>
 
-  <div class="wk-card has-sym"><div class="wk-cover"><span class="wk-pic"><img class="wk-sym" src="img/sym/night-run-720.jpg" srcset="img/sym/night-run-720.jpg 720w, img/sym/night-run-1280.jpg 1280w" sizes="(min-width: 760px) 736px, 100vw" alt="" loading="lazy" decoding="async"></span><div class="wk-row"><h3>The Night Run</h3><span class="wk-len">29:59</span></div></div>
+  <div class="wk-card has-sym"><div class="wk-cover"><span class="wk-pic"><img class="wk-sym" src="/workouts/img/sym/night-run-720.jpg" srcset="/workouts/img/sym/night-run-720.jpg 720w, /workouts/img/sym/night-run-1280.jpg 1280w" sizes="(min-width: 760px) 736px, 100vw" alt="" loading="lazy" decoding="async"></span><div class="wk-row"><h3>The Night Run</h3><span class="wk-len">29:59</span></div></div>
     <p>A walk and the stone breath, counted on the drum, before the work begins. Then the beat sets your stride, the coach says less as you work harder, and the music carries the push.</p>
     <div class="wk-lock" data-wk="night-run-30-v2.m4a"><p><b>For members.</b> The long ones open with the membership.</p><p class="wk-lock-go"><a class="wk-btn" href="/join/">See the membership</a><a href="/member/">Members: sign in</a></p></div></div>
 
-  <div class="wk-card has-sym"><div class="wk-cover"><span class="wk-pic"><img class="wk-sym" src="img/sym/strength-intervals-b-720.jpg" srcset="img/sym/strength-intervals-b-720.jpg 720w, img/sym/strength-intervals-b-1280.jpg 1280w" sizes="(min-width: 760px) 736px, 100vw" alt="" loading="lazy" decoding="async"></span><div class="wk-row"><h3>Strength and Intervals</h3><span class="wk-len">35:01</span></div></div>
+  <div class="wk-card has-sym"><div class="wk-cover"><span class="wk-pic"><img class="wk-sym" src="/workouts/img/sym/strength-intervals-b-720.jpg" srcset="/workouts/img/sym/strength-intervals-b-720.jpg 720w, /workouts/img/sym/strength-intervals-b-1280.jpg 1280w" sizes="(min-width: 760px) 736px, 100vw" alt="" loading="lazy" decoding="async"></span><div class="wk-row"><h3>Strength and Intervals</h3><span class="wk-len">35:01</span></div></div>
     <p>For the gym or the garage. A warm-up, six rounds of two minutes of work and one of rest, a short finisher, and a long breath out. The coaching comes in the rests.</p>
     <div class="wk-lock" data-wk="strength-intervals-35-v2.m4a"><p><b>For members.</b> The long ones open with the membership.</p><p class="wk-lock-go"><a class="wk-btn" href="/join/">See the membership</a><a href="/member/">Members: sign in</a></p></div></div>
 
-  <div class="wk-card has-sym"><div class="wk-cover"><span class="wk-pic"><img class="wk-sym" src="img/sym/long-carry-720.jpg" srcset="img/sym/long-carry-720.jpg 720w, img/sym/long-carry-1280.jpg 1280w" sizes="(min-width: 760px) 736px, 100vw" alt="" loading="lazy" decoding="async"></span><div class="wk-row"><h3>The Long Carry</h3><span class="wk-len">45:00</span></div></div>
+  <div class="wk-card has-sym"><div class="wk-cover"><span class="wk-pic"><img class="wk-sym" src="/workouts/img/sym/long-carry-720.jpg" srcset="/workouts/img/sym/long-carry-720.jpg 720w, /workouts/img/sym/long-carry-1280.jpg 1280w" sizes="(min-width: 760px) 736px, 100vw" alt="" loading="lazy" decoding="async"></span><div class="wk-row"><h3>The Long Carry</h3><span class="wk-len">45:00</span></div></div>
     <p>Forty-five steady minutes with few words. The gratitude footfall, the Headlamp Circle, two short surges, and long stretches where the music runs alone.</p>
     <div class="wk-lock" data-wk="long-carry-45-v2.m4a"><p><b>For members.</b> The long ones open with the membership.</p><p class="wk-lock-go"><a class="wk-btn" href="/join/">See the membership</a><a href="/member/">Members: sign in</a></p></div></div>
 
-  <div class="wk-card has-sym"><div class="wk-cover"><span class="wk-pic"><img class="wk-sym" src="img/sym/crossing-720.jpg" srcset="img/sym/crossing-720.jpg 720w, img/sym/crossing-1280.jpg 1280w" sizes="(min-width: 760px) 736px, 100vw" alt="" loading="lazy" decoding="async"></span><div class="wk-row"><h3>The Crossing</h3><span class="wk-len">35:56</span></div></div>
+  <div class="wk-card has-sym"><div class="wk-cover"><span class="wk-pic"><img class="wk-sym" src="/workouts/img/sym/crossing-720.jpg" srcset="/workouts/img/sym/crossing-720.jpg 720w, /workouts/img/sym/crossing-1280.jpg 1280w" sizes="(min-width: 760px) 736px, 100vw" alt="" loading="lazy" decoding="async"></span><div class="wk-row"><h3>The Crossing</h3><span class="wk-len">35:56</span></div></div>
     <p>A coached half hour for a run, a walk or the weights, over a running drum. A walking warm-up with the stone breath, the museum of proof room by room, four hard minutes, and a cool-down that is only for you.</p>
     <div class="wk-lock" data-wk="gym-crossing-m.m4a"><p><b>For members.</b> The long ones open with the membership.</p><p class="wk-lock-go"><a class="wk-btn" href="/join/">See the membership</a><a href="/member/">Members: sign in</a></p></div></div>
 
-  <div class="wk-card has-sym"><div class="wk-cover"><span class="wk-pic"><img class="wk-sym" src="img/sym/crossing-f-720.jpg" srcset="img/sym/crossing-f-720.jpg 720w, img/sym/crossing-f-1280.jpg 1280w" sizes="(min-width: 760px) 736px, 100vw" alt="" loading="lazy" decoding="async"></span><div class="wk-row"><h3>The Crossing, in a woman's voice</h3><span class="wk-len">34:51</span></div></div>
+  <div class="wk-card has-sym"><div class="wk-cover"><span class="wk-pic"><img class="wk-sym" src="/workouts/img/sym/crossing-f-720.jpg" srcset="/workouts/img/sym/crossing-f-720.jpg 720w, /workouts/img/sym/crossing-f-1280.jpg 1280w" sizes="(min-width: 760px) 736px, 100vw" alt="" loading="lazy" decoding="async"></span><div class="wk-row"><h3>The Crossing, in a woman's voice</h3><span class="wk-len">34:51</span></div></div>
     <p>The same crossing, coached in a gentle voice.</p>
     <div class="wk-lock" data-wk="gym-crossing-f.m4a"><p><b>For members.</b> The long ones open with the membership.</p><p class="wk-lock-go"><a class="wk-btn" href="/join/">See the membership</a><a href="/member/">Members: sign in</a></p></div></div>
 
-  <figure class="wk-band" aria-hidden="true"><img src="img/band-music-1600.jpg" alt="" loading="lazy" decoding="async"></figure>
+  <figure class="wk-band" aria-hidden="true"><img src="/workouts/img/band-music-1600.jpg" alt="" loading="lazy" decoding="async"></figure>
   <h2 id="music">Music only</h2>
   <p class="wk-sub">The Push music with no voice. Just the beat, for when you want to go inside your own head.</p>
 
-  <div class="wk-card has-sym"><div class="wk-cover"><span class="wk-pic"><img class="wk-sym" src="img/sym/push-carry-720.jpg" srcset="img/sym/push-carry-720.jpg 720w, img/sym/push-carry-1280.jpg 1280w" sizes="(min-width: 760px) 736px, 100vw" alt="" loading="lazy" decoding="async"></span><div class="wk-row"><h3>The Push · Carry, music only</h3><span class="wk-len">29:59</span></div></div>
+  <div class="wk-card has-sym"><div class="wk-cover"><span class="wk-pic"><img class="wk-sym" src="/workouts/img/sym/push-carry-720.jpg" srcset="/workouts/img/sym/push-carry-720.jpg 720w, /workouts/img/sym/push-carry-1280.jpg 1280w" sizes="(min-width: 760px) 736px, 100vw" alt="" loading="lazy" decoding="async"></span><div class="wk-row"><h3>The Push · Carry, music only</h3><span class="wk-len">29:59</span></div></div>
     <p>The Carry with no voice: frame drum, rattle, log drum and flute. Three pushes and a long steady middle.</p>
     <div class="wk-lock" data-wk="music-carry-30.m4a"><p><b>For members.</b> The long ones open with the membership.</p><p class="wk-lock-go"><a class="wk-btn" href="/join/">See the membership</a><a href="/member/">Members: sign in</a></p></div></div>
 
-  <div class="wk-card has-sym"><div class="wk-cover"><span class="wk-pic"><img class="wk-sym" src="img/sym/push-climb-720.jpg" srcset="img/sym/push-climb-720.jpg 720w, img/sym/push-climb-1280.jpg 1280w" sizes="(min-width: 760px) 736px, 100vw" alt="" loading="lazy" decoding="async"></span><div class="wk-row"><h3>The Push · Climb, music only</h3><span class="wk-len">29:59</span></div></div>
+  <div class="wk-card has-sym"><div class="wk-cover"><span class="wk-pic"><img class="wk-sym" src="/workouts/img/sym/push-climb-720.jpg" srcset="/workouts/img/sym/push-climb-720.jpg 720w, /workouts/img/sym/push-climb-1280.jpg 1280w" sizes="(min-width: 760px) 736px, 100vw" alt="" loading="lazy" decoding="async"></span><div class="wk-row"><h3>The Push · Climb, music only</h3><span class="wk-len">29:59</span></div></div>
     <p>The Climb with no voice: steel handpan over deep drums. Three climbs, each one higher.</p>
     <div class="wk-lock" data-wk="music-climb-30.m4a"><p><b>For members.</b> The long ones open with the membership.</p><p class="wk-lock-go"><a class="wk-btn" href="/join/">See the membership</a><a href="/member/">Members: sign in</a></p></div></div>
 
-  <div class="wk-card has-sym"><div class="wk-cover"><span class="wk-pic"><img class="wk-sym" src="img/sym/push-river-720.jpg" srcset="img/sym/push-river-720.jpg 720w, img/sym/push-river-1280.jpg 1280w" sizes="(min-width: 760px) 736px, 100vw" alt="" loading="lazy" decoding="async"></span><div class="wk-row"><h3>The Push · River, music only</h3><span class="wk-len">30:00</span></div></div>
+  <div class="wk-card has-sym"><div class="wk-cover"><span class="wk-pic"><img class="wk-sym" src="/workouts/img/sym/push-river-720.jpg" srcset="/workouts/img/sym/push-river-720.jpg 720w, /workouts/img/sym/push-river-1280.jpg 1280w" sizes="(min-width: 760px) 736px, 100vw" alt="" loading="lazy" decoding="async"></span><div class="wk-row"><h3>The Push · River, music only</h3><span class="wk-len">30:00</span></div></div>
     <p>The River with no voice: two kalimbas, a box drum and a rolling bass. Three pushes that grow.</p>
     <div class="wk-lock" data-wk="music-river-30.m4a"><p><b>For members.</b> The long ones open with the membership.</p><p class="wk-lock-go"><a class="wk-btn" href="/join/">See the membership</a><a href="/member/">Members: sign in</a></p></div></div>
 
-  <div class="wk-card has-sym"><div class="wk-cover"><span class="wk-pic"><img class="wk-sym" src="img/sym/push-45-720.jpg" srcset="img/sym/push-45-720.jpg 720w, img/sym/push-45-1280.jpg 1280w" sizes="(min-width: 760px) 736px, 100vw" alt="" loading="lazy" decoding="async"></span><div class="wk-row"><h3>The Push, music only, forty-five minutes</h3><span class="wk-len">44:59</span></div></div>
+  <div class="wk-card has-sym"><div class="wk-cover"><span class="wk-pic"><img class="wk-sym" src="/workouts/img/sym/push-45-720.jpg" srcset="/workouts/img/sym/push-45-720.jpg 720w, /workouts/img/sym/push-45-1280.jpg 1280w" sizes="(min-width: 760px) 736px, 100vw" alt="" loading="lazy" decoding="async"></span><div class="wk-row"><h3>The Push, music only, forty-five minutes</h3><span class="wk-len">44:59</span></div></div>
     <p>The forty-five with no voice: five sounds, four pushes, river to river.</p>
     <div class="wk-lock" data-wk="music-45.m4a"><p><b>For members.</b> The long ones open with the membership.</p><p class="wk-lock-go"><a class="wk-btn" href="/join/">See the membership</a><a href="/member/">Members: sign in</a></p></div></div>
 
-  <div class="wk-card has-sym"><div class="wk-cover"><span class="wk-pic"><img class="wk-sym" src="img/sym/push-60-720.jpg" srcset="img/sym/push-60-720.jpg 720w, img/sym/push-60-1280.jpg 1280w" sizes="(min-width: 760px) 736px, 100vw" alt="" loading="lazy" decoding="async"></span><div class="wk-row"><h3>The Push, music only, one hour</h3><span class="wk-len">60:01</span></div></div>
+  <div class="wk-card has-sym"><div class="wk-cover"><span class="wk-pic"><img class="wk-sym" src="/workouts/img/sym/push-60-720.jpg" srcset="/workouts/img/sym/push-60-720.jpg 720w, /workouts/img/sym/push-60-1280.jpg 1280w" sizes="(min-width: 760px) 736px, 100vw" alt="" loading="lazy" decoding="async"></span><div class="wk-row"><h3>The Push, music only, one hour</h3><span class="wk-len">60:01</span></div></div>
     <p>The hour with no voice: six sounds, four pushes and two long steady stretches.</p>
     <div class="wk-lock" data-wk="music-60.m4a"><p><b>For members.</b> The long ones open with the membership.</p><p class="wk-lock-go"><a class="wk-btn" href="/join/">See the membership</a><a href="/member/">Members: sign in</a></p></div></div>
 
-  <div class="wk-card has-sym"><div class="wk-cover"><span class="wk-pic"><img class="wk-sym" src="img/sym/push-drum-720.jpg" srcset="img/sym/push-drum-720.jpg 720w, img/sym/push-drum-1280.jpg 1280w" sizes="(min-width: 760px) 736px, 100vw" alt="" loading="lazy" decoding="async"></span><div class="wk-row"><h3>The Push · Drum, music only</h3><span class="wk-len">15:01</span></div></div>
+  <div class="wk-card has-sym"><div class="wk-cover"><span class="wk-pic"><img class="wk-sym" src="/workouts/img/sym/push-drum-720.jpg" srcset="/workouts/img/sym/push-drum-720.jpg 720w, /workouts/img/sym/push-drum-1280.jpg 1280w" sizes="(min-width: 760px) 736px, 100vw" alt="" loading="lazy" decoding="async"></span><div class="wk-row"><h3>The Push · Drum, music only</h3><span class="wk-len">15:01</span></div></div>
     <p>The Drum Push with no voice: frame drum, rattle and flute, three pushes that grow.</p>
     <div class="wk-lock" data-wk2="music-drum-15.m4a"><p><b>For members.</b> This one opens with the membership.</p><p class="wk-lock-go"><a class="wk-btn" href="/join/">See the membership</a><a href="/member/">Members: sign in</a></p></div></div>
 
-  <div class="wk-card has-sym"><div class="wk-cover"><span class="wk-pic"><img class="wk-sym" src="img/sym/push-iron-b-720.jpg" srcset="img/sym/push-iron-b-720.jpg 720w, img/sym/push-iron-b-1280.jpg 1280w" sizes="(min-width: 760px) 736px, 100vw" alt="" loading="lazy" decoding="async"></span><div class="wk-row"><h3>The Push · Iron, music only</h3><span class="wk-len">15:00</span></div></div>
+  <div class="wk-card has-sym"><div class="wk-cover"><span class="wk-pic"><img class="wk-sym" src="/workouts/img/sym/push-iron-b-720.jpg" srcset="/workouts/img/sym/push-iron-b-720.jpg 720w, /workouts/img/sym/push-iron-b-1280.jpg 1280w" sizes="(min-width: 760px) 736px, 100vw" alt="" loading="lazy" decoding="async"></span><div class="wk-row"><h3>The Push · Iron, music only</h3><span class="wk-len">15:00</span></div></div>
     <p>The Iron Push with no voice: heavy kick and driving bass, three pushes that grow.</p>
     <div class="wk-lock" data-wk2="music-iron-15.m4a"><p><b>For members.</b> This one opens with the membership.</p><p class="wk-lock-go"><a class="wk-btn" href="/join/">See the membership</a><a href="/member/">Members: sign in</a></p></div></div>
 
-  <div class="wk-card has-sym"><div class="wk-cover"><span class="wk-pic"><img class="wk-sym" src="img/sym/push-tide-720.jpg" srcset="img/sym/push-tide-720.jpg 720w, img/sym/push-tide-1280.jpg 1280w" sizes="(min-width: 760px) 736px, 100vw" alt="" loading="lazy" decoding="async"></span><div class="wk-row"><h3>The Push · Tide, music only</h3><span class="wk-len">15:00</span></div></div>
+  <div class="wk-card has-sym"><div class="wk-cover"><span class="wk-pic"><img class="wk-sym" src="/workouts/img/sym/push-tide-720.jpg" srcset="/workouts/img/sym/push-tide-720.jpg 720w, /workouts/img/sym/push-tide-1280.jpg 1280w" sizes="(min-width: 760px) 736px, 100vw" alt="" loading="lazy" decoding="async"></span><div class="wk-row"><h3>The Push · Tide, music only</h3><span class="wk-len">15:00</span></div></div>
     <p>The Tide Push with no voice: marimba and a rolling bass, three pushes that grow.</p>
     <div class="wk-lock" data-wk2="music-tide-15.m4a"><p><b>For members.</b> This one opens with the membership.</p><p class="wk-lock-go"><a class="wk-btn" href="/join/">See the membership</a><a href="/member/">Members: sign in</a></p></div></div>
 
-  <div class="wk-card has-sym"><div class="wk-cover"><span class="wk-pic"><img class="wk-sym" src="img/sym/push-35-720.jpg" srcset="img/sym/push-35-720.jpg 720w, img/sym/push-35-1280.jpg 1280w" sizes="(min-width: 760px) 736px, 100vw" alt="" loading="lazy" decoding="async"></span><div class="wk-row"><h3>The Push, music only, thirty-five minutes</h3><span class="wk-len">34:59</span></div></div>
+  <div class="wk-card has-sym"><div class="wk-cover"><span class="wk-pic"><img class="wk-sym" src="/workouts/img/sym/push-35-720.jpg" srcset="/workouts/img/sym/push-35-720.jpg 720w, /workouts/img/sym/push-35-1280.jpg 1280w" sizes="(min-width: 760px) 736px, 100vw" alt="" loading="lazy" decoding="async"></span><div class="wk-row"><h3>The Push, music only, thirty-five minutes</h3><span class="wk-len">34:59</span></div></div>
     <p>The long one with no voice: tide, drum, iron, and the tide again, with four pushes.</p>
     <div class="wk-lock" data-wk2="music-35.m4a"><p><b>For members.</b> This one opens with the membership.</p><p class="wk-lock-go"><a class="wk-btn" href="/join/">See the membership</a><a href="/member/">Members: sign in</a></p></div></div>
 
-  <div class="wk-card has-sym"><div class="wk-cover"><span class="wk-pic"><img class="wk-sym" src="img/sym/push-5-720.jpg" srcset="img/sym/push-5-720.jpg 720w, img/sym/push-5-1280.jpg 1280w" sizes="(min-width: 760px) 736px, 100vw" alt="" loading="lazy" decoding="async"></span><div class="wk-row"><h3>The Push, music only, fifteen minutes</h3><span class="wk-len">15:17</span></div></div>
+  <div class="wk-card has-sym"><div class="wk-cover"><span class="wk-pic"><img class="wk-sym" src="/workouts/img/sym/push-5-720.jpg" srcset="/workouts/img/sym/push-5-720.jpg 720w, /workouts/img/sym/push-5-1280.jpg 1280w" sizes="(min-width: 760px) 736px, 100vw" alt="" loading="lazy" decoding="async"></span><div class="wk-row"><h3>The Push, music only, fifteen minutes</h3><span class="wk-len">15:17</span></div></div>
     <p>The whole fifteen-minute Push: the settle, the groove, the pushes and the cool-down, all in the music.</p>
     <audio controls preload="none" src="https://members.ancestralpeaks.com/p/workouts-2026-12-05/music-15.m4a"></audio></div>
 
-  <div class="wk-card has-sym"><div class="wk-cover"><span class="wk-pic"><img class="wk-sym" src="img/sym/last-two-miles-720.jpg" srcset="img/sym/last-two-miles-720.jpg 720w, img/sym/last-two-miles-1280.jpg 1280w" sizes="(min-width: 760px) 736px, 100vw" alt="" loading="lazy" decoding="async"></span><div class="wk-row"><h3>The Push, music only, the last two miles</h3><span class="wk-len">14:29</span></div></div>
+  <div class="wk-card has-sym"><div class="wk-cover"><span class="wk-pic"><img class="wk-sym" src="/workouts/img/sym/last-two-miles-720.jpg" srcset="/workouts/img/sym/last-two-miles-720.jpg 720w, /workouts/img/sym/last-two-miles-1280.jpg 1280w" sizes="(min-width: 760px) 736px, 100vw" alt="" loading="lazy" decoding="async"></span><div class="wk-row"><h3>The Push, music only, the last two miles</h3><span class="wk-len">14:29</span></div></div>
     <p>Three pushes that grow, with short recoveries, and the beat all the way through the finish.</p>
     <audio controls preload="none" src="https://members.ancestralpeaks.com/p/workouts-2026-12-05/music-last-two-miles.m4a"></audio></div>
 
-  <div class="wk-card has-sym"><div class="wk-cover"><span class="wk-pic"><img class="wk-sym" src="img/sym/push-6-720.jpg" srcset="img/sym/push-6-720.jpg 720w, img/sym/push-6-1280.jpg 1280w" sizes="(min-width: 760px) 736px, 100vw" alt="" loading="lazy" decoding="async"></span><div class="wk-row"><h3>The Push, music only, six minutes</h3><span class="wk-len">6:18</span></div></div>
+  <div class="wk-card has-sym"><div class="wk-cover"><span class="wk-pic"><img class="wk-sym" src="/workouts/img/sym/push-6-720.jpg" srcset="/workouts/img/sym/push-6-720.jpg 720w, /workouts/img/sym/push-6-1280.jpg 1280w" sizes="(min-width: 760px) 736px, 100vw" alt="" loading="lazy" decoding="async"></span><div class="wk-row"><h3>The Push, music only, six minutes</h3><span class="wk-len">6:18</span></div></div>
     <p>One long push in six minutes of music.</p>
     <audio controls preload="none" src="https://members.ancestralpeaks.com/p/workouts-2026-12-05/music-6.m4a"></audio></div>
 
-  <figure class="wk-band" aria-hidden="true"><img src="img/band-start-1600.jpg" alt="" loading="lazy" decoding="async"></figure>
+  <figure class="wk-band" aria-hidden="true"><img src="/workouts/img/band-start-1600.jpg" alt="" loading="lazy" decoding="async"></figure>
   <h2 id="start">To start the day</h2>
-  <div class="wk-card has-sym"><div class="wk-cover"><span class="wk-pic"><img class="wk-sym" src="img/sym/out-the-door-720.jpg" srcset="img/sym/out-the-door-720.jpg 720w, img/sym/out-the-door-1280.jpg 1280w" sizes="(min-width: 760px) 736px, 100vw" alt="" loading="lazy" decoding="async"></span><div class="wk-row"><h3>Out the Door</h3><span class="wk-len">10:00</span></div></div>
+  <div class="wk-card has-sym"><div class="wk-cover"><span class="wk-pic"><img class="wk-sym" src="/workouts/img/sym/out-the-door-720.jpg" srcset="/workouts/img/sym/out-the-door-720.jpg 720w, /workouts/img/sym/out-the-door-1280.jpg 1280w" sizes="(min-width: 760px) 736px, 100vw" alt="" loading="lazy" decoding="async"></span><div class="wk-row"><h3>Out the Door</h3><span class="wk-len">10:00</span></div></div>
     <p>The starter, for the days when starting is the whole task. The door words and three breaths, a walk, then an easy run or a strong walk, and one short lift if you want it.</p>
     <audio controls preload="none" src="/media/guides/workout-out-the-door.m4a"></audio></div>
 
   <p class="wk-note">The breath is held only in the walking warm-ups, never during effort. On a road, keep your eyes up and one ear open.</p>
 </main>
+<script>/* THE WORKOUT ROOM IN FOUR AREAS (test, 12/19): the cards are moved, never rebuilt. */
+(function(){
+  var main=document.querySelector('main'); if(!main) return;
+  var SVG=function(d){ return '<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>'; };
+  var IC={short:'<circle cx="16" cy="18" r="9"/><path d="M16 18l4-4M13 5h6M16 5v4"/>',
+          long:'<path d="M13 6L6 26M19 6l7 20M16 9v3M16 16v3M16 23v3"/>',
+          strength:'<path d="M11 13a5 5 0 0 1 10 0"/><path d="M9 13h14l1.5 4a8 8 0 0 1-17 0z"/><path d="M12 27h8"/>',
+          music:'<ellipse cx="16" cy="9" rx="10" ry="3.5"/><path d="M6 9v12c0 2 4.5 3.5 10 3.5s10-1.5 10-3.5V9"/><path d="M10 13l2 9M22 13l-2 9"/>'};
+  var cards=[].slice.call(main.querySelectorAll('.wk-card')).map(function(c){
+    var h=c; while(h&&!(h.tagName==='H2'&&h.id)) h=h.previousElementSibling;
+    var kind=h?h.id:'push', t=((c.querySelector('h3')||{}).textContent||'').trim();
+    var m=((c.querySelector('.wk-len')||{}).textContent||'0:00').split(':'), min=(+m[0])+(+m[1]||0)/60;
+    var music=kind==='music', strength=/Strength and Intervals|Iron/.test(t);
+    var area=music&&!/Iron/.test(t)?(min<20?'short':'long'):(strength?'strength':(min<20?'short':'long'));
+    if(music&&/Iron/.test(t)) area='strength';
+    if(/Out the Door/.test(t)) area='short';
+    c.classList.remove('wk-out');
+    return {el:c,t:t,min:min,music:music,area:area,door:/Out the Door/.test(t)};
+  });
+  cards.sort(function(a,b){ return (b.door-a.door)||(a.min-b.min); });
+  // the old sections' headings, bands and lines step aside (the cards themselves are moved below)
+  [].forEach.call(main.querySelectorAll('h2[id], .wk-band, .wk-sub, .wk-none'),function(e){ e.classList.add('wa-hide'); });
+  var A=[{id:'short',name:'Short',sub:'15 minutes or less',ph:'short-dawn_peaks'},{id:'long',name:'Long',sub:'30 minutes to an hour',ph:'long-runner_ridge'},{id:'strength',name:'Strength and Intervals',sub:'The gym, the garage, the hard rounds',ph:'strength-cairn'},{id:'music',name:'Music only',sub:'No voice, just the beat',ph:'music-three_fires'}];   // 12/19 Tony: "Lets add some art work that shares whats inside that area"
+  var hour=new Date().getHours(), pick=hour<11?/Out the Door/:(hour<17?/The Push · Drum$/:/The Night Run/);
+  var now=cards.filter(function(c){ return !c.music&&pick.test(c.t); })[0];
+  var box=document.createElement('div'); box.className='wa';
+  box.innerHTML='<div class="wa-switch" role="group" aria-label="With a coach, or music only"><button type="button" data-m="coach" aria-pressed="true">With a coach</button><button type="button" data-m="music" aria-pressed="false">Music only</button></div>'
+   +'<div class="wa-two"><button type="button" class="wa-now" id="waNow"><span class="ph"><picture><source type="image/webp" srcset="/media/art/jp-laurel-560.webp"><img src="/media/art/jp-laurel-720.jpg" alt="" decoding="async"></picture></span><span class="pl"><svg viewBox="0 0 24 24"><path d="M7 4.8v14.4L18.8 12z"/></svg></span><span class="k">Just press play</span><b>'+(now?now.t:'')+'</b><span>'+(hour<11?'For this morning':hour<17?'For the middle of the day':'For this evening')+'</span></button>'
+   +'<button type="button" class="wa-now" id="waNew"><span class="ph"><picture><source type="image/webp" srcset="/media/art/lt-oak-560.webp"><img src="/media/art/lt-oak-720.jpg" alt="" decoding="async"></picture></span><span class="pl"><svg viewBox="0 0 24 24"><path d="M7 4.8v14.4L18.8 12z"/></svg></span><span class="k">New this week</span><b>The Push · Intervals</b><span>30 min · arrives Monday</span></button></div>'
+   +'<div class="wa-tiles">'+A.map(function(a){ var n=cards.filter(function(c){ return a.id==='music'?c.music:(c.area===a.id&&!c.music); }).length;
+      return '<button type="button" class="wa-tile" data-a="'+a.id+'" aria-pressed="false"><span class="ph"><img src="/workouts/img/art/'+a.ph+'-720.jpg" alt="" loading="lazy" decoding="async"></span>'+SVG(IC[a.id])+'<b>'+a.name+'</b><span>'+a.sub+'</span><span class="ct">'+n+(n===1?' workout':' workouts')+'</span></button>'; }).join('')+'</div>';
+  var anchor=main.querySelector('.pk-host')||main.firstChild; main.insertBefore(box, anchor?anchor.nextSibling:null);
+  var areas={}; A.forEach(function(a){ var d=document.createElement('section'); d.className='wa-area'; d.id='wa-'+a.id; d.hidden=true; d.innerHTML='<h2>'+a.name+'</h2><p class="wa-sub">'+a.sub+'</p>'; areas[a.id]=d; });
+  var note=main.querySelector('.wk-note'); A.forEach(function(a){ main.insertBefore(areas[a.id], note||null); });
+  var mode='coach', open=null;
+  function draw(){
+    cards.forEach(function(c){ var home=open==='music'?(c.music?areas.music:null):(c.area===open&&(c.music===(mode==='music')||(c.area==='strength'&&mode==='music'&&!cards.some(function(x){return x.area==='strength'&&x.music;})))?areas[open]:null);
+      if(home){ home.appendChild(c.el); c.el.classList.remove('wa-hide'); } else c.el.classList.add('wa-hide'); });
+    A.forEach(function(a){ areas[a.id].hidden=(a.id!==open); });
+    [].forEach.call(box.querySelectorAll('.wa-tile'),function(t){ t.setAttribute('aria-pressed',String(t.getAttribute('data-a')===open)); });
+    [].forEach.call(box.querySelectorAll('.wa-switch button'),function(b){ b.setAttribute('aria-pressed',String(b.getAttribute('data-m')===(open==='music'?'music':mode))); });
+  }
+  box.addEventListener('click',function(e){
+    var t=e.target.closest('.wa-tile'), sw=e.target.closest('.wa-switch button');
+    if(t){ open=t.getAttribute('data-a'); if(open==='music') mode='music'; draw(); areas[open].scrollIntoView({behavior:'smooth',block:'start'}); return; }
+    if(sw){ mode=sw.getAttribute('data-m'); if(open==='music'&&mode==='coach') open='short'; if(mode==='music'&&!open) open='music'; draw(); return; }
+    if(e.target.closest('#waNow')&&now){ open=now.area; mode='coach'; draw(); now.el.scrollIntoView({behavior:'smooth',block:'center'}); var g=now.el.querySelector('.wk-go'); if(g) setTimeout(function(){ g.click(); },600); return; }
+    if(e.target.closest('#waNew')){ open='strength'; mode='coach'; draw(); areas.strength.scrollIntoView({behavior:'smooth',block:'start'}); }
+  });
+  draw(); document.documentElement.classList.remove('wa-wait');
+})();
+</script>
 
-<script src="../shared/vendor/gsap.min.js?v=1108e"></script>
-<script src="../shared/vendor/ScrollTrigger.min.js?v=1108e"></script>
-<script src="../shared/vendor/lenis.min.js?v=1108e"></script>
-<script src="../shared/site.js?v=1205w"></script>
+<script src="/shared/vendor/gsap.min.js?v=1108e"></script>
+<script src="/shared/vendor/ScrollTrigger.min.js?v=1108e"></script>
+<script src="/shared/vendor/lenis.min.js?v=1108e"></script>
+<script src="/shared/site.js?v=1205w"></script>
 <script src="/js/doors-menu.js?v=1219"></script>
 <script>
 /* 12/5 Tony: "The long carry just reset". Each workout remembers where you are on this phone: a reload, a dropped connection or a
@@ -499,5 +605,8 @@
 })();
 </script>
 <script src="/js/peaks-hosts.js?v=1209" defer></script>   <!-- 12/9: a host from the books, as on the home page -->
+
+<script src="/next/r/touches.js?v=4" defer></script>
+<script src="/next/r/about.js?v=2" defer></script>
 </body>
 </html>

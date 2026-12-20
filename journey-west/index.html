@@ -1,16 +1,17 @@
 <!doctype html>
-<html lang="en" data-root="..">
+<html lang="en" data-root="">
 <head>
+<base href="/journey-west/">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Meditation, Sound and Breath · Ancestral Peaks</title>
 <meta name="description" content="Guided meditations, sound baths and the breath, with Freya and Nalu: the Journey West, the eagle’s flight, five walks, and the stone breath, counted.">
-<link rel="preload" as="image" href="../media/img/sedona-sunset-1100.jpg" imagesrcset="../media/img/sedona-sunset-1100.jpg 1100w, ../media/img/sedona-sunset-2200.jpg 2200w" imagesizes="100vw">
-<link rel="stylesheet" href="../shared/vendor/lenis.css?v=1108e">
-<link rel="stylesheet" href="../shared/site.css?v=1208p">
-<link rel="stylesheet" href="journey-player.css?v=1203u">
-<link rel="stylesheet" href="sound.css?v=1203u">
-<link rel="stylesheet" href="journey-west.css?v=1204d">
+<link rel="preload" as="image" href="/media/img/sedona-sunset-1100.jpg" imagesrcset="/media/img/sedona-sunset-1100.jpg 1100w, /media/img/sedona-sunset-2200.jpg 2200w" imagesizes="100vw">
+<link rel="stylesheet" href="/shared/vendor/lenis.css?v=1108e">
+<link rel="stylesheet" href="/shared/site.css?v=1208p">
+<link rel="stylesheet" href="/journey-west/journey-player.css?v=1203u">
+<link rel="stylesheet" href="/journey-west/sound.css?v=1203u">
+<link rel="stylesheet" href="/journey-west/journey-west.css?v=1204d">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#100B0D">
 <link rel="apple-touch-icon" href="/app/apple-touch-icon.png">
@@ -197,24 +198,70 @@
 <!-- 12/19: the new home's look (doors.css, rooms.css and the doors menu); every form, checkout link, plan and member door unchanged -->
 <link rel="stylesheet" href="/css/doors.css?v=1219">
 <link rel="stylesheet" href="/css/rooms.css?v=1219">
+<style>/* GROUP A on a phone (Emma's design direction and council notes, 12/19) */
+.lr-play,.lr-lede{display:none}
+@media (max-width:760px){
+ .jw-hero{display:block;min-height:0;background:#14110f}
+ .jw-hero::after{display:none}
+ .jw-hero__bg{position:relative;inset:auto;height:58svh;min-height:340px;z-index:0}
+ .jw-hero__bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,11,13,.5) 0%,rgba(16,11,13,0) 28%,rgba(16,11,13,0) 66%,#14110f 100%)}
+ .jw-hero__copy{padding:62px var(--padx) 40px}
+ .jw-hero .label{display:none}
+ .jw-hero h1{font-size:clamp(2.5rem,11vw,3.2rem);line-height:.98;margin-top:0;text-shadow:none}
+ .jw-hero .jw-lede,.jw-hero .jw-acts .btn.earth{display:none}
+ .jw-hero .lr-lede{display:block;margin-top:.8rem;font-size:1.125rem;line-height:1.45;color:rgba(255,255,255,.86);max-width:30ch}
+ .jw-hero .jw-acts{margin-top:1.3rem}
+ .lr-play{display:grid;place-items:center;position:absolute;z-index:4;left:50%;transform:translateX(-50%);top:calc(max(58svh,340px) - 46px);width:92px;height:92px;border-radius:50%;border:0;padding:0;cursor:pointer;
+  background:#D1A63C;color:#14110f;box-shadow:0 0 0 8px rgba(209,166,60,.2),0 18px 40px -12px rgba(0,0,0,.7);-webkit-tap-highlight-color:transparent}
+ .lr-play svg{width:38px;height:38px;margin-left:5px}
+ .lr-play:active{transform:translateX(-50%) scale(.96)}
+ /* one play language across the rooms (Emma 12/19 pm): the gold ring play, and gold for free */
+ .ms-step .snd-disc{background:transparent!important;border:2px solid #D1A63C!important;color:#D1A63C!important;box-shadow:none!important}
+ .ms-step .snd-disc svg{fill:#D1A63C!important}
+ .ms-chip[data-level="free"] .ms-dot,.ms-chip[data-level="taste"] .ms-dot{background:#D1A63C!important}
+ .ms-chip--line[data-level="free"],.ms-chip--line[data-level="taste"]{border-color:rgba(209,166,60,.7)!important;color:#F0D27F!important}
+}</style>
+<link rel="stylesheet" href="/next/r/areas.css?v=2">
+<style id="ar-shape">/* 12/19 night: the parts stay folded from the first paint, on any line (made from this room's plan below) */
+#ways{display:none!important}
+#start{display:none!important}
+#journey:not(.ar-on){display:none!important}
+#sound:not(.ar-on){display:none!important}
+#sessions:not(.ar-on){display:none!important}
+#instruments:not(.ar-on){display:none!important}
+#places:not(.ar-on){display:none!important}
+#breath:not(.ar-on){display:none!important}
+#breath-sessions:not(.ar-on){display:none!important}
+#far-messengers:not(.ar-on){display:none!important}
+#science:not(.ar-on){display:none!important}
+#message:not(.ar-on){display:none!important}
+</style>
+<style>/* 12/19 night: thanks to the land, the ancestors and the far messengers, small, under the header */
+.ack-top{position:absolute;left:0;right:0;top:118px;z-index:3;margin:0;padding:0 var(--gutter,20px);text-align:center;font:500 .8rem/1.45 var(--text,Figtree,sans-serif);color:rgba(240,210,127,.88);text-shadow:0 1px 10px rgba(0,0,0,.75);pointer-events:none;text-wrap:balance}
+.ack-host{position:relative}
+@media (min-width:900px){.ack-top{top:96px;font-size:.86rem}}
+</style>
 </head>
 <body class="jw">
 
-<header data-ap-nav data-active="/journey-west/" data-menu-image="../media/img/oakcreek-rim-2000.jpg"></header>
+<header data-ap-nav data-active="/journey-west/" data-menu-image="/media/img/oakcreek-rim-2000.jpg"></header>
 
 <!-- ARRIVAL. 12/4 design pass: the same words, the evening land, two ways to begin -->
-<section class="jw-hero on-dark" id="top">
+<section class="jw-hero on-dark ack-host" id="top">
+<p class="ack-top">With thanks to the land, the ancestors who lived here before us, and the far messengers of the past. May they guide and lift us this day.</p>
   <!-- 12/10/2026, Tony: "organize the rest of the rooms", "make it look amazing as rooms that you enter". You arrive in the room itself: a round sound
        sanctuary of timber and red sandstone in the Arizona high desert at first light, a ring of cushions, the bowls, the gong, the drums and flutes.
        The red rock photograph that was here is kept in versions/index-2026-12-10-before-the-room.html. -->
-  <div class="jw-hero__bg jw-room"><picture><source media="(max-aspect-ratio: 3/4)" srcset="img/room-tall-1080.jpg"><source media="(max-width: 1200px)" srcset="img/room-wide-1600.jpg"><img src="img/room-wide-2400.jpg" fetchpriority="high" decoding="async" alt="A round sanctuary of timber and red sandstone, a ring of cushions on woven mats, singing bowls, a gong and drums, and a round window onto red rock at sunrise"></picture></div>
+  <div class="jw-hero__bg jw-room"><picture><source media="(max-aspect-ratio: 3/4)" srcset="/journey-west/img/room-tall-1080.jpg"><source media="(max-width: 1200px)" srcset="/journey-west/img/room-wide-1600.jpg"><img src="/journey-west/img/room-wide-2400.jpg" fetchpriority="high" decoding="async" alt="A round sanctuary of timber and red sandstone, a ring of cushions on woven mats, singing bowls, a gong and drums, and a round window onto red rock at sunrise"></picture></div>
+  <button class="lr-play" type="button" aria-label="Begin the Journey West"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg></button>
   <div class="jw-hero__copy">
     <p class="label">Resilience and Human Performance</p>
     <h1 class="ms-h1">Meditation, Sound and Breath.</h1>
+    <p class="lr-lede">Guided by Freya and Nalu. Press play to begin the Journey West.</p>
     <p class="jw-lede">Guided by Freya and Nalu. At the heart of it is the Journey West, a far messenger’s road toward evening, walked with your eyes closed. Around it, sound sessions in the sound of real places, and the breath the runners carried.</p>
     <div class="jw-acts">
       <button class="btn earth" type="button" data-jp-play="journey-west" data-jp-at="0" data-jp-scroll="1">Begin the Journey West <span class="arrow" aria-hidden="true">→</span></button>
-      <a class="btn ghost" href="#start">Start with three minutes</a>
+      <a class="btn ghost" href="/journey-west/#start">Start with three minutes</a>
     </div>
     <p class="jw-safe">Listen only when you can be still. Not while driving.</p>
       <div class="pk-host" data-host="nalu"></div>
@@ -228,10 +275,10 @@
     <h2 id="ways-h">Four ways in.</h2>
     <p class="ms-ways__sub">Choose how you want to settle today.</p>
     <div class="ms-ways__grid">
-      <a class="ms-way" href="#meditations" data-rail="railMed"><span class="ms-way__pic"><img src="../media/img/valley-sunset-900.jpg" alt="" loading="lazy" decoding="async"></span><span class="ms-way__tx"><b>Meditations</b><span>Guided journeys with Freya and Nalu, eyes closed.</span><small data-tally>5 sessions &middot; 9 to 38 min</small></span></a>
-      <a class="ms-way" href="#walking" data-rail="railWalk"><span class="ms-way__pic"><img src="../media/home/week1-ridge-first-light-900.jpg" alt="" loading="lazy" decoding="async"></span><span class="ms-way__tx"><b>Walking</b><span>Meditations to walk with, eyes open.</span><small data-tally>5 sessions &middot; 5 to 15 min</small></span></a>
-      <a class="ms-way" href="#sessions" data-rail="railSound"><span class="ms-way__pic"><img src="img/sound/sess-sound-bath-1200.jpg" alt="" loading="lazy" decoding="async"></span><span class="ms-way__tx"><b>Sound baths and journeys</b><span>Bowls, gongs, drums and flute, in the sound of real places.</span><small data-tally>8 sessions &middot; 10 to 29 min</small></span></a>
-      <a class="ms-way" href="#breath-sessions" data-rail="railBreath"><span class="ms-way__pic"><img src="../media/img/hand-stone-800.jpg" alt="" loading="lazy" decoding="async"></span><span class="ms-way__tx"><b>Breath</b><span>The stone breath, carried where you need it.</span><small data-tally>4 sessions &middot; 3 to 13 min</small></span></a>
+      <a class="ms-way" href="/journey-west/#meditations" data-rail="railMed"><span class="ms-way__pic"><img src="/media/img/valley-sunset-900.jpg" alt="" loading="lazy" decoding="async"></span><span class="ms-way__tx"><b>Meditations</b><span>Guided journeys with Freya and Nalu, eyes closed.</span><small data-tally>5 sessions &middot; 9 to 38 min</small></span></a>
+      <a class="ms-way" href="/journey-west/#walking" data-rail="railWalk"><span class="ms-way__pic"><img src="/media/home/week1-ridge-first-light-900.jpg" alt="" loading="lazy" decoding="async"></span><span class="ms-way__tx"><b>Walking</b><span>Meditations to walk with, eyes open.</span><small data-tally>5 sessions &middot; 5 to 15 min</small></span></a>
+      <a class="ms-way" href="/journey-west/#sessions" data-rail="railSound"><span class="ms-way__pic"><img src="/journey-west/img/sound/sess-sound-bath-1200.jpg" alt="" loading="lazy" decoding="async"></span><span class="ms-way__tx"><b>Sound baths and journeys</b><span>Bowls, gongs, drums and flute, in the sound of real places.</span><small data-tally>8 sessions &middot; 10 to 29 min</small></span></a>
+      <a class="ms-way" href="/journey-west/#breath-sessions" data-rail="railBreath"><span class="ms-way__pic"><img src="/media/img/hand-stone-800.jpg" alt="" loading="lazy" decoding="async"></span><span class="ms-way__tx"><b>Breath</b><span>The stone breath, carried where you need it.</span><small data-tally>4 sessions &middot; 3 to 13 min</small></span></a>
     </div>
   </div>
 </section>
@@ -257,7 +304,7 @@
         <span class="ms-step__t"><small>Rest</small><b>The Long Exhale, for the night</b><span class="ms-step__m"><span data-snd-len="the-long-exhale" data-len-play>13 min</span><span class="ms-chip ms-chip--line" data-ms-chip="the-long-exhale">Free with sign-up</span></span></span>
         <span class="snd-disc" aria-hidden="true"><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg></span></button></li>
     </ol>
-    <p class="ms-start__levels">Free now, free with your name, or everything as a member. <a href="#members">How it opens <span aria-hidden="true">→</span></a></p>
+    <p class="ms-start__levels">Free now, free with your name, or everything as a member. <a href="/journey-west/#members">How it opens <span aria-hidden="true">→</span></a></p>
     <div id="jpReader" aria-labelledby="jpTitle"></div>
   </div>
 </section>
@@ -266,9 +313,9 @@
 <section class="ms-sec ms-sand" id="journey" data-bar="light">
   <div class="ms-wrap">
     <nav class="ms-rooms" aria-label="The three rooms">
-      <a href="#meditations"><span class="n">I</span><b>Meditations</b><small>The Journey West and East, the eagle’s flight, gratitude, and five walks</small></a>
-      <a href="#sound"><span class="n">II</span><b>Sound</b><small>Eight sound sessions, the eleven instruments and the places</small></a>
-      <a href="#breath"><span class="n">III</span><b>Breath</b><small>The stone breath, free to everyone, and three more</small></a>
+      <a href="/journey-west/#meditations"><span class="n">I</span><b>Meditations</b><small>The Journey West and East, the eagle’s flight, gratitude, and five walks</small></a>
+      <a href="/journey-west/#sound"><span class="n">II</span><b>Sound</b><small>Eight sound sessions, the eleven instruments and the places</small></a>
+      <a href="/journey-west/#breath"><span class="n">III</span><b>Breath</b><small>The stone breath, free to everyone, and three more</small></a>
     </nav>
     <div class="ms-head" id="meditations">
       <p class="ms-kick">Room one</p>
@@ -279,31 +326,31 @@
   </div>
 <ul class="snd-cards ms-cards ms-rail ms-cards--med" id="railMed" role="list" aria-label="Meditations">
   <li class="snd-card">
-    <button class="snd-card__pic" type="button" data-jp-play="journey-west" data-jp-at="0" data-jp-scroll="1" aria-label="Play The Journey West"><img src="../media/img/valley-sunset-900.jpg" alt="An evening sky burning orange above a green valley and low hills" loading="lazy" decoding="async" width="1200" height="900"><span class="ms-chip" data-snd-meta="journey-west">Station I free</span><span class="ms-len" data-snd-len="journey-west">38 min</span><span class="snd-disc" aria-hidden="true"><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg></span></button>
+    <button class="snd-card__pic" type="button" data-jp-play="journey-west" data-jp-at="0" data-jp-scroll="1" aria-label="Play The Journey West"><img src="/media/img/valley-sunset-900.jpg" alt="An evening sky burning orange above a green valley and low hills" loading="lazy" decoding="async" width="1200" height="900"><span class="ms-chip" data-snd-meta="journey-west">Station I free</span><span class="ms-len" data-snd-len="journey-west">38 min</span><span class="snd-disc" aria-hidden="true"><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg></span></button>
     <h3 class="snd-h3">The Journey West</h3>
     <p class="ms-who">Nalu and Freya</p>
     <p class="snd-p">A far messenger’s road toward evening, fourteen stations, walked with your eyes closed.</p>
   </li>
   <li class="snd-card">
-    <button class="snd-card__pic" type="button" data-jp-play="journey-east" data-jp-scroll="1" aria-label="Play The Journey East"><img src="../media/img/peaks-morning-1000.jpg" alt="Morning cloud over a broad mountain above open grassland" loading="lazy" decoding="async" width="1200" height="900"><span class="ms-chip" data-snd-meta="journey-east">Members</span><span class="ms-len" data-snd-len="journey-east">13 min</span><span class="snd-disc" aria-hidden="true"><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg></span></button>
+    <button class="snd-card__pic" type="button" data-jp-play="journey-east" data-jp-scroll="1" aria-label="Play The Journey East"><img src="/media/img/peaks-morning-1000.jpg" alt="Morning cloud over a broad mountain above open grassland" loading="lazy" decoding="async" width="1200" height="900"><span class="ms-chip" data-snd-meta="journey-east">Members</span><span class="ms-len" data-snd-len="journey-east">13 min</span><span class="snd-disc" aria-hidden="true"><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg></span></button>
     <h3 class="snd-h3">The Journey East</h3>
     <p class="ms-who">Freya and Nalu</p>
     <p class="snd-p">The road toward dawn: thanks before light, the breath, strength on the road.</p>
   </li>
   <li class="snd-card">
-    <button class="snd-card__pic" type="button" data-jp-play="eagle-journey" data-jp-scroll="1" aria-label="Play The Eagle Journey"><img src="img/eagle-flight.jpg" alt="An eagle in flight, wings spread, against a clear sky" loading="lazy" decoding="async" width="1200" height="900"><span class="ms-chip" data-snd-meta="eagle-journey">Free with sign-up</span><span class="ms-len" data-snd-len="eagle-journey">11 min</span><span class="snd-disc" aria-hidden="true"><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg></span></button>
+    <button class="snd-card__pic" type="button" data-jp-play="eagle-journey" data-jp-scroll="1" aria-label="Play The Eagle Journey"><img src="/journey-west/img/eagle-flight.jpg" alt="An eagle in flight, wings spread, against a clear sky" loading="lazy" decoding="async" width="1200" height="900"><span class="ms-chip" data-snd-meta="eagle-journey">Free with sign-up</span><span class="ms-len" data-snd-len="eagle-journey">11 min</span><span class="snd-disc" aria-hidden="true"><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg></span></button>
     <h3 class="snd-h3">The Eagle Journey</h3>
     <p class="ms-who">Nalu</p>
     <p class="snd-p">The flight from take-off to the summit, on hand drum, rattle and flute.</p>
   </li>
   <li class="snd-card">
-    <button class="snd-card__pic" type="button" data-jp-play="long-flight" data-jp-scroll="1" aria-label="Play The Eagle Journey, the Long Flight"><img src="img/sound/sess-long-flight-1200.jpg" alt="A large bird soaring high in a wide sky above forested and snowy mountains" loading="lazy" decoding="async" width="1200" height="900"><span class="ms-chip" data-snd-meta="long-flight">Members</span><span class="ms-len" data-snd-len="long-flight">20 min</span><span class="snd-disc" aria-hidden="true"><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg></span></button>
+    <button class="snd-card__pic" type="button" data-jp-play="long-flight" data-jp-scroll="1" aria-label="Play The Eagle Journey, the Long Flight"><img src="/journey-west/img/sound/sess-long-flight-1200.jpg" alt="A large bird soaring high in a wide sky above forested and snowy mountains" loading="lazy" decoding="async" width="1200" height="900"><span class="ms-chip" data-snd-meta="long-flight">Members</span><span class="ms-len" data-snd-len="long-flight">20 min</span><span class="snd-disc" aria-hidden="true"><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg></span></button>
     <h3 class="snd-h3">The Eagle Journey, the Long Flight</h3>
     <p class="ms-who">Nalu</p>
     <p class="snd-p">The whole flight: the long ride on the air, the summit, the slow circle home.</p>
   </li>
   <li class="snd-card">
-    <button class="snd-card__pic" type="button" data-jp-play="grateful-for-what-is" data-jp-scroll="1" aria-label="Play Grateful for What Is"><img src="../media/img/corn-sunset-900.jpg" alt="Tall corn standing against a cloudy evening sky" loading="lazy" decoding="async" width="1200" height="900"><span class="ms-chip" data-snd-meta="grateful-for-what-is">Free with sign-up</span><span class="ms-len" data-snd-len="grateful-for-what-is">9 min</span><span class="snd-disc" aria-hidden="true"><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg></span></button>
+    <button class="snd-card__pic" type="button" data-jp-play="grateful-for-what-is" data-jp-scroll="1" aria-label="Play Grateful for What Is"><img src="/media/img/corn-sunset-900.jpg" alt="Tall corn standing against a cloudy evening sky" loading="lazy" decoding="async" width="1200" height="900"><span class="ms-chip" data-snd-meta="grateful-for-what-is">Free with sign-up</span><span class="ms-len" data-snd-len="grateful-for-what-is">9 min</span><span class="snd-disc" aria-hidden="true"><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg></span></button>
     <h3 class="snd-h3">Grateful for What Is</h3>
     <p class="ms-who">Freya and Nalu</p>
     <p class="snd-p">Six rounds on the drum, a line to each: what you care for cares for you back.</p>
@@ -319,31 +366,31 @@
   </div>
 <ul class="snd-cards ms-cards ms-rail ms-cards--med ms-cards--walk" id="railWalk" role="list" aria-label="Walking meditations">
   <li class="snd-card">
-    <button class="snd-card__pic" type="button" data-jp-play="walk-far-messenger" data-jp-scroll="1" aria-label="Play The Far Messenger’s Walk"><img src="../media/home/week1-ridge-first-light-900.jpg" alt="Walkers climbing a mountain ridge at first light" loading="lazy" decoding="async" width="1200" height="900"><span class="ms-chip" data-snd-meta="walk-far-messenger">Members</span><span class="ms-len" data-snd-len="walk-far-messenger">15 min</span><span class="snd-disc" aria-hidden="true"><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg></span></button>
+    <button class="snd-card__pic" type="button" data-jp-play="walk-far-messenger" data-jp-scroll="1" aria-label="Play The Far Messenger’s Walk"><img src="/media/home/week1-ridge-first-light-900.jpg" alt="Walkers climbing a mountain ridge at first light" loading="lazy" decoding="async" width="1200" height="900"><span class="ms-chip" data-snd-meta="walk-far-messenger">Members</span><span class="ms-len" data-snd-len="walk-far-messenger">15 min</span><span class="snd-disc" aria-hidden="true"><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg></span></button>
     <h3 class="snd-h3">The Far Messenger’s Walk</h3>
     <p class="ms-who">Nalu and Freya</p>
     <p class="snd-p">A hike in the far messenger’s way: thanks first, then the breath counted to your feet.</p>
   </li>
   <li class="snd-card">
-    <button class="snd-card__pic" type="button" data-jp-play="walk-stone-breath" data-jp-scroll="1" aria-label="Play The Stone Breath Walk"><img src="../media/img/meadow-trail-walker-1600.jpg" alt="A walker on a narrow trail through a dry meadow below a pale cliff" loading="lazy" decoding="async" width="1200" height="900"><span class="ms-chip" data-snd-meta="walk-stone-breath">Free with sign-up</span><span class="ms-len" data-snd-len="walk-stone-breath">10 min</span><span class="snd-disc" aria-hidden="true"><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg></span></button>
+    <button class="snd-card__pic" type="button" data-jp-play="walk-stone-breath" data-jp-scroll="1" aria-label="Play The Stone Breath Walk"><img src="/media/img/meadow-trail-walker-1600.jpg" alt="A walker on a narrow trail through a dry meadow below a pale cliff" loading="lazy" decoding="async" width="1200" height="900"><span class="ms-chip" data-snd-meta="walk-stone-breath">Free with sign-up</span><span class="ms-len" data-snd-len="walk-stone-breath">10 min</span><span class="snd-disc" aria-hidden="true"><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg></span></button>
     <h3 class="snd-h3">The Stone Breath Walk</h3>
     <p class="ms-who">Freya and Nalu</p>
     <p class="snd-p">The breath counted to your steps, four in and six out. Any path will do.</p>
   </li>
   <li class="snd-card">
-    <button class="snd-card__pic" type="button" data-jp-play="walk-forest" data-jp-scroll="1" aria-label="Play The Forest Walk"><img src="../media/img/peaks-trail-1100.jpg" alt="A dirt trail running between tall pines into an open forest" loading="lazy" decoding="async" width="1200" height="900"><span class="ms-chip" data-snd-meta="walk-forest">Members</span><span class="ms-len" data-snd-len="walk-forest">14 min</span><span class="snd-disc" aria-hidden="true"><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg></span></button>
+    <button class="snd-card__pic" type="button" data-jp-play="walk-forest" data-jp-scroll="1" aria-label="Play The Forest Walk"><img src="/media/img/peaks-trail-1100.jpg" alt="A dirt trail running between tall pines into an open forest" loading="lazy" decoding="async" width="1200" height="900"><span class="ms-chip" data-snd-meta="walk-forest">Members</span><span class="ms-len" data-snd-len="walk-forest">14 min</span><span class="snd-disc" aria-hidden="true"><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg></span></button>
     <h3 class="snd-h3">The Forest Walk</h3>
     <p class="ms-who">Freya and Nalu</p>
     <p class="snd-p">Forest bathing, as Japan names it: the senses opened one at a time, nowhere to get to.</p>
   </li>
   <li class="snd-card">
-    <button class="snd-card__pic" type="button" data-jp-play="walk-home" data-jp-scroll="1" aria-label="Play The Walk Home"><img src="../media/img/peaks-meadow-evening-800.jpg" alt="A golden meadow in evening light, ringed by pines, a mountain beyond" loading="lazy" decoding="async" width="1200" height="900"><span class="ms-chip" data-snd-meta="walk-home">Members</span><span class="ms-len" data-snd-len="walk-home">12 min</span><span class="snd-disc" aria-hidden="true"><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg></span></button>
+    <button class="snd-card__pic" type="button" data-jp-play="walk-home" data-jp-scroll="1" aria-label="Play The Walk Home"><img src="/media/img/peaks-meadow-evening-800.jpg" alt="A golden meadow in evening light, ringed by pines, a mountain beyond" loading="lazy" decoding="async" width="1200" height="900"><span class="ms-chip" data-snd-meta="walk-home">Members</span><span class="ms-len" data-snd-len="walk-home">12 min</span><span class="snd-disc" aria-hidden="true"><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg></span></button>
     <h3 class="snd-h3">The Walk Home</h3>
     <p class="ms-who">Freya and Nalu</p>
     <p class="snd-p">An evening walk of thanks for the ones who carried you, as the light goes.</p>
   </li>
   <li class="snd-card">
-    <button class="snd-card__pic" type="button" data-jp-play="walk-before-the-big-moment" data-jp-scroll="1" aria-label="Play A Walk Before the Big Moment"><img src="../media/img/sand-road-800.jpg" alt="A sandy road running straight ahead under a pale sky" loading="lazy" decoding="async" width="1200" height="900"><span class="ms-chip" data-snd-meta="walk-before-the-big-moment">Members</span><span class="ms-len" data-snd-len="walk-before-the-big-moment">5 min</span><span class="snd-disc" aria-hidden="true"><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg></span></button>
+    <button class="snd-card__pic" type="button" data-jp-play="walk-before-the-big-moment" data-jp-scroll="1" aria-label="Play A Walk Before the Big Moment"><img src="/media/img/sand-road-800.jpg" alt="A sandy road running straight ahead under a pale sky" loading="lazy" decoding="async" width="1200" height="900"><span class="ms-chip" data-snd-meta="walk-before-the-big-moment">Members</span><span class="ms-len" data-snd-len="walk-before-the-big-moment">5 min</span><span class="snd-disc" aria-hidden="true"><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg></span></button>
     <h3 class="snd-h3">A Walk Before the Big Moment</h3>
     <p class="ms-who">Freya and Nalu</p>
     <p class="snd-p">Five minutes on your feet between one thing and the next.</p>
@@ -353,7 +400,7 @@
 
 <!-- ROOM TWO: SOUND. The opening band, the eight sessions, the instruments, the places -->
 <section class="snd-band on-dark" id="sound" aria-labelledby="snd-h">
-  <img src="img/sound/place-japan-1600.jpg" srcset="img/sound/place-japan-800.jpg 800w, img/sound/place-japan-1600.jpg 1600w" sizes="100vw" width="1600" height="1067" loading="lazy" decoding="async" alt="Cloud drifting between forested mountain ridges after summer rain, near Ogizawa on the Tateyama Kurobe Alpine Route, Japan">
+  <img src="/journey-west/img/sound/place-japan-1600.jpg" srcset="/journey-west/img/sound/place-japan-800.jpg 800w, /journey-west/img/sound/place-japan-1600.jpg 1600w" sizes="100vw" width="1600" height="1067" loading="lazy" decoding="async" alt="Cloud drifting between forested mountain ridges after summer rain, near Ogizawa on the Tateyama Kurobe Alpine Route, Japan">
   <div class="snd-band__in">
     <p class="ms-kick">Room two</p>
     <h2 id="snd-h">Sound, in the sound of real places.</h2>
@@ -373,49 +420,49 @@
   </div>
 <ul class="snd-cards ms-cards ms-rail ms-cards--4" id="railSound" role="list" aria-label="Sound sessions">
   <li class="snd-card">
-    <button class="snd-card__pic" type="button" data-jp-play="sound-bath" data-jp-scroll="1" aria-label="Play The Sound Bath"><img src="img/sound/sess-sound-bath-1200.jpg" alt="Metal singing bowls of several sizes laid out on a cloth, ready for a session" loading="lazy" decoding="async" width="1200" height="900"><span class="ms-chip" data-snd-meta="sound-bath">Members</span><span class="ms-len" data-snd-len="sound-bath">29 min</span><span class="snd-disc" aria-hidden="true"><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg></span></button>
+    <button class="snd-card__pic" type="button" data-jp-play="sound-bath" data-jp-scroll="1" aria-label="Play The Sound Bath"><img src="/journey-west/img/sound/sess-sound-bath-1200.jpg" alt="Metal singing bowls of several sizes laid out on a cloth, ready for a session" loading="lazy" decoding="async" width="1200" height="900"><span class="ms-chip" data-snd-meta="sound-bath">Members</span><span class="ms-len" data-snd-len="sound-bath">29 min</span><span class="snd-disc" aria-hidden="true"><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg></span></button>
     <h3 class="snd-h3">The Sound Bath</h3>
     <p class="ms-who">Freya and Nalu</p>
     <p class="snd-p">The whole set in one long arc, each instrument named as it enters.</p>
   </li>
   <li class="snd-card">
-    <button class="snd-card__pic" type="button" data-jp-play="abundance-bath" data-jp-scroll="1" aria-label="Play A Sound Bath for Abundance"><img src="img/sound/sess-abundance-bath-1200.jpg" alt="A golden field of ripe grass in evening light, one tree by the water and hills beyond" loading="lazy" decoding="async" width="1200" height="900"><span class="ms-chip" data-snd-meta="abundance-bath">Members</span><span class="ms-len" data-snd-len="abundance-bath">22 min</span><span class="snd-disc" aria-hidden="true"><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg></span></button>
+    <button class="snd-card__pic" type="button" data-jp-play="abundance-bath" data-jp-scroll="1" aria-label="Play A Sound Bath for Abundance"><img src="/journey-west/img/sound/sess-abundance-bath-1200.jpg" alt="A golden field of ripe grass in evening light, one tree by the water and hills beyond" loading="lazy" decoding="async" width="1200" height="900"><span class="ms-chip" data-snd-meta="abundance-bath">Members</span><span class="ms-len" data-snd-len="abundance-bath">22 min</span><span class="snd-disc" aria-hidden="true"><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg></span></button>
     <h3 class="snd-h3">A Sound Bath for Abundance</h3>
     <p class="ms-who">Freya and Nalu</p>
     <p class="snd-p">Bowls and a warm, steady drum under words of thanks and plenty.</p>
   </li>
   <li class="snd-card">
-    <button class="snd-card__pic" type="button" data-jp-play="drum-journey" data-jp-scroll="1" aria-label="Play The Drum Journey"><img src="img/sound/sess-drum-journey-1200.jpg" alt="A soft mallet resting on the hide of a drum, close up in low warm light" loading="lazy" decoding="async" width="1200" height="900"><span class="ms-chip" data-snd-meta="drum-journey">Members</span><span class="ms-len" data-snd-len="drum-journey">16 min</span><span class="snd-disc" aria-hidden="true"><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg></span></button>
+    <button class="snd-card__pic" type="button" data-jp-play="drum-journey" data-jp-scroll="1" aria-label="Play The Drum Journey"><img src="/journey-west/img/sound/sess-drum-journey-1200.jpg" alt="A soft mallet resting on the hide of a drum, close up in low warm light" loading="lazy" decoding="async" width="1200" height="900"><span class="ms-chip" data-snd-meta="drum-journey">Members</span><span class="ms-len" data-snd-len="drum-journey">16 min</span><span class="snd-disc" aria-hidden="true"><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg></span></button>
     <h3 class="snd-h3">The Drum Journey</h3>
     <p class="ms-who">Freya and Nalu</p>
     <p class="snd-p">The big deep drum, steady: a beat to lie down inside, and a clear call back.</p>
   </li>
   <li class="snd-card">
-    <button class="snd-card__pic" type="button" data-jp-play="embers-and-stars" data-jp-scroll="1" aria-label="Play Embers and Stars"><img src="../media/img/fire-moon-800.jpg" alt="A small fire burning in a dark field under a night sky with the moon" loading="lazy" decoding="async" width="1200" height="900"><span class="ms-chip" data-snd-meta="embers-and-stars">Free with sign-up</span><span class="ms-len" data-snd-len="embers-and-stars">10 min</span><span class="snd-disc" aria-hidden="true"><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg></span></button>
+    <button class="snd-card__pic" type="button" data-jp-play="embers-and-stars" data-jp-scroll="1" aria-label="Play Embers and Stars"><img src="/media/img/fire-moon-800.jpg" alt="A small fire burning in a dark field under a night sky with the moon" loading="lazy" decoding="async" width="1200" height="900"><span class="ms-chip" data-snd-meta="embers-and-stars">Free with sign-up</span><span class="ms-len" data-snd-len="embers-and-stars">10 min</span><span class="snd-disc" aria-hidden="true"><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg></span></button>
     <h3 class="snd-h3">Embers and Stars</h3>
     <p class="ms-who">Freya and Nalu</p>
     <p class="snd-p">The fire low and far water, the drum thinning to almost nothing.</p>
   </li>
   <li class="snd-card">
-    <button class="snd-card__pic" type="button" data-jp-play="place-japan" data-jp-scroll="1" aria-label="Play Rain in the Mountains of Japan"><img src="img/sound/place-japan-800.jpg" alt="Cloud drifting between forested mountain ridges after summer rain, near Ogizawa on the Tateyama Kurobe Alpine Route, Japan" loading="lazy" decoding="async" width="1200" height="900"><span class="ms-chip" data-snd-meta="place-japan">Free with sign-up</span><span class="ms-len" data-snd-len="place-japan">15 min</span><span class="snd-disc" aria-hidden="true"><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg></span></button>
+    <button class="snd-card__pic" type="button" data-jp-play="place-japan" data-jp-scroll="1" aria-label="Play Rain in the Mountains of Japan"><img src="/journey-west/img/sound/place-japan-800.jpg" alt="Cloud drifting between forested mountain ridges after summer rain, near Ogizawa on the Tateyama Kurobe Alpine Route, Japan" loading="lazy" decoding="async" width="1200" height="900"><span class="ms-chip" data-snd-meta="place-japan">Free with sign-up</span><span class="ms-len" data-snd-len="place-japan">15 min</span><span class="snd-disc" aria-hidden="true"><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg></span></button>
     <h3 class="snd-h3">Rain in the Mountains of Japan</h3>
     <p class="ms-who">Freya and Nalu</p>
     <p class="snd-p">A mountain river in the Japanese Alps, with bowls, chimes and a far flute.</p>
   </li>
   <li class="snd-card">
-    <button class="snd-card__pic" type="button" data-jp-play="place-mountains" data-jp-scroll="1" aria-label="Play High in the Mountains"><img src="../media/img/river-peaks-900.jpg" alt="A clear river running past pine forest below snowy peaks" loading="lazy" decoding="async" width="1200" height="900"><span class="ms-chip" data-snd-meta="place-mountains">Members</span><span class="ms-len" data-snd-len="place-mountains">15 min</span><span class="snd-disc" aria-hidden="true"><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg></span></button>
+    <button class="snd-card__pic" type="button" data-jp-play="place-mountains" data-jp-scroll="1" aria-label="Play High in the Mountains"><img src="/media/img/river-peaks-900.jpg" alt="A clear river running past pine forest below snowy peaks" loading="lazy" decoding="async" width="1200" height="900"><span class="ms-chip" data-snd-meta="place-mountains">Members</span><span class="ms-len" data-snd-len="place-mountains">15 min</span><span class="snd-disc" aria-hidden="true"><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg></span></button>
     <h3 class="snd-h3">High in the Mountains</h3>
     <p class="ms-who">Freya and Nalu</p>
     <p class="snd-p">A Rocky Mountain stream and wind in the pines, the deep drum far below.</p>
   </li>
   <li class="snd-card">
-    <button class="snd-card__pic" type="button" data-jp-play="place-coast" data-jp-scroll="1" aria-label="Play The California Coast"><img src="../media/img/pacific-waves-800.jpg" alt="Slow waves running up a wide sandy Pacific beach under a blue sky" loading="lazy" decoding="async" width="1200" height="900"><span class="ms-chip" data-snd-meta="place-coast">Members</span><span class="ms-len" data-snd-len="place-coast">15 min</span><span class="snd-disc" aria-hidden="true"><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg></span></button>
+    <button class="snd-card__pic" type="button" data-jp-play="place-coast" data-jp-scroll="1" aria-label="Play The California Coast"><img src="/media/img/pacific-waves-800.jpg" alt="Slow waves running up a wide sandy Pacific beach under a blue sky" loading="lazy" decoding="async" width="1200" height="900"><span class="ms-chip" data-snd-meta="place-coast">Members</span><span class="ms-len" data-snd-len="place-coast">15 min</span><span class="snd-disc" aria-hidden="true"><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg></span></button>
     <h3 class="snd-h3">The California Coast</h3>
     <p class="ms-who">Freya and Nalu</p>
     <p class="snd-p">Slow waves on a California beach; the ocean drum answers them.</p>
   </li>
   <li class="snd-card">
-    <button class="snd-card__pic" type="button" data-jp-play="place-baltic" data-jp-scroll="1" aria-label="Play The Baltic Shore"><img src="img/sound/place-baltic-800.jpg" alt="Grass-covered dunes above the water in Curonian Spit National Park, near Nida, Lithuania" loading="lazy" decoding="async" width="1200" height="900"><span class="ms-chip" data-snd-meta="place-baltic">Members</span><span class="ms-len" data-snd-len="place-baltic">15 min</span><span class="snd-disc" aria-hidden="true"><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg></span></button>
+    <button class="snd-card__pic" type="button" data-jp-play="place-baltic" data-jp-scroll="1" aria-label="Play The Baltic Shore"><img src="/journey-west/img/sound/place-baltic-800.jpg" alt="Grass-covered dunes above the water in Curonian Spit National Park, near Nida, Lithuania" loading="lazy" decoding="async" width="1200" height="900"><span class="ms-chip" data-snd-meta="place-baltic">Members</span><span class="ms-len" data-snd-len="place-baltic">15 min</span><span class="snd-disc" aria-hidden="true"><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg></span></button>
     <h3 class="snd-h3">The Baltic Shore</h3>
     <p class="ms-who">Freya and Nalu</p>
     <p class="snd-p">Small waves on the Baltic shore and wind in the pines, with soft drum and chimes.</p>
@@ -435,67 +482,67 @@
   </div>
 <ul class="ms-insts ms-rail" id="railInst" role="list" aria-label="The instruments">
   <li class="ms-inst">
-    <figure><img src="img/sound/inst-hand-drum-600.jpg" srcset="img/sound/inst-hand-drum-600.jpg 600w, img/sound/inst-hand-drum-1000.jpg 1000w" sizes="(min-width:1100px) 300px, 62vw" width="1000" height="1250" loading="lazy" decoding="async" alt="A hide frame drum with a soft wool beater resting against it"></figure>
+    <figure><img src="/journey-west/img/sound/inst-hand-drum-600.jpg" srcset="/journey-west/img/sound/inst-hand-drum-600.jpg 600w, /journey-west/img/sound/inst-hand-drum-1000.jpg 1000w" sizes="(min-width:1100px) 300px, 62vw" width="1000" height="1250" loading="lazy" decoding="async" alt="A hide frame drum with a soft wool beater resting against it"></figure>
     <h3 class="snd-h3">The hand drum</h3>
     <p class="snd-p">A hide over a wooden hoop, played with a soft beater. It keeps the count the breath rides.</p>
     <button class="snd-clip" type="button" data-snd-clip="hand-drum" aria-label="Hear the hand drum alone"><span class="snd-disc" aria-hidden="true"><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg></span><span class="l">Hear it alone</span></button>
   </li>
   <li class="ms-inst">
-    <figure><img src="img/sound/inst-big-drum-600.jpg" srcset="img/sound/inst-big-drum-600.jpg 600w, img/sound/inst-big-drum-1000.jpg 1000w" sizes="(min-width:1100px) 300px, 62vw" width="1000" height="1250" loading="lazy" decoding="async" alt="A large hide-topped drum with a rope-wound body against a dark background"></figure>
+    <figure><img src="/journey-west/img/sound/inst-big-drum-600.jpg" srcset="/journey-west/img/sound/inst-big-drum-600.jpg 600w, /journey-west/img/sound/inst-big-drum-1000.jpg 1000w" sizes="(min-width:1100px) 300px, 62vw" width="1000" height="1250" loading="lazy" decoding="async" alt="A large hide-topped drum with a rope-wound body against a dark background"></figure>
     <h3 class="snd-h3">The big deep drum</h3>
     <p class="snd-p">A wide, low drum you feel in the chest before you hear it. It lays the ground.</p>
     <button class="snd-clip" type="button" data-snd-clip="big-drum" aria-label="Hear the big deep drum alone"><span class="snd-disc" aria-hidden="true"><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg></span><span class="l">Hear it alone</span></button>
   </li>
   <li class="ms-inst">
-    <figure><img src="img/sound/inst-rattle-600.jpg" srcset="img/sound/inst-rattle-600.jpg 600w, img/sound/inst-rattle-1000.jpg 1000w" sizes="(min-width:1100px) 300px, 62vw" width="1000" height="1250" loading="lazy" decoding="async" alt="A carved gourd rattle trimmed with feathers lying on a rock"></figure>
+    <figure><img src="/journey-west/img/sound/inst-rattle-600.jpg" srcset="/journey-west/img/sound/inst-rattle-600.jpg 600w, /journey-west/img/sound/inst-rattle-1000.jpg 1000w" sizes="(min-width:1100px) 300px, 62vw" width="1000" height="1250" loading="lazy" decoding="async" alt="A carved gourd rattle trimmed with feathers lying on a rock"></figure>
     <h3 class="snd-h3">The rattle</h3>
     <p class="snd-p">Seeds or small stones in a gourd or a hide: a bright shimmer that keeps time moving.</p>
     <button class="snd-clip" type="button" data-snd-clip="rattle" aria-label="Hear the rattle alone"><span class="snd-disc" aria-hidden="true"><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg></span><span class="l">Hear it alone</span></button>
   </li>
   <li class="ms-inst">
-    <figure><img src="img/sound/inst-flute-600.jpg" srcset="img/sound/inst-flute-600.jpg 600w, img/sound/inst-flute-1000.jpg 1000w" sizes="(min-width:1100px) 300px, 62vw" width="1000" height="1250" loading="lazy" decoding="async" alt="A hand holding a wooden flute, seen along its length in low light"></figure>
+    <figure><img src="/journey-west/img/sound/inst-flute-600.jpg" srcset="/journey-west/img/sound/inst-flute-600.jpg 600w, /journey-west/img/sound/inst-flute-1000.jpg 1000w" sizes="(min-width:1100px) 300px, 62vw" width="1000" height="1250" loading="lazy" decoding="async" alt="A hand holding a wooden flute, seen along its length in low light"></figure>
     <h3 class="snd-h3">The flute</h3>
     <p class="snd-p">A wooden flute in the Native American style. One long tone to one long breath out.</p>
     <button class="snd-clip" type="button" data-snd-clip="flute" aria-label="Hear the flute alone"><span class="snd-disc" aria-hidden="true"><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg></span><span class="l">Hear it alone</span></button>
   </li>
   <li class="ms-inst">
-    <figure><img src="img/sound/inst-singing-bowl-600.jpg" srcset="img/sound/inst-singing-bowl-600.jpg 600w, img/sound/inst-singing-bowl-1000.jpg 1000w" sizes="(min-width:1100px) 300px, 62vw" width="1000" height="1250" loading="lazy" decoding="async" alt="An engraved metal singing bowl on dark wood with its red felt mallet lying in front"></figure>
+    <figure><img src="/journey-west/img/sound/inst-singing-bowl-600.jpg" srcset="/journey-west/img/sound/inst-singing-bowl-600.jpg 600w, /journey-west/img/sound/inst-singing-bowl-1000.jpg 1000w" sizes="(min-width:1100px) 300px, 62vw" width="1000" height="1250" loading="lazy" decoding="async" alt="An engraved metal singing bowl on dark wood with its red felt mallet lying in front"></figure>
     <h3 class="snd-h3">The Tibetan singing bowl</h3>
     <p class="snd-p">Hand-hammered metal. Its tone blooms and hangs in the air: a place for the mind to rest.</p>
     <button class="snd-clip" type="button" data-snd-clip="singing-bowl" aria-label="Hear the Tibetan singing bowl alone"><span class="snd-disc" aria-hidden="true"><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg></span><span class="l">Hear it alone</span></button>
   </li>
   <li class="ms-inst">
-    <figure><img src="img/sound/inst-crystal-bowl-600.jpg" srcset="img/sound/inst-crystal-bowl-600.jpg 600w, img/sound/inst-crystal-bowl-1000.jpg 1000w" sizes="(min-width:1100px) 300px, 62vw" width="1000" height="1250" loading="lazy" decoding="async" alt="Frosted white crystal singing bowls set out on a woven mat in a still room"></figure>
+    <figure><img src="/journey-west/img/sound/inst-crystal-bowl-600.jpg" srcset="/journey-west/img/sound/inst-crystal-bowl-600.jpg 600w, /journey-west/img/sound/inst-crystal-bowl-1000.jpg 1000w" sizes="(min-width:1100px) 300px, 62vw" width="1000" height="1250" loading="lazy" decoding="async" alt="Frosted white crystal singing bowls set out on a woven mat in a still room"></figure>
     <h3 class="snd-h3">The crystal bowl</h3>
     <p class="snd-p">A bowl of quartz with a pure, glassy tone. It holds one note while the body lets go.</p>
     <button class="snd-clip" type="button" data-snd-clip="crystal-bowl" aria-label="Hear the crystal bowl alone"><span class="snd-disc" aria-hidden="true"><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg></span><span class="l">Hear it alone</span></button>
   </li>
   <li class="ms-inst">
-    <figure><img src="img/sound/inst-gong-600.jpg" srcset="img/sound/inst-gong-600.jpg 600w, img/sound/inst-gong-1000.jpg 1000w" sizes="(min-width:1100px) 300px, 62vw" width="1000" height="1250" loading="lazy" decoding="async" alt="A black and white gong hanging in a plain wooden frame against a pale wall"></figure>
+    <figure><img src="/journey-west/img/sound/inst-gong-600.jpg" srcset="/journey-west/img/sound/inst-gong-600.jpg 600w, /journey-west/img/sound/inst-gong-1000.jpg 1000w" sizes="(min-width:1100px) 300px, 62vw" width="1000" height="1250" loading="lazy" decoding="async" alt="A black and white gong hanging in a plain wooden frame against a pale wall"></figure>
     <h3 class="snd-h3">The gong</h3>
     <p class="snd-p">A broad disc of bronze. Played softly, it rises like a wave and washes through.</p>
     <button class="snd-clip" type="button" data-snd-clip="gong" aria-label="Hear the gong alone"><span class="snd-disc" aria-hidden="true"><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg></span><span class="l">Hear it alone</span></button>
   </li>
   <li class="ms-inst">
-    <figure><img src="img/sound/inst-chimes-600.jpg" srcset="img/sound/inst-chimes-600.jpg 600w, img/sound/inst-chimes-1000.jpg 1000w" sizes="(min-width:1100px) 300px, 62vw" width="1000" height="1250" loading="lazy" decoding="async" alt="Wind chimes hanging still in front of bare winter branches"></figure>
+    <figure><img src="/journey-west/img/sound/inst-chimes-600.jpg" srcset="/journey-west/img/sound/inst-chimes-600.jpg 600w, /journey-west/img/sound/inst-chimes-1000.jpg 1000w" sizes="(min-width:1100px) 300px, 62vw" width="1000" height="1250" loading="lazy" decoding="async" alt="Wind chimes hanging still in front of bare winter branches"></figure>
     <h3 class="snd-h3">The chimes</h3>
     <p class="snd-p">Small tuned bars, light as rain on a roof. They mark the opening and the return.</p>
     <button class="snd-clip" type="button" data-snd-clip="chimes" aria-label="Hear the chimes alone"><span class="snd-disc" aria-hidden="true"><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg></span><span class="l">Hear it alone</span></button>
   </li>
   <li class="ms-inst">
-    <figure><img src="img/sound/inst-rain-stick-600.jpg" srcset="img/sound/inst-rain-stick-600.jpg 600w, img/sound/inst-rain-stick-1000.jpg 1000w" sizes="(min-width:1100px) 300px, 62vw" width="1000" height="1250" loading="lazy" decoding="async" alt="Two hands tilting a wooden rain stick over grass"></figure>
+    <figure><img src="/journey-west/img/sound/inst-rain-stick-600.jpg" srcset="/journey-west/img/sound/inst-rain-stick-600.jpg 600w, /journey-west/img/sound/inst-rain-stick-1000.jpg 1000w" sizes="(min-width:1100px) 300px, 62vw" width="1000" height="1250" loading="lazy" decoding="async" alt="Two hands tilting a wooden rain stick over grass"></figure>
     <h3 class="snd-h3">The rain stick</h3>
     <p class="snd-p">A hollow stalk filled with seed. Tilt it, and a slow rain falls from end to end.</p>
     <button class="snd-clip" type="button" data-snd-clip="rain-stick" aria-label="Hear the rain stick alone"><span class="snd-disc" aria-hidden="true"><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg></span><span class="l">Hear it alone</span></button>
   </li>
   <li class="ms-inst">
-    <figure><img src="img/sound/inst-ocean-drum-600.jpg" srcset="img/sound/inst-ocean-drum-600.jpg 600w, img/sound/inst-ocean-drum-1000.jpg 1000w" sizes="(min-width:1100px) 300px, 62vw" width="1000" height="1250" loading="lazy" decoding="async" alt="A hand resting on the pale head of a round drum lying flat in soft light"></figure>
+    <figure><img src="/journey-west/img/sound/inst-ocean-drum-600.jpg" srcset="/journey-west/img/sound/inst-ocean-drum-600.jpg 600w, /journey-west/img/sound/inst-ocean-drum-1000.jpg 1000w" sizes="(min-width:1100px) 300px, 62vw" width="1000" height="1250" loading="lazy" decoding="async" alt="A hand resting on the pale head of a round drum lying flat in soft light"></figure>
     <h3 class="snd-h3">The ocean drum</h3>
     <p class="snd-p">A flat drum with small beads inside. Tipped slowly, it makes surf.</p>
     <button class="snd-clip" type="button" data-snd-clip="ocean-drum" aria-label="Hear the ocean drum alone"><span class="snd-disc" aria-hidden="true"><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg></span><span class="l">Hear it alone</span></button>
   </li>
   <li class="ms-inst">
-    <figure><img src="img/sound/inst-handpan-600.jpg" srcset="img/sound/inst-handpan-600.jpg 600w, img/sound/inst-handpan-1000.jpg 1000w" sizes="(min-width:1100px) 300px, 62vw" width="1000" height="1250" loading="lazy" decoding="async" alt="Close view of a steel handpan, its dimples and woven rim in warm light"></figure>
+    <figure><img src="/journey-west/img/sound/inst-handpan-600.jpg" srcset="/journey-west/img/sound/inst-handpan-600.jpg 600w, /journey-west/img/sound/inst-handpan-1000.jpg 1000w" sizes="(min-width:1100px) 300px, 62vw" width="1000" height="1250" loading="lazy" decoding="async" alt="Close view of a steel handpan, its dimples and woven rim in warm light"></figure>
     <h3 class="snd-h3">The handpan</h3>
     <p class="snd-p">A steel shell played with the fingers. Round, warm notes: a melody to lie down in.</p>
     <button class="snd-clip" type="button" data-snd-clip="handpan" aria-label="Hear the handpan alone"><span class="snd-disc" aria-hidden="true"><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg></span><span class="l">Hear it alone</span></button>
@@ -514,23 +561,23 @@
   </div>
 <ul class="snd-places ms-rail ms-places" id="railPlaces" role="list" aria-label="The places">
   <li class="snd-place">
-    <img src="img/sound/place-japan-800.jpg" srcset="img/sound/place-japan-800.jpg 800w, img/sound/place-japan-1600.jpg 1600w" sizes="(min-width:900px) 50vw, 80vw" width="1600" height="1067" loading="lazy" decoding="async" alt="Cloud drifting between forested mountain ridges after summer rain, near Ogizawa on the Tateyama Kurobe Alpine Route, Japan">
-    <div><p class="ms-place-k">Japan</p><h3 class="snd-h3">Rain in the mountains</h3><p class="snd-p">A mountain river at Takayama, in the Japanese Alps. <a href="#sessions" data-jp-play="place-japan" data-jp-scroll="1">Play the session <span aria-hidden="true">→</span></a></p></div>
+    <img src="/journey-west/img/sound/place-japan-800.jpg" srcset="/journey-west/img/sound/place-japan-800.jpg 800w, /journey-west/img/sound/place-japan-1600.jpg 1600w" sizes="(min-width:900px) 50vw, 80vw" width="1600" height="1067" loading="lazy" decoding="async" alt="Cloud drifting between forested mountain ridges after summer rain, near Ogizawa on the Tateyama Kurobe Alpine Route, Japan">
+    <div><p class="ms-place-k">Japan</p><h3 class="snd-h3">Rain in the mountains</h3><p class="snd-p">A mountain river at Takayama, in the Japanese Alps. <a href="/journey-west/#sessions" data-jp-play="place-japan" data-jp-scroll="1">Play the session <span aria-hidden="true">→</span></a></p></div>
   </li>
   <li class="snd-place">
-    <img src="../media/img/river-peaks-900.jpg" width="900" height="600" loading="lazy" decoding="async" alt="A clear river running past pine forest below snowy peaks">
-    <div><p class="ms-place-k">The Rocky Mountains</p><h3 class="snd-h3">High country</h3><p class="snd-p">A mountain stream, and the wind in the pines. <a href="#sessions" data-jp-play="place-mountains" data-jp-scroll="1">Play the session <span aria-hidden="true">→</span></a></p></div>
+    <img src="/media/img/river-peaks-900.jpg" width="900" height="600" loading="lazy" decoding="async" alt="A clear river running past pine forest below snowy peaks">
+    <div><p class="ms-place-k">The Rocky Mountains</p><h3 class="snd-h3">High country</h3><p class="snd-p">A mountain stream, and the wind in the pines. <a href="/journey-west/#sessions" data-jp-play="place-mountains" data-jp-scroll="1">Play the session <span aria-hidden="true">→</span></a></p></div>
   </li>
   <li class="snd-place">
-    <img src="../media/img/pacific-waves-800.jpg" width="800" height="600" loading="lazy" decoding="async" alt="Slow waves running up a wide sandy Pacific beach under a blue sky">
-    <div><p class="ms-place-k">California</p><h3 class="snd-h3">The coast</h3><p class="snd-p">Slow waves at Stinson Beach. <a href="#sessions" data-jp-play="place-coast" data-jp-scroll="1">Play the session <span aria-hidden="true">→</span></a></p></div>
+    <img src="/media/img/pacific-waves-800.jpg" width="800" height="600" loading="lazy" decoding="async" alt="Slow waves running up a wide sandy Pacific beach under a blue sky">
+    <div><p class="ms-place-k">California</p><h3 class="snd-h3">The coast</h3><p class="snd-p">Slow waves at Stinson Beach. <a href="/journey-west/#sessions" data-jp-play="place-coast" data-jp-scroll="1">Play the session <span aria-hidden="true">→</span></a></p></div>
   </li>
   <li class="snd-place">
-    <img src="img/sound/place-baltic-800.jpg" srcset="img/sound/place-baltic-800.jpg 800w, img/sound/place-baltic-1600.jpg 1600w" sizes="(min-width:900px) 34vw, 80vw" width="1600" height="1067" loading="lazy" decoding="async" alt="Grass-covered dunes above the water in Curonian Spit National Park, near Nida, Lithuania">
-    <div><p class="ms-place-k">The Baltic Sea</p><h3 class="snd-h3">The Baltic shore</h3><p class="snd-p">Small waves on the Baltic shore, and the wind in the pines. <a href="#sessions" data-jp-play="place-baltic" data-jp-scroll="1">Play the session <span aria-hidden="true">→</span></a></p></div>
+    <img src="/journey-west/img/sound/place-baltic-800.jpg" srcset="/journey-west/img/sound/place-baltic-800.jpg 800w, /journey-west/img/sound/place-baltic-1600.jpg 1600w" sizes="(min-width:900px) 34vw, 80vw" width="1600" height="1067" loading="lazy" decoding="async" alt="Grass-covered dunes above the water in Curonian Spit National Park, near Nida, Lithuania">
+    <div><p class="ms-place-k">The Baltic Sea</p><h3 class="snd-h3">The Baltic shore</h3><p class="snd-p">Small waves on the Baltic shore, and the wind in the pines. <a href="/journey-west/#sessions" data-jp-play="place-baltic" data-jp-scroll="1">Play the session <span aria-hidden="true">→</span></a></p></div>
   </li>
   <li class="snd-place">
-    <img src="img/sound/place-southwest-800.jpg" srcset="img/sound/place-southwest-800.jpg 800w, img/sound/place-southwest-1600.jpg 1600w" sizes="(min-width:900px) 34vw, 80vw" width="1600" height="1067" loading="lazy" decoding="async" alt="Red rock buttes under evening cloud, seen from a slickrock rise near Sedona, Arizona">
+    <img src="/journey-west/img/sound/place-southwest-800.jpg" srcset="/journey-west/img/sound/place-southwest-800.jpg 800w, /journey-west/img/sound/place-southwest-1600.jpg 1600w" sizes="(min-width:900px) 34vw, 80vw" width="1600" height="1067" loading="lazy" decoding="async" alt="Red rock buttes under evening cloud, seen from a slickrock rise near Sedona, Arizona">
     <div><p class="ms-place-k">The Southwest</p><h3 class="snd-h3">Home ground</h3><p class="snd-p">Red rock under evening cloud: creek water, canyon wind, wide sky. The Journey West was made here.</p></div>
   </li>
 </ul>
@@ -588,7 +635,7 @@
           </div>
           <p class="ms-fine for-yearly">As one of the first members, the year at $29 is yours through January 30.</p>
           <p class="ms-fine">Your card is handled by Stripe inside Payhip’s secure checkout. Cancel anytime, on your own, from your account.</p>
-          <p class="ms-fine">Already a member? <a href="../member/">Sign in once on this&nbsp;device&nbsp;<span aria-hidden="true">→</span></a></p>
+          <p class="ms-fine">Already a member? <a href="/member/">Sign in once on this&nbsp;device&nbsp;<span aria-hidden="true">→</span></a></p>
         </div>
         <div class="ms-yours">
           <p class="ms-level__k"><i class="ms-dot" aria-hidden="true"></i>Membership</p>
@@ -602,7 +649,7 @@
 
 <!-- ROOM THREE: BREATH. The stone breath and its ring, then the four breath sessions -->
 <section class="jw-breath on-dark" id="breath">
-  <div class="jw-breath__bg"><img src="../media/img/hand-stone-1400.jpg" alt="" loading="lazy" decoding="async"></div>
+  <div class="jw-breath__bg"><img src="/media/img/hand-stone-1400.jpg" alt="" loading="lazy" decoding="async"></div>
   <div class="jw-breath__in">
     <div>
       <p class="ms-kick">Room three</p>
@@ -630,31 +677,31 @@
   </div>
 <ul class="snd-cards ms-cards ms-rail ms-cards--4" id="railBreath" role="list" aria-label="Breath sessions">
   <li class="snd-card">
-    <button class="snd-card__pic" type="button" data-jp-play="stone-breath" data-jp-at="0" data-jp-scroll="1" aria-label="Play The Stone Breath, Five Rounds"><img src="../media/img/hand-stone-800.jpg" alt="A hand closed around a smooth river stone" loading="lazy" decoding="async" width="1200" height="900"><span class="ms-chip" data-snd-meta="stone-breath">Free</span><span class="ms-len" data-snd-len="stone-breath">3 min</span><span class="snd-disc" aria-hidden="true"><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg></span></button>
+    <button class="snd-card__pic" type="button" data-jp-play="stone-breath" data-jp-at="0" data-jp-scroll="1" aria-label="Play The Stone Breath, Five Rounds"><img src="/media/img/hand-stone-800.jpg" alt="A hand closed around a smooth river stone" loading="lazy" decoding="async" width="1200" height="900"><span class="ms-chip" data-snd-meta="stone-breath">Free</span><span class="ms-len" data-snd-len="stone-breath">3 min</span><span class="snd-disc" aria-hidden="true"><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg></span></button>
     <h3 class="snd-h3">The Stone Breath, Five Rounds</h3>
     <p class="ms-who">Freya</p>
     <p class="snd-p">The simplest door. Five rounds with the drum; the exhale is where the calm lives.</p>
   </li>
   <li class="snd-card">
-    <button class="snd-card__pic" type="button" data-jp-play="proof-breath" data-jp-scroll="1" aria-label="Play Museum of Proof with Breathwork Immersion"><img src="img/sound/sess-proof-breath-1200.jpg" alt="Oak Creek Canyon seen from the rim, pine forest and pale cliffs under a wide sky" loading="lazy" decoding="async" width="1200" height="900"><span class="ms-chip" data-snd-meta="proof-breath">Members</span><span class="ms-len" data-snd-len="proof-breath">20 min</span><span class="snd-disc" aria-hidden="true"><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg></span></button>
+    <button class="snd-card__pic" type="button" data-jp-play="proof-breath" data-jp-scroll="1" aria-label="Play Museum of Proof with Breathwork Immersion"><img src="/journey-west/img/sound/sess-proof-breath-1200.jpg" alt="Oak Creek Canyon seen from the rim, pine forest and pale cliffs under a wide sky" loading="lazy" decoding="async" width="1200" height="900"><span class="ms-chip" data-snd-meta="proof-breath">Members</span><span class="ms-len" data-snd-len="proof-breath">20 min</span><span class="snd-disc" aria-hidden="true"><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg></span></button>
     <h3 class="snd-h3">Museum of Proof <span style="display:block;font-size:.72em;font-weight:500">with Breathwork Immersion</span></h3>
     <p class="ms-who">Austėja, Tony’s success coach</p>
     <p class="snd-p">Twenty minutes in Oak Creek Canyon: three breaths, the science behind them, and time to walk through your own proof.</p>
   </li>
   <li class="snd-card">
-    <button class="snd-card__pic" type="button" data-jp-play="before-the-big-moment" data-jp-scroll="1" aria-label="Play Before the Big Moment"><img src="../media/img/sedona-bellrock-800.jpg" alt="Bell Rock in Sedona, red stone rising above juniper and scrub" loading="lazy" decoding="async" width="1200" height="900"><span class="ms-chip" data-snd-meta="before-the-big-moment">Free with sign-up</span><span class="ms-len" data-snd-len="before-the-big-moment">6 min</span><span class="snd-disc" aria-hidden="true"><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg></span></button>
+    <button class="snd-card__pic" type="button" data-jp-play="before-the-big-moment" data-jp-scroll="1" aria-label="Play Before the Big Moment"><img src="/media/img/sedona-bellrock-800.jpg" alt="Bell Rock in Sedona, red stone rising above juniper and scrub" loading="lazy" decoding="async" width="1200" height="900"><span class="ms-chip" data-snd-meta="before-the-big-moment">Free with sign-up</span><span class="ms-len" data-snd-len="before-the-big-moment">6 min</span><span class="snd-disc" aria-hidden="true"><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg></span></button>
     <h3 class="snd-h3">Before the Big Moment</h3>
     <p class="ms-who">Freya and Nalu</p>
     <p class="snd-p">Six minutes before you walk in: panic, ego and pride, answered with the breath.</p>
   </li>
   <li class="snd-card">
-    <button class="snd-card__pic" type="button" data-jp-play="the-long-exhale" data-jp-scroll="1" aria-label="Play The Long Exhale"><img src="../media/img/peaks-lake-sunset-1000.jpg" alt="A still lake after sunset, a dark ridge of mountains against the last light" loading="lazy" decoding="async" width="1200" height="900"><span class="ms-chip" data-snd-meta="the-long-exhale">Free with sign-up</span><span class="ms-len" data-snd-len="the-long-exhale">13 min</span><span class="snd-disc" aria-hidden="true"><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg></span></button>
+    <button class="snd-card__pic" type="button" data-jp-play="the-long-exhale" data-jp-scroll="1" aria-label="Play The Long Exhale"><img src="/media/img/peaks-lake-sunset-1000.jpg" alt="A still lake after sunset, a dark ridge of mountains against the last light" loading="lazy" decoding="async" width="1200" height="900"><span class="ms-chip" data-snd-meta="the-long-exhale">Free with sign-up</span><span class="ms-len" data-snd-len="the-long-exhale">13 min</span><span class="snd-disc" aria-hidden="true"><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg></span></button>
     <h3 class="snd-h3">The Long Exhale</h3>
     <p class="ms-who">Nalu</p>
     <p class="snd-p">A small fire and the long breath out, for the end of the day.</p>
   </li>
   <li class="snd-card">
-    <button class="snd-card__pic" type="button" data-jp-play="the-push" data-jp-scroll="1" aria-label="Play The Push"><img src="../media/img/red-trail-walker-800.jpg" alt="A walker with a pack and a white dog on a red dirt trail through the trees" loading="lazy" decoding="async" width="1200" height="900"><span class="ms-chip" data-snd-meta="the-push">Members</span><span class="ms-len" data-snd-len="the-push">5 min</span><span class="snd-disc" aria-hidden="true"><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg></span></button>
+    <button class="snd-card__pic" type="button" data-jp-play="the-push" data-jp-scroll="1" aria-label="Play The Push"><img src="/media/img/red-trail-walker-800.jpg" alt="A walker with a pack and a white dog on a red dirt trail through the trees" loading="lazy" decoding="async" width="1200" height="900"><span class="ms-chip" data-snd-meta="the-push">Members</span><span class="ms-len" data-snd-len="the-push">5 min</span><span class="snd-disc" aria-hidden="true"><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg></span></button>
     <h3 class="snd-h3">The Push</h3>
     <p class="ms-who">Freya</p>
     <p class="snd-p">One easy minute, then the build, the breath locked to your feet.</p>
@@ -708,7 +755,7 @@
 
 <!-- TODAY'S MESSAGE -->
 <section class="snd-msg" id="message" aria-labelledby="msg-h">
-  <img src="img/sound/band-water-2000.jpg" srcset="img/sound/band-water-1000.jpg 1000w, img/sound/band-water-2000.jpg 2000w" sizes="100vw" alt="" loading="lazy" decoding="async" width="2000" height="1000">
+  <img src="/journey-west/img/sound/band-water-2000.jpg" srcset="/journey-west/img/sound/band-water-1000.jpg 1000w, /journey-west/img/sound/band-water-2000.jpg 2000w" sizes="100vw" alt="" loading="lazy" decoding="async" width="2000" height="1000">
   <div class="snd-in" id="sndMsg">
     <p class="ms-kick">Today · <span data-snd-date></span></p>
     <h2 id="msg-h">A far messenger message for the day.</h2>
@@ -722,7 +769,7 @@
 <section class="ms-sec ms-sand ms-close" data-bar="light">
   <div class="ms-wrap">
     <h2 class="ms-close__big">Carry the steadiness with you.</h2>
-    <p class="jw-small ms-quiet"><a href="../heal-the-healer/">For the people who carry others: Heal the Healer <span class="arrow">→</span></a></p>
+    <p class="jw-small ms-quiet"><a href="/heal-the-healer/">For the people who carry others: Heal the Healer <span class="arrow">→</span></a></p>
     <p class="ms-credits">Sound credits. Instrument recordings include work by Wood_Flutes, Asha555, NoiseCollector, Cmart94, dobroide, iainmccurdy, pulswelle, juskiddink and designerschoice; field recordings include a river at Takayama by kzarkses and a canyon stream in the Canaan Mountain Wilderness by bretberger (all on freesound.org, under CC BY 3.0 and 4.0, edited), and a Rocky Mountain stream from the National Park Service.</p>
   </div>
 </section>
@@ -731,19 +778,28 @@
 
 <div id="jpBar" role="region" aria-label="Now playing"></div>
 
-<script src="../shared/vendor/gsap.min.js?v=1108e"></script>
-<script src="../shared/vendor/ScrollTrigger.min.js?v=1108e"></script>
-<script src="../shared/vendor/lenis.min.js?v=1108e"></script>
-<script src="../shared/site.js?v=1208p"></script>
+<script>window.AREAS={q:"How do you want to settle today?",qSel:".jw-hero h1",after:"#top",hide:["#ways","#start"],
+ play:{title:"The Stone Breath, five rounds",sub:"Three minutes, free for everyone",click:"#start [data-jp-play=\"stone-breath\"]"},
+ tiles:[
+  {id:"med",name:"Meditations",sub:"The Journey West, with Freya and Nalu",art:"/media/art/jp-jp_torii-720.jpg",ic:"<path d=\"M5 25h22\"/><path d=\"M9 25V11M23 25V11\"/><path d=\"M5 11h22M7 15h18\"/>",show:["#journey"],ct:function(){return document.querySelectorAll("#journey [data-jp-play]").length+" sessions"}},
+  {id:"sound",name:"Sound",sub:"Sound baths, journeys and real places",art:"/media/art/jp-jp_bowl-720.jpg",ic:"<path d=\"M6 17h20a10 8 0 0 1-20 0z\"/><path d=\"M10 27h12\"/><path d=\"M12 11c0-2 2-2 2-4M17 11c0-2 2-2 2-4\"/>",show:["#sound","#sessions","#instruments","#places"],ct:function(){return document.querySelectorAll("#sessions [data-jp-play], #places [data-jp-play]").length+" sessions"}},
+  {id:"breath",name:"Breath",sub:"The exhale is where the calm lives",art:"/media/art/lt-oak-720.jpg",ic:"<path d=\"M16 6c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z\"/>",show:["#breath","#breath-sessions"],ct:function(){return document.querySelectorAll("#breath-sessions [data-jp-play]").length+" sessions"}},
+  {id:"why",name:"Why it works",sub:"The old tools, measured now",art:"/media/art/lt-open_book-720.jpg",ic:"<path d=\"M16 9c-3-2-7-2-11-1v17c4-1 8-1 11 1 3-2 7-2 11-1V8c-4-1-8-1-11 1z\"/><path d=\"M16 9v17\"/>",show:["#far-messengers","#science","#message"]}]}
+;</script>
+<script src="/next/r/areas.js?v=3"></script>
+<script src="/shared/vendor/gsap.min.js?v=1108e"></script>
+<script src="/shared/vendor/ScrollTrigger.min.js?v=1108e"></script>
+<script src="/shared/vendor/lenis.min.js?v=1108e"></script>
+<script src="/shared/site.js?v=1208p"></script>
 <script src="/js/doors-menu.js?v=1219"></script>
-<script src="../js/peaks-members.js?v=1126s"></script>
-<script src="journey-player.js?v=1218a"></script>
-<script src="sound.js?v=1204d"></script>
+<script src="/js/peaks-members.js?v=1126s"></script>
+<script src="/journey-west/journey-player.js?v=1218a"></script>
+<script src="/journey-west/sound.js?v=1204d"></script>
 <script>
   // the reader: every piece of the three rooms. Members hear the whole of each (js/peaks-members.js); everyone hears the free
   // ones; a device that has joined free (ap.free) hears the sign-up sessions (12/4: seven; 12/7: eight, with The Long Flight).
-  JP.start({ site: 'peaks', data: 'journey.json?v=1218a', artBase: '../media/img/', first: 'journey-west', topGap: 120,
-             join: '#members', signin: '../member/' });
+  JP.start({ site: 'peaks', data: 'journey.json?v=1218a', artBase: '/media/img/', first: 'journey-west', topGap: 120,
+             join: '#members', signin: '/member/' });
 
   // the sound room (12/3): today's session, each of the eight in turn, one a day; the clips; the message for the day
   SND.start({ site: 'peaks', data: 'sound.json?v=1203m', media: 'media/', words: 'words/',
@@ -806,7 +862,7 @@
     });
   })();
 </script>
-<script src="../shared/media-guard.js?v=1" defer></script>
+<script src="/shared/media-guard.js?v=1" defer></script>
 <script>
 /* 12/10/2026: each door counts its shelf: how many sessions, and from how short to how long (the shelves below are the record) */
 (function(){
@@ -823,5 +879,10 @@
 })();
 </script>
 <script src="/js/peaks-hosts.js?v=1209" defer></script>   <!-- 12/9: a host from the books, as on the home page -->
+<script>/* GROUP A on a phone: the big gold button presses the page's own "Begin the Journey West" */
+(function(){var b=document.querySelector('.lr-play');if(b)b.addEventListener('click',function(){var g=document.querySelector('.jw-acts .btn.earth');if(g)g.click()})})();</script>
+
+<script src="/next/r/touches.js?v=4" defer></script>
+<script src="/next/r/about.js?v=2" defer></script>
 </body>
 </html>

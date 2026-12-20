@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="en" data-root="../.." data-noinit="1">
+<html lang="en" data-root="/." data-noinit="1">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Listen While You Move | Ancestral Peaks</title>
 <meta name="description" content="Short guides for a workout, a run or a walk, recordings from the Listening Room that travel well, and whole workouts with music and a coach.">
-<link rel="stylesheet" href="../../shared/vendor/lenis.css?v=1108e">
-<link rel="stylesheet" href="../../shared/site.css?v=1208p">
-<link rel="stylesheet" href="../../css/agent3.css?v=1126t">
+<link rel="stylesheet" href="/shared/vendor/lenis.css?v=1108e">
+<link rel="stylesheet" href="/shared/site.css?v=1208p">
+<link rel="stylesheet" href="/css/agent3.css?v=1126t">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#100B0D">
 <link rel="apple-touch-icon" href="/app/apple-touch-icon.png">
@@ -30,15 +30,54 @@
 <!-- 12/19: the new home's look (doors.css, rooms.css and the doors menu); every form, checkout link, plan and member door unchanged -->
 <link rel="stylesheet" href="/css/doors.css?v=1219">
 <link rel="stylesheet" href="/css/rooms.css?v=1219">
+<style>/* GROUP A on a phone (Emma's design direction and council notes, 12/19) */
+.lr-play{display:none}
+@media (max-width:760px){
+ .arrive{display:block;min-height:0;background:#14110f}
+ .arrive .film{position:relative;inset:auto;height:58svh;min-height:340px}
+ .arrive .film::after{background:linear-gradient(180deg,rgba(16,11,13,.5) 0%,rgba(16,11,13,0) 28%,rgba(16,11,13,0) 66%,#14110f 100%)}
+ .arrive canvas.field,.arrive .acts{display:none}
+ .arrive .copy{padding:62px var(--gutter) 40px}
+ .arrive h1{font-size:clamp(2.6rem,11.5vw,3.25rem);max-width:none;line-height:.98}
+ .arrive .lede{font-size:0!important;margin-top:.8rem}
+ .arrive .lede b{font-size:1.125rem;font-weight:500;color:rgba(255,255,255,.88);line-height:1.45}
+ .arrive .crumb a{color:rgba(255,255,255,.75)}
+ .arrive .coach-tabs{margin-top:1.3rem}
+ .lr-play{display:grid;place-items:center;position:absolute;z-index:4;left:50%;transform:translateX(-50%);top:calc(max(58svh,340px) - 46px);width:92px;height:92px;border-radius:50%;border:0;padding:0;cursor:pointer;
+  background:#D1A63C;color:#14110f;box-shadow:0 0 0 8px rgba(209,166,60,.2),0 18px 40px -12px rgba(0,0,0,.7);-webkit-tap-highlight-color:transparent}
+ .lr-play svg{width:38px;height:38px;margin-left:5px}
+ .lr-play .pa{display:none;margin-left:0}.lr-play.on .pl{display:none}.lr-play.on .pa{display:block}
+ .lr-play:active{transform:translateX(-50%) scale(.96)}
+ .sittings{background:#14110f;color:#fff}
+ .sittings .head h2{color:#fff;font-size:clamp(2.2rem,9.5vw,2.8rem)}
+ .sittings .head p{color:rgba(255,255,255,.72);font-size:1rem}
+ #coachRows h3.when{color:#C9A75A;border-color:rgba(255,255,255,.13)}
+ #coachRows .rows{gap:0}
+ #coachRows .srow{display:block!important;background:transparent;border:0;border-top:1px solid rgba(255,255,255,.13);padding:18px 0 14px;box-shadow:none;border-radius:0}
+ #coachRows .srow:first-child{border-top:0}
+ #coachRows .srow .th{display:none}
+ #coachRows .srow .tx{padding:0;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;row-gap:.3rem;align-items:baseline}
+ #coachRows .srow .tx>*{grid-column:1/-1}
+ #coachRows .srow .kick{color:#C9A75A;font-size:.78rem}
+ #coachRows .srow .tx h3{grid-column:1;color:#fff;font-size:1.45rem;line-height:1.08;margin:0}
+ #coachRows .srow .tx .len{grid-column:2;grid-row:2;color:rgba(255,255,255,.72);font-weight:600;font-size:1rem;white-space:nowrap}
+ #coachRows .srow .blurb{color:rgba(255,255,255,.78);font-size:1rem;line-height:1.45}
+ #coachRows .srow .acts{flex-direction:column;align-items:flex-start;gap:10px;margin-top:10px}
+ #coachRows .pv{background:rgba(255,255,255,.08)!important;color:#fff!important;border-color:rgba(255,255,255,.26)!important}
+ #coachRows .pv .tm{color:rgba(255,255,255,.6)!important}
+ #coachRows .pv .ic{background:transparent!important;border:2px solid #D1A63C;color:#D1A63C!important}
+ #coachRows a{color:#F0D27F;font-size:.9rem;font-weight:600}
+}</style>
 </head>
 <body class="store coach">
 
-<header data-ap-nav data-active="/listen/" data-menu-image="../../media/img/oakcreek-rim-2000.jpg"></header>
+<header data-ap-nav data-active="/listen/" data-menu-image="/media/img/oakcreek-rim-2000.jpg"></header>
 
 <section class="arrive coach-top" id="top" data-scene="dawn" data-scene-label="first light">
-  <div class="film"><img src="../../media/img/peaks-trail-2200.jpg" srcset="../../media/img/peaks-trail-1100.jpg 1000w, ../../media/img/peaks-trail-2200.jpg 2000w" sizes="100vw" alt="The trail through the pines toward the Peaks" style="object-position:50% 60%"></div>
+  <div class="film"><img src="/media/img/peaks-trail-2200.jpg" srcset="/media/img/peaks-trail-1100.jpg 1000w, /media/img/peaks-trail-2200.jpg 2000w" sizes="100vw" alt="The trail through the pines toward the Peaks" style="object-position:50% 60%"></div>
+  <button class="lr-play" type="button" aria-label="Hear thirty seconds of the first piece"><svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg><svg class="pa" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4v15H6zm8 0h4v15h-4z" fill="currentColor"/></svg></button>
   <div class="copy">
-    <p class="crumb"><a href="../">The Listening Room</a></p>
+    <p class="crumb"><a href="/">The Listening Room</a></p>
     <h1 data-words="60">Listen while you move.</h1>
     <p class="lede reveal"><b>For a workout, a run or a walk.</b> Short guides made for before, during and after, set beside recordings from the room that travel well. It is the same calm that is practiced by the creek, carried into effort. Below them are whole workouts with music and a coach, from five minutes to forty-five.</p>
     <div class="acts reveal">
@@ -72,17 +111,17 @@
       </div>
       <p class="status" id="suStatus" role="status" aria-live="polite"></p>
       <p class="fine">Your address stays with our team and is never shared or sold. Nothing is sent to you to wait for; they open right here, on this device, the moment you press the button.</p>
-      <p class="fine">Already a member? <a href="../../member/">Sign in once on this device</a> and everything opens in full.</p>
+      <p class="fine">Already a member? <a href="/member/">Sign in once on this device</a> and everything opens in full.</p>
     </form>
     <div class="welcome" id="welcome" hidden>
       <h3 id="welcomeH" data-keep="1">They are open.</h3>
-      <p>The free ones on this page now play in full on this device, along with the free quarter of <a href="../#free">the Listening Room</a>. They stay open for three months. The members' door is beside everything else.</p>
+      <p>The free ones on this page now play in full on this device, along with the free quarter of <a href="/#free">the Listening Room</a>. They stay open for three months. The members' door is beside everything else.</p>
     </div>
   </div>
 </section>
 
 <section class="close members" id="members" data-scene="dawn" data-scene-label="first light">
-  <div class="kb"><img src="../../media/img/peaks-morning-2000.jpg" srcset="../../media/img/peaks-morning-1000.jpg 1000w, ../../media/img/peaks-morning-2000.jpg 2000w" sizes="100vw" alt="The Peaks under morning cloud" loading="lazy"></div>
+  <div class="kb"><img src="/media/img/peaks-morning-2000.jpg" srcset="/media/img/peaks-morning-1000.jpg 1000w, /media/img/peaks-morning-2000.jpg 2000w" sizes="100vw" alt="The Peaks under morning cloud" loading="lazy"></div>
   <div class="inner">
     <div>
       <h2 class="reveal">Members listen in full.</h2>
@@ -94,8 +133,8 @@
       <a class="plan for-yearly" id="planYearly" href="https://payhip.com/order?link=6bM8i&amp;pricing_plan=2VGJlDZgzD" data-offer="member-year-book"><span class="k">With Stone Breath</span><b>$39 <small>the first year, then $29</small></b><span class="go">Join with the book <span class="arrow">→</span></span></a>
       <a class="plan for-yearly" id="planMonthly" href="https://payhip.com/order?link=6bM8i&amp;pricing_plan=QyBbmZq5zD" data-offer="member-year"><span class="k">A full year</span><b>$29 <small>a year</small></b><span class="go">Join for the year <span class="arrow">→</span></span></a>
       <p class="cancel"><b>Safe to join, easy to leave.</b> Your card is handled by Stripe inside Payhip's secure checkout and never reaches us. Cancel anytime, on your own, from your account: Settings, then Subscriptions. No email to write, no one to call. You keep the whole of it until the end of the time you have paid for. There are no refunds.</p>
-      <p class="book">Bought one of the books? The word printed at the end of it opens your first month free. <a href="../../reader/">Come in with the book <span class="arrow">→</span></a></p>
-      <p class="book">Already a member? <a href="../../member/">Sign in once on this device <span class="arrow">→</span></a></p>
+      <p class="book">Bought one of the books? The word printed at the end of it opens your first month free. <a href="/reader/">Come in with the book <span class="arrow">→</span></a></p>
+      <p class="book">Already a member? <a href="/member/">Sign in once on this device <span class="arrow">→</span></a></p>
     </div>
   </div>
 </section>
@@ -132,21 +171,30 @@
   <audio id="voice" preload="none"></audio>
 </div>
 
-<script src="../../shared/vendor/gsap.min.js?v=1108e"></script>
-<script src="../../shared/vendor/ScrollTrigger.min.js?v=1108e"></script>
-<script src="../../shared/vendor/lenis.min.js?v=1108e"></script>
-<script src="../../shared/site.js?v=1208p"></script>
+<script src="/shared/vendor/gsap.min.js?v=1108e"></script>
+<script src="/shared/vendor/ScrollTrigger.min.js?v=1108e"></script>
+<script src="/shared/vendor/lenis.min.js?v=1108e"></script>
+<script src="/shared/site.js?v=1208p"></script>
 <script src="/js/doors-menu.js?v=1219"></script>
-<script src="../../media/sessions.js?v=12102002"></script>
-<script src="../../js/peaks-capture.js?v=1125c"></script>
-<script src="../../js/peaks-field.js?v=1108e"></script>
-<script src="../../js/peaks-voice.js?v=1108k"></script>
-<script src="../../js/peaks-members.js?v=1126s"></script>
-<script src="../../js/peaks-listen.js?v=1126p"></script>
+<script src="/media/sessions.js?v=12102002"></script>
+<script src="/js/peaks-capture.js?v=1125c"></script>
+<script src="/js/peaks-field.js?v=1108e"></script>
+<script src="/js/peaks-voice.js?v=1108k"></script>
+<script src="/js/peaks-members.js?v=1126s"></script>
+<script src="/js/peaks-listen.js?v=1126p"></script>
 <script>
-  ['dawn','ocean','desert','hearth','creek'].forEach(s=>AP.sound.register(s,'../../media/beds/bed-'+s+'.mp3'));
+  ['dawn','ocean','desert','hearth','creek'].forEach(s=>AP.sound.register(s,'/media/beds/bed-'+s+'.mp3'));
   AP.init();
 </script>
-<script src="../../shared/media-guard.js?v=1" defer></script>
+<script src="/shared/media-guard.js?v=1" defer></script>
+<script>/* GROUP A on a phone: the big gold button presses the first piece's own 30-second button; the length beside each title */
+(function(){if(matchMedia('(max-width:760px)').matches)document.querySelectorAll('section.sittings[data-bar="light"]').forEach(function(x){x.setAttribute('data-bar','dark')});function first(){return document.querySelector('#coachRows .pv')}
+var b=document.querySelector('.lr-play');if(b){var f0=first();if(f0){var h=f0.closest('.srow');var t=h&&h.querySelector('h3');if(t)b.setAttribute('aria-label','Hear thirty seconds of '+t.textContent)}
+b.addEventListener('click',function(){var f=first();if(f)f.click()});
+setInterval(function(){var f=first();b.classList.toggle('on',!!(f&&f.getAttribute('aria-pressed')==='true'))},400)}
+function go(){document.querySelectorAll('#coachRows .srow').forEach(function(r){if(r.querySelector('.tx .len'))return;var d=r.querySelector('.th .dur'),h=r.querySelector('.tx h3');if(d&&h){var s=document.createElement('span');s.className='len';s.textContent=d.textContent.replace(/\s+/g,' ').trim();h.after(s)}})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();setTimeout(go,1500)})();</script>
+<script src="/next/r/touches.js?v=2" defer></script>
+<script src="/next/r/about.js?v=1" defer></script>
 </body>
 </html>

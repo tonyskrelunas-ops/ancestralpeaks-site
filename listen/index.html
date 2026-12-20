@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="en" data-root=".." data-noinit="1">
+<html lang="en" data-root="/." data-noinit="1">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Listening Room · Ancestral Peaks</title>
 <meta name="description" content="Every session and voice note in the Listening Room. Play thirty seconds of any of them; three sessions and three voice notes open in full with a free sign-up.">
-<link rel="stylesheet" href="../shared/vendor/lenis.css?v=1108e">
-<link rel="stylesheet" href="../shared/site.css?v=1208p">
-<link rel="stylesheet" href="../css/agent3.css?v=1126t">
+<link rel="stylesheet" href="/shared/vendor/lenis.css?v=1108e">
+<link rel="stylesheet" href="/shared/site.css?v=1208p">
+<link rel="stylesheet" href="/css/agent3.css?v=1126t">
 <style>
 /* 12/10/2026 THE ROOM BY MOMENT (Tony: "think of a ceo going into one of those rooms"): the chips, the five moments and
    their cards, and the voice notes in their new place. The page's films, pictures and colours are the room's own. */
@@ -118,27 +118,154 @@
 <!-- 12/19: the new home's look (doors.css, rooms.css and the doors menu); every form, checkout link, plan and member door unchanged -->
 <link rel="stylesheet" href="/css/doors.css?v=1219">
 <link rel="stylesheet" href="/css/rooms.css?v=1219">
+<style>/* GROUP A, the Listening Room on a phone (Emma's design direction 12/19; Gemini's note: the round gold play button
+   overlapping the picture's lower edge, a sticky row of moments, full-width rows: title left, length right, one line beneath) */
+.lr-play,.lr-lede{display:none}
+@media (max-width:760px){
+ .arrive{display:block;min-height:0;background:#14110f}
+ .arrive .film{position:relative;inset:auto;height:58svh;min-height:340px}
+ .arrive .film::after{background:linear-gradient(180deg,rgba(16,11,13,.5) 0%,rgba(16,11,13,0) 28%,rgba(16,11,13,0) 66%,#14110f 100%)}
+ .arrive canvas.field,.arrive .today,.arrive .lede,.arrive .acts,.arrive .copy>.label,.arrive .copy>.fine:last-child{display:none}
+ .arrive .copy{padding:62px var(--gutter) 44px}
+ .lr-play-k{display:none!important}
+ .mcard .pv{background:rgba(255,255,255,.08)!important;color:#fff!important;border-color:rgba(255,255,255,.26)!important}
+ .mcard .pv .tm{color:rgba(255,255,255,.6)!important}
+ .mcard .pv .ic{background:transparent!important;border:2px solid #D1A63C;color:#D1A63C!important}
+ .mcard .acts{flex-direction:column;align-items:flex-start;gap:10px}
+ .mcard .door-link{font-size:.9rem;font-weight:600}
+ .mcard .more summary{display:none}
+ .mcard .more{padding:0 0 8px}
+ .mcard .tx .what{cursor:pointer}
+ .mcard .tx .what::after{content:" \203A";color:#D1A63C;font-weight:700}
+ .mcard.lr-open .tx .what::after{content:" \2039"}
+ .arrive h1{font-size:clamp(2.6rem,11.5vw,3.25rem);max-width:none;line-height:.98}
+ .arrive .lr-lede{display:block;margin-top:.85rem;font-size:1.125rem;line-height:1.45;color:rgba(255,255,255,.86);max-width:30ch}
+ .arrive .copy>.fine{font-size:.95rem!important;color:rgba(255,255,255,.7)!important;margin-top:1.3rem}
+ .arrive .copy>.fine a{color:#fff!important}
+ .lr-play{display:grid;place-items:center;position:absolute;z-index:4;right:var(--gutter);top:calc(max(58svh,340px) - 46px);width:92px;height:92px;border-radius:50%;border:0;padding:0;cursor:pointer;
+  background:#D1A63C;color:#14110f;box-shadow:0 0 0 8px rgba(209,166,60,.2),0 18px 40px -12px rgba(0,0,0,.7);-webkit-tap-highlight-color:transparent}
+ .lr-play svg{width:38px;height:38px;margin-left:5px}
+ .lr-play{left:50%;right:auto;transform:translateX(-50%)}
+ .lr-play:active{transform:translateX(-50%) scale(.96)}
+ .lr-play-k{position:absolute;z-index:4;right:var(--gutter);top:calc(max(58svh,340px) + 54px);width:92px;text-align:center;font:600 .8rem/1.2 var(--text);color:rgba(255,255,255,.7)}
+ .moments-head{background:#14110f;color:#fff}
+ .moments-head .label{color:#C9A75A}
+ .moments-head h2{color:#fff;font-size:clamp(2.2rem,9.5vw,2.8rem)}
+ .moments-head #mLede{color:rgba(255,255,255,.75);font-size:1rem}
+ .lr-chipbar{position:sticky;top:var(--lr-top,64px);z-index:6;background:rgba(20,17,15,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding:10px 0 10px var(--gutter);border-bottom:1px solid rgba(255,255,255,.08)}
+ .lr-chipbar .mchips{flex-wrap:nowrap;overflow-x:auto;margin:0;gap:.45rem;padding-right:var(--gutter);scrollbar-width:none}
+ .lr-chipbar .mchips::-webkit-scrollbar{display:none}
+ .lr-chipbar .mchip{flex:0 0 auto;min-height:40px;padding:.6em 1em;font-size:.95rem;background:transparent;color:#fff;border-color:rgba(255,255,255,.28)}
+ .lr-chipbar .mchip[aria-pressed="true"]{background:#D1A63C;border-color:#D1A63C;color:#14110f}
+ .mgroup{background:#14110f}
+ .mgroup .entry{min-height:44svh}
+ .mgroup .rcopy{padding-bottom:26px}
+ .mgroup .rcopy h3{font-size:clamp(2.4rem,10.5vw,3rem)}
+ .mgroup .rcards{margin-top:0;padding:4px var(--gutter) 30px}
+ .mcards{grid-template-columns:1fr;gap:0}
+ .mcard{display:block!important;grid-template-columns:none!important;background:transparent;border-radius:0;box-shadow:none;border-top:1px solid rgba(255,255,255,.13);padding:18px 0 8px;color:#fff;overflow:visible}
+ .mcard:first-child{border-top:0}
+ .mcard .pic{display:none}
+ .mcard .tx{padding:0;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;row-gap:.3rem;align-items:baseline}
+ .mcard .tx .acc{grid-column:1/-1;color:#C9A75A;font-size:.7rem}
+ .mcard .tx .acc .n{color:rgba(255,255,255,.45)}
+ .mcard .tx h4{grid-column:1;color:#fff;font-size:1.45rem;line-height:1.08}
+ .mcard .tx .len{grid-column:2;grid-row:2;color:rgba(255,255,255,.72);font-weight:600;font-size:1rem;white-space:nowrap}
+ .mcard .tx .what{grid-column:1/-1;font-size:1rem;line-height:1.45;color:rgba(255,255,255,.78)}
+ .mcard .acts{padding:12px 0 2px}
+ .mcard .door-link{color:#F0D27F}
+ .mcard .more{padding:2px 0 10px}
+ .mcard .more summary{color:rgba(255,255,255,.7)}
+ .mcard .more summary::before{color:#D1A63C}
+ .mcard .more p{color:rgba(255,255,255,.8)}
+ /* the Free band (Emma's three notes, 12/19 pm): night and gold, and the title clear of the header */
+ .free{background:#14110f;border-color:rgba(255,255,255,.08);color:#fff}
+ #free,#free .head h2{scroll-margin-top:calc(var(--lr-top,106px) + 16px)}
+ .free .head .label{color:#C9A75A}
+ .free .head h2{color:#fff}
+ .free .head>p{color:rgba(255,255,255,.75);font-size:1rem}
+ .fcard{background:#1e1a17!important;color:#fff;box-shadow:none!important;border:1px solid rgba(255,255,255,.1)}
+ .fcard .num{color:#D1A63C}
+ .fcard .kick{color:#C9A75A}
+ .fcard h3{color:#fff}
+ .fcard .blurb,.fcard .line{color:rgba(255,255,255,.82)}
+ .fcard .pic .dur{background:#D1A63C!important;color:#14110f!important}
+ .fcard .pv{background:rgba(255,255,255,.08)!important;color:#fff!important;border-color:rgba(255,255,255,.26)!important}
+ .fcard .pv .tm{color:rgba(255,255,255,.6)!important}
+ .fcard .pv .ic{background:transparent!important;border:2px solid #D1A63C;color:#D1A63C!important}
+ .fcard .state,.fcard .fine,.fcard p.note{color:rgba(255,255,255,.7)}
+}</style>
+<style>/* THE LISTENING ROOM IN FOUR AREAS (test, 12/19) */
+.la-kick{margin:0 0 .5rem;color:#F0D27F;font-weight:700;font-size:.95rem}
+.moments-head,.lr-chipbar{display:none!important}
+.la{padding:28px var(--gutter) 34px;background:#14110f;color:#fff}
+.la-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 22px}
+.la-now{display:flex;flex-direction:column;gap:6px;text-align:left;padding:16px;border-radius:16px;background:#1e1a17;border:1px solid rgba(209,166,60,.35);color:#fff;cursor:pointer;font:inherit}
+.la-now .k{font-size:.8rem;font-weight:700;color:#F0D27F}
+.la-now b{font-family:var(--display);font-weight:800;font-size:1.15rem;line-height:1.1}
+.la-now span{font-size:.88rem;color:rgba(255,255,255,.7)}
+.la-now .pl{width:40px;height:40px;border-radius:50%;border:2px solid #D1A63C;color:#D1A63C;display:grid;place-items:center;margin-bottom:4px}
+.la-now .pl svg{width:16px;height:16px;fill:currentColor;margin-left:2px}
+.la-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.la-tile{appearance:none;display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;padding:0 0 14px;border-radius:18px;background:#1e1a17;border:1px solid rgba(255,255,255,.12);color:#fff;cursor:pointer;font:inherit;overflow:hidden}
+.la-tile[aria-pressed="true"]{border-color:#D1A63C;box-shadow:0 0 0 1px #D1A63C inset}
+.la-tile .ph{display:block;width:100%;aspect-ratio:16/10;background:#F1E6D0;border-bottom:1px solid rgba(209,166,60,.45)}
+.la-tile .ph img{width:100%;height:100%;object-fit:contain;display:block;padding:6px 8px 4px;box-sizing:border-box}
+.la-tile svg{width:48px;height:48px;padding:5.5px;border-radius:14px;box-sizing:border-box;color:#D1A63C;background:#2a221a;border:1px solid rgba(209,166,60,.5);position:relative;margin:-30px 0 0 12px;box-shadow:0 6px 16px -6px rgba(0,0,0,.7)}
+.la-tile b{font-family:var(--display);font-weight:800;font-size:1.2rem;line-height:1.08;padding:0 14px}
+.la-tile>span:not(.ph){font-size:.86rem;color:rgba(255,255,255,.7);padding:0 14px}
+.la-tile .ct{color:#F0D27F!important;font-weight:700;margin-top:-2px}
+.la-hide{display:none!important}
+/* no photographs inside the areas (Tony: "No i dont want pics"): the moments open on night ground, the free cards on his engravings */
+.mgroup .entry{min-height:0!important;background:#14110f!important}
+.mgroup .entry>.rimg,.mgroup .entry video,.mgroup .entry>.film,.mgroup .entry::after{display:none!important}
+.mgroup .rcopy{padding:26px var(--gutter) 10px!important}
+.mgroup .rcards{margin-top:0!important}
+.fcard .pic{background:#F1E6D0!important}
+.fcard .pic img.la-art{object-fit:contain!important;padding:8px;box-sizing:border-box;transform:none!important}
+.fcard .pic video{display:none!important}
+@media (min-width:900px){.la-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.la-two{max-width:760px}}
+
+/* 12/19 night: the parts stay folded from the first moment, on any line */
+#free:not(.la-on),#morning:not(.la-on),#big-moment:not(.la-on),#on-the-road:not(.la-on),#hard-day:not(.la-on),#night:not(.la-on),#notes:not(.la-on){display:none!important}
+
+/* 12/19 night: the two top cards wear an engraving too (Emma: "so they match the tiles") */
+.la-now{overflow:hidden}
+.la-now>.ph{display:block;margin:-16px -16px 2px;aspect-ratio:16/9;background:#F1E6D0 repeating-linear-gradient(0deg,rgba(59,78,56,.07) 0 1px,transparent 1px 6px);border-bottom:1px solid rgba(209,166,60,.45)}
+.la-now>.ph picture{display:block;width:100%;height:100%}
+.la-now>.ph img{width:100%;height:100%;object-fit:contain;display:block;padding:6px 8px 4px;box-sizing:border-box}
+.la-now>.pl{position:relative;margin-top:-26px;background:#1e1a17}
+</style>
+<style>/* 12/19 night: thanks to the land, the ancestors and the far messengers, small, under the header */
+.ack-top{position:absolute;left:0;right:0;top:118px;z-index:3;margin:0;padding:0 var(--gutter,20px);text-align:center;font:500 .8rem/1.45 var(--text,Figtree,sans-serif);color:rgba(240,210,127,.88);text-shadow:0 1px 10px rgba(0,0,0,.75);pointer-events:none;text-wrap:balance}
+.ack-host{position:relative}
+@media (min-width:900px){.ack-top{top:96px;font-size:.86rem}}
+</style>
 </head>
 <body class="store">
 
-<header data-ap-nav data-active="/listen/" data-menu-image="../media/img/oakcreek-rim-2000.jpg"></header>
+<header data-ap-nav data-active="/listen/" data-menu-image="/media/img/oakcreek-rim-2000.jpg"></header>
 
 <!-- ARRIVAL (12/10/2026, Tony: "think a of unique room somewhere in the world.. very calm.. mats on the floor .. almost like a
      big time meditation room where you can listen .. with some chill couches ..lighting"): the listening room itself, tall on a
      phone held upright, wide on a laptop, with a slow push-in; the water still answers the pointer. The creek film that stood
      here now opens the room Before a big moment, further down the page. -->
-<section class="arrive" id="top" data-scene="creek" data-scene-label="the creek">
+<section class="arrive ack-host" id="top" data-scene="creek" data-scene-label="the creek">
+<p class="ack-top">With thanks to the land, the ancestors who lived here before us, and the far messengers of the past. May they guide and lift us this day.</p>
   <div class="film room-film">
     <picture>
-      <source media="(max-width: 900px) and (orientation: portrait)" srcset="img/listening-room-tall-1080.jpg">
-      <source srcset="img/listening-room-wide-1600.jpg 1600w, img/listening-room-wide-2400.jpg 2400w" sizes="100vw">
-      <img src="img/listening-room-wide-1600.jpg" width="1600" height="900" fetchpriority="high" decoding="async" alt="A calm listening room high above a fjord at dusk: a glass wall onto the water, paper lanterns, deep couches, floor cushions on woven mats, shelves of records with two speakers, and a fire in a stone hearth.">
+      <source media="(max-width: 900px) and (orientation: portrait)" srcset="/listen/img/listening-room-tall-1080.jpg">
+      <source srcset="/listen/img/listening-room-wide-1600.jpg 1600w, /listen/img/listening-room-wide-2400.jpg 2400w" sizes="100vw">
+      <img src="/listen/img/listening-room-wide-1600.jpg" width="1600" height="900" fetchpriority="high" decoding="async" alt="A calm listening room high above a fjord at dusk: a glass wall onto the water, paper lanterns, deep couches, floor cushions on woven mats, shelves of records with two speakers, and a fire in a stone hearth.">
     </picture>
   </div>
   <canvas class="field" id="roomField" aria-hidden="true"></canvas>
+  <button class="lr-play" type="button" data-full="morning-water" aria-label="Play Morning Water, eleven minutes, free"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg></button><span class="lr-play-k" aria-hidden="true">Play · 11 min</span>
   <div class="copy">
     <p class="label" style="color:rgba(255,255,255,.75)">Ancestral Peaks</p>
-    <h1 data-words="60">The Listening Room.</h1>
+    <p class="la-kick">The Listening Room</p>
+    <h1 data-words="60">What moment are you in?</h1>
+    <p class="lr-lede">Begin with Morning Water: eleven minutes, open to everyone, no sign-up.</p>
     <p class="lede reveal"><b>Every session and voice note in the room is here to see and to sample.</b> Each one shows its length and what is in it, and anyone can play thirty seconds of it. Morning Water is open to everyone, and three more sessions and three voice notes open in full when you leave your first name and email. Members hear the whole room.</p>
     <div class="acts reveal">
       <a class="btn earth" href="#free">Begin with Morning Water, free <span class="arrow">→</span></a>
@@ -148,10 +275,44 @@
     <p class="fine reveal">Move across the water.</p>
   </div>
   <a class="today reveal" id="today" href="#free" aria-label="The free sessions">
-    <div class="pic"><img src="../media/img/flagstaff-waterfall-photo-800.jpg" alt=""><span class="play"><svg viewBox="0 0 24 24"><path d="M12 4v13m0 0-6-6m6 6 6-6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+    <div class="pic"><img src="/media/img/flagstaff-waterfall-photo-800.jpg" alt=""><span class="play"><svg viewBox="0 0 24 24"><path d="M12 4v13m0 0-6-6m6 6 6-6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
     <div class="t"><p class="kick">A gift · no sign-up · 11 min</p><h2>Morning Water</h2><p>Open to everyone, in full. Three more sessions and three voice notes open free when you leave your name and email.</p></div>
   </a>
 </section>
+<section class="la" id="la" aria-label="The Listening Room, in four parts"></section>
+<script>/* THE LISTENING ROOM IN FOUR AREAS (test, 12/19): its parts are shown and hidden, never rebuilt. */
+(function(){
+  var box=document.getElementById('la'); if(!box) return;
+  var SVG=function(d){ return '<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>'; };
+  var A=[{id:'free',name:'Begin free',sub:'Morning Water and three more, free',art:'free-stone_breath',ic:'<path d="M16 6c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/>',parts:['#free']},
+         {id:'day',name:'For the day',sub:'Morning, a big moment, the road',art:'day-dawn',ic:'<path d="M4 23h24"/><path d="M9 23a7 7 0 0 1 14 0"/><path d="M16 9v3M7 13l2 2M25 13l-2 2"/>',parts:['#morning','#big-moment','#on-the-road']},
+         {id:'night',name:'Hard days and the night',sub:'When it is heavy, and for sleep',art:'night-oak_dusk',ic:'<path d="M22 21a10 10 0 0 1-11-15 10 10 0 1 0 11 15z"/><path d="M23 7v4M21 9h4"/>',parts:['#hard-day','#night']},
+         {id:'notes',name:'Voice notes',sub:'About a minute each',art:'notes-letter',ic:'<path d="M5 9h22v15H5z"/><path d="M5 9l11 8 11-8"/>',parts:['#notes']}];
+  function els(a){ return a.parts.map(function(q){ return document.querySelector(q); }).filter(Boolean); }
+  function count(a){ return a.id==='notes'?document.querySelectorAll('#notes .nrow, #notes li').length:els(a).reduce(function(n,e){ return n+e.querySelectorAll('.mcard, .fcard').length; },0); }
+  var hr=new Date().getHours(), nowSel=hr<11?'#freePair [data-id="morning-water"]':(hr<17?'#big-moment .mcard':'#night .mcard'), nowArea=hr<11?'free':(hr<17?'day':'night');
+  function draw(){
+    var now=document.querySelector(nowSel), nt=now?((now.querySelector('h3,h4')||{}).textContent||''):'';
+    var html='<div class="la-two"><button type="button" class="la-now" id="laNow"><span class="ph"><picture><source type="image/webp" srcset="/media/art/jp-cherry-560.webp"><img src="/media/art/jp-cherry-720.jpg" alt="" decoding="async"></picture></span><span class="pl"><svg viewBox="0 0 24 24"><path d="M7 4.8v14.4L18.8 12z"/></svg></span><span class="k">Just press play</span><b>'+(nt.replace(/[<>&]/g,'')||'The session for this hour')+'</b><span>'+(hr<11?'For this morning':hr<17?'For the middle of the day':'For this evening')+'</span></button>'
+      +'<button type="button" class="la-now" id="laNew"><span class="ph"><picture><source type="image/webp" srcset="/media/art/lt-rye-560.webp"><img src="/media/art/lt-rye-720.jpg" alt="" decoding="async"></picture></span><span class="pl"><svg viewBox="0 0 24 24"><path d="M7 4.8v14.4L18.8 12z"/></svg></span><span class="k">New this week</span><b>The Long Breath Out</b><span>5 min · arrives Monday</span></button></div>'
+      +'<div class="la-tiles">'+A.map(function(a){ var n=count(a); return '<button type="button" class="la-tile" data-a="'+a.id+'" aria-pressed="false"><span class="ph"><img src="/listen/img/art/'+a.art+'-720.jpg" alt="" loading="lazy" decoding="async"></span>'+SVG(a.ic)+'<b>'+a.name+'</b><span>'+a.sub+'</span>'+(n?'<span class="ct">'+n+(a.id==='notes'?(n===1?' note':' notes'):(n===1?' session':' sessions'))+'</span>':'')+'</button>'; }).join('')+'</div>';
+    if(html===box._h) return; box._h=html; box.innerHTML=html;   /* redraw only when something changed, so a fold stays put */
+  }
+  var open=null;
+  function show(){ A.forEach(function(a){ els(a).forEach(function(e){ var on=a.id===open; e.classList.toggle('la-hide',!on); e.classList.toggle('la-on',on); if(on) e.hidden=false; }); });
+    [].forEach.call(box.querySelectorAll('.la-tile'),function(t){ t.setAttribute('aria-pressed',String(t.getAttribute('data-a')===open)); }); }
+  // the free cards wear his engravings in place of photographs
+  function art(){ var M=['free-stone_breath','fc2-four_mtns','fc3-lake','fc4-oak']; [].forEach.call(document.querySelectorAll('#freePair .fcard .pic img'),function(im,i){ if(M[i]&&!im.classList.contains('la-art')){ im.src='/listen/img/art/'+M[i]+'-720.jpg'; im.classList.add('la-art'); } }); }
+  box.addEventListener('click',function(e){
+    var t=e.target.closest('.la-tile');
+    if(t){ open=t.getAttribute('data-a'); show(); var f=els(A.filter(function(a){return a.id===open;})[0])[0]; if(f) f.scrollIntoView({behavior:'smooth',block:'start'}); return; }
+    if(e.target.closest('#laNow')){ open=nowArea; show(); var n=document.querySelector(nowSel); if(n){ n.scrollIntoView({behavior:'smooth',block:'center'}); var b=n.querySelector('[data-full="morning-water"]')||n.querySelector('.pv'); if(b) setTimeout(function(){ b.click(); },600); } return; }
+    if(e.target.closest('#laNew')){ open='free'; show(); }
+  });
+  function go(){ draw(); art(); show(); }
+  go(); document.addEventListener('DOMContentLoaded',go); addEventListener('load',go); setTimeout(go,1600);
+})();
+</script>
 <div class="pk-band"><div class="pk-host" data-host="freya"></div></div>
 
 <!-- THE TWO FREE SESSIONS -->
@@ -176,16 +337,16 @@
       </div>
       <p class="status" id="suStatus" role="status" aria-live="polite"></p>
       <p class="fine">Your address stays with our team and is never shared or sold. Nothing is sent to you to wait for; they open right here, on this device, the moment you press the button.</p>
-      <p class="fine">Already a member? <a href="../member/">Sign in once on this device</a> and everything opens in full.</p>
+      <p class="fine">Already a member? <a href="/member/">Sign in once on this device</a> and everything opens in full.</p>
     </form>
     <div class="welcome" id="welcome" hidden>
       <h3 id="welcomeH">They are open.</h3>
       <p>They stay open on this device, and the room remembers where you stopped. When you want the rest of the room, the members' door is beside every session below.</p>
       <p><b>Start with the welcome film.</b> Three minutes on the crossings, and what is inside for each one.</p>
-      <div class="wf" data-hls="https://members.ancestralpeaks.com/p/films/welcome-crossings-v2/master.m3u8" data-page="../welcome/" data-tall="https://members.ancestralpeaks.com/p/site/media/welcome/welcome-crossings-v2-1280x720.mp4" data-wide="https://members.ancestralpeaks.com/p/site/media/welcome/welcome-crossings-v2-1600x900.mp4" data-poster-tall="../media/welcome/welcome-crossings-poster-720x1280.jpg" data-poster-wide="../media/welcome/welcome-crossings-poster-1920x1080.jpg">
+      <div class="wf" data-hls="https://members.ancestralpeaks.com/p/films/welcome-crossings-v2/master.m3u8" data-page="/welcome/" data-tall="https://members.ancestralpeaks.com/p/site/media/welcome/welcome-crossings-v2-1280x720.mp4" data-wide="https://members.ancestralpeaks.com/p/site/media/welcome/welcome-crossings-v2-1600x900.mp4" data-poster-tall="/media/welcome/welcome-crossings-poster-720x1280.jpg" data-poster-wide="/media/welcome/welcome-crossings-poster-1920x1080.jpg">
       <div class="wf-top"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 31 L15 11 L22 22 L27 15 L37 31 Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><ellipse cx="20" cy="34.5" rx="6" ry="2.3" fill="currentColor" opacity=".9"/></svg><b>Ancestral Peaks</b></div>
       <div class="wf-stage">
-        <img src="../media/welcome/welcome-crossings-poster-1920x1080.jpg" alt="Headlamps climbing a mountain trail in the Swiss Alps at night" loading="lazy">
+        <img src="/media/welcome/welcome-crossings-poster-1920x1080.jpg" alt="Headlamps climbing a mountain trail in the Swiss Alps at night" loading="lazy">
         <button class="wf-go" type="button" aria-label="Play the welcome film, three minutes"><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="lb">The welcome · 3 min</span></button>
       </div>
       <p class="wf-bottom"><b>The practice of the far messengers, one calm session at a time.</b> Guided sessions from two minutes to forty-three, the Eight Weeks, and readings from the books.</p>
@@ -211,7 +372,7 @@
 
   <!-- VOICE NOTES -->
   <section class="notes on-dark mnotes" id="notes" data-scene="hearth" data-scene-label="the fire" aria-labelledby="notesH">
-    <div class="bg"><img src="../media/img/fire-circle-1600.jpg" alt="" loading="lazy"></div>
+    <div class="bg"><img src="/media/img/fire-circle-1600.jpg" alt="" loading="lazy"></div>
     <div class="head">
       <div>
         <p class="label">Before a big moment</p>
@@ -228,16 +389,16 @@
   <h2 class="reveal">Take it with you.</h2>
   <p class="reveal">Three pages put the room in order for a moment of the day, each with a few short guides made for it.</p>
   <div class="three reveal">
-    <a href="move/"><img src="../media/img/peaks-trail-1100.jpg" alt="" loading="lazy"><span class="t"><b>Move</b><span>A workout, a run, a walk</span></span></a>
-    <a href="drive/"><img src="../media/img/sand-road-800.jpg" alt="" loading="lazy"><span class="t"><b>Drive</b><span>Eyes open, on the road</span></span></a>
-    <a href="rest/"><img src="../media/img/peaks-lake-sunset-1000.jpg" alt="" loading="lazy"><span class="t"><b>Rest</b><span>Unwinding, and the night</span></span></a>
+    <a href="/listen/move/"><img src="/media/img/peaks-trail-1100.jpg" alt="" loading="lazy"><span class="t"><b>Move</b><span>A workout, a run, a walk</span></span></a>
+    <a href="/listen/drive/"><img src="/media/img/sand-road-800.jpg" alt="" loading="lazy"><span class="t"><b>Drive</b><span>Eyes open, on the road</span></span></a>
+    <a href="/listen/rest/"><img src="/media/img/peaks-lake-sunset-1000.jpg" alt="" loading="lazy"><span class="t"><b>Rest</b><span>Unwinding, and the night</span></span></a>
   </div>
-  <p class="reveal">For the people who carry everyone else, there is <a href="../heal-the-healer/">Heal the Healer</a>: one day on the mountain in six guides, from an alpine start to the walk back down.</p>
+  <p class="reveal">For the people who carry everyone else, there is <a href="/heal-the-healer/">Heal the Healer</a>: one day on the mountain in six guides, from an alpine start to the walk back down.</p>
 </section>
 
 <!-- THE MEMBERS' DOOR -->
 <section class="close members" id="members" data-scene="dawn" data-scene-label="first light">
-  <div class="kb"><img src="../media/img/peaks-morning-2000.jpg" srcset="../media/img/peaks-morning-1000.jpg 1000w, ../media/img/peaks-morning-2000.jpg 2000w" sizes="100vw" alt="The Peaks under morning cloud" loading="lazy"></div>
+  <div class="kb"><img src="/media/img/peaks-morning-2000.jpg" srcset="/media/img/peaks-morning-1000.jpg 1000w, /media/img/peaks-morning-2000.jpg 2000w" sizes="100vw" alt="The Peaks under morning cloud" loading="lazy"></div>
   <div class="inner">
     <div>
       <h2 class="reveal">Members listen in full.</h2>
@@ -249,8 +410,8 @@
       <a class="plan for-yearly" id="planYearly" href="https://payhip.com/order?link=6bM8i&amp;pricing_plan=2VGJlDZgzD" data-offer="member-year-book"><span class="k">With Stone Breath</span><b>$39 <small>the first year, then $29</small></b><span class="go">Join with the book <span class="arrow">→</span></span></a>
       <a class="plan for-yearly" id="planMonthly" href="https://payhip.com/order?link=6bM8i&amp;pricing_plan=QyBbmZq5zD" data-offer="member-year"><span class="k">A full year</span><b>$29 <small>a year</small></b><span class="go">Join for the year <span class="arrow">→</span></span></a>
       <p class="cancel"><b>Safe to join, easy to leave.</b> Your card is handled by Stripe inside Payhip's secure checkout and never reaches us. Cancel anytime, on your own, from your account: Settings, then Subscriptions. No email to write, no one to call. You keep the whole of it until the end of the time you have paid for. There are no refunds.</p>
-      <p class="book">Bought one of the books? The word printed at the end of it opens your first month free. <a href="../reader/">Come in with the book <span class="arrow">→</span></a></p>
-      <p class="book">Already a member? <a href="../member/">Sign in once on this device <span class="arrow">→</span></a></p>
+      <p class="book">Bought one of the books? The word printed at the end of it opens your first month free. <a href="/reader/">Come in with the book <span class="arrow">→</span></a></p>
+      <p class="book">Already a member? <a href="/member/">Sign in once on this device <span class="arrow">→</span></a></p>
     </div>
   </div>
 </section>
@@ -287,25 +448,40 @@
   <audio id="voice" preload="none"></audio>
 </div>
 
-<script src="../shared/vendor/gsap.min.js?v=1108e"></script>
-<script src="../shared/vendor/ScrollTrigger.min.js?v=1108e"></script>
-<script src="../shared/vendor/lenis.min.js?v=1108e"></script>
-<script src="../shared/site.js?v=1208p"></script>
+<script src="/shared/vendor/gsap.min.js?v=1108e"></script>
+<script src="/shared/vendor/ScrollTrigger.min.js?v=1108e"></script>
+<script src="/shared/vendor/lenis.min.js?v=1108e"></script>
+<script src="/shared/site.js?v=1208p"></script>
 <script src="/js/doors-menu.js?v=1219"></script>
-<script src="../media/sessions.js?v=12102002"></script>
-<script src="../js/peaks-capture.js?v=1125c"></script>
-<script src="../js/peaks-field.js?v=1108e"></script>
-<script src="../js/peaks-voice.js?v=1108k"></script>
-<script src="../js/peaks-members.js?v=1126s"></script>
-<script src="../js/peaks-listen.js?v=1210n"></script>
+<script src="/media/sessions.js?v=12102002"></script>
+<script src="/js/peaks-capture.js?v=1125c"></script>
+<script src="/js/peaks-field.js?v=1108e"></script>
+<script src="/js/peaks-voice.js?v=1108k"></script>
+<script src="/js/peaks-members.js?v=1126s"></script>
+<script src="/js/peaks-listen.js?v=1210n"></script>
 <script>
   // the real bed loops (built with the same recipes as the sessions' own beds), then the shell
-  ['dawn','ocean','desert','hearth','creek'].forEach(s=>AP.sound.register(s,'../media/beds/bed-'+s+'.mp3'));
+  ['dawn','ocean','desert','hearth','creek'].forEach(s=>AP.sound.register(s,'/media/beds/bed-'+s+'.mp3'));
   AP.init();
 </script>
-<script src="../shared/media-guard.js?v=1" defer></script>
-<script src="../js/peaks-hq.js?v=1126r" defer></script>
-<script src="../js/peaks-welcome.js?v=1126t" defer></script>
+<script src="/shared/media-guard.js?v=1" defer></script>
+<script src="/js/peaks-hq.js?v=1126r" defer></script>
+<script src="/js/peaks-welcome.js?v=1126t" defer></script>
 <script src="/js/peaks-hosts.js?v=1209" defer></script>   <!-- 12/9: a host from the books, as on the home page -->
+<script>/* GROUP A on a phone: the length beside each title, the moments in a bar that stays at the top while you scroll */
+(function(){function top(){var h=document.querySelector('header[data-ap-nav]')||document.querySelector('header');var b=h?Math.max(0,Math.round(h.getBoundingClientRect().bottom)):0;document.documentElement.style.setProperty('--lr-top',b+'px')}
+function go(){document.querySelectorAll('.mcard').forEach(function(c){if(c.querySelector('.tx .len'))return;var m=c.querySelector('.mins'),h=c.querySelector('.tx h4');if(m&&h){var s=document.createElement('span');s.className='len';s.textContent=m.textContent.replace(/\s+/g,' ').trim();h.after(s)}});
+var ch=document.getElementById('mchips'),hd=document.getElementById('room');if(ch&&hd&&!document.querySelector('.lr-chipbar')&&matchMedia('(max-width:760px)').matches){var b=document.createElement('div');b.className='lr-chipbar';hd.after(b);b.appendChild(ch)}top()}
+addEventListener('scroll',function(){requestAnimationFrame(top)},{passive:true});document.addEventListener('click',function(e){var w=e.target.closest('.mcard .tx .what');if(!w||!matchMedia('(max-width:760px)').matches)return;var c=w.closest('.mcard'),d=c&&c.querySelector('details.more');if(d){d.open=!d.open;c.classList.toggle('lr-open',d.open)}});addEventListener('resize',top);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();setTimeout(go,1500)})();</script>
+<script src="/next/featured.js?v=2" defer></script>
+
+<script>/* la-darkbar: the header stays dark over the night tile band (12/19) */
+(function(){ var h=document.querySelector('[data-ap-nav]'), b=document.getElementById('la'); if(!h||!b) return;
+  function f(){ var r=b.getBoundingClientRect(), y=h.getBoundingClientRect().bottom||70; if(r.top<=y&&r.bottom>=y) h.classList.remove('on-light'); }
+  addEventListener('scroll',function(){ requestAnimationFrame(f); },{passive:true}); setInterval(f,600); })();
+</script>
+<script src="/next/r/touches.js?v=4" defer></script>
+<script src="/next/r/about.js?v=2" defer></script>
 </body>
 </html>

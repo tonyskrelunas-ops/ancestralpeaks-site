@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="en" data-root="..">
+<html lang="en" data-root="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Settle yourself first · the film · Ancestral Peaks</title>
 <meta name="description" content="Week one, as a film. Every scene is our own footage.">
-<link rel="stylesheet" href="../shared/vendor/lenis.css?v=1108e">
-<link rel="stylesheet" href="../shared/site.css?v=1208p">
-<link rel="stylesheet" href="../css/pages.css?v=1126t">
-<link rel="stylesheet" href="../css/plan.css?v=1125f">
+<link rel="stylesheet" href="/shared/vendor/lenis.css?v=1108e">
+<link rel="stylesheet" href="/shared/site.css?v=1208p">
+<link rel="stylesheet" href="/css/pages.css?v=1126t">
+<link rel="stylesheet" href="/css/plan.css?v=1125f">
 <script>if(location.hash==='#render')window.__render=true;if(location.hash==='#flat')window.__flat=true;</script>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#100B0D">
@@ -50,16 +50,30 @@
 <!-- 12/19: the new home's look (doors.css, rooms.css and the doors menu); every form, checkout link, plan and member door unchanged -->
 <link rel="stylesheet" href="/css/doors.css?v=1219">
 <link rel="stylesheet" href="/css/rooms.css?v=1219">
+<link rel="stylesheet" href="/next/r/areas.css?v=2">
+<style id="ar-shape">/* 12/19 night: the parts stay folded from the first paint, on any line (made from this room's plan below) */
+#rail:not(.ar-on){display:none!important}
+#in-this-room:not(.ar-on){display:none!important}
+#long-films:not(.ar-on){display:none!important}
+.band.tall:not(.ar-on){display:none!important}
+.band.kb:not(.ar-on){display:none!important}
+</style>
+<style>/* 12/19 night: thanks to the land, the ancestors and the far messengers, small, under the header */
+.ack-top{position:absolute;left:0;right:0;top:118px;z-index:3;margin:0;padding:0 var(--gutter,20px);text-align:center;font:500 .8rem/1.45 var(--text,Figtree,sans-serif);color:rgba(240,210,127,.88);text-shadow:0 1px 10px rgba(0,0,0,.75);pointer-events:none;text-wrap:balance}
+.ack-host{position:relative}
+@media (min-width:900px){.ack-top{top:96px;font-size:.86rem}}
+</style>
 </head>
 <body>
 
-<header data-ap-nav data-active="" data-menu-image="../media/img/peaks-trail-1100.jpg"></header>
+<header data-ap-nav data-active="" data-menu-image="/media/img/peaks-trail-1100.jpg"></header>
 
 <!-- THE THEATER: the film's own frames as the poster, then the film itself with its sound -->
-<section class="theater" id="theater" data-scene="dawn" data-scene-label="first light on the mesa">
+<section class="theater ack-host" id="theater" data-scene="dawn" data-scene-label="first light on the mesa">
+<p class="ack-top">With thanks to the land, the ancestors who lived here before us, and the far messengers of the past. May they guide and lift us this day.</p>
   <div class="screen">
-    <img class="poster" src="media/poster-hand-stone-1920.jpg" alt="A hand holding one river stone, a waterfall behind: a frame from the film">
-    <video class="loop" src="media/living-poster-ring-10s-960.mp4" poster="media/living-poster-ring-poster.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+    <img class="poster" src="/films/media/poster-hand-stone-1920.jpg" alt="A hand holding one river stone, a waterfall behind: a frame from the film">
+    <video class="loop" src="/films/media/living-poster-ring-10s-960.mp4" poster="/films/media/living-poster-ring-poster.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video>
     <video class="film" data-hq="https://members.ancestralpeaks.com/p/films/week1-settle-yourself-first/master.m3u8" data-src="https://members.ancestralpeaks.com/p/site/films/media/week1-settle-yourself-first-1280x720-crf32-2026-11-05.mp4" data-src-phone="https://members.ancestralpeaks.com/p/site/films/media/week1-settle-yourself-first-768x432-phone-2026-11-04.mp4" data-duration="381.5" playsinline preload="none" style="display:none"></video>
   </div>
   <div class="now"><small>Now</small><span></span></div>
@@ -92,16 +106,16 @@
   <div class="fm-inroom__in">
     <h2 id="inroom-h">In this room.</h2>
     <div class="fm-inroom__grid">
-      <a class="fm-film" href="#theater"><span class="pic"><img src="media/living-poster-ring-poster.jpg" alt="" loading="lazy" decoding="async"></span><span class="tx"><small>The film above &middot; 6 min &middot; free</small><b>Settle Yourself First</b></span></a>
+      <a class="fm-film" href="#theater"><span class="pic"><img src="/films/media/living-poster-ring-poster.jpg" alt="" loading="lazy" decoding="async"></span><span class="tx"><small>The film above &middot; 6 min &middot; free</small><b>Settle Yourself First</b></span></a>
       <a class="fm-film" href="#lf-council-fire"><span class="pic"><img src="https://members.ancestralpeaks.com/p/films/council-fire-taste-real/poster-1080.webp" alt="" loading="lazy" decoding="async"></span><span class="tx"><small>From the book &middot; 28 min &middot; a minute free</small><b>The Council Fire</b></span></a>
-      <a class="fm-film" href="#lf-stone-breath"><span class="pic"><img src="media/long/stone-breath-taste-poster.jpg" alt="" loading="lazy" decoding="async"></span><span class="tx"><small>From the book &middot; 30 min &middot; a minute free</small><b>Stone Breath</b></span></a>
+      <a class="fm-film" href="#lf-stone-breath"><span class="pic"><img src="/films/media/long/stone-breath-taste-poster.jpg" alt="" loading="lazy" decoding="async"></span><span class="tx"><small>From the book &middot; 30 min &middot; a minute free</small><b>Stone Breath</b></span></a>
       <a class="fm-film" href="#lf-vessel"><span class="pic"><img src="https://members.ancestralpeaks.com/p/films/they-were-the-vessel-taste-real/poster-1920.webp" alt="" loading="lazy" decoding="async"></span><span class="tx"><small>From the book &middot; 10 min &middot; a minute free</small><b>They Were the Vessel</b></span></a>
     </div>
-    <p class="fm-inroom__more"><a href="../mountain-within/">The Mountain Within: three short films for hard days <span aria-hidden="true">&rarr;</span></a></p>
+    <p class="fm-inroom__more"><a href="/mountain-within/">The Mountain Within: three short films for hard days <span aria-hidden="true">&rarr;</span></a></p>
   </div>
 </section>
 
-<nav class="strand" aria-label="This part of the site" data-bar="light"><span>In this part</span><a href="../books/">The books</a><a href="../films/" aria-current="page">The films</a><a href="../mountain-within/">The Mountain Within</a><a href="../work/">For your work</a><a href="../why/">Why it works</a></nav>
+<nav class="strand" aria-label="This part of the site" data-bar="light"><span>In this part</span><a href="/books/">The books</a><a href="/films/" aria-current="page">The films</a><a href="/mountain-within/">The Mountain Within</a><a href="/work/">For your work</a><a href="/why/">Why it works</a></nav>
 
 <!-- SCENE BY SCENE: the film's own frames; press one and the film goes there -->
 <section class="chapters" id="rail" data-scene="dawn">
@@ -110,17 +124,17 @@
     <p class="reveal">His words, and the picture that was cut to them. Press any scene and the film goes there. The scene lights as the film reaches it.</p>
   </div>
   <div class="rail">
-    <button class="chapter" data-t="0" data-end="37"><img src="media/still-8.jpg" alt=""><div class="bar"><i></i></div><div class="t"><b>Big Mountain, the late 1800s</b><small>0:00</small></div></button>
-    <button class="chapter" data-t="37" data-end="56"><img src="media/still-37.jpg" alt=""><div class="bar"><i></i></div><div class="t"><b>Every morning he ran east toward the sunrise</b><small>0:37</small></div></button>
-    <button class="chapter" data-t="56" data-end="91"><img src="media/still-62.jpg" alt=""><div class="bar"><i></i></div><div class="t"><b>A small smooth river stone in his hand</b><small>0:56</small></div></button>
-    <button class="chapter" data-t="91" data-end="115"><img src="media/still-95.jpg" alt=""><div class="bar"><i></i></div><div class="t"><b>The picturing alone brings the water back to the dry mouth</b><small>1:31</small></div></button>
-    <button class="chapter" data-t="115" data-end="162"><img src="media/still-115.jpg" alt=""><div class="bar"><i></i></div><div class="t"><b>He softened his eyes and took in the whole horizon</b><small>1:55</small></div></button>
-    <button class="chapter" data-t="162" data-end="202"><img src="media/still-170.jpg" alt=""><div class="bar"><i></i></div><div class="t"><b>Clean lungs. Strong legs. A fair mind.</b><small>2:42</small></div></button>
-    <button class="chapter" data-t="202" data-end="232"><img src="media/still-210.jpg" alt=""><div class="bar"><i></i></div><div class="t"><b>Here is why it works</b><small>3:22</small></div></button>
-    <button class="chapter" data-t="232" data-end="262"><img src="media/still-232.jpg" alt=""><div class="bar"><i></i></div><div class="t"><b>Hand to hand. Now it comes to you.</b><small>3:52</small></div></button>
-    <button class="chapter" data-t="262" data-end="288"><img src="media/still-262.jpg" alt=""><div class="bar"><i></i></div><div class="t"><b>Before a hard meeting, hold something small</b><small>4:22</small></div></button>
-    <button class="chapter" data-t="288" data-end="358"><img src="media/still-300.jpg" alt=""><div class="bar"><i></i></div><div class="t"><b>Then breathe in four</b><small>4:48</small></div></button>
-    <button class="chapter" data-t="358" data-end="381.5"><img src="media/still-362.jpg" alt=""><div class="bar"><i></i></div><div class="t"><b>Notice how you feel</b><small>5:58</small></div></button>
+    <button class="chapter" data-t="0" data-end="37"><img src="/films/media/still-8.jpg" alt=""><div class="bar"><i></i></div><div class="t"><b>Big Mountain, the late 1800s</b><small>0:00</small></div></button>
+    <button class="chapter" data-t="37" data-end="56"><img src="/films/media/still-37.jpg" alt=""><div class="bar"><i></i></div><div class="t"><b>Every morning he ran east toward the sunrise</b><small>0:37</small></div></button>
+    <button class="chapter" data-t="56" data-end="91"><img src="/films/media/still-62.jpg" alt=""><div class="bar"><i></i></div><div class="t"><b>A small smooth river stone in his hand</b><small>0:56</small></div></button>
+    <button class="chapter" data-t="91" data-end="115"><img src="/films/media/still-95.jpg" alt=""><div class="bar"><i></i></div><div class="t"><b>The picturing alone brings the water back to the dry mouth</b><small>1:31</small></div></button>
+    <button class="chapter" data-t="115" data-end="162"><img src="/films/media/still-115.jpg" alt=""><div class="bar"><i></i></div><div class="t"><b>He softened his eyes and took in the whole horizon</b><small>1:55</small></div></button>
+    <button class="chapter" data-t="162" data-end="202"><img src="/films/media/still-170.jpg" alt=""><div class="bar"><i></i></div><div class="t"><b>Clean lungs. Strong legs. A fair mind.</b><small>2:42</small></div></button>
+    <button class="chapter" data-t="202" data-end="232"><img src="/films/media/still-210.jpg" alt=""><div class="bar"><i></i></div><div class="t"><b>Here is why it works</b><small>3:22</small></div></button>
+    <button class="chapter" data-t="232" data-end="262"><img src="/films/media/still-232.jpg" alt=""><div class="bar"><i></i></div><div class="t"><b>Hand to hand. Now it comes to you.</b><small>3:52</small></div></button>
+    <button class="chapter" data-t="262" data-end="288"><img src="/films/media/still-262.jpg" alt=""><div class="bar"><i></i></div><div class="t"><b>Before a hard meeting, hold something small</b><small>4:22</small></div></button>
+    <button class="chapter" data-t="288" data-end="358"><img src="/films/media/still-300.jpg" alt=""><div class="bar"><i></i></div><div class="t"><b>Then breathe in four</b><small>4:48</small></div></button>
+    <button class="chapter" data-t="358" data-end="381.5"><img src="/films/media/still-362.jpg" alt=""><div class="bar"><i></i></div><div class="t"><b>Notice how you feel</b><small>5:58</small></div></button>
   </div>
 </section>
 
@@ -143,7 +157,7 @@
     <article class="lfm-card" id="lf-stone-breath">
       <div class="lfm-media">
         <video playsinline preload="none" data-hls="https://members.ancestralpeaks.com/p/films/stone-breath-taste/master.m3u8" src="https://members.ancestralpeaks.com/p/site/films/media/long/stone-breath-taste-1280x720.mp4"></video>
-        <button class="lfm-go" type="button" aria-label="Watch a taste of Stone Breath, 1 minute 24 seconds"><img src="media/long/stone-breath-taste-poster.jpg" alt="" loading="lazy"><span class="lfm-pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="lb">A taste, 1:24</span></button>
+        <button class="lfm-go" type="button" aria-label="Watch a taste of Stone Breath, 1 minute 24 seconds"><img src="/films/media/long/stone-breath-taste-poster.jpg" alt="" loading="lazy"><span class="lfm-pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="lb">A taste, 1:24</span></button>
       </div>
       <div class="lfm-t"><h3>Stone Breath</h3><p>The first book, as a film.</p></div>
     </article>
@@ -162,23 +176,23 @@
     <h3><span>How it was made</span>Real places, cut to his words.</h3>
     <p>Real footage and his own photographs, cut to his words. The ring counts the breath.</p>
     <p class="cite">A runner heading east at first light. The stone in his hand. Water over the boulders.</p>
-    <div class="sayrow"><button class="ap-say dark" data-src="../media/audio/voice-w1-older.mp3" data-text="This stone is older than you, and it will be older than your grandchildren, someday." data-who="Week one" data-auto="1"></button></div>
+    <div class="sayrow"><button class="ap-say dark" data-src="/media/audio/voice-w1-older.mp3" data-text="This stone is older than you, and it will be older than your grandchildren, someday." data-who="Week one" data-auto="1"></button></div>
   </div>
   <div class="made" style="background:var(--night)">
-    <div class="kb ap-loop" data-src="../media/video/v-dawn-meadow.mp4" data-poster="../media/video/v-dawn-meadow-poster.jpg"></div>
-    <div class="kb ap-loop" data-src="../media/video/v-hand-wool.mp4" data-poster="../media/video/v-hand-wool-poster.jpg"></div>
-    <div class="kb ap-loop" data-src="../media/video/v-creek-rapids.mp4" data-poster="../media/video/v-creek-rapids-poster.jpg"></div>
+    <div class="kb ap-loop" data-src="/media/video/v-dawn-meadow.mp4" data-poster="/media/video/v-dawn-meadow-poster.jpg"></div>
+    <div class="kb ap-loop" data-src="/media/video/v-hand-wool.mp4" data-poster="/media/video/v-hand-wool-poster.jpg"></div>
+    <div class="kb ap-loop" data-src="/media/video/v-creek-rapids.mp4" data-poster="/media/video/v-creek-rapids-poster.jpg"></div>
   </div>
 </section>
 
 <!-- THE PRACTICE AT THE END: the ring, live, over his water -->
 <section class="band tall" data-scene="creek" data-scene-label="the creek">
-  <div class="bg"><div class="ap-loop" data-src="../media/video/v-pebbles.mp4" data-poster="../media/video/v-pebbles-poster.jpg"></div><canvas class="ap-particles" data-kind="ripples" data-n="6" data-opacity=".5"></canvas></div>
+  <div class="bg"><div class="ap-loop" data-src="/media/video/v-pebbles.mp4" data-poster="/media/video/v-pebbles-poster.jpg"></div><canvas class="ap-particles" data-kind="ripples" data-n="6" data-opacity=".5"></canvas></div>
   <div class="inner" style="align-items:center">
     <div>
       <h2 class="reveal">Then breathe in four.</h2>
       <p class="reveal">The film ends in the practice. Here it is on its own: three rounds over his creek, with the count. Press begin and breathe with the ring.</p>
-      <div class="acts reveal"><button class="btn earth" type="button" id="ringGo">Begin three rounds <span class="arrow">→</span></button><a class="btn ghost" href="../books/">The companion to the books</a></div>
+      <div class="acts reveal"><button class="btn earth" type="button" id="ringGo">Begin three rounds <span class="arrow">→</span></button><a class="btn ghost" href="/books/">The companion to the books</a></div>
     </div>
     <div id="ringHost" style="width:min(100%,420px);justify-self:end" aria-label="The breath ring"></div>
   </div>
@@ -186,27 +200,34 @@
 
 <!-- CLOSE: his last words in the film -->
 <section class="band kb" data-scene="dawn">
-  <div class="bg"><img src="../media/img/peaks-trail-2200.jpg" srcset="../media/img/peaks-trail-1100.jpg 1100w, ../media/img/peaks-trail-2200.jpg 2200w" sizes="100vw" alt="A trail between two ponderosa pines toward the mountain"></div>
+  <div class="bg"><img src="/media/img/peaks-trail-2200.jpg" srcset="/media/img/peaks-trail-1100.jpg 1100w, /media/img/peaks-trail-2200.jpg 2200w" sizes="100vw" alt="A trail between two ponderosa pines toward the mountain"></div>
   <div class="inner">
     <div><h2 class="reveal">Do the work.</h2>
-      <div class="acts reveal"><a class="btn light" href="https://app.ancestralpeaks.com">Begin <span class="arrow">→</span></a><a class="btn ghost" href="../work/">For your work</a></div></div>
+      <div class="acts reveal"><a class="btn light" href="https://app.ancestralpeaks.com">Begin <span class="arrow">→</span></a><a class="btn ghost" href="/work/">For your work</a></div></div>
     <p class="reveal">Notice how you feel. Then go and address that challenge. The last words of the film, and the whole of week one.</p>
   </div>
 </section>
 
 <footer data-ap-foot></footer>
 
-<script src="../shared/vendor/gsap.min.js?v=1108e"></script>
-<script src="../shared/vendor/ScrollTrigger.min.js?v=1108e"></script>
-<script src="../shared/vendor/lenis.min.js?v=1108e"></script>
-<script src="../shared/site.js?v=1208p"></script>
+<script>window.AREAS={after:"#theater",
+ tiles:[
+  {id:"rail",name:"Settle Yourself First",sub:"The film, scene by scene",art:"/media/art/jp-cherry-720.jpg",ic:"<rect x=\"4\" y=\"8\" width=\"24\" height=\"16\" rx=\"2\"/><path d=\"M14 12.5v7l6-3.5z\"/>",show:["#rail","#in-this-room"]},
+  {id:"books",name:"The films from the books",sub:"The novels, as short films",art:"/media/art/lt-amber_scarf-720.jpg",ic:"<path d=\"M16 9c-3-2-7-2-11-1v17c4-1 8-1 11 1 3-2 7-2 11-1V8c-4-1-8-1-11 1z\"/><path d=\"M16 9v17\"/>",show:["#long-films"]},
+  {id:"after",name:"Breathe, then do the work",sub:"In four, and the work after",art:"/media/art/jp-jp_torii-720.jpg",ic:"<path d=\"M16 6c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z\"/>",show:[".band.tall",".band.kb"]}]}
+;</script>
+<script src="/next/r/areas.js?v=3"></script>
+<script src="/shared/vendor/gsap.min.js?v=1108e"></script>
+<script src="/shared/vendor/ScrollTrigger.min.js?v=1108e"></script>
+<script src="/shared/vendor/lenis.min.js?v=1108e"></script>
+<script src="/shared/site.js?v=1208p"></script>
 <script src="/js/doors-menu.js?v=1219"></script>
-<script src="../js/peaks-members.js?v=1126s"></script>
-<script src="../js/peaks-hq.js?v=1126r"></script>
-<script src="../js/pages.js?v=1126q"></script>
+<script src="/js/peaks-members.js?v=1126s"></script>
+<script src="/js/peaks-hq.js?v=1126r"></script>
+<script src="/js/pages.js?v=1126q"></script>
 <script>
 addEventListener('ap:ready', () => {
-  P4.beds('../media/audio/');
+  P4.beds('/media/audio/');
   P4.film = P4.theater(document.getElementById('theater'), document.getElementById('rail'));
   const ring = AP.breathRing(document.getElementById('ringHost'), { rounds: 3, legend: true, tones: true, rest: ['Breathe', 'with the water'], onStart(){ document.getElementById('ringGo').textContent = 'Breathing…'; document.getElementById('ringGo').disabled = true; }, onFinish(){ const b = document.getElementById('ringGo'); b.textContent = 'Sit again'; b.disabled = false; } });
   document.getElementById('ringGo').addEventListener('click', () => { if (P4.film && !P4.film.film.paused) P4.film.pause(); ring.start(); });
@@ -270,7 +291,10 @@ document.querySelectorAll('.longfilms .lfm-go').forEach(function(b){
   }
 })();
 </script>
-<script src="../shared/media-guard.js?v=2" defer></script>
+<script src="/shared/media-guard.js?v=2" defer></script>
 <script src="/js/peaks-hosts.js?v=1209" defer></script>   <!-- 12/9: a host from the books, as on the home page -->
+
+<script src="/next/r/touches.js?v=4" defer></script>
+<script src="/next/r/about.js?v=2" defer></script>
 </body>
 </html>

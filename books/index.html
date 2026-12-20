@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="en" data-root="..">
+<html lang="en" data-root="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The companion to the books · Ancestral Peaks</title>
 <meta name="description" content="The books tell the stories. The tools, the breathing techniques and the deeper stories live here.">
-<link rel="stylesheet" href="../shared/vendor/lenis.css?v=1108e">
-<link rel="stylesheet" href="../shared/site.css?v=1126p">
-<link rel="stylesheet" href="../css/pages.css?v=1126t">
+<link rel="stylesheet" href="/shared/vendor/lenis.css?v=1108e">
+<link rel="stylesheet" href="/shared/site.css?v=1126p">
+<link rel="stylesheet" href="/css/pages.css?v=1126t">
 <script>if(location.hash==='#render')window.__render=true;if(location.hash==='#flat')window.__flat=true;</script>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#100B0D">
@@ -139,15 +139,27 @@
 <!-- 12/19: the new home's look (doors.css, rooms.css and the doors menu); every form, checkout link, plan and member door unchanged -->
 <link rel="stylesheet" href="/css/doors.css?v=1219">
 <link rel="stylesheet" href="/css/rooms.css?v=1219">
+<link rel="stylesheet" href="/next/r/areas.css?v=2">
+<style id="ar-shape">/* 12/19 night: the parts stay folded from the first paint, on any line (made from this room's plan below) */
+#sSB:not(.ar-on){display:none!important}
+#sCF:not(.ar-on){display:none!important}
+#sFM:not(.ar-on){display:none!important}
+</style>
+<style>/* 12/19 night: thanks to the land, the ancestors and the far messengers, small, under the header */
+.ack-top{position:absolute;left:0;right:0;top:118px;z-index:3;margin:0;padding:0 var(--gutter,20px);text-align:center;font:500 .8rem/1.45 var(--text,Figtree,sans-serif);color:rgba(240,210,127,.88);text-shadow:0 1px 10px rgba(0,0,0,.75);pointer-events:none;text-wrap:balance}
+.ack-host{position:relative}
+@media (min-width:900px){.ack-top{top:96px;font-size:.86rem}}
+</style>
 </head>
 <body>
 
-<header data-ap-nav data-active="/books/" data-menu-image="../media/img/oakcreek-rim-1000.jpg"></header>
+<header data-ap-nav data-active="/books/" data-menu-image="/media/img/oakcreek-rim-1000.jpg"></header>
 
 <!-- ARRIVAL: his Oak Creek water, and the three books standing in it -->
-<section class="hero" id="top" data-scene="creek" data-scene-label="the creek">
+<section class="hero ack-host" id="top" data-scene="creek" data-scene-label="the creek">
+<p class="ack-top">With thanks to the land, the ancestors who lived here before us, and the far messengers of the past. May they guide and lift us this day.</p>
   <div class="bg">
-    <div class="ap-loop" data-src="../media/video/v-pebbles.mp4" data-poster="../media/video/v-pebbles-poster.jpg"></div>
+    <div class="ap-loop" data-src="/media/video/v-pebbles.mp4" data-poster="/media/video/v-pebbles-poster.jpg"></div>
     <canvas class="ap-particles" data-kind="ripples" data-n="6" data-opacity=".55"></canvas>
   </div>
   <div class="copy">
@@ -163,22 +175,22 @@
     <!-- 12/10/2026, Tony: "organize the rest of the rooms", "a better way for someone to see the choices and know what they are fast .. think of a ceo".
          The three covers are the three doors: larger, each with its title, each a tap from its own part of the page. -->
     <div class="shelf3d bk-shelf" id="shelf">
-      <a class="bk-door" href="#sSB"><div class="cover3d float"><img src="../media/img/cover-stone-breath-900.jpg?v=1122" alt="Stone Breath, the cover"></div><span class="bk-lab">Stone Breath</span></a>
-      <a class="bk-door" href="#sCF"><div class="cover3d float"><img src="../media/img/cover-council-fire-900.jpg" alt="The Council Fire, the cover"></div><span class="bk-lab">The Council Fire</span></a>
-      <a class="bk-door" href="#sFM"><div class="cover3d float"><img src="../media/img/cover-far-messengers-900.jpg" alt="The Far Messengers, the cover"></div><span class="bk-lab">The Far Messengers</span></a>
+      <a class="bk-door" href="#sSB"><div class="cover3d float"><img src="/media/img/cover-stone-breath-900.jpg?v=1122" alt="Stone Breath, the cover"></div><span class="bk-lab">Stone Breath</span></a>
+      <a class="bk-door" href="#sCF"><div class="cover3d float"><img src="/media/img/cover-council-fire-900.jpg" alt="The Council Fire, the cover"></div><span class="bk-lab">The Council Fire</span></a>
+      <a class="bk-door" href="#sFM"><div class="cover3d float"><img src="/media/img/cover-far-messengers-900.jpg" alt="The Far Messengers, the cover"></div><span class="bk-lab">The Far Messengers</span></a>
     </div>
   </div>
 </section>
 <div class="pk-band"><div class="pk-host" data-host="austeja"></div></div>
 
-<nav class="strand" aria-label="This part of the site" data-bar="light"><span>In this part</span><a href="../books/" aria-current="page">The books</a><a href="../films/">The films</a><a href="../work/">For your work</a><a href="../why/">Why it works</a></nav>
+<nav class="strand" aria-label="This part of the site" data-bar="light"><span>In this part</span><a href="/books/" aria-current="page">The books</a><a href="/films/">The films</a><a href="/work/">For your work</a><a href="/why/">Why it works</a></nav>
 
 <!-- STONE BREATH: the pebbles under his creek, the breath ring, the cover turning as you scroll -->
 <section class="scene book" id="sSB" data-scene="creek" data-scene-label="the creek">
   <div class="stick">
-    <div class="layer photo kb"><img src="../media/img/oakcreek-pebbles-photo-1400.jpg" alt=""></div>
+    <div class="layer photo kb"><img src="/media/img/oakcreek-pebbles-photo-1400.jpg" alt=""></div>
     <canvas class="ap-particles" data-kind="ripples" data-n="7" data-opacity=".5"></canvas>
-    <div class="covercol"><div class="cover3d big"><img src="../media/img/cover-stone-breath-900.jpg?v=1122" alt="Stone Breath"></div></div>
+    <div class="covercol"><div class="cover3d big"><img src="/media/img/cover-stone-breath-900.jpg?v=1122" alt="Stone Breath"></div></div>
     <div class="gfx" id="gRing" aria-hidden="true"></div>
     <div class="copy">
       <span class="label st on" data-at="0">Book one · the Door</span>
@@ -187,11 +199,11 @@
       <p class="from st" data-at=".12">From the front matter: The Stone Breath, the whole practice.</p>
       <p class="what st" data-at=".4">The Stone Breath is the first book's practice: in four, hold four, out six, hold four. Here it is counted with the creek, and week one is spoken over it.</p>
       <div class="acts st" data-at=".62">
-        <a class="btn earth" href="stone-breath/">Walk the book: The Walk Home <span class="arrow">→</span></a>
+        <a class="btn earth" href="/books/stone-breath/">Walk the book: The Walk Home <span class="arrow">→</span></a>
         <a class="btn light" href="https://ancestralwatch.com/series/stone-breath/">The book, at Ancestral Watch <span class="arrow">→</span></a>
         <a class="btn ghost" href="/stone-breath/listen/">Hear the whole book</a>
       </div>
-      <div class="sayrow st" data-at=".62"><button class="ap-say dark" data-src="../media/audio/voice-w1-stone.mp3" data-text="He ran with a small smooth river stone in his hand, about the size of a bird's egg." data-who="Week one" data-auto="1"></button></div>
+      <div class="sayrow st" data-at=".62"><button class="ap-say dark" data-src="/media/audio/voice-w1-stone.mp3" data-text="He ran with a small smooth river stone in his hand, about the size of a bird's egg." data-who="Week one" data-auto="1"></button></div>
     </div>
     <div class="progress"><i></i></div>
   </div>
@@ -200,9 +212,9 @@
 <!-- THE COUNCIL FIRE: his real fire, the embers, the twelve tokens gathering -->
 <section class="scene book" id="sCF" data-scene="hearth" data-scene-label="the fire">
   <div class="stick">
-    <div class="layer"><div class="ap-loop" data-src="../media/video/v-fire-bowl-a4.mp4" data-poster="../media/video/v-fire-bowl-poster-a4.jpg"></div></div>
+    <div class="layer"><div class="ap-loop" data-src="/media/video/v-fire-bowl-a4.mp4" data-poster="/media/video/v-fire-bowl-poster-a4.jpg"></div></div>
     <canvas class="ap-particles" data-kind="embers" data-n="90" data-opacity=".9"></canvas>
-    <div class="covercol"><div class="cover3d big"><img src="../media/img/cover-council-fire-900.jpg" alt="The Council Fire"></div></div>
+    <div class="covercol"><div class="cover3d big"><img src="/media/img/cover-council-fire-900.jpg" alt="The Council Fire"></div></div>
     <div class="gfx" id="gTok" aria-hidden="true"></div>
     <div class="copy">
       <span class="label st on" data-at="0">Book three · the Council</span>
@@ -211,12 +223,12 @@
       <p class="from st" data-at=".12">From the book's opening pages.</p>
       <p class="what st" data-at=".4">Twelve peoples, twelve tokens, one fire. The readings for goals, structure, meetings and governance come from here.</p>
       <div class="acts st" data-at=".62">
-        <a class="btn earth" href="the-council-fire/">Walk the book: Sit at the Fire <span class="arrow">→</span></a>
+        <a class="btn earth" href="/books/the-council-fire/">Walk the book: Sit at the Fire <span class="arrow">→</span></a>
         <a class="btn light" href="https://ancestralwatch.com/series/the-council-fire/">The book, at Ancestral Watch <span class="arrow">→</span></a>
-        <a class="btn ghost" href="../work/">The readings for your work</a>
+        <a class="btn ghost" href="/work/">The readings for your work</a>
         <a class="btn ghost" href="/council-fire/">Hear the whole book</a>
       </div>
-      <div class="sayrow st" data-at=".62"><button class="ap-say dark" data-src="../media/audio/voice-fmt-carrying.mp3" data-text="Mostly the knowledge is still here. What went is the carrying. If the carrying stops for one generation it can still be picked up. Not two." data-who="The far messengers of time" data-auto="1"></button></div>
+      <div class="sayrow st" data-at=".62"><button class="ap-say dark" data-src="/media/audio/voice-fmt-carrying.mp3" data-text="Mostly the knowledge is still here. What went is the carrying. If the carrying stops for one generation it can still be picked up. Not two." data-who="The far messengers of time" data-auto="1"></button></div>
     </div>
     <div class="progress"><i></i></div>
   </div>
@@ -225,9 +237,9 @@
 <!-- THE FAR MESSENGERS: the Pacific at dusk, the stars, the star compass -->
 <section class="scene book" id="sFM" data-scene="ocean" data-scene-label="the Pacific">
   <div class="stick">
-    <div class="layer"><div class="ap-loop" data-src="../media/video/v-pacific-sunset.mp4" data-poster="../media/video/v-pacific-sunset-poster.jpg"></div></div>
+    <div class="layer"><div class="ap-loop" data-src="/media/video/v-pacific-sunset.mp4" data-poster="/media/video/v-pacific-sunset-poster.jpg"></div></div>
     <canvas class="ap-particles" data-kind="stars" data-n="240" data-opacity=".85" data-pivot="50,120"></canvas>
-    <div class="covercol"><div class="cover3d big"><img src="../media/img/cover-far-messengers-900.jpg" alt="The Far Messengers"></div></div>
+    <div class="covercol"><div class="cover3d big"><img src="/media/img/cover-far-messengers-900.jpg" alt="The Far Messengers"></div></div>
     <div class="gfx" id="gStars" aria-hidden="true"></div>
     <div class="copy">
       <span class="label st on" data-at="0">Book four · the Crossing</span>
@@ -236,12 +248,12 @@
       <p class="from st" data-at=".12">From A Final Word.</p>
       <p class="what st" data-at=".4">The eight weeks follow the disciplines the carriers trained: one training a week, in the order every tradition used.</p>
       <div class="acts st" data-at=".62">
-        <a class="btn earth" href="the-far-messengers/">Walk the book: Arrive Whole <span class="arrow">→</span></a>
+        <a class="btn earth" href="/books/the-far-messengers/">Walk the book: Arrive Whole <span class="arrow">→</span></a>
         <a class="btn light" href="https://ancestralwatch.com/series/the-far-messengers/">The book, at Ancestral Watch <span class="arrow">→</span></a>
-        <a class="btn ghost" href="../weeks/">The eight weeks</a>
+        <a class="btn ghost" href="/weeks/">The eight weeks</a>
         <a class="btn ghost" href="/far-messengers/">Hear the whole book</a>
       </div>
-      <div class="sayrow st" data-at=".62"><button class="ap-say dark" data-src="../media/audio/voice-w2-star.mp3" data-text="The star changes all night. The direction does not." data-who="Week two" data-auto="1"></button></div>
+      <div class="sayrow st" data-at=".62"><button class="ap-say dark" data-src="/media/audio/voice-w2-star.mp3" data-text="The star changes all night. The direction does not." data-who="Week two" data-auto="1"></button></div>
     </div>
     <div class="progress"><i></i></div>
   </div>
@@ -249,43 +261,50 @@
 
 <!-- TOGETHER -->
 <section class="together" data-bar="light" data-scene="creek" data-scene-label="the creek">
-  <div class="pic kb"><img src="../media/img/hand-stone-1400.jpg" srcset="../media/img/hand-stone-800.jpg 800w, ../media/img/hand-stone-1400.jpg 1400w" sizes="(max-width:900px) 100vw, 50vw" alt="An open palm holding one smooth stone, the waterfall behind"></div>
+  <div class="pic kb"><img src="/media/img/hand-stone-1400.jpg" srcset="/media/img/hand-stone-800.jpg 800w, /media/img/hand-stone-1400.jpg 1400w" sizes="(max-width:900px) 100vw, 50vw" alt="An open palm holding one smooth stone, the waterfall behind"></div>
   <div class="body">
     <h2 class="reveal">The books and the path belong together.</h2>
     <p class="reveal">The books tell the stories. The tools, the breathing techniques and the deeper stories live here. <a href="https://ancestralwatch.com">The books themselves are at Ancestral Watch.</a></p>
     <div class="doors reveal">
-      <a class="door" href="https://ancestralwatch.com/series/stone-breath/"><img src="../media/img/cover-stone-breath-900.jpg?v=1122" alt=""><div><b>Stone Breath</b><span>Book one. The Door: the breath, counted.</span></div><span class="arrow">→</span></a>
-      <a class="door" href="https://ancestralwatch.com/series/the-council-fire/"><img src="../media/img/cover-council-fire-900.jpg" alt=""><div><b>The Council Fire</b><span>Book three. The Council: the readings for your work.</span></div><span class="arrow">→</span></a>
-      <a class="door" href="https://ancestralwatch.com/series/the-far-messengers/"><img src="../media/img/cover-far-messengers-900.jpg" alt=""><div><b>The Far Messengers</b><span>Book four. The Crossing: the eight weeks.</span></div><span class="arrow">→</span></a>
+      <a class="door" href="https://ancestralwatch.com/series/stone-breath/"><img src="/media/img/cover-stone-breath-900.jpg?v=1122" alt=""><div><b>Stone Breath</b><span>Book one. The Door: the breath, counted.</span></div><span class="arrow">→</span></a>
+      <a class="door" href="https://ancestralwatch.com/series/the-council-fire/"><img src="/media/img/cover-council-fire-900.jpg" alt=""><div><b>The Council Fire</b><span>Book three. The Council: the readings for your work.</span></div><span class="arrow">→</span></a>
+      <a class="door" href="https://ancestralwatch.com/series/the-far-messengers/"><img src="/media/img/cover-far-messengers-900.jpg" alt=""><div><b>The Far Messengers</b><span>Book four. The Crossing: the eight weeks.</span></div><span class="arrow">→</span></a>
     </div>
-    <div class="acts reveal" style="display:flex;gap:.8rem;flex-wrap:wrap;margin-top:.6rem"><a class="btn" href="https://app.ancestralpeaks.com">Begin <span class="arrow">→</span></a><a class="btn ghost dark" href="../films/">Watch week one</a></div>
+    <div class="acts reveal" style="display:flex;gap:.8rem;flex-wrap:wrap;margin-top:.6rem"><a class="btn" href="https://app.ancestralpeaks.com">Begin <span class="arrow">→</span></a><a class="btn ghost dark" href="/films/">Watch week one</a></div>
   </div>
 </section>
 
 <!-- CLOSE -->
 <section class="band kb" data-scene="creek">
-  <div class="bg"><img src="../media/img/sedona-sunset-2200.jpg" srcset="../media/img/sedona-sunset-1100.jpg 1100w, ../media/img/sedona-sunset-2200.jpg 2200w" sizes="100vw" alt="Sunset over the red earth and the canyon country"></div>
+  <div class="bg"><img src="/media/img/sedona-sunset-2200.jpg" srcset="/media/img/sedona-sunset-1100.jpg 1100w, /media/img/sedona-sunset-2200.jpg 2200w" sizes="100vw" alt="Sunset over the red earth and the canyon country"></div>
   <div class="inner">
     <div><h2 class="reveal">The door is breath.</h2>
-      <div class="acts reveal"><a class="btn light" href="https://app.ancestralpeaks.com">Begin <span class="arrow">→</span></a><a class="btn ghost" href="../why/">Why it works</a></div></div>
+      <div class="acts reveal"><a class="btn light" href="https://app.ancestralpeaks.com">Begin <span class="arrow">→</span></a><a class="btn ghost" href="/why/">Why it works</a></div></div>
     <p class="reveal">In four. Hold four. Out six. Hold four. The count stays the same on every page, and the books are where it came from.</p>
   </div>
 </section>
 
 <footer data-ap-foot></footer>
 
-<script src="../shared/vendor/gsap.min.js?v=1108e"></script>
-<script src="../shared/vendor/ScrollTrigger.min.js?v=1108e"></script>
-<script src="../shared/vendor/lenis.min.js?v=1108e"></script>
-<script src="../shared/site.js?v=1127a"></script>
+<script>window.AREAS={after:"#top",
+ tiles:[
+  {id:"sb",name:"Stone Breath",sub:"The Walk Home",art:"/stone-breath/cover.jpg",ic:"<ellipse cx=\"16\" cy=\"25\" rx=\"9\" ry=\"3\"/><ellipse cx=\"16\" cy=\"18\" rx=\"6.5\" ry=\"3\"/><ellipse cx=\"16\" cy=\"11.5\" rx=\"4\" ry=\"2.5\"/>",show:["#sSB"]},
+  {id:"cf",name:"The Council Fire",sub:"Sit at the Fire",art:"/media/img/cover-council-fire-900.jpg",ic:"<path d=\"M16 6c3 4 5 6 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z\"/>",show:["#sCF"]},
+  {id:"fm",name:"The Far Messengers",sub:"Arrive Whole",art:"/media/img/cover-far-messengers-900.jpg",ic:"<path d=\"M13 6L6 26M19 6l7 20M16 9v3M16 16v3M16 23v3\"/>",show:["#sFM"]}]}
+;</script>
+<script src="/next/r/areas.js?v=3"></script>
+<script src="/shared/vendor/gsap.min.js?v=1108e"></script>
+<script src="/shared/vendor/ScrollTrigger.min.js?v=1108e"></script>
+<script src="/shared/vendor/lenis.min.js?v=1108e"></script>
+<script src="/shared/site.js?v=1127a"></script>
 <script src="/js/doors-menu.js?v=1219"></script>
-<script src="../js/stone-breath-practice.js?v=1108e"></script>
-<script src="../js/council-tokens.js?v=1108e"></script>
-<script src="../js/far-messengers-stars.js?v=1108e"></script>
-<script src="../js/pages.js?v=1108e"></script>
+<script src="/js/stone-breath-practice.js?v=1108e"></script>
+<script src="/js/council-tokens.js?v=1108e"></script>
+<script src="/js/far-messengers-stars.js?v=1108e"></script>
+<script src="/js/pages.js?v=1108e"></script>
 <script>
 addEventListener('ap:ready', () => {
-  P4.beds('../media/audio/');
+  P4.beds('/media/audio/');
   P4.hoverCovers(document.querySelector('.hero'));
   const ring = P4.graphic(document.getElementById('gRing'), 'ring');
   const sSB = document.getElementById('sSB');
@@ -304,7 +323,10 @@ addEventListener('ap:ready', () => {
   P4.render(50);
 }, { once: true });
 </script>
-<script src="../shared/media-guard.js?v=1" defer></script>
+<script src="/shared/media-guard.js?v=1" defer></script>
 <script src="/js/peaks-hosts.js?v=1209" defer></script>   <!-- 12/9: a host from the books, as on the home page -->
+
+<script src="/next/r/touches.js?v=4" defer></script>
+<script src="/next/r/about.js?v=2" defer></script>
 </body>
 </html>

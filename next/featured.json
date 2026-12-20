@@ -7,7 +7,7 @@
    "end": "2026-12-22",
    "room": "The Game Room",
    "href": "/play/crossing/",
-   "test": "/next/r/play/",
+   "test": "/play/",
    "img": "/media/img/fire-moon-800.jpg",
    "line": "The family tables, the Elders' Table and The Crossing: banter, teasing and good company.",
    "head": "The Game Room is open",
@@ -106,7 +106,7 @@
    "end": "2027-01-11",
    "room": "The Game Room",
    "href": "/play/",
-   "test": "/next/r/play/",
+   "test": "/play/",
    "img": "/media/img/fire-moon-800.jpg",
    "line": "Games made over the centuries so a family can come together and laugh.",
    "head": "The Game Room is open"

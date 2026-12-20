@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-root="..">
+<html lang="en" data-root="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -15,7 +15,7 @@
 <!-- PEAK STATE (11/27): the page the Peak State ad leads to. Tony: "the ad is peak state .. they can just go to it and
      experience it". So nothing stands in front of it: no form, no sign-in. The whole dawn guide plays here, in either voice.
      The invitation comes after it. Same files as /heal-the-healer/ (audio, loop, picture). -->
-<link rel="stylesheet" href="../shared/site.css?v=1208p">
+<link rel="stylesheet" href="/shared/site.css?v=1208p">
 <style>
 .ps-page .ap-nav,.ps-page .ap-thumb,.ps-page .ap-burger,.ps-page .ap-bar .btn{display:none!important}
 .ps{position:relative;isolation:isolate;min-height:100svh;background:var(--night);color:#fff;display:grid;align-items:center;overflow:hidden;text-align:center}
@@ -90,15 +90,29 @@
 <!-- 12/19: the new home's look (doors.css, rooms.css and the doors menu); every form, checkout link, plan and member door unchanged -->
 <link rel="stylesheet" href="/css/doors.css?v=1219">
 <link rel="stylesheet" href="/css/rooms.css?v=1219">
+<style>/* GROUP A on a phone (Emma's design direction, 12/19): the film's play is the one gold button; "Begin free" a light pill */
+@media (max-width:760px){
+ .ps-go .pl{background:#D1A63C!important;border:0!important;box-shadow:0 0 0 8px rgba(209,166,60,.22),0 18px 40px -12px rgba(0,0,0,.7);-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+ .ps-go .pl svg{fill:#14110f!important}
+ .ps-listen .play svg{fill:#D1A63C}
+ .ps-listen .play{background:conic-gradient(#D1A63C calc(var(--p,0)*1turn),rgba(209,166,60,.5) 0)!important}
+ a.btn.earth[href$="begin/?for=morning"]{background:#f6f1ea!important;color:#14110f!important;border-color:#f6f1ea!important}
+}</style>
+<style>/* 12/19 night: thanks to the land, the ancestors and the far messengers, small, under the header */
+.ack-top{position:absolute;left:0;right:0;top:118px;z-index:3;margin:0;padding:0 var(--gutter,20px);text-align:center;font:500 .8rem/1.45 var(--text,Figtree,sans-serif);color:rgba(240,210,127,.88);text-shadow:0 1px 10px rgba(0,0,0,.75);pointer-events:none;text-wrap:balance}
+.ack-host{position:relative}
+@media (min-width:900px){.ack-top{top:96px;font-size:.86rem}}
+</style>
 </head>
 <body class="ps-page">
 
 <header data-ap-nav data-active="/peak-state/"></header>
 
-<section class="ps" id="top">
+<section class="ps ack-host" id="top">
+<p class="ack-top">With thanks to the land, the ancestors who lived here before us, and the far messengers of the past. May they guide and lift us this day.</p>
   <div class="bg">
-    <img src="../heal-the-healer/loops/blue-hour-trail-poster.jpg" alt="" fetchpriority="high">
-    <video id="loop" muted loop playsinline preload="none" poster="../heal-the-healer/loops/blue-hour-trail-poster.jpg" aria-label="Three runners on a mountain trail at blue hour, seen from behind, their headlamps lighting the ground ahead."></video>
+    <img src="/heal-the-healer/loops/summit-sunrise-poster.jpg" alt="" fetchpriority="high">
+    <video id="loop" muted loop playsinline preload="none" poster="/heal-the-healer/loops/summit-sunrise-poster.jpg" aria-label="A man at rest on a summit above the clouds at sunrise"></video>
   </div>
   <div class="in">
     <p class="k">Free · a four-minute film</p>
@@ -119,7 +133,7 @@
       </div>
     </div>
     <div class="go2">
-      <a class="btn earth" href="../begin/?for=morning">Begin free</a>
+      <a class="btn earth" href="/begin/?for=morning">Begin free</a>
       <a class="btn ghost for-new" href="https://payhip.com/order?link=6bM8i&amp;pricing_plan=w9B3LOlbGR" data-offer="member-month">Membership, $24 a month</a><a class="btn ghost for-yearly" href="https://payhip.com/order?link=6bM8i&amp;pricing_plan=QyBbmZq5zD" data-offer="member-year">A full year, $29</a>
     </div>
     <p class="safe">Stand when the film asks you to. It is not for the road.</p>
@@ -157,7 +171,7 @@
     <h2>That was one morning.</h2>
     <p>Ancestral Peaks is the rest of the day: a guide for every hour, the Listening Room, the films from the books, and First Light, two minutes each weekday morning before the phone.</p>
     <div class="acts">
-      <a class="btn earth" href="../begin/?for=morning">Begin free</a>
+      <a class="btn earth" href="/begin/?for=morning">Begin free</a>
       <a class="btn ghost dark for-new" href="https://payhip.com/order?link=6bM8i&amp;pricing_plan=w9B3LOlbGR" data-offer="member-month">Membership, $24 a month</a><a class="btn ghost dark for-yearly" href="https://payhip.com/order?link=6bM8i&amp;pricing_plan=QyBbmZq5zD" data-offer="member-year">A full year, $29</a>
     </div>
     <div class="ps-gift">
@@ -166,7 +180,7 @@
       <p>The book this dawn comes from, to keep or to give: the e-book, the whole book read aloud, all twenty-two days read to you with the pictures moving, and three months of Ancestral Peaks. $29, once.</p>
       <a class="btn earth" href="https://ancestralwatch.com/edition/stone-breath/">See the edition</a>
     </div>
-    <p class="more"><a href="../heal-the-healer/">Heal the Healer: six guides for one day</a></p>
+    <p class="more"><a href="/heal-the-healer/">Heal the Healer: six guides for one day</a></p>
   </div>
 </section>
 
@@ -174,9 +188,9 @@
 
 <audio id="au" preload="none"></audio>
 <!-- 12/9/2026, Tony: "it never asked me for even a free membership to explore.. its supposed to come on", "we cant have people just roam my site": the sign-up wall is on for this page too (it was switched off here) -->
-<script src="../shared/site.js?v=1208p"></script>
+<script src="/shared/site.js?v=1208p"></script>
 <script src="/js/doors-menu.js?v=1219"></script>
-<script src="../js/peaks-hq.js?v=1126r"></script>
+<script src="/js/peaks-hq.js?v=1126r"></script>
 <script>
 AP.init();
 (function(){
@@ -186,7 +200,7 @@ AP.init();
   var voice = 'm';
   try { var sv = localStorage.getItem('ap.ps.voice'); if (sv === 'f' || sv === 'm') voice = sv; } catch (e) {}
   function fmt(s){ s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
-  function file(){ return '../heal-the-healer/audio/peak-state-' + voice + '.mp3'; }
+  function file(){ return '/heal-the-healer/audio/peak-state-' + voice + '.mp3'; }
   function paintVoice(){ document.querySelectorAll('.seg button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.voice === voice ? 'true' : 'false'); }); }
   function paint(){
     var d = au.duration || LEN[voice], t = au.currentTime || 0;
@@ -256,7 +270,7 @@ AP.init();
   var save = navigator.connection && navigator.connection.saveData;
   if (!calm && !save && 'IntersectionObserver' in window) {
     new IntersectionObserver(function(es){ es.forEach(function(e){
-      if (e.isIntersecting) { if (!loop.src) loop.src = '../heal-the-healer/loops/blue-hour-trail.mp4'; loop.play().catch(function(){}); } else loop.pause();
+      if (e.isIntersecting) { if (!loop.src) loop.src = '/heal-the-healer/loops/summit-sunrise.mp4'; loop.play().catch(function(){}); } else loop.pause();
     }); }).observe(loop);
   }
 })();

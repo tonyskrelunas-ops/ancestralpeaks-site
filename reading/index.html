@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="en" data-root=".." data-noinit="1">
+<html lang="en" data-root="" data-noinit="1">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Reading Room · Ancestral Peaks</title>
 <meta name="description" content="Every piece of writing in the Reading Room: his published pieces free to read, and the science and research of the far messengers in full for members.">
-<link rel="stylesheet" href="../shared/vendor/lenis.css?v=1108e">
-<link rel="stylesheet" href="../shared/site.css?v=1208p">
-<link rel="stylesheet" href="../css/agent3.css?v=1126t">
-<link rel="stylesheet" href="../css/reading.css?v=1108e">
+<link rel="stylesheet" href="/shared/vendor/lenis.css?v=1108e">
+<link rel="stylesheet" href="/shared/site.css?v=1208p">
+<link rel="stylesheet" href="/css/agent3.css?v=1126t">
+<link rel="stylesheet" href="/css/reading.css?v=1108e">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#100B0D">
 <link rel="apple-touch-icon" href="/app/apple-touch-icon.png">
@@ -39,19 +39,31 @@
 <!-- 12/19: the new home's look (doors.css, rooms.css and the doors menu); every form, checkout link, plan and member door unchanged -->
 <link rel="stylesheet" href="/css/doors.css?v=1219">
 <link rel="stylesheet" href="/css/rooms.css?v=1219">
+<link rel="stylesheet" href="/next/r/areas.css?v=2">
+<style id="ar-shape">/* 12/19 night: the parts stay folded from the first paint, on any line (made from this room's plan below) */
+#free:not(.ar-on){display:none!important}
+#science:not(.ar-on){display:none!important}
+#writings:not(.ar-on){display:none!important}
+</style>
+<style>/* 12/19 night: thanks to the land, the ancestors and the far messengers, small, under the header */
+.ack-top{position:absolute;left:0;right:0;top:118px;z-index:3;margin:0;padding:0 var(--gutter,20px);text-align:center;font:500 .8rem/1.45 var(--text,Figtree,sans-serif);color:rgba(240,210,127,.88);text-shadow:0 1px 10px rgba(0,0,0,.75);pointer-events:none;text-wrap:balance}
+.ack-host{position:relative}
+@media (min-width:900px){.ack-top{top:96px;font-size:.86rem}}
+</style>
 </head>
 <body class="store reading">
 
-<header data-ap-nav data-active="/reading/" data-menu-image="../media/img/fire-moon-1600.jpg"></header>
+<header data-ap-nav data-active="/reading/" data-menu-image="/media/img/fire-moon-1600.jpg"></header>
 
 <!-- ARRIVAL: the fire, and embers that answer the pointer -->
-<section class="arrive" id="top" data-scene="hearth" data-scene-label="the fire">
+<section class="arrive ack-host" id="top" data-scene="hearth" data-scene-label="the fire">
+<p class="ack-top">With thanks to the land, the ancestors who lived here before us, and the far messengers of the past. May they guide and lift us this day.</p>
   <!-- 12/10/2026, Tony: "organize the rest of the rooms", "make it look amazing as rooms that you enter". You arrive in the library itself: a stone
        fireplace with a wood fire burning, two leather chairs, books open by a cup of tea, shelves to the timber ceiling, snowy mountains in the
        windows; drifting slowly closer, the fire's glow breathing. "Read by the fire" as before. The fire bowl film that was here is kept in
        versions/index-2026-12-10-before-the-library.html. -->
   <div class="film rr-room">
-    <picture><source media="(max-aspect-ratio: 3/4)" srcset="img/room-tall-1080.jpg"><source media="(max-width: 1200px)" srcset="img/room-wide-1600.jpg"><img src="img/room-wide-2400.jpg" fetchpriority="high" decoding="async" alt="A mountain lodge library at dusk: a stone fireplace with a wood fire burning, two leather armchairs, books open beside a cup of tea, shelves of books to a timber ceiling, snowy mountains in the windows"></picture>
+    <picture><source media="(max-aspect-ratio: 3/4)" srcset="/reading/img/room-tall-1080.jpg"><source media="(max-width: 1200px)" srcset="/reading/img/room-wide-1600.jpg"><img src="/reading/img/room-wide-2400.jpg" fetchpriority="high" decoding="async" alt="A mountain lodge library at dusk: a stone fireplace with a wood fire burning, two leather armchairs, books open beside a cup of tea, shelves of books to a timber ceiling, snowy mountains in the windows"></picture>
     <i class="rr-glow" aria-hidden="true"></i>
   </div>
   <canvas class="field" id="roomField" aria-hidden="true"></canvas>
@@ -66,7 +78,7 @@
     <p class="fine reveal">Read by the fire.</p>
   </div>
   <a class="today reveal" id="today" href="#free" aria-label="The free pieces">
-    <div class="pic"><img src="../media/reading/what-a-far-messenger-is-1400.jpg" alt=""><span class="play"><svg viewBox="0 0 24 24"><path d="M12 4v13m0 0-6-6m6 6 6-6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+    <div class="pic"><img src="/media/reading/what-a-far-messenger-is-1400.jpg" alt=""><span class="play"><svg viewBox="0 0 24 24"><path d="M12 4v13m0 0-6-6m6 6 6-6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
     <div class="t"><p class="kick">Free to read · 10 min</p><h2>What a Far Messenger Is</h2><p>The first teaching, what we kept and what we set down, and why the role has a name again.</p></div>
   </a>
 </section>
@@ -104,7 +116,7 @@
 
 <!-- THE MEMBERS' DOOR -->
 <section class="close members" id="members" data-scene="dawn" data-scene-label="first light">
-  <div class="kb"><img src="../media/img/peaks-morning-2000.jpg" srcset="../media/img/peaks-morning-1000.jpg 1000w, ../media/img/peaks-morning-2000.jpg 2000w" sizes="100vw" alt="The Peaks under morning cloud" loading="lazy"></div>
+  <div class="kb"><img src="/media/img/peaks-morning-2000.jpg" srcset="/media/img/peaks-morning-1000.jpg 1000w, /media/img/peaks-morning-2000.jpg 2000w" sizes="100vw" alt="The Peaks under morning cloud" loading="lazy"></div>
   <div class="inner">
     <div>
       <h2 class="reveal">Members read in full.</h2>
@@ -116,28 +128,38 @@
       <a class="plan for-yearly" id="planYearly" href="https://payhip.com/order?link=6bM8i&amp;pricing_plan=2VGJlDZgzD" data-offer="member-year-book"><span class="k">With Stone Breath</span><b>$39 <small>the first year, then $29</small></b><span class="go">Join with the book <span class="arrow">→</span></span></a>
       <a class="plan for-yearly" id="planMonthly" href="https://payhip.com/order?link=6bM8i&amp;pricing_plan=QyBbmZq5zD" data-offer="member-year"><span class="k">A full year</span><b>$29 <small>a year</small></b><span class="go">Join for the year <span class="arrow">→</span></span></a>
       <p class="cancel"><b>Safe to join, easy to leave.</b> Your card is handled by Stripe inside Payhip's secure checkout and never reaches us. Cancel anytime, on your own, from your account: Settings, then Subscriptions. No email to write, no one to call. You keep the whole of it until the end of the time you have paid for. There are no refunds.</p>
-      <p class="book">Bought one of the books? The word printed at the end of it opens your first month free. <a href="../reader/">Come in with the book <span class="arrow">→</span></a></p>
+      <p class="book">Bought one of the books? The word printed at the end of it opens your first month free. <a href="/reader/">Come in with the book <span class="arrow">→</span></a></p>
     </div>
   </div>
 </section>
 
 <footer data-ap-foot></footer>
 
-<script src="../shared/vendor/gsap.min.js?v=1108e"></script>
-<script src="../shared/vendor/ScrollTrigger.min.js?v=1108e"></script>
-<script src="../shared/vendor/lenis.min.js?v=1108e"></script>
-<script src="../shared/site.js?v=1208p"></script>
+<script>window.AREAS={q:"What do you want to understand?",qSel:".arrive h1",after:"#top",
+ tiles:[
+  {id:"free",name:"Four pieces, free",sub:"Begin with what a far messenger is",art:"/media/art/lt-open_book-720.jpg",ic:"<path d=\"M16 9c-3-2-7-2-11-1v17c4-1 8-1 11 1 3-2 7-2 11-1V8c-4-1-8-1-11 1z\"/><path d=\"M16 9v17\"/>",show:["#free"]},
+  {id:"science",name:"The science shelf",sub:"The old tools, measured now",art:"/media/art/jp-jp_torii-720.jpg",ic:"<circle cx=\"16\" cy=\"16\" r=\"9\"/><path d=\"M16 11v5l3 3\"/>",show:["#science"]},
+  {id:"writings",name:"Longer writings",sub:"The essays and the research",art:"/media/art/lt-letter-720.jpg",ic:"<path d=\"M5 9h22v15H5z\"/><path d=\"M5 9l11 8 11-8\"/>",show:["#writings"]}]}
+;</script>
+<script src="/next/r/areas.js?v=3"></script>
+<script src="/shared/vendor/gsap.min.js?v=1108e"></script>
+<script src="/shared/vendor/ScrollTrigger.min.js?v=1108e"></script>
+<script src="/shared/vendor/lenis.min.js?v=1108e"></script>
+<script src="/shared/site.js?v=1208p"></script>
 <script src="/js/doors-menu.js?v=1219"></script>
-<script src="../media/readings.js?v=1108e"></script>
-<script src="../js/peaks-field.js?v=1108e"></script>
-<script src="../js/peaks-voice.js?v=1108k"></script>
-<script src="../js/peaks-reading.js?v=1108e"></script>
+<script src="/media/readings.js?v=1108e"></script>
+<script src="/js/peaks-field.js?v=1108e"></script>
+<script src="/js/peaks-voice.js?v=1108k"></script>
+<script src="/js/peaks-reading.js?v=1108e"></script>
 <script>
   // the real bed loops (built with the same recipes as the sessions' own beds), then the shell
-  ['dawn','ocean','desert','hearth','creek'].forEach(s=>AP.sound.register(s,'../media/beds/bed-'+s+'.mp3'));
+  ['dawn','ocean','desert','hearth','creek'].forEach(s=>AP.sound.register(s,'/media/beds/bed-'+s+'.mp3'));
   AP.init();
 </script>
-<script src="../shared/media-guard.js?v=1" defer></script>
+<script src="/shared/media-guard.js?v=1" defer></script>
 <script src="/js/peaks-hosts.js?v=1209" defer></script>   <!-- 12/9: a host from the books, as on the home page -->
+
+<script src="/next/r/touches.js?v=4" defer></script>
+<script src="/next/r/about.js?v=2" defer></script>
 </body>
 </html>
