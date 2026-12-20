@@ -161,7 +161,7 @@
       var c = document.createElement('aside'); c.className = 'ap-sol'; c.setAttribute('aria-label', 'For the winter solstice');
       c.innerHTML = '<p class="k">For the winter solstice</p><hr><b>Ancestral Peaks, made new.</b>'
         + '<p class="l">Grounded, giving thanks to the land around us, and sharing the old teachings and song. Every room is easier to find.</p>'
-        + '<a href="' + AP.href(DOORS.tools) + '">Take a look &rarr;</a><button class="x" type="button" aria-label="Close">&times;</button>';
+        + '<a href="' + AP.href(DOORS.tools) + '#solstice">Take a look &rarr;</a><button class="x" type="button" aria-label="Close">&times;</button>';
       document.body.appendChild(c); place(c); ls('ap.solstice.seen', day);
       var mv = function(){ place(c); }; addEventListener('scroll', mv, { passive: true }); addEventListener('resize', mv);
       requestAnimationFrame(function(){ requestAnimationFrame(function(){ c.classList.add('on'); }); });
