@@ -848,5 +848,26 @@
   "from": "The sutartinės of northeast Lithuania, the many-voiced songs sung mostly by women, the voices a second apart; sutarti means to agree. Sung here by VOICEVOX:波音リツ, VOICEVOX:冥鳴ひまり and VOICEVOX:春日部つむぎ.",
   "values": "agreement, listening, togetherness",
   "science": ""
+ },
+ "Long and slow · a woman's voice": {
+  "room": "The Song Room",
+  "does": "For the evening, rest and deep meditation, in Tony's session shape: the thanks and a moment of quiet, the earth's heartbeat, then the old song Sakura sung at about fifty beats a minute, near a resting heart, sung, hummed and held on open vowels by two women's voices, with long silences and the night fields of Ina beneath, then rest and thanks.",
+  "from": "Sakura, Sakura, a traditional Japanese song from the Edo period, sung for the cherry blossoms of spring. Sung here by VOICEVOX:波音リツ and VOICEVOX:冥鳴ひまり, over a real recording of the night fields of Ina, in Japan.",
+  "values": "rest, patience, letting go",
+  "science": ""
+ },
+ "Long and slow · a man's voice": {
+  "room": "The Song Room",
+  "does": "For the evening, rest and deep meditation, in Tony's session shape: the thanks and a moment of quiet, the earth's heartbeat, then the old song Sakura sung at about fifty beats a minute, near a resting heart, sung low by a man's voice, with long held tones between the verses, with long silences and the night fields of Ina beneath, then rest and thanks.",
+  "from": "Sakura, Sakura, a traditional Japanese song from the Edo period, sung for the cherry blossoms of spring. Sung here by VOICEVOX:麒ヶ島宗麟, over a real recording of the night fields of Ina, in Japan.",
+  "values": "rest, steadiness, letting go",
+  "science": ""
+ },
+ "Long and slow · a man and a woman": {
+  "room": "The Song Room",
+  "does": "For the evening, rest and deep meditation, in Tony's session shape: the thanks and a moment of quiet, the earth's heartbeat, then the old song Sakura sung at about fifty beats a minute, near a resting heart, passed slowly back and forth between a man and a woman, their held tones meeting in the spaces, with long silences and the night fields of Ina beneath, then rest and thanks.",
+  "from": "Sakura, Sakura, a traditional Japanese song from the Edo period, sung for the cherry blossoms of spring. Sung here by VOICEVOX:麒ヶ島宗麟 and VOICEVOX:冥鳴ひまり, over a real recording of the night fields of Ina, in Japan.",
+  "values": "rest, togetherness, letting go",
+  "science": ""
  }
 }
