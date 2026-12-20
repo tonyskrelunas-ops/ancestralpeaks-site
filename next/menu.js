@@ -57,8 +57,8 @@
   (function(){ var pi=-1, li=-1; rooms.forEach(function(r,i){ if(r.href==='/play/') pi=i; }); if(pi<0) return;
     var play=rooms.splice(pi,1)[0]; rooms.forEach(function(r,i){ if(r.href==='/listen/') li=i; }); if(li<0){ rooms.splice(pi,0,play); return; }
     var fire={}; for (var k in play) fire[k]=play[k];
-    fire.href='/play/fireside/'; fire.label='Stories by the fire'; fire.desc='A storyteller, the elders, the laughter. Stories told by the fire, and bedtime stories for the end of the day.';
-    play.desc='The family tables, played with family and teased by the elders, and The Crossing.'; fire.group=play.group=rooms[li].group;
+    fire.href='/play/fireside/'; fire.label='Stories by the fire'; fire.desc='\u201cSo the storyteller\u2019s work is the deepest work.\u201d Stories told by the fire, and bedtime stories for the end of the day.';
+    play.desc='\u201cThe humor was not a break from the training. The humor was the training.\u201d The family tables and The Crossing.'; fire.group=play.group=rooms[li].group;
     rooms.splice(li+1,0,fire,play);
     // and high in the menu: the three right under the four doors, as their own group
     var three=rooms.splice(li,3); three.forEach(function(r){ r.group='Listen, stories and games'; }); three[2].label='The Game Room'; three[0].label='The Listening Room';
