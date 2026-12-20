@@ -28,7 +28,7 @@ jobs:
         if: always()
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
-          mkdir -p small && for f in out/*.wav; do ffmpeg -loglevel error -y -i "$f" -ac 1 -b:a 96k "small/$(basename "${f%.wav}").mp3"; done; ls -la small
+          mkdir -p small && for f in out/*.wav; do ffmpeg -loglevel error -y -i "$f" -ac 1 -b:a 96k "small/$(basename "${f%.wav}").mp3"; done; cp out/policy-*.txt small/; ls -la small
       - uses: actions/upload-artifact@v4
         if: always()
         with:
