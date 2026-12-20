@@ -804,5 +804,19 @@
   "from": "The Lithuanian forest as Stone Breath carries it, where Ada says, \"Forests remember,\" and \"Even when people forget,\" and the old saying \"Ąžuolas miršta stovėdamas\": an oak dies standing.",
   "values": "endurance, remembrance, kinship with the forest, dignity",
   "science": "A review of 36 studies (Buxton et al. 2021, PNAS) linked natural sound to less stress and to better heart rate, blood pressure and cortisol."
+ },
+ "The Long Breath Out": {
+  "room": "The Listening Room",
+  "does": "Five minutes, guided, with soft music under it: breathe in for four, then let the breath out slow and long for seven, with a high bell for the breath in and a low one for the breath out. The long breath out is where the calm lives.",
+  "from": "The stone breath of Stone Breath, counted in four, hold four, out six, rest four, where the breath out is always the longest count.",
+  "values": "calm, patience, letting go",
+  "science": "In Balban et al. 2023 (Cell Reports Medicine), five minutes a day of breathing with a long, slow exhale lifted mood more than mindfulness meditation did."
+ },
+ "The Push · Intervals": {
+  "room": "Workouts",
+  "does": "Thirty minutes on a trail or a treadmill: an easy start the way the great Kenyan runners begin, so slow you could talk the whole way, then four rounds of three faster minutes, each with two minutes of guided rest, and an easy walk home with your museum of proof.",
+  "from": "The stone breath of Stone Breath to open it, and the museum of proof, which began as Masan's practice of speaking her survived hardships aloud, as Stone Breath tells it.",
+  "values": "patience, building, finishing strong",
+  "science": ""
  }
 }

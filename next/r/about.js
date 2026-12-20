@@ -29,5 +29,5 @@
       c.appendChild(d);
     });
   }
-  fetch('/next/about-this.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) { DATA = j; apply(); setTimeout(apply, 2000); setTimeout(apply, 6000); }).catch(function () {});
+  fetch('/next/about-this.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) { DATA = j; apply(); var n = 0, iv = setInterval(function () { apply(); if (++n > 14) clearInterval(iv); }, 2000); addEventListener('load', apply); }).catch(function () {});
 })();

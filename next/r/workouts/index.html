@@ -183,7 +183,14 @@
 @media (min-width:900px){.wa-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.wa-two{max-width:760px}}
 </style>
 <script>document.documentElement.classList.add('wa-wait');setTimeout(function(){document.documentElement.classList.remove('wa-wait')},20000);</script>
-<style>/* 12/19 night: the room keeps its shape on any line */ .wa-wait main .wk-card,.wa-wait main h2[id],.wa-wait main .wk-band,.wa-wait main .wk-sub,.wa-wait main .wk-none{display:none!important}</style>
+<style>/* 12/19 night: the room keeps its shape on any line */ .wa-wait main .wk-card,.wa-wait main h2[id],.wa-wait main .wk-band,.wa-wait main .wk-sub,.wa-wait main .wk-none{display:none!important}
+/* 12/19 night: the two top cards wear an engraving too (Emma: "so they match the tiles") */
+.wa-now{overflow:hidden}
+.wa-now>.ph{display:block;margin:-16px -16px 2px;aspect-ratio:16/9;background:#F1E6D0 repeating-linear-gradient(0deg,rgba(59,78,56,.07) 0 1px,transparent 1px 6px);border-bottom:1px solid rgba(209,166,60,.45)}
+.wa-now>.ph picture{display:block;width:100%;height:100%}
+.wa-now>.ph img{width:100%;height:100%;object-fit:contain;display:block;padding:6px 8px 4px;box-sizing:border-box}
+.wa-now>.pl{position:relative;margin-top:-26px;background:#1e1a17}
+</style>
 </head>
 <body class="store wk">
 
@@ -378,8 +385,8 @@
   var now=cards.filter(function(c){ return !c.music&&pick.test(c.t); })[0];
   var box=document.createElement('div'); box.className='wa';
   box.innerHTML='<div class="wa-switch" role="group" aria-label="With a coach, or music only"><button type="button" data-m="coach" aria-pressed="true">With a coach</button><button type="button" data-m="music" aria-pressed="false">Music only</button></div>'
-   +'<div class="wa-two"><button type="button" class="wa-now" id="waNow"><span class="pl"><svg viewBox="0 0 24 24"><path d="M7 4.8v14.4L18.8 12z"/></svg></span><span class="k">Just press play</span><b>'+(now?now.t:'')+'</b><span>'+(hour<11?'For this morning':hour<17?'For the middle of the day':'For this evening')+'</span></button>'
-   +'<button type="button" class="wa-now" id="waNew"><span class="pl"><svg viewBox="0 0 24 24"><path d="M7 4.8v14.4L18.8 12z"/></svg></span><span class="k">New this week</span><b>The Push · Intervals</b><span>30 min · arrives Monday</span></button></div>'
+   +'<div class="wa-two"><button type="button" class="wa-now" id="waNow"><span class="ph"><picture><source type="image/webp" srcset="/media/art/jp-laurel-560.webp"><img src="/media/art/jp-laurel-720.jpg" alt="" decoding="async"></picture></span><span class="pl"><svg viewBox="0 0 24 24"><path d="M7 4.8v14.4L18.8 12z"/></svg></span><span class="k">Just press play</span><b>'+(now?now.t:'')+'</b><span>'+(hour<11?'For this morning':hour<17?'For the middle of the day':'For this evening')+'</span></button>'
+   +'<button type="button" class="wa-now" id="waNew"><span class="ph"><picture><source type="image/webp" srcset="/media/art/lt-oak-560.webp"><img src="/media/art/lt-oak-720.jpg" alt="" decoding="async"></picture></span><span class="pl"><svg viewBox="0 0 24 24"><path d="M7 4.8v14.4L18.8 12z"/></svg></span><span class="k">New this week</span><b>The Push · Intervals</b><span>30 min · arrives Monday</span></button></div>'
    +'<div class="wa-tiles">'+A.map(function(a){ var n=cards.filter(function(c){ return a.id==='music'?c.music:(c.area===a.id&&!c.music); }).length;
       return '<button type="button" class="wa-tile" data-a="'+a.id+'" aria-pressed="false"><span class="ph"><img src="/workouts/img/art/'+a.ph+'-720.jpg" alt="" loading="lazy" decoding="async"></span>'+SVG(IC[a.id])+'<b>'+a.name+'</b><span>'+a.sub+'</span><span class="ct">'+n+(n===1?' workout':' workouts')+'</span></button>'; }).join('')+'</div>';
   var anchor=main.querySelector('.pk-host')||main.firstChild; main.insertBefore(box, anchor?anchor.nextSibling:null);
@@ -595,6 +602,6 @@
 <script src="/js/peaks-hosts.js?v=1209" defer></script>   <!-- 12/9: a host from the books, as on the home page -->
 
 <script src="/next/r/touches.js?v=3" defer></script>
-<script src="/next/r/about.js?v=1" defer></script>
+<script src="/next/r/about.js?v=2" defer></script>
 </body>
 </html>

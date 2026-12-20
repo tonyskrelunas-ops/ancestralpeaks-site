@@ -229,6 +229,13 @@
 
 /* 12/19 night: the parts stay folded from the first moment, on any line */
 #free:not(.la-on),#morning:not(.la-on),#big-moment:not(.la-on),#on-the-road:not(.la-on),#hard-day:not(.la-on),#night:not(.la-on),#notes:not(.la-on){display:none!important}
+
+/* 12/19 night: the two top cards wear an engraving too (Emma: "so they match the tiles") */
+.la-now{overflow:hidden}
+.la-now>.ph{display:block;margin:-16px -16px 2px;aspect-ratio:16/9;background:#F1E6D0 repeating-linear-gradient(0deg,rgba(59,78,56,.07) 0 1px,transparent 1px 6px);border-bottom:1px solid rgba(209,166,60,.45)}
+.la-now>.ph picture{display:block;width:100%;height:100%}
+.la-now>.ph img{width:100%;height:100%;object-fit:contain;display:block;padding:6px 8px 4px;box-sizing:border-box}
+.la-now>.pl{position:relative;margin-top:-26px;background:#1e1a17}
 </style>
 </head>
 <body class="store">
@@ -281,9 +288,10 @@
   var hr=new Date().getHours(), nowSel=hr<11?'#freePair [data-id="morning-water"]':(hr<17?'#big-moment .mcard':'#night .mcard'), nowArea=hr<11?'free':(hr<17?'day':'night');
   function draw(){
     var now=document.querySelector(nowSel), nt=now?((now.querySelector('h3,h4')||{}).textContent||''):'';
-    box.innerHTML='<div class="la-two"><button type="button" class="la-now" id="laNow"><span class="pl"><svg viewBox="0 0 24 24"><path d="M7 4.8v14.4L18.8 12z"/></svg></span><span class="k">Just press play</span><b>'+(nt.replace(/[<>&]/g,'')||'The session for this hour')+'</b><span>'+(hr<11?'For this morning':hr<17?'For the middle of the day':'For this evening')+'</span></button>'
-      +'<button type="button" class="la-now" id="laNew"><span class="pl"><svg viewBox="0 0 24 24"><path d="M7 4.8v14.4L18.8 12z"/></svg></span><span class="k">New this week</span><b>The Long Breath Out</b><span>5 min · arrives Monday</span></button></div>'
+    var html='<div class="la-two"><button type="button" class="la-now" id="laNow"><span class="ph"><picture><source type="image/webp" srcset="/media/art/jp-cherry-560.webp"><img src="/media/art/jp-cherry-720.jpg" alt="" decoding="async"></picture></span><span class="pl"><svg viewBox="0 0 24 24"><path d="M7 4.8v14.4L18.8 12z"/></svg></span><span class="k">Just press play</span><b>'+(nt.replace(/[<>&]/g,'')||'The session for this hour')+'</b><span>'+(hr<11?'For this morning':hr<17?'For the middle of the day':'For this evening')+'</span></button>'
+      +'<button type="button" class="la-now" id="laNew"><span class="ph"><picture><source type="image/webp" srcset="/media/art/lt-rye-560.webp"><img src="/media/art/lt-rye-720.jpg" alt="" decoding="async"></picture></span><span class="pl"><svg viewBox="0 0 24 24"><path d="M7 4.8v14.4L18.8 12z"/></svg></span><span class="k">New this week</span><b>The Long Breath Out</b><span>5 min · arrives Monday</span></button></div>'
       +'<div class="la-tiles">'+A.map(function(a){ var n=count(a); return '<button type="button" class="la-tile" data-a="'+a.id+'" aria-pressed="false"><span class="ph"><img src="/listen/img/art/'+a.art+'-720.jpg" alt="" loading="lazy" decoding="async"></span>'+SVG(a.ic)+'<b>'+a.name+'</b><span>'+a.sub+'</span>'+(n?'<span class="ct">'+n+(a.id==='notes'?(n===1?' note':' notes'):(n===1?' session':' sessions'))+'</span>':'')+'</button>'; }).join('')+'</div>';
+    if(html===box._h) return; box._h=html; box.innerHTML=html;   /* redraw only when something changed, so a fold stays put */
   }
   var open=null;
   function show(){ A.forEach(function(a){ els(a).forEach(function(e){ var on=a.id===open; e.classList.toggle('la-hide',!on); e.classList.toggle('la-on',on); if(on) e.hidden=false; }); });
@@ -469,6 +477,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   addEventListener('scroll',function(){ requestAnimationFrame(f); },{passive:true}); setInterval(f,600); })();
 </script>
 <script src="/next/r/touches.js?v=3" defer></script>
-<script src="/next/r/about.js?v=1" defer></script>
+<script src="/next/r/about.js?v=2" defer></script>
 </body>
 </html>
