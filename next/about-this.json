@@ -1,808 +1,808 @@
 {
-  "Morning Water": {
-    "room": "The Listening Room",
-    "does": "A few quiet minutes wherever you are, on a plane, in a parked car, at the kitchen table, with your own water and a small stone. The stone breath is counted with you, then water, strings and flute to sit in.",
-    "from": "The stone breath, the way it was taught to Tony, from the runner Keh Yazh of Big Mountain and handed down the family.",
-    "values": "calm, gratitude, a good beginning, simplicity",
-    "science": "A review of 36 studies (Buxton et al. 2021, PNAS) found that natural sound eases stress, and that the sound of water did the most for health and good feeling."
-  },
-  "Settle yourself first": {
-    "room": "The Listening Room",
-    "does": "For when stress narrows your eyes and tightens your jaw. You stand tall, widen your view, soften the jaw, and let the counted breath tell your body it is safe to think again.",
-    "from": "The runner on Big Mountain and the stone in his hand. Young runners there were taught to keep the jaw soft and the face calm under pressure, as Stone Breath tells it.",
-    "values": "composure, presence, steadiness, self-respect",
-    "science": "In Balban et al. 2023 (Cell Reports Medicine), five minutes a day of breathing with a long, slow exhale lifted mood more than mindfulness meditation did."
-  },
-  "The Pocket": {
-    "room": "The Listening Room",
-    "does": "Three minutes to relax the mind, the face and the jaw, with three rounds of four in, four hold, six out. Small enough to run on any Tuesday.",
-    "from": "The stone breath comes from Keh Yazh, a Diné runner on Big Mountain, and was handed down the family, as Tony tells it in Stone Breath.",
-    "values": "calm, simplicity, readiness",
-    "science": "In Balban et al. 2023 (Cell Reports Medicine), five minutes a day of breathing with a long, slow exhale lifted mood more than mindfulness meditation did."
-  },
-  "A Word Before You Begin": {
-    "room": "The Listening Room",
-    "does": "A talk to ride with: the first year that went wrong, the way back home, and the small morning habits that carry a life.",
-    "from": "Tony's own road, told to a room of college students, and the habits his grandparents lived by. In his words, \"My grandparents had all of it.\"",
-    "values": "purpose, dignity, beauty, coming home",
-    "science": ""
-  },
-  "Before We Start": {
-    "room": "The Listening Room",
-    "does": "The shortest way in: the stream at first light, one round of the breath, a body scan and thanks. A gentle reminder that your job is not to worry.",
-    "from": "The stone breath of Big Mountain, and the morning thanks Tony's grandmother Masan kept every day for ninety years, as Stone Breath tells it.",
-    "values": "calm, gratitude, presence",
-    "science": "A review of 36 studies (Buxton et al. 2021, PNAS) found that natural sound eases stress, and that the sound of water did the most for health and good feeling."
-  },
-  "Know what you steer by": {
-    "room": "The Listening Room",
-    "does": "Helps you find the one direction that holds when everything else moves. For the week when the ground keeps shifting.",
-    "from": "The Pacific voyagers who crossed ten million square miles of open water by the houses where the stars rise, and the 1976 crossing to Tahiti. The ocean voyagers are among the far messengers Tony's books carry.",
-    "values": "direction, trust in your training, patience, courage",
-    "science": "Green & Brock (2000, Journal of Personality and Social Psychology) describe being carried into a story as attention, imagery and feeling working together, the pull that draws a mind away from its worries."
-  },
-  "What holds in a storm": {
-    "room": "The Listening Room",
-    "does": "For when the wall of sand rolls in. You come away with two guides that fail at different times, so together they never fail at once.",
-    "from": "The salt caravans out of Timbuktu, and the guide who reads the sand by day and the stars by night. The desert crossers are among the far messengers Tony's books carry.",
-    "values": "steadiness, preparation, trust, calm under pressure",
-    "science": "Green & Brock (2000, Journal of Personality and Social Psychology) describe being carried into a story as attention, imagery and feeling working together, the pull that draws a mind away from its worries."
-  },
-  "The Empty Quarter": {
-    "room": "The Listening Room · Meditation, Sound and Breath",
-    "does": "A man alone in the largest sand desert on earth, and the well dry on the fourth day. It trains the one thing to do when fear says run.",
-    "from": "The desert crossers, the far messengers of the sand. In Tony's words, even in the worst storms a far messenger \"can be happy and content.\"",
-    "values": "courage, discipline, calm, endurance",
-    "science": "Green & Brock (2000, Journal of Personality and Social Psychology) describe being carried into a story as attention, imagery and feeling working together, the pull that draws a mind away from its worries."
-  },
-  "The Far Messengers of Time": {
-    "room": "The Listening Room",
-    "does": "By the fire, on what crosses from a grandmother to her great-grandchildren. It reminds you that you carry something worth passing on.",
-    "from": "The keepers of memory in many peoples, among them the Lithuanian book carriers who walked the forests at night with books under their coats. As the old storyteller says in The Council Fire, \"The story is a tool. It goes on for the eons.\"",
-    "values": "remembrance, elders, responsibility, seven generations",
-    "science": "Green & Brock (2000, Journal of Personality and Social Psychology) describe being carried into a story as attention, imagery and feeling working together, the pull that draws a mind away from its worries."
-  },
-  "The Gratitude Meditation": {
-    "room": "The Listening Room",
-    "does": "The full gratitude sitting: the stream, walking feather-light, four rounds of the stone breath, and the eagle watching over you. You finish full, not wanting.",
-    "from": "The morning thanks of Tony's grandmother Masan and the stone breath of Big Mountain. Stone Breath's dawn practice puts it simply: \"Thank two specific things.\"",
-    "values": "gratitude, abundance, beauty, strength",
-    "science": "In Emmons & McCullough 2003 (Journal of Personality and Social Psychology), writing down what you are grateful for lifted wellbeing and mood."
-  },
-  "The Journey of the Stone": {
-    "room": "The Listening Room",
-    "does": "Two minutes with a stone in your hand: its long road from the lava and the river to your palm, and your thanks. A small, steadying pause.",
-    "from": "The river stone of the stone breath, from Big Mountain. As Ona says in Stone Breath, \"The earth does not distinguish. It holds everything.\"",
-    "values": "patience, humility, gratitude, deep time",
-    "science": ""
-  },
-  "The Dry Spring": {
-    "room": "The Listening Room",
-    "does": "For the storm, when the spring you counted on runs dry. It reminds you that you do not make the calm; you retrieve it.",
-    "from": "The messenger at the dry well in The Council Fire and Living as a Far Messenger: the spring is dry, so you sit down and count the breath.",
-    "values": "calm, trust, resilience",
-    "science": ""
-  },
-  "The Abundance Meditation": {
-    "room": "The Listening Room · Meditation, Sound and Breath",
-    "does": "Made for headphones: the stream, the journey of the rock, the eagle, the stone breath counted, then a full minute on your own. It opens the museum of proof in you.",
-    "from": "The museum of proof began as Masan's practice of speaking her survived hardships aloud, as Stone Breath tells it. The stone breath comes from the runners of Big Mountain.",
-    "values": "abundance, confidence, gratitude, enough",
-    "science": "A review of 36 studies (Buxton et al. 2021, PNAS) found that natural sound eases stress, and that the sound of water did the most for health and good feeling."
-  },
-  "Four Movements": {
-    "room": "The Listening Room · Meditation, Sound and Breath",
-    "does": "The Road, The Stone, The Crossing, The Return. Made for driving, working and training, so nothing in it asks you to close your eyes.",
-    "from": "The far messengers' road and the songs that went with them. As the Lithuanian proverb in Stone Breath says, \"Daina neša, kur kojos nebeeina\": the song carries where the feet cannot go.",
-    "values": "steadiness, carrying what matters, focus, joy",
-    "science": ""
-  },
-  "The Morning Journey": {
-    "room": "The Listening Room",
-    "does": "A meditation at breakfast, facing the Peaks: a gratitude inventory, the pebble's long journey, the stone breath counted, and the crossing east. The day gets a direction before anyone else can choose one for you.",
-    "from": "The morning way every people keeps, as Stone Breath says: the Diné facing east at dawn, the Lithuanian greeting the rising sun, the Japanese morning bow.",
-    "values": "gratitude, direction, rhythm, beauty",
-    "science": "In Emmons & McCullough 2003 (Journal of Personality and Social Psychology), writing down what you are grateful for lifted wellbeing and mood."
-  },
-  "The Full Crossing": {
-    "room": "The Listening Room · Meditation, Sound and Breath",
-    "does": "A proven long sitting, kept whole: the crossing, the breath, the eagle, the ancient trail and the museum of proof. For bed, or a morning with room in it.",
-    "from": "The far messengers' long crossings, and the museum of proof began as Masan's practice of speaking her survived hardships aloud, as Stone Breath tells it.",
-    "values": "calm, remembrance, courage, wholeness",
-    "science": "Green & Brock (2000, Journal of Personality and Social Psychology) describe being carried into a story as attention, imagery and feeling working together, the pull that draws a mind away from its worries."
-  },
-  "The Whole Crossing": {
-    "room": "The Listening Room · Meditation, Sound and Breath",
-    "does": "The whole arc in one sitting: gratitude, the pebble, the breath by the creek, the east singing, the crossing and the eagle. For a morning with time to give it.",
-    "from": "Everything the far messengers carried, gathered into one road, with the stone breath of Big Mountain at its heart. In the session's own words, \"You store it in your bones in the quiet days.\"",
-    "values": "patience, gratitude, depth, carrying what matters",
-    "science": "In Emmons & McCullough 2003 (Journal of Personality and Social Psychology), writing down what you are grateful for lifted wellbeing and mood."
-  },
-  "Go running early": {
-    "room": "The Listening Room",
-    "does": "A minute with a grandmother's teaching, to get you out the door while the day is still young.",
-    "from": "The grandmothers of Big Mountain, where Tony was raised. The Lithuanian proverb in Stone Breath agrees: \"Rytas aukso burną turi,\" morning has gold in its mouth.",
-    "values": "discipline, rising early, respect for the day",
-    "science": ""
-  },
-  "You have to be in state": {
-    "room": "The Listening Room",
-    "does": "A minute on settling yourself before anything that matters, so you walk in ready, not rushed.",
-    "from": "Week one, \"Settle yourself first,\" and the runner on Big Mountain who kept his face calm and his breath counted under pressure.",
-    "values": "composure, readiness, self-command",
-    "science": ""
-  },
-  "He knew by his pelvic bone": {
-    "room": "The Listening Room",
-    "does": "Under a minute on knowing your way by what you feel, not only by what you see.",
-    "from": "The Pacific voyagers of week two, \"Know what you steer by,\" who crossed open water by the stars and the sea itself.",
-    "values": "trust, attention, inner direction",
-    "science": ""
-  },
-  "Blindfolded in the hull": {
-    "room": "The Listening Room",
-    "does": "A minute on finding your way when you cannot see: by feel, by training, by what holds.",
-    "from": "The ocean voyagers of week two, \"Know what you steer by,\" and how they learned to read the sea.",
-    "values": "training, trust, patience",
-    "science": ""
-  },
-  "Under sixty beats": {
-    "room": "The Listening Room",
-    "does": "A minute on the breath and a slow, steady heart. A free gift to keep with you.",
-    "from": "The stone breath comes from Keh Yazh, a Diné runner on Big Mountain, and was handed down the family, as Tony tells it in Stone Breath.",
-    "values": "calm, steadiness, simplicity",
-    "science": "In Balban et al. 2023 (Cell Reports Medicine), five minutes a day of breathing with a long, slow exhale lifted mood more than mindfulness meditation did."
-  },
-  "The birds and the cloud": {
-    "room": "The Listening Room",
-    "does": "A minute on reading the small signs around you when the big ones are hidden.",
-    "from": "The Pacific voyagers of \"Know what you steer by,\" who read the birds and the clouds on open water.",
-    "values": "attention, patience, humility",
-    "science": ""
-  },
-  "Panic in the desert": {
-    "room": "The Listening Room",
-    "does": "A minute for the moment fear says run, and what to do instead.",
-    "from": "The desert crossers of \"What holds in a storm\" and \"The Empty Quarter,\" where, in the session's words, \"out there the fear is always wrong.\"",
-    "values": "courage, composure, discipline",
-    "science": ""
-  },
-  "Pick up a pebble, run east": {
-    "room": "The Listening Room",
-    "does": "A minute from the runner to take outside with you: a pebble, the breath, and the road east.",
-    "from": "Keh Yazh of Big Mountain, who ran east every morning with his breath counted and his eyes soft on the horizon, as Stone Breath tells it.",
-    "values": "discipline, rising early, gratitude, strength",
-    "science": ""
-  },
-  "The races were spiritual": {
-    "room": "The Listening Room",
-    "does": "A minute on why the old races trained the mind as much as the legs.",
-    "from": "The runners of Big Mountain in Stone Breath, whose teachings were for the mind as much as the body.",
-    "values": "discipline, humility, respect, endurance",
-    "science": ""
-  },
-  "Look at the positivity": {
-    "room": "The Listening Room",
-    "does": "A minute for the hard hour, to turn your eyes back to what is good and still holding.",
-    "from": "Tony's grandmother, who told him to avoid negative people \"like rotten mutton,\" and the far messengers who stayed content even in the worst storms.",
-    "values": "positivity, resilience, humor",
-    "science": ""
-  },
-  "Before the First Step": {
-    "room": "Listen while you move",
-    "does": "Stand tall, widen your view, soften the jaw, and choose how you want to feel when you come back. Then begin slower than you think you should.",
-    "from": "The runners of Big Mountain, taught to keep the jaw soft and the face calm under pressure, as Stone Breath tells it.",
-    "values": "intention, patience, calm strength",
-    "science": ""
-  },
-  "The Steady Middle": {
-    "room": "Listen while you move",
-    "does": "For the part where the mind starts to talk. The breath keeps moving, never held, while you check the jaw, the shoulders, the hands and the eyes.",
-    "from": "Keh Yazh on the long climbs, who, when fatigue hit, \"softened his eyes to the whole horizon and let his mind go silent,\" as Stone Breath tells it.",
-    "values": "steadiness, ease under effort, focus",
-    "science": ""
-  },
-  "Coming Down": {
-    "room": "Listen while you move",
-    "does": "Finish well: an easy walk, long breaths out, a look around, and thanks for the legs, the lungs and the time you made.",
-    "from": "The old runner's way of rest. Keh Yazh did not run every dawn; he rested, and his running grew stronger in the stillness between, as Stone Breath tells it.",
-    "values": "gratitude, rest, balance",
-    "science": "In Balban et al. 2023 (Cell Reports Medicine), five minutes a day of breathing with a long, slow exhale lifted mood more than mindfulness meditation did."
-  },
-  "Before You Pull Out": {
-    "room": "Listen on the drive",
-    "does": "A minute or two in the parked car, eyes open: easy hands on the wheel, a wide view, and one question, how do I want to arrive?",
-    "from": "The far messenger's teaching, in Tony's words: \"They did not send the fastest runner. They sent the one who could arrive whole.\"",
-    "values": "intention, presence, arriving whole",
-    "science": ""
-  },
-  "The Long Road": {
-    "room": "Listen on the drive",
-    "does": "For the highway and the commute: eyes far and wide, easy hands, a tall back, and a way to come back when the mind has left.",
-    "from": "The far messengers' long roads, and the runner's soft eyes on the whole horizon, as Stone Breath tells it.",
-    "values": "presence, patience, steadiness",
-    "science": ""
-  },
-  "When Traffic Tightens": {
-    "room": "Listen on the drive",
-    "does": "For when someone cuts in or every light is red: loosen the hands one notch, widen your view, and leave more room than you want to.",
-    "from": "Masan's teaching in Stone Breath: \"The answer to someone trying to reduce you is never to argue. The answer is to keep building.\"",
-    "values": "patience, grace, self-command",
-    "science": ""
-  },
-  "Setting the Day Down": {
-    "room": "Listen at rest",
-    "does": "Unwind piece by piece, the face to the feet. Then the day seen from high on the mountain, one thanks, and the pack set down.",
-    "from": "The elders' way of setting a load down. In The Council Fire, after an evening with an elder by the fire, \"the burden they had not known they were carrying was now set down.\"",
-    "values": "rest, gratitude, release",
-    "science": "In a survey of 401 adults (Wood et al. 2009, Journal of Psychosomatic Research), grateful people carried kinder thoughts to bed and slept better."
-  },
-  "The Stone Breath at Night": {
-    "room": "Listen at rest",
-    "does": "The stone in your hand, four slow rounds counted with you, four in, four held, six out, and then the creek in the dark.",
-    "from": "The stone breath comes from Keh Yazh, a Diné runner on Big Mountain, and was handed down the family, as Tony tells it in Stone Breath.",
-    "values": "calm, rest, simplicity",
-    "science": "In Balban et al. 2023 (Cell Reports Medicine), five minutes a day of breathing with a long, slow exhale lifted mood more than mindfulness meditation did."
-  },
-  "Awake in the Night": {
-    "room": "Listen at rest",
-    "does": "For three in the morning: no clock, the weight of the blanket, a long quiet breath out, and thoughts going by like cloud over the peak.",
-    "from": "The mountain carried inside. As Stone Breath says of Tonas far from home, \"He did not need to see them to be steadied by them.\"",
-    "values": "stillness, trust, rest",
-    "science": "In Balban et al. 2023 (Cell Reports Medicine), five minutes a day of breathing with a long, slow exhale lifted mood more than mindfulness meditation did."
-  },
-  "The Journey West": {
-    "room": "Meditation, Sound and Breath",
-    "does": "The whole road, fourteen stations: the teachings, getting into state, the call west, the eagle, the fire and the visit, the hard country, and the return. Everything the road gives you comes back with you.",
-    "from": "The far messengers who crossed the land carrying songs, teachings and know-how, told by Nalu, with Freya guiding the breath. Its first teaching is an old one: thank you before your feet touch the floor; give before you take.",
-    "values": "gratitude, generosity, courage, kinship, carrying what matters",
-    "science": "Green & Brock (2000, Journal of Personality and Social Psychology) describe being carried into a story as attention, imagery and feeling working together, the pull that draws a mind away from its worries."
-  },
-  "The Journey East": {
-    "room": "Meditation, Sound and Breath",
-    "does": "The road toward dawn: the thanks before light, the breath, the call east, strength on the road, and arriving with the rain.",
-    "from": "The far messengers' road east, and the morning way every people keeps; the Lithuanians say morning has gold in its mouth.",
-    "values": "gratitude, a good beginning, strength, renewal",
-    "science": "Green & Brock (2000, Journal of Personality and Social Psychology) describe being carried into a story as attention, imagery and feeling working together, the pull that draws a mind away from its worries."
-  },
-  "The Eagle Journey": {
-    "room": "Meditation, Sound and Breath",
-    "does": "A guided flight from take-off to the summit. Hand drum, rattle and flute, each played alone before they join the wind, lift you up and out of the day.",
-    "from": "The far messenger's road in Tony's journeys, where the eagle keeps watch from high above, carried on the Native drum, rattle and flute.",
-    "values": "perspective, freedom, courage",
-    "science": "Green & Brock (2000, Journal of Personality and Social Psychology) describe being carried into a story as attention, imagery and feeling working together, the pull that draws a mind away from its worries."
-  },
-  "The Eagle Journey, the Long Flight": {
-    "room": "Meditation, Sound and Breath",
-    "does": "The whole flight: the take-off, the long ride on the air, the summit, and the slow circle home.",
-    "from": "The far messenger's road in Tony's journeys, where the eagle keeps watch from high above, carried on the Native drum, rattle and flute.",
-    "values": "perspective, patience, freedom, coming home",
-    "science": "Green & Brock (2000, Journal of Personality and Social Psychology) describe being carried into a story as attention, imagery and feeling working together, the pull that draws a mind away from its worries."
-  },
-  "Grateful for What Is": {
-    "room": "Meditation, Sound and Breath",
-    "does": "Six rounds on the drum with a line to each. You leave knowing that what you care for cares for you back.",
-    "from": "The old daily practice of thanks, as Stone Breath's dawn practice says: \"Thank two specific things.\" The steady drum carries it.",
-    "values": "gratitude, abundance, reciprocity, enough",
-    "science": "In Emmons & McCullough 2003 (Journal of Personality and Social Psychology), writing down what you are grateful for lifted wellbeing and mood."
-  },
-  "The Far Messenger’s Walk": {
-    "room": "Meditation, Sound and Breath",
-    "does": "A hiking meditation: thanks before the first step, the breath counted to your feet, and a mountain stream over stones under the wind in the pines.",
-    "from": "The far messengers who crossed the land on foot, and Keh Yazh, who ran with his \"breath locked to his stride,\" as Stone Breath tells it.",
-    "values": "gratitude, rhythm, endurance, presence",
-    "science": "A review of 36 studies (Buxton et al. 2021, PNAS) found that natural sound eases stress, and that the sound of water did the most for health and good feeling."
-  },
-  "The Stone Breath Walk": {
-    "room": "Meditation, Sound and Breath",
-    "does": "The breath counted to your steps, four in and six out, with a soft hand drum and a river far below. A street, a park or a trail will do.",
-    "from": "The stone breath comes from Keh Yazh, a Diné runner on Big Mountain, and was handed down the family, as Tony tells it in Stone Breath.",
-    "values": "calm, rhythm, simplicity",
-    "science": "In Balban et al. 2023 (Cell Reports Medicine), five minutes a day of breathing with a long, slow exhale lifted mood more than mindfulness meditation did."
-  },
-  "The Forest Walk": {
-    "room": "Meditation, Sound and Breath",
-    "does": "Forest bathing: slow, with nowhere to get to, the senses opened one at a time. A park, or a single tree on your street, will do.",
-    "from": "Shinrin-yoku, the Japanese way of being present in the forest, as Stone Breath carries it, and Ona in Lithuania, who goes to the forest every morning because \"the trees need to know she's still here.\"",
-    "values": "presence, kinship with the land, slowness, wonder",
-    "science": "A review of 36 studies (Buxton et al. 2021, PNAS) linked natural sound to less stress and to better heart rate, blood pressure and cortisol."
-  },
-  "The Walk Home": {
-    "room": "Meditation, Sound and Breath",
-    "does": "An evening walk of thanks, home from work or around the block as the light goes. On the way you count the ones who carried you.",
-    "from": "Tony's chapter \"The Ones Who Carried You\" in Living as a Far Messenger, and the old evening habit, in Stone Breath, of asking: what have I received today?",
-    "values": "gratitude, remembrance, kinship",
-    "science": "In Emmons & McCullough 2003 (Journal of Personality and Social Psychology), writing down what you are grateful for lifted wellbeing and mood."
-  },
-  "A Walk Before the Big Moment": {
-    "room": "Meditation, Sound and Breath",
-    "does": "Five minutes on your feet between one thing and the next: walk the ground until it is ordinary, then the breath counted to your steps.",
-    "from": "The Japanese saying ichigo ichie, one lifetime, one meeting: before any encounter, pause for one breath and know it will never come again, as Stone Breath teaches.",
-    "values": "presence, composure, readiness",
-    "science": "In Balban et al. 2023 (Cell Reports Medicine), five minutes a day of breathing with a long, slow exhale lifted mood more than mindfulness meditation did."
-  },
-  "The Sound Bath": {
-    "room": "Meditation, Sound and Breath",
-    "does": "One long arc of sound: drums, rattle, flute, bowls, gong, chimes, rain stick and ocean drum, each named as it enters, with stone breaths and a message for the day.",
-    "from": "Instruments from many peoples, the Native drum, rattle and flute among them, with the stone breath of Big Mountain and a far messenger's message for the day.",
-    "values": "rest, renewal, presence",
-    "science": ""
-  },
-  "A Sound Bath for Abundance": {
-    "room": "Meditation, Sound and Breath",
-    "does": "Bowls and a warm, steady drum under words of thanks and plenty. For the morning of a big day, or the evening after one.",
-    "from": "Tony's teaching, \"You can keep an abundant mindset,\" and the far messengers, for whom fear and scarcity minds did not exist.",
-    "values": "abundance, gratitude, enough",
-    "science": ""
-  },
-  "The Drum Journey": {
-    "room": "Meditation, Sound and Breath",
-    "does": "The big deep drum, steady, with the hand drum and rattle beside it: a beat to lie down inside, and a clear call back at the end.",
-    "from": "The Native drum and rattle, and the old knowing that the earth has a heartbeat you can fall into rhythm with.",
-    "values": "rhythm, depth, rest, grounding",
-    "science": "In a small study (Fancourt et al. 2016, PLoS ONE), ten weeks of group drumming eased anxiety and depression."
-  },
-  "Embers and Stars": {
-    "room": "Meditation, Sound and Breath",
-    "does": "For the evening: the fire low and far water, the drum thinning to almost nothing, and a message for the day.",
-    "from": "The evening fire, an hour every village knows. As Stone Breath tells it, \"The candles flickered. The children laughed. The old ones told stories.\"",
-    "values": "rest, warmth, stillness",
-    "science": ""
-  },
-  "Rain in the Mountains of Japan": {
-    "room": "Meditation, Sound and Breath",
-    "does": "A mountain river in the Japanese Alps, with bowls, chimes and a far flute, each played alone, and stone breaths between.",
-    "from": "The Japanese ma, the meaningful pause, which Stone Breath braids into its teaching on rest and stillness.",
-    "values": "stillness, spaciousness, presence",
-    "science": "A review of 36 studies (Buxton et al. 2021, PNAS) found that natural sound eases stress, and that the sound of water did the most for health and good feeling."
-  },
-  "High in the Mountains": {
-    "room": "Meditation, Sound and Breath",
-    "does": "A stream in the high country and wind in the pines, the deep drum far below, the flute above it, and room to breathe.",
-    "from": "The mountain carried inside. As Stone Breath says, \"The mountains were not behind him. They were in him.\"",
-    "values": "steadiness, perspective, calm",
-    "science": "A review of 36 studies (Buxton et al. 2021, PNAS) found that natural sound eases stress, and that the sound of water did the most for health and good feeling."
-  },
-  "The California Coast": {
-    "room": "Meditation, Sound and Breath",
-    "does": "Slow waves on a California beach: the ocean drum answers the waves, the hand drum keeps the count, and the breath rides both.",
-    "from": "The ocean voyagers among the far messengers, and the place where, in the Journey West, \"the land runs out and the water begins.\"",
-    "values": "ease, rhythm, openness",
-    "science": "A review of 36 studies (Buxton et al. 2021, PNAS) found that natural sound eases stress, and that the sound of water did the most for health and good feeling."
-  },
-  "The Baltic Shore": {
-    "room": "Meditation, Sound and Breath",
-    "does": "Small waves on the Baltic shore and wind in the pines, with soft drum, rattle and chimes, and a far messenger message for the day.",
-    "from": "Tony's Lithuanian roots and the Baltic of Stone Breath, where Ona says, \"The amber came from the Baltic. The turquoise came from the desert. Now they rest together.\"",
-    "values": "belonging, calm, kinship across peoples",
-    "science": "A review of 36 studies (Buxton et al. 2021, PNAS) found that natural sound eases stress, and that the sound of water did the most for health and good feeling."
-  },
-  "The Stone Breath, Five Rounds": {
-    "room": "Meditation, Sound and Breath",
-    "does": "The simplest door: five rounds counted with the drum, in four, hold four, out six, rest four. The exhale is where the calm lives.",
-    "from": "The stone breath comes from Keh Yazh, a Diné runner on Big Mountain, and was handed down the family, as Tony tells it in Stone Breath.",
-    "values": "calm, simplicity, readiness",
-    "science": "In Balban et al. 2023 (Cell Reports Medicine), five minutes a day of breathing with a long, slow exhale lifted mood more than mindfulness meditation did."
-  },
-  "Museum of Proof with Breathwork Immersion": {
-    "room": "Meditation, Sound and Breath",
-    "does": "Oak Creek Canyon with Austėja: three breaths, the science behind them, and time to walk through your own proof, your elders, your hard seasons, and who you are becoming.",
-    "from": "The museum of proof began as Masan's practice of speaking her survived hardships aloud, as Stone Breath tells it. The third breath is the stone breath of Big Mountain.",
-    "values": "confidence, resilience, gratitude, honor for your elders",
-    "science": "In Balban et al. 2023 (Cell Reports Medicine), five minutes a day of exhale-focused breathing, the sigh among them, lifted mood more than mindfulness meditation did."
-  },
-  "Before the Big Moment": {
-    "room": "Meditation, Sound and Breath",
-    "does": "Six minutes before you walk in, for the board, the race or the stage. Panic, ego and pride are named, and answered with the breath.",
-    "from": "Panic, ego and pride, the old foes on the far messenger's road in Tony's journeys, named so the breath can answer them.",
-    "values": "composure, humility, courage, presence",
-    "science": "In Balban et al. 2023 (Cell Reports Medicine), five minutes a day of breathing with a long, slow exhale lifted mood more than mindfulness meditation did."
-  },
-  "The Long Exhale": {
-    "room": "Meditation, Sound and Breath",
-    "does": "For the end of the day: a small fire, the long breath out, the visit, and the night.",
-    "from": "The fire at dusk where one of your wise ones comes to sit, as in The Council Fire, where a keeper who has sat with an elder \"would sleep better than they had slept in weeks.\"",
-    "values": "rest, elders, release, peace",
-    "science": "In Balban et al. 2023 (Cell Reports Medicine), five minutes a day of breathing with a long, slow exhale lifted mood more than mindfulness meditation did."
-  },
-  "The Push": {
-    "room": "Listen while you move · Meditation, Sound and Breath",
-    "does": "For when five minutes is what you have: one easy minute, a build with a countdown, ninety seconds strong, and a long breath to come down.",
-    "from": "The far messengers' way of carrying what matters at full effort, and the museum of proof began as Masan's practice of speaking her survived hardships aloud, as Stone Breath tells it.",
-    "values": "discipline, courage, follow-through",
-    "science": ""
-  },
-  "The Push · Carry": {
-    "room": "Workouts",
-    "does": "Frame drum, rattle, a carved log drum and a low flute: three pushes and a long steady middle. Every step carries the ones before you, and what matters.",
-    "from": "The far messengers, who carried knowledge, songs and teachings across hard ground and knew that cargo was their purpose.",
-    "values": "carrying what matters, endurance, gratitude for those before you",
-    "science": ""
-  },
-  "The Push · Climb": {
-    "room": "Workouts",
-    "does": "Steel handpan over deep drums: start low on the mountain and climb three times, each one higher. It trains the calm that world class runs on.",
-    "from": "Tony's grandparents' breath, posture and discipline, which he calls, in Living as a Far Messenger, \"Not as comfort — as a performance system.\"",
-    "values": "discipline, calm, world class, growth",
-    "science": ""
-  },
-  "The Push · River": {
-    "room": "Workouts",
-    "does": "Two kalimba lines over a box drum, a shaker and a rolling bass: start like a stream and ease into speed. Water never forces; there is enough.",
-    "from": "The far messengers' abundant mind: in Tony's words, fear and scarcity minds did not exist for them.",
-    "values": "abundance, ease, flow",
-    "science": ""
-  },
-  "The Push, forty-five minutes": {
-    "room": "Workouts",
-    "does": "A journey in five sounds, the river, the steel climb, the long carry, iron and the tide, with four pushes and the river to bring you home.",
-    "from": "The long patience of the old ways. As the Japanese proverb in Stone Breath says, \"Ishi no ue ni mo san nen\": three years upon a rock; what outlasts, wins.",
-    "values": "patience, endurance, steadiness",
-    "science": ""
-  },
-  "The Push, one hour": {
-    "room": "Workouts",
-    "does": "The long road: few words, long stretches where the music runs alone, six sounds, four pushes and two long steady stretches.",
-    "from": "The far messengers' long crossings. Stone Breath's teaching on rest goes with them: \"The rest is part of the work, not the absence of it.\"",
-    "values": "endurance, patience, rest within effort",
-    "science": ""
-  },
-  "The Push · Drum": {
-    "room": "Workouts",
-    "does": "Frame drum, rattle and a low flute over a deep pulse: a walk to begin, three pushes that grow, and the far messenger's words, carry what matters and arrive whole.",
-    "from": "The Native frame drum, rattle and flute, and the far messengers' charge to carry what matters and arrive whole.",
-    "values": "arriving whole, carrying what matters, steadiness",
-    "science": ""
-  },
-  "The Push · Iron": {
-    "room": "Workouts",
-    "does": "Heavy kick, claps and a driving bass for the treadmill, the bike or the rower: three pushes that grow. It trains calm under load.",
-    "from": "Keh Yazh of Big Mountain, who under fatigue \"softened his eyes to the whole horizon and let his mind go silent,\" as Stone Breath tells it.",
-    "values": "calm under load, discipline, strength",
-    "science": ""
-  },
-  "The Push · Tide": {
-    "room": "Workouts",
-    "does": "A rolling pulse of marimba and plucked strings: ease into speed, three pushes that grow, and the rhythm of water. There is enough.",
-    "from": "The abundant mind Tony teaches: \"You can keep an abundant mindset. You can stay calm.\"",
-    "values": "abundance, rhythm, ease",
-    "science": ""
-  },
-  "The Push, thirty-five minutes": {
-    "room": "Workouts",
-    "does": "The long one: it starts on the tide, carries on the drum through a long steady stretch, turns to iron for the last two pushes, and comes home on the water.",
-    "from": "The far messengers' long roads, and Tony's words: \"You can be resilient and ensure that you will be a far messenger.\"",
-    "values": "resilience, endurance, steadiness",
-    "science": ""
-  },
-  "The Push, the last two miles": {
-    "room": "Workouts · Listen while you move",
-    "does": "For the second half of a run, the follow-through: three pushes that grow, short recoveries that keep your feet moving, and coaching on the beat all the way through the finish.",
-    "from": "Keh Yazh's twenty-mile race in Stone Breath: \"He did not look back. He finished strong.\"",
-    "values": "follow-through, courage, finishing strong",
-    "science": ""
-  },
-  "The Push, six minutes": {
-    "room": "Workouts",
-    "does": "One long push: the settle, the groove, the push and the cool-down. Finish strong.",
-    "from": "The runner's way on Big Mountain, where Keh Yazh \"did not train for races. He trained because that was the way,\" as Stone Breath tells it.",
-    "values": "discipline, focus, follow-through",
-    "science": ""
-  },
-  "The Push, five minutes": {
-    "room": "Workouts",
-    "does": "For when five minutes is what you have: one easy minute, a build with a countdown, ninety seconds strong, and a long breath to come down.",
-    "from": "The far messengers' way of carrying what matters at full effort, and the museum of proof began as Masan's practice of speaking her survived hardships aloud, as Stone Breath tells it.",
-    "values": "discipline, courage, follow-through",
-    "science": ""
-  },
-  "The Night Run": {
-    "room": "Workouts · Listen while you move",
-    "does": "A walk and the stone breath, counted on the drum, before the work begins. Then the beat sets your stride, the coach says less as you work harder, and the music carries the push.",
-    "from": "Keh Yazh of Big Mountain, who ran with his breath counted and \"locked to his stride,\" as Stone Breath tells it.",
-    "values": "discipline, rhythm, quiet strength",
-    "science": ""
-  },
-  "Strength and Intervals": {
-    "room": "Workouts · Listen while you move",
-    "does": "For the gym or the garage: a warm-up, six rounds of two minutes' work and one of rest, a short finisher, and a long breath out. The coaching comes in the rests.",
-    "from": "Stone Breath's teaching on rest, braided from the Japanese seijaku, the Lithuanian fallow field and the Diné runner: \"Rest is not the reward for the work. It is the root of it.\"",
-    "values": "strength, rest as part of the work, discipline",
-    "science": ""
-  },
-  "The Long Carry": {
-    "room": "Workouts · Listen while you move",
-    "does": "Forty-five steady minutes with few words: the gratitude footfall, the Headlamp Circle, two short surges, and long stretches where the music runs alone.",
-    "from": "The Headlamp Circle of Stone Breath, drawn from Masan's teaching, the Lithuanian talka and the Japanese ba: the people who would show up for you at mile 95.",
-    "values": "gratitude, belonging, endurance, the circle holds",
-    "science": ""
-  },
-  "The Crossing": {
-    "room": "Workouts · Heal the Healer",
-    "does": "A coached half hour for a run, a walk or the weights, over a running drum: a walking warm-up with the stone breath, the museum of proof room by room, four hard minutes, and a cool-down that is only for you. All day you held the room; here you only move, breathe and listen.",
-    "from": "The far messenger's crossing, in Tony's teaching: \"They did not send the fastest runner. They sent the one who could arrive whole.\" The museum of proof began as Masan's practice of speaking her survived hardships aloud, as Stone Breath tells it.",
-    "values": "arriving whole, resilience, self-care, discipline",
-    "science": ""
-  },
-  "Out the Door": {
-    "room": "Workouts · Listen while you move",
-    "does": "The starter, for the days when starting is the whole task: the door words and three breaths, a walk, then an easy run or a strong walk, and one short lift if you want it.",
-    "from": "The Japanese teaching Tony has carried since he was a boy, as Stone Breath gives it: \"How you do the small thing is how you do everything.\"",
-    "values": "starting, small things done well, self-respect",
-    "science": ""
-  },
-  "The Crossing, in a woman's voice": {
-    "room": "Workouts",
-    "does": "The same coached crossing, in a gentle voice: a walking warm-up with the stone breath, the museum of proof, four hard minutes, and a cool-down that is only for you.",
-    "from": "The far messenger's crossing, in Tony's teaching: \"They did not send the fastest runner. They sent the one who could arrive whole.\" The museum of proof began as Masan's practice of speaking her survived hardships aloud, as Stone Breath tells it.",
-    "values": "arriving whole, resilience, self-care, discipline",
-    "science": ""
-  },
-  "The Push · Carry, music only": {
-    "room": "Workouts",
-    "does": "The Carry with no voice: frame drum, rattle, log drum and flute, three pushes and a long steady middle. Only the music and your own thoughts.",
-    "from": "The far messengers, who carried knowledge, songs and teachings across hard ground and knew that cargo was their purpose.",
-    "values": "carrying what matters, endurance, gratitude for those before you",
-    "science": ""
-  },
-  "The Push · Climb, music only": {
-    "room": "Workouts",
-    "does": "The Climb with no voice: steel handpan over deep drums, three climbs, each one higher.",
-    "from": "Tony's grandparents' breath, posture and discipline, which he calls, in Living as a Far Messenger, \"Not as comfort — as a performance system.\"",
-    "values": "discipline, calm, world class, growth",
-    "science": ""
-  },
-  "The Push · River, music only": {
-    "room": "Workouts",
-    "does": "The River with no voice: two kalimbas, a box drum and a rolling bass, three pushes that grow.",
-    "from": "The far messengers' abundant mind: in Tony's words, fear and scarcity minds did not exist for them.",
-    "values": "abundance, ease, flow",
-    "science": ""
-  },
-  "The Push, music only, forty-five minutes": {
-    "room": "Workouts",
-    "does": "The forty-five with no voice: five sounds and four pushes, river to river.",
-    "from": "The long patience of the old ways. As the Japanese proverb in Stone Breath says, \"Ishi no ue ni mo san nen\": three years upon a rock; what outlasts, wins.",
-    "values": "patience, endurance, steadiness",
-    "science": ""
-  },
-  "The Push, music only, one hour": {
-    "room": "Workouts",
-    "does": "The hour with no voice: six sounds, four pushes and two long steady stretches.",
-    "from": "The far messengers' long crossings. Stone Breath's teaching on rest goes with them: \"The rest is part of the work, not the absence of it.\"",
-    "values": "endurance, patience, rest within effort",
-    "science": ""
-  },
-  "The Push · Drum, music only": {
-    "room": "Workouts",
-    "does": "The Drum Push with no voice: frame drum, rattle and flute, three pushes that grow.",
-    "from": "The Native frame drum, rattle and flute, and the far messengers' charge to carry what matters and arrive whole.",
-    "values": "arriving whole, carrying what matters, steadiness",
-    "science": ""
-  },
-  "The Push · Iron, music only": {
-    "room": "Workouts",
-    "does": "The Iron Push with no voice: heavy kick and a driving bass, three pushes that grow.",
-    "from": "Keh Yazh of Big Mountain, who under fatigue \"softened his eyes to the whole horizon and let his mind go silent,\" as Stone Breath tells it.",
-    "values": "calm under load, discipline, strength",
-    "science": ""
-  },
-  "The Push · Tide, music only": {
-    "room": "Workouts",
-    "does": "The Tide Push with no voice: marimba and a rolling bass, three pushes that grow.",
-    "from": "The abundant mind Tony teaches: \"You can keep an abundant mindset. You can stay calm.\"",
-    "values": "abundance, rhythm, ease",
-    "science": ""
-  },
-  "The Push, music only, thirty-five minutes": {
-    "room": "Workouts",
-    "does": "The long one with no voice: tide, drum, iron and the tide again, with four pushes.",
-    "from": "The far messengers' long roads, and Tony's words: \"You can be resilient and ensure that you will be a far messenger.\"",
-    "values": "resilience, endurance, steadiness",
-    "science": ""
-  },
-  "The Push, music only, the last two miles": {
-    "room": "Workouts",
-    "does": "Three pushes that grow, with short recoveries and the beat all the way through the finish, and no voice.",
-    "from": "Keh Yazh's twenty-mile race in Stone Breath: \"He did not look back. He finished strong.\"",
-    "values": "follow-through, courage, finishing strong",
-    "science": ""
-  },
-  "The Push, music only, six minutes": {
-    "room": "Workouts",
-    "does": "One long push in six minutes of music, no voice.",
-    "from": "The runner's way on Big Mountain, where Keh Yazh \"did not train for races. He trained because that was the way,\" as Stone Breath tells it.",
-    "values": "discipline, focus, follow-through",
-    "science": ""
-  },
-  "The Push, music only, fifteen minutes": {
-    "room": "Workouts",
-    "does": "The whole fifteen-minute Push in the music alone: the settle, the groove, the pushes and the cool-down.",
-    "from": "The far messengers' steady way across hard ground, and Tony's words: \"You can stay healthy and fit.\"",
-    "values": "steadiness, health, follow-through",
-    "science": ""
-  },
-  "Peak State": {
-    "room": "Heal the Healer",
-    "does": "For the hour before the sun, standing and facing east before the phone: the stone breath, thanks before anything is asked, three hard things you have already carried, and one intention said aloud. You are not starting the day. You are entering state.",
-    "from": "A grandmother's instruction in Stone Breath: \"The dawn is walking the land. Don't let it find you asleep.\" Its dawn practice is one every people keeps: the Diné facing east at dawn, the Lithuanian greeting the rising sun, the Japanese morning bow.",
-    "values": "discipline, gratitude, intention, honor",
-    "science": "In Balban et al. 2023 (Cell Reports Medicine), five minutes a day of breathing with a long, slow exhale lifted mood more than mindfulness meditation did."
-  },
-  "Refocus": {
-    "room": "Heal the Healer",
-    "does": "Nothing is wrong; attention leaks in the long middle of a day, so you gather it back: three breaths with the stone, a loosened face and shoulders, and one question, does this feed my mountain, or my foothills?",
-    "from": "The three-breath reset of the Japanese samurai tradition, as Stone Breath carries it: \"It doesn't make you calm. It makes you ready.\"",
-    "values": "focus, readiness, priorities",
-    "science": ""
-  },
-  "Mile 95": {
-    "room": "Heal the Healer",
-    "does": "For late afternoon, when you are tired but not broken: the daily touch of the stone, one exhibit from your museum of proof, and a choice about how you will walk through your own door tonight.",
-    "from": "The five headlamps at mile 95 in Stone Breath, the ones who fall in beside you in the dark, and its teaching on rest: \"Rest is not the reward for the work. It is the root of it.\"",
-    "values": "resilience, belonging, rest, self-respect",
-    "science": "The Brigham Young loneliness study (Holt-Lunstad, Smith & Layton 2010, PLoS Medicine) found that people with strong social ties live longer."
-  },
-  "Summit": {
-    "room": "Heal the Healer",
-    "does": "Before a talk, a hard meeting, a hearing or a shift, standing still in a hallway or a parked car: five rounds of the stone breath, one room you have already carried, your first sentence chosen, and the words at the door.",
-    "from": "The Japanese saying ichigo ichie, one lifetime, one meeting, as Stone Breath carries it: \"This meeting will never come again.\"",
-    "values": "presence, composure, courage, wholeness",
-    "science": "In Balban et al. 2023 (Cell Reports Medicine), five minutes a day of breathing with a long, slow exhale lifted mood more than mindfulness meditation did."
-  },
-  "Basecamp": {
-    "room": "Heal the Healer",
-    "does": "For night, where you are fed and set down what is not yours to carry: three questions that clear the day, the faces of the ones who carried you, long silences, and then sleep.",
-    "from": "The three questions of Stone Breath, from the Japanese Naikan and the Lithuanian daily reckoning, and the Lithuanian fallow field: tonight you are the field left fallow.",
-    "values": "rest, release, gratitude, enough",
-    "science": "In a survey of 401 adults (Wood et al. 2009, Journal of Psychosomatic Research), grateful people carried kinder thoughts to bed and slept better."
-  },
-  "The Living Memory": {
-    "room": "Games and fireside stories",
-    "does": "A short story of the families who carried a people's whole history in the trained mind. A reminder of how much a memory can hold.",
-    "from": "One of the teaching stories from the Eight Weeks, told to be passed on. As the old storyteller says in The Council Fire, \"If the story is right, the medicine is carried.\"",
-    "values": "remembrance, elders, responsibility",
-    "science": "Green & Brock (2000, Journal of Personality and Social Psychology) describe being carried into a story as attention, imagery and feeling working together, the pull that draws a mind away from its worries."
-  },
-  "The Runner on Big Mountain": {
-    "room": "Games and fireside stories",
-    "does": "By the fire: a great-grandfather, a river stone, and a twenty-mile race.",
-    "from": "Big Mountain, where Tony was raised, and the runner Keh Yazh, whose story Stone Breath tells, and whose stone became the stone breath.",
-    "values": "discipline, family, endurance, humility",
-    "science": "Green & Brock (2000, Journal of Personality and Social Psychology) describe being carried into a story as attention, imagery and feeling working together, the pull that draws a mind away from its worries."
-  },
-  "The Star Houses": {
-    "room": "Games and fireside stories",
-    "does": "By the fire: Mau, a voyaging canoe, and 2,500 miles of open ocean.",
-    "from": "One of the Eight Weeks teaching stories, from the Pacific voyagers among the far messengers, who knew the houses where the stars rise.",
-    "values": "trust, mastery, patience, direction",
-    "science": "Green & Brock (2000, Journal of Personality and Social Psychology) describe being carried into a story as attention, imagery and feeling working together, the pull that draws a mind away from its worries."
-  },
-  "The Book Carriers": {
-    "room": "Games and fireside stories",
-    "does": "By the fire: forty years of books carried through the forest at night, so a people would keep its own words.",
-    "from": "The Lithuanian knygnešiai, as Stone Breath tells it: \"a book in your own language is not paper and ink. It is a declaration that your people still exist.\"",
-    "values": "courage, remembrance, faithfulness, love of a people",
-    "science": "Green & Brock (2000, Journal of Personality and Social Psychology) describe being carried into a story as attention, imagery and feeling working together, the pull that draws a mind away from its worries."
-  },
-  "Ona’s Kitchen": {
-    "room": "Games and fireside stories",
-    "does": "For the end of a long day: a tired man is fed before he is asked anything, and nothing goes wrong in it. Lie back and let it go by.",
-    "from": "From Stone Breath and its Lithuanian village, told the way the elders told evening stories, which Tony says help people \"relax and feel grounded again.\"",
-    "values": "hospitality, rest, being cared for",
-    "science": "Green & Brock (2000, Journal of Personality and Social Psychology) describe being carried into a story as attention, imagery and feeling working together, the pull that draws a mind away from its worries."
-  },
-  "The Still Night": {
-    "room": "Games and fireside stories",
-    "does": "A boat, four people, and a night when the wind stopped and nobody minded. For winding down.",
-    "from": "From The Far Messengers and its ocean voyagers. Far messengers, Tony says, \"did have some downtime,\" and this is one of those nights.",
-    "values": "rest, patience, contentment",
-    "science": "Green & Brock (2000, Journal of Personality and Social Psychology) describe being carried into a story as attention, imagery and feeling working together, the pull that draws a mind away from its worries."
-  },
-  "The Solstice Hill": {
-    "room": "Games and fireside stories",
-    "does": "A song that takes three people, a fire on a hill, and a stranger handed a crown.",
-    "from": "From The Council Fire, told the way a grandmother tells a story: \"No one had ever outlawed a grandmother’s story and won.\"",
-    "values": "welcome, belonging, community, joy",
-    "science": "Social safety theory (Slavich 2020, Annual Review of Clinical Psychology) holds that we are built for safe, friendly bonds, and that being alone or shut out is among the strongest drivers of stress."
-  },
-  "Onos virtuvė": {
-    "room": "Games and fireside stories",
-    "does": "Ona's Kitchen in Lithuanian: a tired traveler comes to old Ona's kitchen at the forest's edge, is fed before he is asked anything, and finds a small chest of a grandfather's letters.",
-    "from": "From Stone Breath, told in Lithuanian, the language of Ona and of Tony's Lithuanian roots.",
-    "values": "hospitality, roots, being cared for",
-    "science": "Green & Brock (2000, Journal of Personality and Social Psychology) describe being carried into a story as attention, imagery and feeling working together, the pull that draws a mind away from its worries."
-  },
-  "Saulėgrįžos kalva": {
-    "room": "Games and fireside stories",
-    "does": "The Solstice Hill in Lithuanian: Ugnė teaches the girls an old three-voice song, and on the longest day the whole town climbs to the fire, where there is room for a stranger too.",
-    "from": "From The Council Fire, told in Lithuanian. As the Lithuanian proverb in Stone Breath says, \"Daina – tai sielos šaknys\": a song is the root of the soul.",
-    "values": "welcome, song, community",
-    "science": "Social safety theory (Slavich 2020, Annual Review of Clinical Psychology) holds that we are built for safe, friendly bonds, and that being alone or shut out is among the strongest drivers of stress."
-  },
-  "凪の夜": {
-    "room": "Games and fireside stories",
-    "does": "The Still Night in Japanese: on a boat crossing the Pacific with four aboard, the wind stops, and nobody minds.",
-    "from": "From The Far Messengers, told in Japanese, the language of a country Tony has studied since he was a boy.",
-    "values": "rest, contentment, patience",
-    "science": "Green & Brock (2000, Journal of Personality and Social Psychology) describe being carried into a story as attention, imagery and feeling working together, the pull that draws a mind away from its worries."
-  },
-  "夏至の丘": {
-    "room": "Games and fireside stories",
-    "does": "The Solstice Hill in Japanese: a town gathered round a fire on the hill on the longest day, a song that needs three voices, and a young stranger who climbs the hill before dawn.",
-    "from": "From The Council Fire, told in Japanese, in the spirit of the Japanese ba, the shared space whose quality, Stone Breath says, \"depends on the energy each person brings.\"",
-    "values": "welcome, community, shared space",
-    "science": "Social safety theory (Slavich 2020, Annual Review of Clinical Psychology) holds that we are built for safe, friendly bonds, and that being alone or shut out is among the strongest drivers of stress."
-  },
-  "The Elders’ Table": {
-    "room": "Games and fireside stories",
-    "does": "Native 10 with elders of three peoples: a Diné grandmother, Ona of Lithuania and a samurai of Japan. They tease you, and they lift you up after; the laughter is part of the healing.",
-    "from": "A game Tony grew up playing with elders and family. In his words, the healing is in being around elders, hearing the banter and the jokes, and feeling a bit of pressure.",
-    "values": "humor, elders, kinship, poise under pressure",
-    "science": ""
-  },
-  "Koi-Koi": {
-    "room": "Games and fireside stories",
-    "does": "The Japanese flower cards: make a set, then decide, stop and score, or call koi-koi and play on. Nerve and judgment, practiced with a light heart.",
-    "from": "One of the games a far messenger might play on a winter eve or a summer gathering, in Tony's words a time to \"banter and joke with others.\"",
-    "values": "poise, judgment, play, humor",
-    "science": ""
-  },
-  "Vakaronė": {
-    "room": "Games and fireside stories",
-    "does": "A Lithuanian family evening: the ring goes round, old riddles are put to the table, and the loser pays a forfeit.",
-    "from": "The village evenings of Lithuania, and Tony's word that these games \"were created over the centuries so a family can come together joke around tease each other.\"",
-    "values": "family, laughter, wit, belonging",
-    "science": ""
-  },
-  "The Crossing (game)": {
-    "room": "Games and fireside stories",
-    "does": "A five-minute game that follows \"A Crossing to Play\" in The Council Fire, and ends at the fire.",
-    "from": "The games far messengers played when they rested, in Tony's words to \"teach and show and test some of the skill sets\" of the desert crossers and the ocean voyagers.",
-    "values": "skill, composure, play",
-    "science": ""
-  },
-  "Open Water": {
-    "room": "Games and fireside stories",
-    "does": "A star and ocean navigation game in six scenes, from The Far Messengers. You learn a little of how the voyagers read the sea and the sky.",
-    "from": "The ocean voyagers of The Far Messengers, whose chants, as Hanohano says there, are \"instructions with a story wrapped around them so the instructions survive the trip.\"",
-    "values": "skill, curiosity, patience, direction",
-    "science": ""
-  },
-  "By the Fire": {
-    "room": "Games and fireside stories",
-    "does": "A real flame, the sound of the fire, soft music, four stories and three bedtime stories. A cold winter evening in the mountains, the hogan warm, and nowhere to be.",
-    "from": "The winter evenings Tony grew up with, \"Raised listening to ancient stories by small flicker of lamp light,\" when the elders told the stories.",
-    "values": "warmth, elders, rest, belonging",
-    "science": "Green & Brock (2000, Journal of Personality and Social Psychology) describe being carried into a story as attention, imagery and feeling working together, the pull that draws a mind away from its worries."
-  },
-  "Where Your Feet Are": {
-    "room": "The Grounding Room",
-    "does": "Brings you back to the earth wherever you are: shoes off if you can, hands on the ground, every sense awake. Then thanks, a quiet minute for your own, and three stone breaths to close.",
-    "from": "Old knowledge every people has carried: give thanks to the place you stand, to the ones who lived there long before us, and the messengers who crossed this land with a song, the knowledge of planting, the healing arts and the knowledge of the stars.",
-    "values": "gratitude to the land, respect for those before us, presence, kinship",
-    "science": "In Stobbe et al. 2022 (Scientific Reports), six minutes of birdsong lowered anxiety in 295 adults."
-  },
-  "The Drum and the Land": {
-    "room": "The Grounding Room",
-    "does": "A steady frame drum that slows as you settle, the rattle at each turn, the flute's long phrases, and wind, water and birds. Then thanks, quiet for your own, and five stone breaths, with the drum the last thing you hear.",
-    "from": "The earth's heartbeat and the old way of thanks to the land, to the ones who lived there long before us, and the messengers who crossed this land with a song, the knowledge of planting, the healing arts and the knowledge of the stars, carried on the Native drum, rattle and flute.",
-    "values": "rhythm, gratitude to the land, patience, grounding",
-    "science": "A review of 36 studies (Buxton et al. 2021, PNAS) linked natural sound to less stress and to better heart rate, blood pressure and cortisol.",
-    "opens": "Opens with grounding and thanks to the land."
-  },
-  "Shinrin-yoku, the Japanese forest grounding": {
-    "room": "The Grounding Room",
-    "does": "By a mountain river in Japan: the ground under your feet, water over the stones, the forest air let in slowly. Then thanks, a quiet minute, and three stone breaths.",
-    "from": "Shinrin-yoku, the Japanese way of being present in the forest, as Austėja teaches it in Stone Breath: \"Breathe. Let the forest breathe with you.\"",
-    "values": "presence, stillness, kinship with the forest, gratitude",
-    "science": "A review of 36 studies (Buxton et al. 2021, PNAS) found that natural sound eases stress, and that the sound of water did the most for health and good feeling."
-  },
-  "Įsižeminimas miške, the Lithuanian forest grounding": {
-    "room": "The Grounding Room",
-    "does": "In a Baltic pine forest, the shore far off and a cuckoo calling: moss and pine needles under you, birch and pine in the air. Then thanks, a quiet minute, and three stone breaths.",
-    "from": "The Lithuanian forest as Stone Breath carries it, where Ada says, \"Forests remember,\" and \"Even when people forget,\" and the old saying \"Ąžuolas miršta stovėdamas\": an oak dies standing.",
-    "values": "endurance, remembrance, kinship with the forest, dignity",
-    "science": "A review of 36 studies (Buxton et al. 2021, PNAS) linked natural sound to less stress and to better heart rate, blood pressure and cortisol."
-  }
+ "Morning Water": {
+  "room": "The Listening Room",
+  "does": "A few quiet minutes wherever you are, on a plane, in a parked car, at the kitchen table, with your own water and a small stone. The stone breath is counted with you, then water, strings and flute to sit in.",
+  "from": "The stone breath, the way it was taught to Tony, from the runner Keh Yazh of Big Mountain and handed down the family.",
+  "values": "calm, gratitude, a good beginning, simplicity",
+  "science": "A review of 36 studies (Buxton et al. 2021, PNAS) found that natural sound eases stress, and that the sound of water did the most for health and good feeling."
+ },
+ "Settle yourself first": {
+  "room": "The Listening Room",
+  "does": "For when stress narrows your eyes and tightens your jaw. You stand tall, widen your view, soften the jaw, and let the counted breath tell your body it is safe to think again.",
+  "from": "The runner on Big Mountain and the stone in his hand. Young runners there were taught to keep the jaw soft and the face calm under pressure, as Stone Breath tells it.",
+  "values": "composure, presence, steadiness, self-respect",
+  "science": "In Balban et al. 2023 (Cell Reports Medicine), five minutes a day of breathing with a long, slow exhale lifted mood more than mindfulness meditation did."
+ },
+ "The Pocket": {
+  "room": "The Listening Room",
+  "does": "Three minutes to relax the mind, the face and the jaw, with three rounds of four in, four hold, six out. Small enough to run on any Tuesday.",
+  "from": "The stone breath comes from Keh Yazh, a Diné runner on Big Mountain, and was handed down the family, as Tony tells it in Stone Breath.",
+  "values": "calm, simplicity, readiness",
+  "science": "In Balban et al. 2023 (Cell Reports Medicine), five minutes a day of breathing with a long, slow exhale lifted mood more than mindfulness meditation did."
+ },
+ "A Word Before You Begin": {
+  "room": "The Listening Room",
+  "does": "A talk to ride with: the first year that went wrong, the way back home, and the small morning habits that carry a life.",
+  "from": "Tony's own road, told to a room of college students, and the habits his grandparents lived by. In his words, \"My grandparents had all of it.\"",
+  "values": "purpose, dignity, beauty, coming home",
+  "science": ""
+ },
+ "Before We Start": {
+  "room": "The Listening Room",
+  "does": "The shortest way in: the stream at first light, one round of the breath, a body scan and thanks. A gentle reminder that your job is not to worry.",
+  "from": "The stone breath of Big Mountain, and the morning thanks Tony's grandmother Masan kept every day for ninety years, as Stone Breath tells it.",
+  "values": "calm, gratitude, presence",
+  "science": "A review of 36 studies (Buxton et al. 2021, PNAS) found that natural sound eases stress, and that the sound of water did the most for health and good feeling."
+ },
+ "Know what you steer by": {
+  "room": "The Listening Room",
+  "does": "Helps you find the one direction that holds when everything else moves. For the week when the ground keeps shifting.",
+  "from": "The Pacific voyagers who crossed ten million square miles of open water by the houses where the stars rise, and the 1976 crossing to Tahiti. The ocean voyagers are among the far messengers Tony's books carry.",
+  "values": "direction, trust in your training, patience, courage",
+  "science": "Green & Brock (2000, Journal of Personality and Social Psychology) describe being carried into a story as attention, imagery and feeling working together, the pull that draws a mind away from its worries."
+ },
+ "What holds in a storm": {
+  "room": "The Listening Room",
+  "does": "For when the wall of sand rolls in. You come away with two guides that fail at different times, so together they never fail at once.",
+  "from": "The salt caravans out of Timbuktu, and the guide who reads the sand by day and the stars by night. The desert crossers are among the far messengers Tony's books carry.",
+  "values": "steadiness, preparation, trust, calm under pressure",
+  "science": "Green & Brock (2000, Journal of Personality and Social Psychology) describe being carried into a story as attention, imagery and feeling working together, the pull that draws a mind away from its worries."
+ },
+ "The Empty Quarter": {
+  "room": "The Listening Room · Meditation, Sound and Breath",
+  "does": "A man alone in the largest sand desert on earth, and the well dry on the fourth day. It trains the one thing to do when fear says run.",
+  "from": "The desert crossers, the far messengers of the sand. In Tony's words, even in the worst storms a far messenger \"can be happy and content.\"",
+  "values": "courage, discipline, calm, endurance",
+  "science": "Green & Brock (2000, Journal of Personality and Social Psychology) describe being carried into a story as attention, imagery and feeling working together, the pull that draws a mind away from its worries."
+ },
+ "The Far Messengers of Time": {
+  "room": "The Listening Room",
+  "does": "By the fire, on what crosses from a grandmother to her great-grandchildren. It reminds you that you carry something worth passing on.",
+  "from": "The keepers of memory in many peoples, among them the Lithuanian book carriers who walked the forests at night with books under their coats. As the old storyteller says in The Council Fire, \"The story is a tool. It goes on for the eons.\"",
+  "values": "remembrance, elders, responsibility, seven generations",
+  "science": "Green & Brock (2000, Journal of Personality and Social Psychology) describe being carried into a story as attention, imagery and feeling working together, the pull that draws a mind away from its worries."
+ },
+ "The Gratitude Meditation": {
+  "room": "The Listening Room",
+  "does": "The full gratitude sitting: the stream, walking feather-light, four rounds of the stone breath, and the eagle watching over you. You finish full, not wanting.",
+  "from": "The morning thanks of Tony's grandmother Masan and the stone breath of Big Mountain. Stone Breath's dawn practice puts it simply: \"Thank two specific things.\"",
+  "values": "gratitude, abundance, beauty, strength",
+  "science": "In Emmons & McCullough 2003 (Journal of Personality and Social Psychology), writing down what you are grateful for lifted wellbeing and mood."
+ },
+ "The Journey of the Stone": {
+  "room": "The Listening Room",
+  "does": "Two minutes with a stone in your hand: its long road from the lava and the river to your palm, and your thanks. A small, steadying pause.",
+  "from": "The river stone of the stone breath, from Big Mountain. As Ona says in Stone Breath, \"The earth does not distinguish. It holds everything.\"",
+  "values": "patience, humility, gratitude, deep time",
+  "science": ""
+ },
+ "The Dry Spring": {
+  "room": "The Listening Room",
+  "does": "For the storm, when the spring you counted on runs dry. It reminds you that you do not make the calm; you retrieve it.",
+  "from": "The messenger at the dry well in The Council Fire and Living as a Far Messenger: the spring is dry, so you sit down and count the breath.",
+  "values": "calm, trust, resilience",
+  "science": ""
+ },
+ "The Abundance Meditation": {
+  "room": "The Listening Room · Meditation, Sound and Breath",
+  "does": "Made for headphones: the stream, the journey of the rock, the eagle, the stone breath counted, then a full minute on your own. It opens the museum of proof in you.",
+  "from": "The museum of proof began as Masan's practice of speaking her survived hardships aloud, as Stone Breath tells it. The stone breath comes from the runners of Big Mountain.",
+  "values": "abundance, confidence, gratitude, enough",
+  "science": "A review of 36 studies (Buxton et al. 2021, PNAS) found that natural sound eases stress, and that the sound of water did the most for health and good feeling."
+ },
+ "Four Movements": {
+  "room": "The Listening Room · Meditation, Sound and Breath",
+  "does": "The Road, The Stone, The Crossing, The Return. Made for driving, working and training, so nothing in it asks you to close your eyes.",
+  "from": "The far messengers' road and the songs that went with them. As the Lithuanian proverb in Stone Breath says, \"Daina neša, kur kojos nebeeina\": the song carries where the feet cannot go.",
+  "values": "steadiness, carrying what matters, focus, joy",
+  "science": ""
+ },
+ "The Morning Journey": {
+  "room": "The Listening Room",
+  "does": "A meditation at breakfast, facing the Peaks: a gratitude inventory, the pebble's long journey, the stone breath counted, and the crossing east. The day gets a direction before anyone else can choose one for you.",
+  "from": "The morning way every people keeps, as Stone Breath says: the Diné facing east at dawn, the Lithuanian greeting the rising sun, the Japanese morning bow.",
+  "values": "gratitude, direction, rhythm, beauty",
+  "science": "In Emmons & McCullough 2003 (Journal of Personality and Social Psychology), writing down what you are grateful for lifted wellbeing and mood."
+ },
+ "The Full Crossing": {
+  "room": "The Listening Room · Meditation, Sound and Breath",
+  "does": "A proven long sitting, kept whole: the crossing, the breath, the eagle, the ancient trail and the museum of proof. For bed, or a morning with room in it.",
+  "from": "The far messengers' long crossings, and the museum of proof began as Masan's practice of speaking her survived hardships aloud, as Stone Breath tells it.",
+  "values": "calm, remembrance, courage, wholeness",
+  "science": "Green & Brock (2000, Journal of Personality and Social Psychology) describe being carried into a story as attention, imagery and feeling working together, the pull that draws a mind away from its worries."
+ },
+ "The Whole Crossing": {
+  "room": "The Listening Room · Meditation, Sound and Breath",
+  "does": "The whole arc in one sitting: gratitude, the pebble, the breath by the creek, the east singing, the crossing and the eagle. For a morning with time to give it.",
+  "from": "Everything the far messengers carried, gathered into one road, with the stone breath of Big Mountain at its heart. In the session's own words, \"You store it in your bones in the quiet days.\"",
+  "values": "patience, gratitude, depth, carrying what matters",
+  "science": "In Emmons & McCullough 2003 (Journal of Personality and Social Psychology), writing down what you are grateful for lifted wellbeing and mood."
+ },
+ "Go running early": {
+  "room": "The Listening Room",
+  "does": "A minute with a grandmother's teaching, to get you out the door while the day is still young.",
+  "from": "The grandmothers of Big Mountain, where Tony was raised. The Lithuanian proverb in Stone Breath agrees: \"Rytas aukso burną turi,\" morning has gold in its mouth.",
+  "values": "discipline, rising early, respect for the day",
+  "science": ""
+ },
+ "You have to be in state": {
+  "room": "The Listening Room",
+  "does": "A minute on settling yourself before anything that matters, so you walk in ready, not rushed.",
+  "from": "Week one, \"Settle yourself first,\" and the runner on Big Mountain who kept his face calm and his breath counted under pressure.",
+  "values": "composure, readiness, self-command",
+  "science": ""
+ },
+ "He knew by his pelvic bone": {
+  "room": "The Listening Room",
+  "does": "Under a minute on knowing your way by what you feel, not only by what you see.",
+  "from": "The Pacific voyagers of week two, \"Know what you steer by,\" who crossed open water by the stars and the sea itself.",
+  "values": "trust, attention, inner direction",
+  "science": ""
+ },
+ "Blindfolded in the hull": {
+  "room": "The Listening Room",
+  "does": "A minute on finding your way when you cannot see: by feel, by training, by what holds.",
+  "from": "The ocean voyagers of week two, \"Know what you steer by,\" and how they learned to read the sea.",
+  "values": "training, trust, patience",
+  "science": ""
+ },
+ "Under sixty beats": {
+  "room": "The Listening Room",
+  "does": "A minute on the breath and a slow, steady heart. A free gift to keep with you.",
+  "from": "The stone breath comes from Keh Yazh, a Diné runner on Big Mountain, and was handed down the family, as Tony tells it in Stone Breath.",
+  "values": "calm, steadiness, simplicity",
+  "science": "In Balban et al. 2023 (Cell Reports Medicine), five minutes a day of breathing with a long, slow exhale lifted mood more than mindfulness meditation did."
+ },
+ "The birds and the cloud": {
+  "room": "The Listening Room",
+  "does": "A minute on reading the small signs around you when the big ones are hidden.",
+  "from": "The Pacific voyagers of \"Know what you steer by,\" who read the birds and the clouds on open water.",
+  "values": "attention, patience, humility",
+  "science": ""
+ },
+ "Panic in the desert": {
+  "room": "The Listening Room",
+  "does": "A minute for the moment fear says run, and what to do instead.",
+  "from": "The desert crossers of \"What holds in a storm\" and \"The Empty Quarter,\" where, in the session's words, \"out there the fear is always wrong.\"",
+  "values": "courage, composure, discipline",
+  "science": ""
+ },
+ "Pick up a pebble, run east": {
+  "room": "The Listening Room",
+  "does": "A minute from the runner to take outside with you: a pebble, the breath, and the road east.",
+  "from": "Keh Yazh of Big Mountain, who ran east every morning with his breath counted and his eyes soft on the horizon, as Stone Breath tells it.",
+  "values": "discipline, rising early, gratitude, strength",
+  "science": ""
+ },
+ "The races were spiritual": {
+  "room": "The Listening Room",
+  "does": "A minute on why the old races trained the mind as much as the legs.",
+  "from": "The runners of Big Mountain in Stone Breath, whose teachings were for the mind as much as the body.",
+  "values": "discipline, humility, respect, endurance",
+  "science": ""
+ },
+ "Look at the positivity": {
+  "room": "The Listening Room",
+  "does": "A minute for the hard hour, to turn your eyes back to what is good and still holding.",
+  "from": "Tony's grandmother, who told him to avoid negative people \"like rotten mutton,\" and the far messengers who stayed content even in the worst storms.",
+  "values": "positivity, resilience, humor",
+  "science": ""
+ },
+ "Before the First Step": {
+  "room": "Listen while you move",
+  "does": "Stand tall, widen your view, soften the jaw, and choose how you want to feel when you come back. Then begin slower than you think you should.",
+  "from": "The runners of Big Mountain, taught to keep the jaw soft and the face calm under pressure, as Stone Breath tells it.",
+  "values": "intention, patience, calm strength",
+  "science": ""
+ },
+ "The Steady Middle": {
+  "room": "Listen while you move",
+  "does": "For the part where the mind starts to talk. The breath keeps moving, never held, while you check the jaw, the shoulders, the hands and the eyes.",
+  "from": "Keh Yazh on the long climbs, who, when fatigue hit, \"softened his eyes to the whole horizon and let his mind go silent,\" as Stone Breath tells it.",
+  "values": "steadiness, ease under effort, focus",
+  "science": ""
+ },
+ "Coming Down": {
+  "room": "Listen while you move",
+  "does": "Finish well: an easy walk, long breaths out, a look around, and thanks for the legs, the lungs and the time you made.",
+  "from": "The old runner's way of rest. Keh Yazh did not run every dawn; he rested, and his running grew stronger in the stillness between, as Stone Breath tells it.",
+  "values": "gratitude, rest, balance",
+  "science": "In Balban et al. 2023 (Cell Reports Medicine), five minutes a day of breathing with a long, slow exhale lifted mood more than mindfulness meditation did."
+ },
+ "Before You Pull Out": {
+  "room": "Listen on the drive",
+  "does": "A minute or two in the parked car, eyes open: easy hands on the wheel, a wide view, and one question, how do I want to arrive?",
+  "from": "The far messenger's teaching, in Tony's words: \"They did not send the fastest runner. They sent the one who could arrive whole.\"",
+  "values": "intention, presence, arriving whole",
+  "science": ""
+ },
+ "The Long Road": {
+  "room": "Listen on the drive",
+  "does": "For the highway and the commute: eyes far and wide, easy hands, a tall back, and a way to come back when the mind has left.",
+  "from": "The far messengers' long roads, and the runner's soft eyes on the whole horizon, as Stone Breath tells it.",
+  "values": "presence, patience, steadiness",
+  "science": ""
+ },
+ "When Traffic Tightens": {
+  "room": "Listen on the drive",
+  "does": "For when someone cuts in or every light is red: loosen the hands one notch, widen your view, and leave more room than you want to.",
+  "from": "Masan's teaching in Stone Breath: \"The answer to someone trying to reduce you is never to argue. The answer is to keep building.\"",
+  "values": "patience, grace, self-command",
+  "science": ""
+ },
+ "Setting the Day Down": {
+  "room": "Listen at rest",
+  "does": "Unwind piece by piece, the face to the feet. Then the day seen from high on the mountain, one thanks, and the pack set down.",
+  "from": "The elders' way of setting a load down. In The Council Fire, after an evening with an elder by the fire, \"the burden they had not known they were carrying was now set down.\"",
+  "values": "rest, gratitude, release",
+  "science": "In a survey of 401 adults (Wood et al. 2009, Journal of Psychosomatic Research), grateful people carried kinder thoughts to bed and slept better."
+ },
+ "The Stone Breath at Night": {
+  "room": "Listen at rest",
+  "does": "The stone in your hand, four slow rounds counted with you, four in, four held, six out, and then the creek in the dark.",
+  "from": "The stone breath comes from Keh Yazh, a Diné runner on Big Mountain, and was handed down the family, as Tony tells it in Stone Breath.",
+  "values": "calm, rest, simplicity",
+  "science": "In Balban et al. 2023 (Cell Reports Medicine), five minutes a day of breathing with a long, slow exhale lifted mood more than mindfulness meditation did."
+ },
+ "Awake in the Night": {
+  "room": "Listen at rest",
+  "does": "For three in the morning: no clock, the weight of the blanket, a long quiet breath out, and thoughts going by like cloud over the peak.",
+  "from": "The mountain carried inside. As Stone Breath says of Tonas far from home, \"He did not need to see them to be steadied by them.\"",
+  "values": "stillness, trust, rest",
+  "science": "In Balban et al. 2023 (Cell Reports Medicine), five minutes a day of breathing with a long, slow exhale lifted mood more than mindfulness meditation did."
+ },
+ "The Journey West": {
+  "room": "Meditation, Sound and Breath",
+  "does": "The whole road, fourteen stations: the teachings, getting into state, the call west, the eagle, the fire and the visit, the hard country, and the return. Everything the road gives you comes back with you.",
+  "from": "The far messengers who crossed the land carrying songs, teachings and know-how, told by Nalu, with Freya guiding the breath. Its first teaching is an old one: thank you before your feet touch the floor; give before you take.",
+  "values": "gratitude, generosity, courage, kinship, carrying what matters",
+  "science": "Green & Brock (2000, Journal of Personality and Social Psychology) describe being carried into a story as attention, imagery and feeling working together, the pull that draws a mind away from its worries."
+ },
+ "The Journey East": {
+  "room": "Meditation, Sound and Breath",
+  "does": "The road toward dawn: the thanks before light, the breath, the call east, strength on the road, and arriving with the rain.",
+  "from": "The far messengers' road east, and the morning way every people keeps; the Lithuanians say morning has gold in its mouth.",
+  "values": "gratitude, a good beginning, strength, renewal",
+  "science": "Green & Brock (2000, Journal of Personality and Social Psychology) describe being carried into a story as attention, imagery and feeling working together, the pull that draws a mind away from its worries."
+ },
+ "The Eagle Journey": {
+  "room": "Meditation, Sound and Breath",
+  "does": "A guided flight from take-off to the summit. Hand drum, rattle and flute, each played alone before they join the wind, lift you up and out of the day.",
+  "from": "The far messenger's road in Tony's journeys, where the eagle keeps watch from high above, carried on the Native drum, rattle and flute.",
+  "values": "perspective, freedom, courage",
+  "science": "Green & Brock (2000, Journal of Personality and Social Psychology) describe being carried into a story as attention, imagery and feeling working together, the pull that draws a mind away from its worries."
+ },
+ "The Eagle Journey, the Long Flight": {
+  "room": "Meditation, Sound and Breath",
+  "does": "The whole flight: the take-off, the long ride on the air, the summit, and the slow circle home.",
+  "from": "The far messenger's road in Tony's journeys, where the eagle keeps watch from high above, carried on the Native drum, rattle and flute.",
+  "values": "perspective, patience, freedom, coming home",
+  "science": "Green & Brock (2000, Journal of Personality and Social Psychology) describe being carried into a story as attention, imagery and feeling working together, the pull that draws a mind away from its worries."
+ },
+ "Grateful for What Is": {
+  "room": "Meditation, Sound and Breath",
+  "does": "Six rounds on the drum with a line to each. You leave knowing that what you care for cares for you back.",
+  "from": "The old daily practice of thanks, as Stone Breath's dawn practice says: \"Thank two specific things.\" The steady drum carries it.",
+  "values": "gratitude, abundance, reciprocity, enough",
+  "science": "In Emmons & McCullough 2003 (Journal of Personality and Social Psychology), writing down what you are grateful for lifted wellbeing and mood."
+ },
+ "The Far Messenger’s Walk": {
+  "room": "Meditation, Sound and Breath",
+  "does": "A hiking meditation: thanks before the first step, the breath counted to your feet, and a mountain stream over stones under the wind in the pines.",
+  "from": "The far messengers who crossed the land on foot, and Keh Yazh, who ran with his \"breath locked to his stride,\" as Stone Breath tells it.",
+  "values": "gratitude, rhythm, endurance, presence",
+  "science": "A review of 36 studies (Buxton et al. 2021, PNAS) found that natural sound eases stress, and that the sound of water did the most for health and good feeling."
+ },
+ "The Stone Breath Walk": {
+  "room": "Meditation, Sound and Breath",
+  "does": "The breath counted to your steps, four in and six out, with a soft hand drum and a river far below. A street, a park or a trail will do.",
+  "from": "The stone breath comes from Keh Yazh, a Diné runner on Big Mountain, and was handed down the family, as Tony tells it in Stone Breath.",
+  "values": "calm, rhythm, simplicity",
+  "science": "In Balban et al. 2023 (Cell Reports Medicine), five minutes a day of breathing with a long, slow exhale lifted mood more than mindfulness meditation did."
+ },
+ "The Forest Walk": {
+  "room": "Meditation, Sound and Breath",
+  "does": "Forest bathing: slow, with nowhere to get to, the senses opened one at a time. A park, or a single tree on your street, will do.",
+  "from": "Shinrin-yoku, the Japanese way of being present in the forest, as Stone Breath carries it, and Ona in Lithuania, who goes to the forest every morning because \"the trees need to know she's still here.\"",
+  "values": "presence, kinship with the land, slowness, wonder",
+  "science": "A review of 36 studies (Buxton et al. 2021, PNAS) linked natural sound to less stress and to better heart rate, blood pressure and cortisol."
+ },
+ "The Walk Home": {
+  "room": "Meditation, Sound and Breath",
+  "does": "An evening walk of thanks, home from work or around the block as the light goes. On the way you count the ones who carried you.",
+  "from": "Tony's chapter \"The Ones Who Carried You\" in Living as a Far Messenger, and the old evening habit, in Stone Breath, of asking: what have I received today?",
+  "values": "gratitude, remembrance, kinship",
+  "science": "In Emmons & McCullough 2003 (Journal of Personality and Social Psychology), writing down what you are grateful for lifted wellbeing and mood."
+ },
+ "A Walk Before the Big Moment": {
+  "room": "Meditation, Sound and Breath",
+  "does": "Five minutes on your feet between one thing and the next: walk the ground until it is ordinary, then the breath counted to your steps.",
+  "from": "The Japanese saying ichigo ichie, one lifetime, one meeting: before any encounter, pause for one breath and know it will never come again, as Stone Breath teaches.",
+  "values": "presence, composure, readiness",
+  "science": "In Balban et al. 2023 (Cell Reports Medicine), five minutes a day of breathing with a long, slow exhale lifted mood more than mindfulness meditation did."
+ },
+ "The Sound Bath": {
+  "room": "Meditation, Sound and Breath",
+  "does": "One long arc of sound: drums, rattle, flute, bowls, gong, chimes, rain stick and ocean drum, each named as it enters, with stone breaths and a message for the day.",
+  "from": "Instruments from many peoples, the Native drum, rattle and flute among them, with the stone breath of Big Mountain and a far messenger's message for the day.",
+  "values": "rest, renewal, presence",
+  "science": ""
+ },
+ "A Sound Bath for Abundance": {
+  "room": "Meditation, Sound and Breath",
+  "does": "Bowls and a warm, steady drum under words of thanks and plenty. For the morning of a big day, or the evening after one.",
+  "from": "Tony's teaching, \"You can keep an abundant mindset,\" and the far messengers, for whom fear and scarcity minds did not exist.",
+  "values": "abundance, gratitude, enough",
+  "science": ""
+ },
+ "The Drum Journey": {
+  "room": "Meditation, Sound and Breath",
+  "does": "The big deep drum, steady, with the hand drum and rattle beside it: a beat to lie down inside, and a clear call back at the end.",
+  "from": "The Native drum and rattle, and the old knowing that the earth has a heartbeat you can fall into rhythm with.",
+  "values": "rhythm, depth, rest, grounding",
+  "science": "In a small study (Fancourt et al. 2016, PLoS ONE), ten weeks of group drumming eased anxiety and depression."
+ },
+ "Embers and Stars": {
+  "room": "Meditation, Sound and Breath",
+  "does": "For the evening: the fire low and far water, the drum thinning to almost nothing, and a message for the day.",
+  "from": "The evening fire, an hour every village knows. As Stone Breath tells it, \"The candles flickered. The children laughed. The old ones told stories.\"",
+  "values": "rest, warmth, stillness",
+  "science": ""
+ },
+ "Rain in the Mountains of Japan": {
+  "room": "Meditation, Sound and Breath",
+  "does": "A mountain river in the Japanese Alps, with bowls, chimes and a far flute, each played alone, and stone breaths between.",
+  "from": "The Japanese ma, the meaningful pause, which Stone Breath braids into its teaching on rest and stillness.",
+  "values": "stillness, spaciousness, presence",
+  "science": "A review of 36 studies (Buxton et al. 2021, PNAS) found that natural sound eases stress, and that the sound of water did the most for health and good feeling."
+ },
+ "High in the Mountains": {
+  "room": "Meditation, Sound and Breath",
+  "does": "A stream in the high country and wind in the pines, the deep drum far below, the flute above it, and room to breathe.",
+  "from": "The mountain carried inside. As Stone Breath says, \"The mountains were not behind him. They were in him.\"",
+  "values": "steadiness, perspective, calm",
+  "science": "A review of 36 studies (Buxton et al. 2021, PNAS) found that natural sound eases stress, and that the sound of water did the most for health and good feeling."
+ },
+ "The California Coast": {
+  "room": "Meditation, Sound and Breath",
+  "does": "Slow waves on a California beach: the ocean drum answers the waves, the hand drum keeps the count, and the breath rides both.",
+  "from": "The ocean voyagers among the far messengers, and the place where, in the Journey West, \"the land runs out and the water begins.\"",
+  "values": "ease, rhythm, openness",
+  "science": "A review of 36 studies (Buxton et al. 2021, PNAS) found that natural sound eases stress, and that the sound of water did the most for health and good feeling."
+ },
+ "The Baltic Shore": {
+  "room": "Meditation, Sound and Breath",
+  "does": "Small waves on the Baltic shore and wind in the pines, with soft drum, rattle and chimes, and a far messenger message for the day.",
+  "from": "Tony's Lithuanian roots and the Baltic of Stone Breath, where Ona says, \"The amber came from the Baltic. The turquoise came from the desert. Now they rest together.\"",
+  "values": "belonging, calm, kinship across peoples",
+  "science": "A review of 36 studies (Buxton et al. 2021, PNAS) found that natural sound eases stress, and that the sound of water did the most for health and good feeling."
+ },
+ "The Stone Breath, Five Rounds": {
+  "room": "Meditation, Sound and Breath",
+  "does": "The simplest door: five rounds counted with the drum, in four, hold four, out six, rest four. The exhale is where the calm lives.",
+  "from": "The stone breath comes from Keh Yazh, a Diné runner on Big Mountain, and was handed down the family, as Tony tells it in Stone Breath.",
+  "values": "calm, simplicity, readiness",
+  "science": "In Balban et al. 2023 (Cell Reports Medicine), five minutes a day of breathing with a long, slow exhale lifted mood more than mindfulness meditation did."
+ },
+ "Museum of Proof with Breathwork Immersion": {
+  "room": "Meditation, Sound and Breath",
+  "does": "Oak Creek Canyon with Austėja: three breaths, the science behind them, and time to walk through your own proof, your elders, your hard seasons, and who you are becoming.",
+  "from": "The museum of proof began as Masan's practice of speaking her survived hardships aloud, as Stone Breath tells it. The third breath is the stone breath of Big Mountain.",
+  "values": "confidence, resilience, gratitude, honor for your elders",
+  "science": "In Balban et al. 2023 (Cell Reports Medicine), five minutes a day of exhale-focused breathing, the sigh among them, lifted mood more than mindfulness meditation did."
+ },
+ "Before the Big Moment": {
+  "room": "Meditation, Sound and Breath",
+  "does": "Six minutes before you walk in, for the board, the race or the stage. Panic, ego and pride are named, and answered with the breath.",
+  "from": "Panic, ego and pride, the old foes on the far messenger's road in Tony's journeys, named so the breath can answer them.",
+  "values": "composure, humility, courage, presence",
+  "science": "In Balban et al. 2023 (Cell Reports Medicine), five minutes a day of breathing with a long, slow exhale lifted mood more than mindfulness meditation did."
+ },
+ "The Long Exhale": {
+  "room": "Meditation, Sound and Breath",
+  "does": "For the end of the day: a small fire, the long breath out, the visit, and the night.",
+  "from": "The fire at dusk where one of your wise ones comes to sit, as in The Council Fire, where a keeper who has sat with an elder \"would sleep better than they had slept in weeks.\"",
+  "values": "rest, elders, release, peace",
+  "science": "In Balban et al. 2023 (Cell Reports Medicine), five minutes a day of breathing with a long, slow exhale lifted mood more than mindfulness meditation did."
+ },
+ "The Push": {
+  "room": "Listen while you move · Meditation, Sound and Breath",
+  "does": "For when five minutes is what you have: one easy minute, a build with a countdown, ninety seconds strong, and a long breath to come down.",
+  "from": "The far messengers' way of carrying what matters at full effort, and the museum of proof began as Masan's practice of speaking her survived hardships aloud, as Stone Breath tells it.",
+  "values": "discipline, courage, follow-through",
+  "science": ""
+ },
+ "The Push · Carry": {
+  "room": "Workouts",
+  "does": "Frame drum, rattle, a carved log drum and a low flute: three pushes and a long steady middle. Every step carries the ones before you, and what matters.",
+  "from": "The far messengers, who carried knowledge, songs and teachings across hard ground and knew that cargo was their purpose.",
+  "values": "carrying what matters, endurance, gratitude for those before you",
+  "science": ""
+ },
+ "The Push · Climb": {
+  "room": "Workouts",
+  "does": "Steel handpan over deep drums: start low on the mountain and climb three times, each one higher. It trains the calm that world class runs on.",
+  "from": "Tony's grandparents' breath, posture and discipline, which he calls, in Living as a Far Messenger, \"Not as comfort — as a performance system.\"",
+  "values": "discipline, calm, world class, growth",
+  "science": ""
+ },
+ "The Push · River": {
+  "room": "Workouts",
+  "does": "Two kalimba lines over a box drum, a shaker and a rolling bass: start like a stream and ease into speed. Water never forces; there is enough.",
+  "from": "The far messengers' abundant mind: in Tony's words, fear and scarcity minds did not exist for them.",
+  "values": "abundance, ease, flow",
+  "science": ""
+ },
+ "The Push, forty-five minutes": {
+  "room": "Workouts",
+  "does": "A journey in five sounds, the river, the steel climb, the long carry, iron and the tide, with four pushes and the river to bring you home.",
+  "from": "The long patience of the old ways. As the Japanese proverb in Stone Breath says, \"Ishi no ue ni mo san nen\": three years upon a rock; what outlasts, wins.",
+  "values": "patience, endurance, steadiness",
+  "science": ""
+ },
+ "The Push, one hour": {
+  "room": "Workouts",
+  "does": "The long road: few words, long stretches where the music runs alone, six sounds, four pushes and two long steady stretches.",
+  "from": "The far messengers' long crossings. Stone Breath's teaching on rest goes with them: \"The rest is part of the work, not the absence of it.\"",
+  "values": "endurance, patience, rest within effort",
+  "science": ""
+ },
+ "The Push · Drum": {
+  "room": "Workouts",
+  "does": "Frame drum, rattle and a low flute over a deep pulse: a walk to begin, three pushes that grow, and the far messenger's words, carry what matters and arrive whole.",
+  "from": "The Native frame drum, rattle and flute, and the far messengers' charge to carry what matters and arrive whole.",
+  "values": "arriving whole, carrying what matters, steadiness",
+  "science": ""
+ },
+ "The Push · Iron": {
+  "room": "Workouts",
+  "does": "Heavy kick, claps and a driving bass for the treadmill, the bike or the rower: three pushes that grow. It trains calm under load.",
+  "from": "Keh Yazh of Big Mountain, who under fatigue \"softened his eyes to the whole horizon and let his mind go silent,\" as Stone Breath tells it.",
+  "values": "calm under load, discipline, strength",
+  "science": ""
+ },
+ "The Push · Tide": {
+  "room": "Workouts",
+  "does": "A rolling pulse of marimba and plucked strings: ease into speed, three pushes that grow, and the rhythm of water. There is enough.",
+  "from": "The abundant mind Tony teaches: \"You can keep an abundant mindset. You can stay calm.\"",
+  "values": "abundance, rhythm, ease",
+  "science": ""
+ },
+ "The Push, thirty-five minutes": {
+  "room": "Workouts",
+  "does": "The long one: it starts on the tide, carries on the drum through a long steady stretch, turns to iron for the last two pushes, and comes home on the water.",
+  "from": "The far messengers' long roads, and Tony's words: \"You can be resilient and ensure that you will be a far messenger.\"",
+  "values": "resilience, endurance, steadiness",
+  "science": ""
+ },
+ "The Push, the last two miles": {
+  "room": "Workouts · Listen while you move",
+  "does": "For the second half of a run, the follow-through: three pushes that grow, short recoveries that keep your feet moving, and coaching on the beat all the way through the finish.",
+  "from": "Keh Yazh's twenty-mile race in Stone Breath: \"He did not look back. He finished strong.\"",
+  "values": "follow-through, courage, finishing strong",
+  "science": ""
+ },
+ "The Push, six minutes": {
+  "room": "Workouts",
+  "does": "One long push: the settle, the groove, the push and the cool-down. Finish strong.",
+  "from": "The runner's way on Big Mountain, where Keh Yazh \"did not train for races. He trained because that was the way,\" as Stone Breath tells it.",
+  "values": "discipline, focus, follow-through",
+  "science": ""
+ },
+ "The Push, five minutes": {
+  "room": "Workouts",
+  "does": "For when five minutes is what you have: one easy minute, a build with a countdown, ninety seconds strong, and a long breath to come down.",
+  "from": "The far messengers' way of carrying what matters at full effort, and the museum of proof began as Masan's practice of speaking her survived hardships aloud, as Stone Breath tells it.",
+  "values": "discipline, courage, follow-through",
+  "science": ""
+ },
+ "The Night Run": {
+  "room": "Workouts · Listen while you move",
+  "does": "A walk and the stone breath, counted on the drum, before the work begins. Then the beat sets your stride, the coach says less as you work harder, and the music carries the push.",
+  "from": "Keh Yazh of Big Mountain, who ran with his breath counted and \"locked to his stride,\" as Stone Breath tells it.",
+  "values": "discipline, rhythm, quiet strength",
+  "science": ""
+ },
+ "Strength and Intervals": {
+  "room": "Workouts · Listen while you move",
+  "does": "For the gym or the garage: a warm-up, six rounds of two minutes' work and one of rest, a short finisher, and a long breath out. The coaching comes in the rests.",
+  "from": "Stone Breath's teaching on rest, braided from the Japanese seijaku, the Lithuanian fallow field and the Diné runner: \"Rest is not the reward for the work. It is the root of it.\"",
+  "values": "strength, rest as part of the work, discipline",
+  "science": ""
+ },
+ "The Long Carry": {
+  "room": "Workouts · Listen while you move",
+  "does": "Forty-five steady minutes with few words: the gratitude footfall, the Headlamp Circle, two short surges, and long stretches where the music runs alone.",
+  "from": "The Headlamp Circle of Stone Breath, drawn from Masan's teaching, the Lithuanian talka and the Japanese ba: the people who would show up for you at mile 95.",
+  "values": "gratitude, belonging, endurance, the circle holds",
+  "science": ""
+ },
+ "The Crossing": {
+  "room": "Workouts · Heal the Healer",
+  "does": "A coached half hour for a run, a walk or the weights, over a running drum: a walking warm-up with the stone breath, the museum of proof room by room, four hard minutes, and a cool-down that is only for you. All day you held the room; here you only move, breathe and listen.",
+  "from": "The far messenger's crossing, in Tony's teaching: \"They did not send the fastest runner. They sent the one who could arrive whole.\" The museum of proof began as Masan's practice of speaking her survived hardships aloud, as Stone Breath tells it.",
+  "values": "arriving whole, resilience, self-care, discipline",
+  "science": ""
+ },
+ "Out the Door": {
+  "room": "Workouts · Listen while you move",
+  "does": "The starter, for the days when starting is the whole task: the door words and three breaths, a walk, then an easy run or a strong walk, and one short lift if you want it.",
+  "from": "A Japanese teaching, as Stone Breath gives it: \"How you do the small thing is how you do everything.\"",
+  "values": "starting, small things done well, self-respect",
+  "science": ""
+ },
+ "The Crossing, in a woman's voice": {
+  "room": "Workouts",
+  "does": "The same coached crossing, in a gentle voice: a walking warm-up with the stone breath, the museum of proof, four hard minutes, and a cool-down that is only for you.",
+  "from": "The far messenger's crossing, in Tony's teaching: \"They did not send the fastest runner. They sent the one who could arrive whole.\" The museum of proof began as Masan's practice of speaking her survived hardships aloud, as Stone Breath tells it.",
+  "values": "arriving whole, resilience, self-care, discipline",
+  "science": ""
+ },
+ "The Push · Carry, music only": {
+  "room": "Workouts",
+  "does": "The Carry with no voice: frame drum, rattle, log drum and flute, three pushes and a long steady middle. Only the music and your own thoughts.",
+  "from": "The far messengers, who carried knowledge, songs and teachings across hard ground and knew that cargo was their purpose.",
+  "values": "carrying what matters, endurance, gratitude for those before you",
+  "science": ""
+ },
+ "The Push · Climb, music only": {
+  "room": "Workouts",
+  "does": "The Climb with no voice: steel handpan over deep drums, three climbs, each one higher.",
+  "from": "Tony's grandparents' breath, posture and discipline, which he calls, in Living as a Far Messenger, \"Not as comfort — as a performance system.\"",
+  "values": "discipline, calm, world class, growth",
+  "science": ""
+ },
+ "The Push · River, music only": {
+  "room": "Workouts",
+  "does": "The River with no voice: two kalimbas, a box drum and a rolling bass, three pushes that grow.",
+  "from": "The far messengers' abundant mind: in Tony's words, fear and scarcity minds did not exist for them.",
+  "values": "abundance, ease, flow",
+  "science": ""
+ },
+ "The Push, music only, forty-five minutes": {
+  "room": "Workouts",
+  "does": "The forty-five with no voice: five sounds and four pushes, river to river.",
+  "from": "The long patience of the old ways. As the Japanese proverb in Stone Breath says, \"Ishi no ue ni mo san nen\": three years upon a rock; what outlasts, wins.",
+  "values": "patience, endurance, steadiness",
+  "science": ""
+ },
+ "The Push, music only, one hour": {
+  "room": "Workouts",
+  "does": "The hour with no voice: six sounds, four pushes and two long steady stretches.",
+  "from": "The far messengers' long crossings. Stone Breath's teaching on rest goes with them: \"The rest is part of the work, not the absence of it.\"",
+  "values": "endurance, patience, rest within effort",
+  "science": ""
+ },
+ "The Push · Drum, music only": {
+  "room": "Workouts",
+  "does": "The Drum Push with no voice: frame drum, rattle and flute, three pushes that grow.",
+  "from": "The Native frame drum, rattle and flute, and the far messengers' charge to carry what matters and arrive whole.",
+  "values": "arriving whole, carrying what matters, steadiness",
+  "science": ""
+ },
+ "The Push · Iron, music only": {
+  "room": "Workouts",
+  "does": "The Iron Push with no voice: heavy kick and a driving bass, three pushes that grow.",
+  "from": "Keh Yazh of Big Mountain, who under fatigue \"softened his eyes to the whole horizon and let his mind go silent,\" as Stone Breath tells it.",
+  "values": "calm under load, discipline, strength",
+  "science": ""
+ },
+ "The Push · Tide, music only": {
+  "room": "Workouts",
+  "does": "The Tide Push with no voice: marimba and a rolling bass, three pushes that grow.",
+  "from": "The abundant mind Tony teaches: \"You can keep an abundant mindset. You can stay calm.\"",
+  "values": "abundance, rhythm, ease",
+  "science": ""
+ },
+ "The Push, music only, thirty-five minutes": {
+  "room": "Workouts",
+  "does": "The long one with no voice: tide, drum, iron and the tide again, with four pushes.",
+  "from": "The far messengers' long roads, and Tony's words: \"You can be resilient and ensure that you will be a far messenger.\"",
+  "values": "resilience, endurance, steadiness",
+  "science": ""
+ },
+ "The Push, music only, the last two miles": {
+  "room": "Workouts",
+  "does": "Three pushes that grow, with short recoveries and the beat all the way through the finish, and no voice.",
+  "from": "Keh Yazh's twenty-mile race in Stone Breath: \"He did not look back. He finished strong.\"",
+  "values": "follow-through, courage, finishing strong",
+  "science": ""
+ },
+ "The Push, music only, six minutes": {
+  "room": "Workouts",
+  "does": "One long push in six minutes of music, no voice.",
+  "from": "The runner's way on Big Mountain, where Keh Yazh \"did not train for races. He trained because that was the way,\" as Stone Breath tells it.",
+  "values": "discipline, focus, follow-through",
+  "science": ""
+ },
+ "The Push, music only, fifteen minutes": {
+  "room": "Workouts",
+  "does": "The whole fifteen-minute Push in the music alone: the settle, the groove, the pushes and the cool-down.",
+  "from": "The far messengers' steady way across hard ground, and Tony's words: \"You can stay healthy and fit.\"",
+  "values": "steadiness, health, follow-through",
+  "science": ""
+ },
+ "Peak State": {
+  "room": "Heal the Healer",
+  "does": "For the hour before the sun, standing and facing east before the phone: the stone breath, thanks before anything is asked, three hard things you have already carried, and one intention said aloud. You are not starting the day. You are entering state.",
+  "from": "A grandmother's instruction in Stone Breath: \"The dawn is walking the land. Don't let it find you asleep.\" Its dawn practice is one every people keeps: the Diné facing east at dawn, the Lithuanian greeting the rising sun, the Japanese morning bow.",
+  "values": "discipline, gratitude, intention, honor",
+  "science": "In Balban et al. 2023 (Cell Reports Medicine), five minutes a day of breathing with a long, slow exhale lifted mood more than mindfulness meditation did."
+ },
+ "Refocus": {
+  "room": "Heal the Healer",
+  "does": "Nothing is wrong; attention leaks in the long middle of a day, so you gather it back: three breaths with the stone, a loosened face and shoulders, and one question, does this feed my mountain, or my foothills?",
+  "from": "The three-breath reset of the Japanese samurai tradition, as Stone Breath carries it: \"It doesn't make you calm. It makes you ready.\"",
+  "values": "focus, readiness, priorities",
+  "science": ""
+ },
+ "Mile 95": {
+  "room": "Heal the Healer",
+  "does": "For late afternoon, when you are tired but not broken: the daily touch of the stone, one exhibit from your museum of proof, and a choice about how you will walk through your own door tonight.",
+  "from": "The five headlamps at mile 95 in Stone Breath, the ones who fall in beside you in the dark, and its teaching on rest: \"Rest is not the reward for the work. It is the root of it.\"",
+  "values": "resilience, belonging, rest, self-respect",
+  "science": "The Brigham Young loneliness study (Holt-Lunstad, Smith & Layton 2010, PLoS Medicine) found that people with strong social ties live longer."
+ },
+ "Summit": {
+  "room": "Heal the Healer",
+  "does": "Before a talk, a hard meeting, a hearing or a shift, standing still in a hallway or a parked car: five rounds of the stone breath, one room you have already carried, your first sentence chosen, and the words at the door.",
+  "from": "The Japanese saying ichigo ichie, one lifetime, one meeting, as Stone Breath carries it: \"This meeting will never come again.\"",
+  "values": "presence, composure, courage, wholeness",
+  "science": "In Balban et al. 2023 (Cell Reports Medicine), five minutes a day of breathing with a long, slow exhale lifted mood more than mindfulness meditation did."
+ },
+ "Basecamp": {
+  "room": "Heal the Healer",
+  "does": "For night, where you are fed and set down what is not yours to carry: three questions that clear the day, the faces of the ones who carried you, long silences, and then sleep.",
+  "from": "The three questions of Stone Breath, from the Japanese Naikan and the Lithuanian daily reckoning, and the Lithuanian fallow field: tonight you are the field left fallow.",
+  "values": "rest, release, gratitude, enough",
+  "science": "In a survey of 401 adults (Wood et al. 2009, Journal of Psychosomatic Research), grateful people carried kinder thoughts to bed and slept better."
+ },
+ "The Living Memory": {
+  "room": "Games and fireside stories",
+  "does": "A short story of the families who carried a people's whole history in the trained mind. A reminder of how much a memory can hold.",
+  "from": "One of the teaching stories from the Eight Weeks, told to be passed on. As the old storyteller says in The Council Fire, \"If the story is right, the medicine is carried.\"",
+  "values": "remembrance, elders, responsibility",
+  "science": "Green & Brock (2000, Journal of Personality and Social Psychology) describe being carried into a story as attention, imagery and feeling working together, the pull that draws a mind away from its worries."
+ },
+ "The Runner on Big Mountain": {
+  "room": "Games and fireside stories",
+  "does": "By the fire: a great-grandfather, a river stone, and a twenty-mile race.",
+  "from": "Big Mountain, where Tony was raised, and the runner Keh Yazh, whose story Stone Breath tells, and whose stone became the stone breath.",
+  "values": "discipline, family, endurance, humility",
+  "science": "Green & Brock (2000, Journal of Personality and Social Psychology) describe being carried into a story as attention, imagery and feeling working together, the pull that draws a mind away from its worries."
+ },
+ "The Star Houses": {
+  "room": "Games and fireside stories",
+  "does": "By the fire: Mau, a voyaging canoe, and 2,500 miles of open ocean.",
+  "from": "One of the Eight Weeks teaching stories, from the Pacific voyagers among the far messengers, who knew the houses where the stars rise.",
+  "values": "trust, mastery, patience, direction",
+  "science": "Green & Brock (2000, Journal of Personality and Social Psychology) describe being carried into a story as attention, imagery and feeling working together, the pull that draws a mind away from its worries."
+ },
+ "The Book Carriers": {
+  "room": "Games and fireside stories",
+  "does": "By the fire: forty years of books carried through the forest at night, so a people would keep its own words.",
+  "from": "The Lithuanian knygnešiai, as Stone Breath tells it: \"a book in your own language is not paper and ink. It is a declaration that your people still exist.\"",
+  "values": "courage, remembrance, faithfulness, love of a people",
+  "science": "Green & Brock (2000, Journal of Personality and Social Psychology) describe being carried into a story as attention, imagery and feeling working together, the pull that draws a mind away from its worries."
+ },
+ "Ona’s Kitchen": {
+  "room": "Games and fireside stories",
+  "does": "For the end of a long day: a tired man is fed before he is asked anything, and nothing goes wrong in it. Lie back and let it go by.",
+  "from": "From Stone Breath and its Lithuanian village, told the way the elders told evening stories, which Tony says help people \"relax and feel grounded again.\"",
+  "values": "hospitality, rest, being cared for",
+  "science": "Green & Brock (2000, Journal of Personality and Social Psychology) describe being carried into a story as attention, imagery and feeling working together, the pull that draws a mind away from its worries."
+ },
+ "The Still Night": {
+  "room": "Games and fireside stories",
+  "does": "A boat, four people, and a night when the wind stopped and nobody minded. For winding down.",
+  "from": "From The Far Messengers and its ocean voyagers. Far messengers, Tony says, \"did have some downtime,\" and this is one of those nights.",
+  "values": "rest, patience, contentment",
+  "science": "Green & Brock (2000, Journal of Personality and Social Psychology) describe being carried into a story as attention, imagery and feeling working together, the pull that draws a mind away from its worries."
+ },
+ "The Solstice Hill": {
+  "room": "Games and fireside stories",
+  "does": "A song that takes three people, a fire on a hill, and a stranger handed a crown.",
+  "from": "From The Council Fire, told the way a grandmother tells a story: \"No one had ever outlawed a grandmother’s story and won.\"",
+  "values": "welcome, belonging, community, joy",
+  "science": "Social safety theory (Slavich 2020, Annual Review of Clinical Psychology) holds that we are built for safe, friendly bonds, and that being alone or shut out is among the strongest drivers of stress."
+ },
+ "Onos virtuvė": {
+  "room": "Games and fireside stories",
+  "does": "Ona's Kitchen in Lithuanian: a tired traveler comes to old Ona's kitchen at the forest's edge, is fed before he is asked anything, and finds a small chest of a grandfather's letters.",
+  "from": "From Stone Breath, told in Lithuanian, the language of Ona and of Tony's Lithuanian roots.",
+  "values": "hospitality, roots, being cared for",
+  "science": "Green & Brock (2000, Journal of Personality and Social Psychology) describe being carried into a story as attention, imagery and feeling working together, the pull that draws a mind away from its worries."
+ },
+ "Saulėgrįžos kalva": {
+  "room": "Games and fireside stories",
+  "does": "The Solstice Hill in Lithuanian: Ugnė teaches the girls an old three-voice song, and on the longest day the whole town climbs to the fire, where there is room for a stranger too.",
+  "from": "From The Council Fire, told in Lithuanian. As the Lithuanian proverb in Stone Breath says, \"Daina – tai sielos šaknys\": a song is the root of the soul.",
+  "values": "welcome, song, community",
+  "science": "Social safety theory (Slavich 2020, Annual Review of Clinical Psychology) holds that we are built for safe, friendly bonds, and that being alone or shut out is among the strongest drivers of stress."
+ },
+ "凪の夜": {
+  "room": "Games and fireside stories",
+  "does": "The Still Night in Japanese: on a boat crossing the Pacific with four aboard, the wind stops, and nobody minds.",
+  "from": "From The Far Messengers, told in Japanese, the language of a country Tony writes in Stone Breath that he has studied \"since I was a boy.\"",
+  "values": "rest, contentment, patience",
+  "science": "Green & Brock (2000, Journal of Personality and Social Psychology) describe being carried into a story as attention, imagery and feeling working together, the pull that draws a mind away from its worries."
+ },
+ "夏至の丘": {
+  "room": "Games and fireside stories",
+  "does": "The Solstice Hill in Japanese: a town gathered round a fire on the hill on the longest day, a song that needs three voices, and a young stranger who climbs the hill before dawn.",
+  "from": "From The Council Fire, told in Japanese, in the spirit of the Japanese ba, the shared space whose quality, Stone Breath says, \"depends on the energy each person brings.\"",
+  "values": "welcome, community, shared space",
+  "science": "Social safety theory (Slavich 2020, Annual Review of Clinical Psychology) holds that we are built for safe, friendly bonds, and that being alone or shut out is among the strongest drivers of stress."
+ },
+ "The Elders’ Table": {
+  "room": "Games and fireside stories",
+  "does": "Native 10 with elders of three peoples: a Diné grandmother, Ona of Lithuania and a samurai of Japan. They tease you, and they lift you up after; the laughter is part of the healing.",
+  "from": "Native 10, a game for elders and family. In Tony's words, the healing is in being around elders, hearing the banter and the jokes, and feeling a bit of pressure.",
+  "values": "humor, elders, kinship, poise under pressure",
+  "science": ""
+ },
+ "Koi-Koi": {
+  "room": "Games and fireside stories",
+  "does": "The Japanese flower cards: make a set, then decide, stop and score, or call koi-koi and play on. Nerve and judgment, practiced with a light heart.",
+  "from": "One of the games a far messenger might play on a winter eve or a summer gathering, in Tony's words a time to \"banter and joke with others.\"",
+  "values": "poise, judgment, play, humor",
+  "science": ""
+ },
+ "Vakaronė": {
+  "room": "Games and fireside stories",
+  "does": "A Lithuanian family evening: the ring goes round, old riddles are put to the table, and the loser pays a forfeit.",
+  "from": "The village evenings of Lithuania, and Tony's word that these games \"were created over the centuries so a family can come together joke around tease each other.\"",
+  "values": "family, laughter, wit, belonging",
+  "science": ""
+ },
+ "The Crossing (game)": {
+  "room": "Games and fireside stories",
+  "does": "A five-minute game that follows \"A Crossing to Play\" in The Council Fire, and ends at the fire.",
+  "from": "The games far messengers played when they rested, in Tony's words to \"teach and show and test some of the skill sets\" of the desert crossers and the ocean voyagers.",
+  "values": "skill, composure, play",
+  "science": ""
+ },
+ "Open Water": {
+  "room": "Games and fireside stories",
+  "does": "A star and ocean navigation game in six scenes, from The Far Messengers. You learn a little of how the voyagers read the sea and the sky.",
+  "from": "The ocean voyagers of The Far Messengers, whose chants, as Hanohano says there, are \"instructions with a story wrapped around them so the instructions survive the trip.\"",
+  "values": "skill, curiosity, patience, direction",
+  "science": ""
+ },
+ "By the Fire": {
+  "room": "Games and fireside stories",
+  "does": "A real flame, the sound of the fire, soft music, four stories and three bedtime stories. A cold winter evening in the mountains, the hogan warm, and nowhere to be.",
+  "from": "The winter evenings Tony grew up with, \"Raised listening to ancient stories by small flicker of lamp light,\" when the elders told the stories.",
+  "values": "warmth, elders, rest, belonging",
+  "science": "Green & Brock (2000, Journal of Personality and Social Psychology) describe being carried into a story as attention, imagery and feeling working together, the pull that draws a mind away from its worries."
+ },
+ "Where Your Feet Are": {
+  "room": "The Grounding Room",
+  "does": "Brings you back to the earth wherever you are: shoes off if you can, hands on the ground, every sense awake. Then thanks, a quiet minute for your own, and three stone breaths to close.",
+  "from": "Old knowledge every people has carried: give thanks to the place you stand, to the ones who lived there long before us, and the messengers who crossed this land with a song, the knowledge of planting, the healing arts and the knowledge of the stars.",
+  "values": "gratitude to the land, respect for those before us, presence, kinship",
+  "science": "In Stobbe et al. 2022 (Scientific Reports), six minutes of birdsong lowered anxiety in 295 adults."
+ },
+ "The Drum and the Land": {
+  "room": "The Grounding Room",
+  "does": "A steady frame drum that slows as you settle, the rattle at each turn, the flute's long phrases, and wind, water and birds. Then thanks, quiet for your own, and five stone breaths, with the drum the last thing you hear.",
+  "from": "The earth's heartbeat and the old way of thanks to the land, to the ones who lived there long before us, and the messengers who crossed this land with a song, the knowledge of planting, the healing arts and the knowledge of the stars, carried on the Native drum, rattle and flute.",
+  "values": "rhythm, gratitude to the land, patience, grounding",
+  "science": "A review of 36 studies (Buxton et al. 2021, PNAS) linked natural sound to less stress and to better heart rate, blood pressure and cortisol.",
+  "opens": "Opens with grounding and thanks to the land."
+ },
+ "Shinrin-yoku, the Japanese forest grounding": {
+  "room": "The Grounding Room",
+  "does": "By a mountain river in Japan: the ground under your feet, water over the stones, the forest air let in slowly. Then thanks, a quiet minute, and three stone breaths.",
+  "from": "Shinrin-yoku, the Japanese way of being present in the forest, as Austėja teaches it in Stone Breath: \"Breathe. Let the forest breathe with you.\"",
+  "values": "presence, stillness, kinship with the forest, gratitude",
+  "science": "A review of 36 studies (Buxton et al. 2021, PNAS) found that natural sound eases stress, and that the sound of water did the most for health and good feeling."
+ },
+ "Įsižeminimas miške, the Lithuanian forest grounding": {
+  "room": "The Grounding Room",
+  "does": "In a Baltic pine forest, the shore far off and a cuckoo calling: moss and pine needles under you, birch and pine in the air. Then thanks, a quiet minute, and three stone breaths.",
+  "from": "The Lithuanian forest as Stone Breath carries it, where Ada says, \"Forests remember,\" and \"Even when people forget,\" and the old saying \"Ąžuolas miršta stovėdamas\": an oak dies standing.",
+  "values": "endurance, remembrance, kinship with the forest, dignity",
+  "science": "A review of 36 studies (Buxton et al. 2021, PNAS) linked natural sound to less stress and to better heart rate, blood pressure and cortisol."
+ }
 }
