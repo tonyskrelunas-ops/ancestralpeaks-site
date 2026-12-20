@@ -2,6 +2,17 @@
  "about": "THE FEATURED ROOM (test, 12/19/2026). Every two days one room opens to everyone. Dates are Arizona days, start and end both included; it switches itself at midnight Arizona. Tony: \"a featured room every two days\", \"there's stuff in the back that I really really like\". The back of the house first. Through Jan 31 the back of the house leads: Heal the Healer, the Listening Room, the games and the stories, with the Elders' Table, the films, the Song Room and the Grounding Room mixed in.",
  "rooms": [
   {
+   "id": "2026-12-20-song-room",
+   "start": "2026-12-20",
+   "end": "2026-12-20",
+   "room": "The Song Room",
+   "href": "/songs/",
+   "test": "/next/r/songs/",
+   "img": "/media/art/jp-cherry-720.jpg",
+   "line": "Old songs of Japan and Lithuania to sing and breathe, for the solstice.",
+   "head": "The Song Room is open"
+  },
+  {
    "id": "2026-12-21-game-room",
    "start": "2026-12-21",
    "end": "2026-12-22",
