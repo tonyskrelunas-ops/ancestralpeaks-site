@@ -167,8 +167,8 @@
 .wa-tile[aria-pressed="true"]{border-color:#D1A63C;box-shadow:0 0 0 1px #D1A63C inset}
 .wa-tile svg{width:48px;height:48px;padding:5.5px;border-radius:14px;box-sizing:border-box;color:#D1A63C;background:#2a221a;border:1px solid rgba(209,166,60,.5);position:relative;margin:-30px 0 0 12px;box-shadow:0 6px 16px -6px rgba(0,0,0,.7)}
 .wa-tile{padding:0 0 14px!important;overflow:hidden;gap:6px!important}
-.wa-tile .ph{display:block;width:100%;aspect-ratio:4/3;overflow:hidden;background:#2a221a}
-.wa-tile .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.wa-tile .ph{display:block;width:100%;aspect-ratio:16/10;overflow:hidden;background:#F1E6D0;border-bottom:1px solid rgba(209,166,60,.45)}   /* 12/19 Tony: "No i dont want pics", "Lets create art like in council fire and stone breath", "I have files and files of art": his Stone Breath chapter engravings, on the book's cream */
+.wa-tile .ph img{width:100%;height:100%;object-fit:contain;display:block;padding:6px 8px 4px;box-sizing:border-box}
 .wa-tile b,.wa-tile>span:not(.ph){padding:0 14px}
 .wa-tile b{font-family:var(--display);font-weight:800;font-size:1.2rem;line-height:1.08}
 .wa-tile span{font-size:.86rem;color:rgba(255,255,255,.7)}
@@ -561,7 +561,7 @@
   cards.sort(function(a,b){ return (b.door-a.door)||(a.min-b.min); });
   // the old sections' headings, bands and lines step aside (the cards themselves are moved below)
   [].forEach.call(main.querySelectorAll('h2[id], .wk-band, .wk-sub, .wk-none'),function(e){ e.classList.add('wa-hide'); });
-  var A=[{id:'short',name:'Short',sub:'15 minutes or less',ph:'push-5'},{id:'long',name:'Long',sub:'30 minutes to an hour',ph:'long-carry'},{id:'strength',name:'Strength and Intervals',sub:'The gym, the garage, the hard rounds',ph:'strength-intervals-b'},{id:'music',name:'Music only',sub:'No voice, just the beat',ph:'push-drum'}];   // 12/19 Tony: "Lets add some art work that shares whats inside that area"
+  var A=[{id:'short',name:'Short',sub:'15 minutes or less',ph:'short-dawn_peaks'},{id:'long',name:'Long',sub:'30 minutes to an hour',ph:'long-runner_ridge'},{id:'strength',name:'Strength and Intervals',sub:'The gym, the garage, the hard rounds',ph:'strength-cairn'},{id:'music',name:'Music only',sub:'No voice, just the beat',ph:'music-three_fires'}];   // 12/19 Tony: "Lets add some art work that shares whats inside that area"
   var hour=new Date().getHours(), pick=hour<11?/Out the Door/:(hour<17?/The Push · Drum$/:/The Night Run/);
   var now=cards.filter(function(c){ return !c.music&&pick.test(c.t); })[0];
   var box=document.createElement('div'); box.className='wa';
@@ -569,7 +569,7 @@
    +'<div class="wa-two"><button type="button" class="wa-now" id="waNow"><span class="pl"><svg viewBox="0 0 24 24"><path d="M7 4.8v14.4L18.8 12z"/></svg></span><span class="k">Just press play</span><b>'+(now?now.t:'')+'</b><span>'+(hour<11?'For this morning':hour<17?'For the middle of the day':'For this evening')+'</span></button>'
    +'<button type="button" class="wa-now" id="waNew"><span class="pl"><svg viewBox="0 0 24 24"><path d="M7 4.8v14.4L18.8 12z"/></svg></span><span class="k">New this week</span><b>The Push · Intervals</b><span>30 min · arrives Monday</span></button></div>'
    +'<div class="wa-tiles">'+A.map(function(a){ var n=cards.filter(function(c){ return a.id==='music'?c.music:(c.area===a.id&&!c.music); }).length;
-      return '<button type="button" class="wa-tile" data-a="'+a.id+'" aria-pressed="false"><span class="ph"><img src="/workouts/img/sym/'+a.ph+'-720.jpg" alt="" loading="lazy" decoding="async"></span>'+SVG(IC[a.id])+'<b>'+a.name+'</b><span>'+a.sub+'</span><span class="ct">'+n+(n===1?' workout':' workouts')+'</span></button>'; }).join('')+'</div>';
+      return '<button type="button" class="wa-tile" data-a="'+a.id+'" aria-pressed="false"><span class="ph"><img src="/workouts/img/art/'+a.ph+'-720.jpg" alt="" loading="lazy" decoding="async"></span>'+SVG(IC[a.id])+'<b>'+a.name+'</b><span>'+a.sub+'</span><span class="ct">'+n+(n===1?' workout':' workouts')+'</span></button>'; }).join('')+'</div>';
   var anchor=main.querySelector('.pk-host')||main.firstChild; main.insertBefore(box, anchor?anchor.nextSibling:null);
   var areas={}; A.forEach(function(a){ var d=document.createElement('section'); d.className='wa-area'; d.id='wa-'+a.id; d.hidden=true; d.innerHTML='<h2>'+a.name+'</h2><p class="wa-sub">'+a.sub+'</p>'; areas[a.id]=d; });
   var note=main.querySelector('.wk-note'); A.forEach(function(a){ main.insertBefore(areas[a.id], note||null); });
