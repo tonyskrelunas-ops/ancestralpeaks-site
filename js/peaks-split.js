@@ -1,7 +1,8 @@
 /* Ancestral Peaks: what each place opens in a room (12/21/2026). LIVE on Tony's word, 12/21/2026.
    Tony: "1/3 only for my gifts.. 1/4 for signups", "That applies to everything", "Paid is all open", "Every room".
    - a member (paid, his family, the investors' month): everything
-   - his gift (plan Third: the three-month and friend links): about a third
+   - his gift (plan Third: the three-month and friend links): about a third; a half pass (plan Half, the early ones): a half
+   - his kids and those he gifted everything (owner links, Guest): everything
    - a free sign-up, a visitor before the sign-up, or a book's reader (the Immersive Editions are separate): about a quarter
    The open pieces are spread across the room's sections, first pieces first; the rest stay on the page, marked for members.
    Rooms of recordings (.sg-card): load this BEFORE the room's player. A reading room: <main data-split="sections"> (by its h2 parts;
@@ -14,7 +15,8 @@
   function tier() {
     var m = get('ap.member');
     if (m && m.s) {
-      if (m.plan === 'Third' || m.plan === 'Half') return 'gift';
+      if (m.plan === 'Half') return 'half';                            // 12/21 (Tony): those he gifted a half keep a half
+      if (m.plan === 'Third') return 'gift';
       // a book's Immersive Edition is bought and gifted on its own (Tony: "completely separate"): in the rooms, a book reader is a sign-up
       if (/edition|reader/i.test(String(m.plan || ''))) return 'free';
       return 'paid';                                                    // members, his family, the investors' month (Guest), his owner links
@@ -25,6 +27,7 @@
   function allowed(n, t) {
     if (t === 'paid') return n;
     var q = Math.max(1, Math.floor(n / 4)), third = Math.min(n, Math.max(q + (n > 1 ? 1 : 0), Math.ceil(n / 3)));
+    if (t === 'half') return Math.min(n, Math.max(third + (n > 2 ? 1 : 0), Math.round(n / 2)));
     return t === 'gift' ? third : q;
   }
   // first piece of each section, then the second of each, and so on
