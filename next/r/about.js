@@ -21,6 +21,7 @@
       var d = document.createElement('details'); d.className = 'ap-about';
       d.innerHTML = '<summary>About this</summary>'
         + (a.does ? '<b>What it can do for you</b><p>' + esc(a.does) + '</p>' : '')
+        + (a.use ? '<b>How to use it</b><p>' + esc(a.use) + '</p>' : '')
         + (a.from ? '<b>Where this knowledge comes from</b><p>' + esc(a.from) + '</p>' : '')
         + (a.values ? '<b>The values it carries</b><p>' + esc(a.values) + '</p>' : '')
         + (a.opens ? '<p>' + esc(a.opens) + '</p>' : '')

@@ -291,35 +291,40 @@
   "does": "A hiking meditation: thanks before the first step, the breath counted to your feet, and a mountain stream over stones under the wind in the pines.",
   "from": "The far messengers who crossed the land on foot, and Keh Yazh, who ran with his \"breath locked to his stride,\" as Stone Breath tells it.",
   "values": "gratitude, rhythm, endurance, presence",
-  "science": "A review of 36 studies (Buxton et al. 2021, PNAS) found that natural sound eases stress, and that the sound of water did the most for health and good feeling."
+  "science": "A review of 36 studies (Buxton et al. 2021, PNAS) found that natural sound eases stress, and that the sound of water did the most for health and good feeling.",
+  "use": "Take this outside. Find a place with plants under your feet, a trail, a forest, a shore or a stream, even grass in a park. Indoors works too, but outside comes first."
  },
  "The Stone Breath Walk": {
   "room": "Meditation, Sound and Breath",
   "does": "The breath counted to your steps, four in and six out, with a soft hand drum and a river far below. A street, a park or a trail will do.",
   "from": "The stone breath comes from Keh Yazh, a Diné runner on Big Mountain, and was handed down the family, as Tony tells it in Stone Breath.",
   "values": "calm, rhythm, simplicity",
-  "science": "In Balban et al. 2023 (Cell Reports Medicine), five minutes a day of breathing with a long, slow exhale lifted mood more than mindfulness meditation did."
+  "science": "In Balban et al. 2023 (Cell Reports Medicine), five minutes a day of breathing with a long, slow exhale lifted mood more than mindfulness meditation did.",
+  "use": "Take this outside. Find a place with plants under your feet, a trail, a forest, a shore or a stream, even grass in a park. Indoors works too, but outside comes first."
  },
  "The Forest Walk": {
   "room": "Meditation, Sound and Breath",
   "does": "Forest bathing: slow, with nowhere to get to, the senses opened one at a time. A park, or a single tree on your street, will do.",
   "from": "Shinrin-yoku, the Japanese way of being present in the forest, as Stone Breath carries it, and Ona in Lithuania, who goes to the forest every morning because \"the trees need to know she's still here.\"",
   "values": "presence, kinship with the land, slowness, wonder",
-  "science": "A review of 36 studies (Buxton et al. 2021, PNAS) linked natural sound to less stress and to better heart rate, blood pressure and cortisol."
+  "science": "A review of 36 studies (Buxton et al. 2021, PNAS) linked natural sound to less stress and to better heart rate, blood pressure and cortisol.",
+  "use": "Take this outside. Find a place with plants under your feet, a trail, a forest, a shore or a stream, even grass in a park. Indoors works too, but outside comes first."
  },
  "The Walk Home": {
   "room": "Meditation, Sound and Breath",
   "does": "An evening walk of thanks, home from work or around the block as the light goes. On the way you count the ones who carried you.",
   "from": "Tony's chapter \"The Ones Who Carried You\" in Living as a Far Messenger, and the old evening habit, in Stone Breath, of asking: what have I received today?",
   "values": "gratitude, remembrance, kinship",
-  "science": "In Emmons & McCullough 2003 (Journal of Personality and Social Psychology), writing down what you are grateful for lifted wellbeing and mood."
+  "science": "In Emmons & McCullough 2003 (Journal of Personality and Social Psychology), writing down what you are grateful for lifted wellbeing and mood.",
+  "use": "Take this outside. Find a place with plants under your feet, a trail, a forest, a shore or a stream, even grass in a park. Indoors works too, but outside comes first."
  },
  "A Walk Before the Big Moment": {
   "room": "Meditation, Sound and Breath",
   "does": "Five minutes on your feet between one thing and the next: walk the ground until it is ordinary, then the breath counted to your steps.",
   "from": "The Japanese saying ichigo ichie, one lifetime, one meeting: before any encounter, pause for one breath and know it will never come again, as Stone Breath teaches.",
   "values": "presence, composure, readiness",
-  "science": "In Balban et al. 2023 (Cell Reports Medicine), five minutes a day of breathing with a long, slow exhale lifted mood more than mindfulness meditation did."
+  "science": "In Balban et al. 2023 (Cell Reports Medicine), five minutes a day of breathing with a long, slow exhale lifted mood more than mindfulness meditation did.",
+  "use": "Take this outside. Find a place with plants under your feet, a trail, a forest, a shore or a stream, even grass in a park. Indoors works too, but outside comes first."
  },
  "The Sound Bath": {
   "room": "Meditation, Sound and Breath",
@@ -781,7 +786,8 @@
   "does": "Brings you back to the earth wherever you are: shoes off if you can, hands on the ground, every sense awake. Then thanks, a quiet minute for your own, and three stone breaths to close.",
   "from": "Old knowledge every people has carried: give thanks to the place you stand, to the ones who lived there long before us, and the messengers who crossed this land with a song, the knowledge of planting, the healing arts and the knowledge of the stars.",
   "values": "gratitude to the land, respect for those before us, presence, kinship",
-  "science": "In Stobbe et al. 2022 (Scientific Reports), six minutes of birdsong lowered anxiety in 295 adults."
+  "science": "In Stobbe et al. 2022 (Scientific Reports), six minutes of birdsong lowered anxiety in 295 adults.",
+  "use": "Take this outside. Find a place with plants under your feet, a trail, a forest, a shore or a stream, even grass in a park. Indoors works too, but outside comes first."
  },
  "The Drum and the Land": {
   "room": "The Grounding Room",
@@ -789,21 +795,24 @@
   "from": "The earth's heartbeat and the old way of thanks to the land, to the ones who lived there long before us, and the messengers who crossed this land with a song, the knowledge of planting, the healing arts and the knowledge of the stars, carried on the Native drum, rattle and flute.",
   "values": "rhythm, gratitude to the land, patience, grounding",
   "science": "A review of 36 studies (Buxton et al. 2021, PNAS) linked natural sound to less stress and to better heart rate, blood pressure and cortisol.",
-  "opens": "Opens with grounding and thanks to the land."
+  "opens": "Opens with grounding and thanks to the land.",
+  "use": "Take this outside. Find a place with plants under your feet, a trail, a forest, a shore or a stream, even grass in a park. Indoors works too, but outside comes first."
  },
  "Shinrin-yoku, the Japanese forest grounding": {
   "room": "The Grounding Room",
   "does": "By a mountain river in Japan: the ground under your feet, water over the stones, the forest air let in slowly. Then thanks, a quiet minute, and three stone breaths.",
   "from": "Shinrin-yoku, the Japanese way of being present in the forest, as Austėja teaches it in Stone Breath: \"Breathe. Let the forest breathe with you.\"",
   "values": "presence, stillness, kinship with the forest, gratitude",
-  "science": "A review of 36 studies (Buxton et al. 2021, PNAS) found that natural sound eases stress, and that the sound of water did the most for health and good feeling."
+  "science": "A review of 36 studies (Buxton et al. 2021, PNAS) found that natural sound eases stress, and that the sound of water did the most for health and good feeling.",
+  "use": "Take this outside. Find a place with plants under your feet, a trail, a forest, a shore or a stream, even grass in a park. Indoors works too, but outside comes first."
  },
  "Įsižeminimas miške, the Lithuanian forest grounding": {
   "room": "The Grounding Room",
   "does": "In a Baltic pine forest, the shore far off and a cuckoo calling: moss and pine needles under you, birch and pine in the air. Then thanks, a quiet minute, and three stone breaths.",
   "from": "The Lithuanian forest as Stone Breath carries it, where Ada says, \"Forests remember,\" and \"Even when people forget,\" and the old saying \"Ąžuolas miršta stovėdamas\": an oak dies standing.",
   "values": "endurance, remembrance, kinship with the forest, dignity",
-  "science": "A review of 36 studies (Buxton et al. 2021, PNAS) linked natural sound to less stress and to better heart rate, blood pressure and cortisol."
+  "science": "A review of 36 studies (Buxton et al. 2021, PNAS) linked natural sound to less stress and to better heart rate, blood pressure and cortisol.",
+  "use": "Take this outside. Find a place with plants under your feet, a trail, a forest, a shore or a stream, even grass in a park. Indoors works too, but outside comes first."
  },
  "The Long Breath Out": {
   "room": "The Listening Room",
@@ -825,50 +834,57 @@
   "from": "Sakura, Sakura is a traditional Japanese song from the Edo period, sung for the cherry blossoms of spring and long played by children learning the koto. Here it is sung by VOICEVOX:波音リツ, with VOICEVOX:冥鳴ひまり and VOICEVOX:麒ヶ島宗麟 answering each other, over a real recording of the night fields of Ina, in Japan.",
   "values": "gratitude, beauty in what passes, togetherness, breath",
   "opens": "Sing it together: these songs are best sung grounded, well fed, and together with family and friends.",
-  "science": "In Kreutz et al. 2004 (Journal of Behavioral Medicine), an hour of choir singing raised secretory immunoglobulin A, a marker of immune defence, and lifted mood; listening to the same music did not raise it."
+  "science": "In Kreutz et al. 2004 (Journal of Behavioral Medicine), an hour of choir singing raised secretory immunoglobulin A, a marker of immune defence, and lifted mood; listening to the same music did not raise it.",
+  "use": "On a steep climb or at altitude, let your own breath lead. Hum on the hard stretches, sing on the easy ones, and skip any held breath."
  },
  "Sutartinė · sing and breathe": {
   "room": "The Song Room",
   "does": "About ten minutes: thanks to the land, a moment of silence, the earth's heartbeat, then each voice of a sutartinė learned on its own, and the round, the voices joining one by one and a third voice coming and going. Breathe in at the rests and sing on the long breath out, then rest in the quiet before the thanks.",
-  "from": "Sutartinės are the old many-voiced songs of northeast Lithuania, sung mostly by women, the voices a second apart so they ring together; sutarti means to agree. UNESCO placed them on its list of the world's intangible heritage in 2010. Here they are sung by VOICEVOX:波音リツ, VOICEVOX:冥鳴ひまり and VOICEVOX:春日部つむぎ, over a real cuckoo in the forest.",
+  "from": "A sutartinė in the old way, made for Peaks on the old refrain words sadūto and tatato: two parts a second apart that ring together, as in the sutartinės of northeast Lithuania, sung mostly by women; sutarti means to agree. UNESCO placed sutartinės on its list of the world's intangible heritage in 2010. Sung here by VOICEVOX:波音リツ, VOICEVOX:冥鳴ひまり and VOICEVOX:春日部つむぎ, over a real cuckoo in the forest.",
   "values": "agreement, harmony, listening, togetherness",
   "opens": "Sing it together: these songs are best sung grounded, well fed, and together with family and friends.",
-  "science": "In Pearce, Launay and Dunbar 2015 (Royal Society Open Science), adults in singing classes grew close to each other faster than those in crafts or creative writing classes."
+  "science": "In Pearce, Launay and Dunbar 2015 (Royal Society Open Science), adults in singing classes grew close to each other faster than those in crafts or creative writing classes.",
+  "use": "On a steep climb or at altitude, let your own breath lead. Hum on the hard stretches, sing on the easy ones, and skip any held breath."
  },
  "Learn Sakura · line by line": {
   "room": "The Song Room",
   "does": "About five minutes to learn the old song before you sing it with the breath: the thanks and a moment of quiet, then each of Sakura's seven lines sung twice, with room after each to sing it back.",
   "from": "Sakura, Sakura, a traditional Japanese song from the Edo period, sung for the cherry blossoms of spring. Sung here by VOICEVOX:波音リツ over the night fields of Ina.",
   "values": "patience, listening, beauty in what passes",
-  "science": ""
+  "science": "",
+  "use": "On a steep climb or at altitude, let your own breath lead. Hum on the hard stretches, sing on the easy ones, and skip any held breath."
  },
  "Learn the sutartinė · part by part": {
   "room": "The Song Room",
   "does": "About four minutes to learn a sutartinė: the thanks and a moment of quiet, then the high part, the low part and the third voice, each three times with room to sing it back, and a short round to try them together.",
-  "from": "The sutartinės of northeast Lithuania, the many-voiced songs sung mostly by women, the voices a second apart; sutarti means to agree. Sung here by VOICEVOX:波音リツ, VOICEVOX:冥鳴ひまり and VOICEVOX:春日部つむぎ.",
+  "from": "The parts of the sutartinė made for Peaks in the old way, two parts a second apart, as in the sutartinės of northeast Lithuania, the many-voiced songs sung mostly by women; sutarti means to agree. Sung here by VOICEVOX:波音リツ, VOICEVOX:冥鳴ひまり and VOICEVOX:春日部つむぎ.",
   "values": "agreement, listening, togetherness",
-  "science": ""
+  "science": "",
+  "use": "On a steep climb or at altitude, let your own breath lead. Hum on the hard stretches, sing on the easy ones, and skip any held breath."
  },
  "Long and slow · a woman's voice": {
   "room": "The Song Room",
   "does": "For the evening, rest and deep meditation, in Tony's session shape: the thanks and a moment of quiet, the earth's heartbeat, then the old song Sakura sung at about fifty beats a minute, near a resting heart, sung, hummed and held on open vowels by two women's voices, with long silences and the night fields of Ina beneath, then rest and thanks.",
   "from": "Sakura, Sakura, a traditional Japanese song from the Edo period, sung for the cherry blossoms of spring. Sung here by VOICEVOX:波音リツ and VOICEVOX:冥鳴ひまり, over a real recording of the night fields of Ina, in Japan.",
   "values": "rest, patience, letting go",
-  "science": ""
+  "science": "",
+  "use": "On a steep climb or at altitude, let your own breath lead. Hum on the hard stretches, sing on the easy ones, and skip any held breath."
  },
  "Long and slow · a man's voice": {
   "room": "The Song Room",
   "does": "For the evening, rest and deep meditation, in Tony's session shape: the thanks and a moment of quiet, the earth's heartbeat, then the old song Sakura sung at about fifty beats a minute, near a resting heart, sung low by a man's voice, with long held tones between the verses, with long silences and the night fields of Ina beneath, then rest and thanks.",
   "from": "Sakura, Sakura, a traditional Japanese song from the Edo period, sung for the cherry blossoms of spring. Sung here by VOICEVOX:麒ヶ島宗麟, over a real recording of the night fields of Ina, in Japan.",
   "values": "rest, steadiness, letting go",
-  "science": ""
+  "science": "",
+  "use": "On a steep climb or at altitude, let your own breath lead. Hum on the hard stretches, sing on the easy ones, and skip any held breath."
  },
  "Long and slow · a man and a woman": {
   "room": "The Song Room",
   "does": "For the evening, rest and deep meditation, in Tony's session shape: the thanks and a moment of quiet, the earth's heartbeat, then the old song Sakura sung at about fifty beats a minute, near a resting heart, passed slowly back and forth between a man and a woman, their held tones meeting in the spaces, with long silences and the night fields of Ina beneath, then rest and thanks.",
   "from": "Sakura, Sakura, a traditional Japanese song from the Edo period, sung for the cherry blossoms of spring. Sung here by VOICEVOX:麒ヶ島宗麟 and VOICEVOX:冥鳴ひまり, over a real recording of the night fields of Ina, in Japan.",
   "values": "rest, togetherness, letting go",
-  "science": ""
+  "science": "",
+  "use": "On a steep climb or at altitude, let your own breath lead. Hum on the hard stretches, sing on the easy ones, and skip any held breath."
  },
  "Sōran-bushi · sing and breathe": {
   "room": "The Song Room",
@@ -876,14 +892,25 @@
   "from": "Sōran-bushi is the work song of the herring fishermen of Hokkaido, sung as they hauled in the nets; the refrain here follows the score in the Japanese encyclopedia. Sung by VOICEVOX:麒ヶ島宗麟, VOICEVOX:雀松朱司, VOICEVOX:玄野武宏, VOICEVOX:冥鳴ひまり and VOICEVOX:波音リツ.",
   "values": "working together, rhythm, strength shared",
   "opens": "Sing it together: these songs are best sung grounded, well fed, and together with family and friends.",
-  "science": "In Pearce, Launay and Dunbar 2015 (Royal Society Open Science), adults in singing classes grew close to each other faster than those in crafts or creative writing classes."
+  "science": "In Pearce, Launay and Dunbar 2015 (Royal Society Open Science), adults in singing classes grew close to each other faster than those in crafts or creative writing classes.",
+  "use": "On a steep climb or at altitude, let your own breath lead. Hum on the hard stretches, sing on the easy ones, and skip any held breath."
  },
  "Lylio · a sutartinė round": {
   "room": "The Song Room",
   "does": "About nine minutes: the thanks and a moment of quiet, the earth's heartbeat, then two voices of a sutartinė learned on the old word lylio, and the round: the voices come in a bar apart, then all at once, then softer so you carry it. Rest in the quiet, and thanks.",
-  "from": "Sutartinės, the many-voiced songs of northeast Lithuania, sung mostly by women; lylio is one of their old refrain words. Sung here by VOICEVOX:波音リツ, VOICEVOX:冥鳴ひまり and VOICEVOX:春日部つむぎ, over a real cuckoo in the forest.",
+  "from": "A round in the sutartinė way, made for Peaks: it follows the form of the sutartinės, the many-voiced songs of northeast Lithuania sung mostly by women, and sings on lylio, one of their old refrain words. Sung here by VOICEVOX:波音リツ, VOICEVOX:冥鳴ひまり and VOICEVOX:春日部つむぎ, over a real cuckoo in the forest.",
   "values": "agreement, harmony, listening",
   "opens": "Sing it together: these songs are best sung grounded, well fed, and together with family and friends.",
-  "science": "In Kreutz et al. 2004 (Journal of Behavioral Medicine), an hour of choir singing raised secretory immunoglobulin A, a marker of immune defence, and lifted mood; listening to the same music did not raise it."
+  "science": "In Kreutz et al. 2004 (Journal of Behavioral Medicine), an hour of choir singing raised secretory immunoglobulin A, a marker of immune defence, and lifted mood; listening to the same music did not raise it.",
+  "use": "On a steep climb or at altitude, let your own breath lead. Hum on the hard stretches, sing on the easy ones, and skip any held breath."
+ },
+ "In agreement · Yuki and a sutartinė": {
+  "room": "The Song Room",
+  "does": "About twenty minutes for the winter: the thanks and a moment of quiet, then Mother Earth that we are on and her heartbeat. Two old songs walk together on one slow pulse: Japan sings a verse of Yuki, the snow song, and Lithuania answers with a sutartinė, back and forth, a step on every beat if you are walking. Every sung line is one long breath out. Near the end both sing together over one quiet tone. Then rest in the quiet, give your own thanks, and a last long breath.",
+  "use": "On a steep climb or at altitude, let your own breath lead. Hum on the hard stretches, sing on the easy ones, and skip any held breath.",
+  "from": "Yuki (雪), the snow song, was first printed in 1911 in Japan's school songbook Jinjō Shōgaku Shōka; its writer and composer are not recorded, and in 2007 it was chosen for Nihon no Uta Hyakusen, Japan's list of a hundred songs to hand down. It is sung here from the score given in the Japanese Wikipedia article, a whole step higher. Kas tave, sesiule is a two-part sutartinė from northeast Lithuania, sung from the notes printed by the ethnomusicologist Daiva Račiūnaitė-Vyčinienė in Lituanus 52:2 (2006): one voice sings the words, the other the refrain čiūto, čiūtele, a step apart, ringing against each other. Sutarti means to agree; these are songs in agreement. Sung here by VOICEVOX:麒ヶ島宗麟, VOICEVOX:冥鳴ひまり and VOICEVOX:波音リツ, over the night fields of Ina and a cuckoo in a Lithuanian forest.",
+  "values": "agreement, walking together, the long breath out, the quiet of winter",
+  "opens": "Sing it together: these songs are best sung grounded, well fed, and together with family and friends.",
+  "science": "In Vickhoff et al. 2013 (Frontiers in Psychology), when singers sang slow phrases of about ten seconds with a breath only between them, their breathing settled near six breaths a minute and their heart rates rose and fell together. Each line here is sung on one long breath out at about that pace."
  }
 }
