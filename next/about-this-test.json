@@ -291,35 +291,40 @@
   "does": "A hiking meditation: thanks before the first step, the breath counted to your feet, and a mountain stream over stones under the wind in the pines.",
   "from": "The far messengers who crossed the land on foot, and Keh Yazh, who ran with his \"breath locked to his stride,\" as Stone Breath tells it.",
   "values": "gratitude, rhythm, endurance, presence",
-  "science": "A review of 36 studies (Buxton et al. 2021, PNAS) found that natural sound eases stress, and that the sound of water did the most for health and good feeling."
+  "science": "A review of 36 studies (Buxton et al. 2021, PNAS) found that natural sound eases stress, and that the sound of water did the most for health and good feeling.",
+  "use": "Take this outside. Find a place with plants under your feet, a trail, a forest, a shore or a stream, even grass in a park. Indoors works too, but outside comes first."
  },
  "The Stone Breath Walk": {
   "room": "Meditation, Sound and Breath",
   "does": "The breath counted to your steps, four in and six out, with a soft hand drum and a river far below. A street, a park or a trail will do.",
   "from": "The stone breath comes from Keh Yazh, a Diné runner on Big Mountain, and was handed down the family, as Tony tells it in Stone Breath.",
   "values": "calm, rhythm, simplicity",
-  "science": "In Balban et al. 2023 (Cell Reports Medicine), five minutes a day of breathing with a long, slow exhale lifted mood more than mindfulness meditation did."
+  "science": "In Balban et al. 2023 (Cell Reports Medicine), five minutes a day of breathing with a long, slow exhale lifted mood more than mindfulness meditation did.",
+  "use": "Take this outside. Find a place with plants under your feet, a trail, a forest, a shore or a stream, even grass in a park. Indoors works too, but outside comes first."
  },
  "The Forest Walk": {
   "room": "Meditation, Sound and Breath",
   "does": "Forest bathing: slow, with nowhere to get to, the senses opened one at a time. A park, or a single tree on your street, will do.",
   "from": "Shinrin-yoku, the Japanese way of being present in the forest, as Stone Breath carries it, and Ona in Lithuania, who goes to the forest every morning because \"the trees need to know she's still here.\"",
   "values": "presence, kinship with the land, slowness, wonder",
-  "science": "A review of 36 studies (Buxton et al. 2021, PNAS) linked natural sound to less stress and to better heart rate, blood pressure and cortisol."
+  "science": "A review of 36 studies (Buxton et al. 2021, PNAS) linked natural sound to less stress and to better heart rate, blood pressure and cortisol.",
+  "use": "Take this outside. Find a place with plants under your feet, a trail, a forest, a shore or a stream, even grass in a park. Indoors works too, but outside comes first."
  },
  "The Walk Home": {
   "room": "Meditation, Sound and Breath",
   "does": "An evening walk of thanks, home from work or around the block as the light goes. On the way you count the ones who carried you.",
   "from": "Tony's chapter \"The Ones Who Carried You\" in Living as a Far Messenger, and the old evening habit, in Stone Breath, of asking: what have I received today?",
   "values": "gratitude, remembrance, kinship",
-  "science": "In Emmons & McCullough 2003 (Journal of Personality and Social Psychology), writing down what you are grateful for lifted wellbeing and mood."
+  "science": "In Emmons & McCullough 2003 (Journal of Personality and Social Psychology), writing down what you are grateful for lifted wellbeing and mood.",
+  "use": "Take this outside. Find a place with plants under your feet, a trail, a forest, a shore or a stream, even grass in a park. Indoors works too, but outside comes first."
  },
  "A Walk Before the Big Moment": {
   "room": "Meditation, Sound and Breath",
   "does": "Five minutes on your feet between one thing and the next: walk the ground until it is ordinary, then the breath counted to your steps.",
   "from": "The Japanese saying ichigo ichie, one lifetime, one meeting: before any encounter, pause for one breath and know it will never come again, as Stone Breath teaches.",
   "values": "presence, composure, readiness",
-  "science": "In Balban et al. 2023 (Cell Reports Medicine), five minutes a day of breathing with a long, slow exhale lifted mood more than mindfulness meditation did."
+  "science": "In Balban et al. 2023 (Cell Reports Medicine), five minutes a day of breathing with a long, slow exhale lifted mood more than mindfulness meditation did.",
+  "use": "Take this outside. Find a place with plants under your feet, a trail, a forest, a shore or a stream, even grass in a park. Indoors works too, but outside comes first."
  },
  "The Sound Bath": {
   "room": "Meditation, Sound and Breath",
@@ -781,7 +786,8 @@
   "does": "Brings you back to the earth wherever you are: shoes off if you can, hands on the ground, every sense awake. Then thanks, a quiet minute for your own, and three stone breaths to close.",
   "from": "Old knowledge every people has carried: give thanks to the place you stand, to the ones who lived there long before us, and the messengers who crossed this land with a song, the knowledge of planting, the healing arts and the knowledge of the stars.",
   "values": "gratitude to the land, respect for those before us, presence, kinship",
-  "science": "In Stobbe et al. 2022 (Scientific Reports), six minutes of birdsong lowered anxiety in 295 adults."
+  "science": "In Stobbe et al. 2022 (Scientific Reports), six minutes of birdsong lowered anxiety in 295 adults.",
+  "use": "Take this outside. Find a place with plants under your feet, a trail, a forest, a shore or a stream, even grass in a park. Indoors works too, but outside comes first."
  },
  "The Drum and the Land": {
   "room": "The Grounding Room",
@@ -789,21 +795,24 @@
   "from": "The earth's heartbeat and the old way of thanks to the land, to the ones who lived there long before us, and the messengers who crossed this land with a song, the knowledge of planting, the healing arts and the knowledge of the stars, carried on the Native drum, rattle and flute.",
   "values": "rhythm, gratitude to the land, patience, grounding",
   "science": "A review of 36 studies (Buxton et al. 2021, PNAS) linked natural sound to less stress and to better heart rate, blood pressure and cortisol.",
-  "opens": "Opens with grounding and thanks to the land."
+  "opens": "Opens with grounding and thanks to the land.",
+  "use": "Take this outside. Find a place with plants under your feet, a trail, a forest, a shore or a stream, even grass in a park. Indoors works too, but outside comes first."
  },
  "Shinrin-yoku, the Japanese forest grounding": {
   "room": "The Grounding Room",
   "does": "By a mountain river in Japan: the ground under your feet, water over the stones, the forest air let in slowly. Then thanks, a quiet minute, and three stone breaths.",
   "from": "Shinrin-yoku, the Japanese way of being present in the forest, as Austėja teaches it in Stone Breath: \"Breathe. Let the forest breathe with you.\"",
   "values": "presence, stillness, kinship with the forest, gratitude",
-  "science": "A review of 36 studies (Buxton et al. 2021, PNAS) found that natural sound eases stress, and that the sound of water did the most for health and good feeling."
+  "science": "A review of 36 studies (Buxton et al. 2021, PNAS) found that natural sound eases stress, and that the sound of water did the most for health and good feeling.",
+  "use": "Take this outside. Find a place with plants under your feet, a trail, a forest, a shore or a stream, even grass in a park. Indoors works too, but outside comes first."
  },
  "Įsižeminimas miške, the Lithuanian forest grounding": {
   "room": "The Grounding Room",
   "does": "In a Baltic pine forest, the shore far off and a cuckoo calling: moss and pine needles under you, birch and pine in the air. Then thanks, a quiet minute, and three stone breaths.",
   "from": "The Lithuanian forest as Stone Breath carries it, where Ada says, \"Forests remember,\" and \"Even when people forget,\" and the old saying \"Ąžuolas miršta stovėdamas\": an oak dies standing.",
   "values": "endurance, remembrance, kinship with the forest, dignity",
-  "science": "A review of 36 studies (Buxton et al. 2021, PNAS) linked natural sound to less stress and to better heart rate, blood pressure and cortisol."
+  "science": "A review of 36 studies (Buxton et al. 2021, PNAS) linked natural sound to less stress and to better heart rate, blood pressure and cortisol.",
+  "use": "Take this outside. Find a place with plants under your feet, a trail, a forest, a shore or a stream, even grass in a park. Indoors works too, but outside comes first."
  },
  "The Long Breath Out": {
   "room": "The Listening Room",
