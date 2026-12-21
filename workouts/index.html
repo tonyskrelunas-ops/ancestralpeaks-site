@@ -16,7 +16,9 @@
 <meta property="og:title" content="Workouts: The Push and the long ones">
 <meta property="og:description" content="Music made for the feet and a coach on the beat. Five minutes to a full hour, coached or music only. Ten open with a free sign-up; the rest are for members.">
 <meta property="og:url" content="https://ancestralpeaks.com/workouts/">
-<meta property="og:image" content="https://ancestralpeaks.com/workouts/img/room-wide-1600.jpg">
+<meta property="og:image" content="https://ancestralpeaks.com/media/og/2026-12-21/workouts-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <!-- 12/9/2026, Tony: "it never asked me for even a free membership to explore.. its supposed to come on", "we cant have people just roam my site": the sign-up wall is on for this page too (it was switched off here) -->
 <style>
@@ -509,7 +511,24 @@
   [].slice.call(document.querySelectorAll('.wk audio')).forEach(wire); window.wkWire=wire;
 })();
 </script>
+<script src="/js/peaks-split.js?v=1"></script>
 <script src="/js/peaks-members.js?v=1126s"></script>
+<script>
+/* 12/21/2026 (Tony: "1/3 only for my gifts.. 1/4 for signups", "That applies to everything", "Paid is all open").
+   A free sign-up hears seven of the thirty (about a quarter); his gift ten (about a third); members all thirty. On a sign-up's device
+   three of the ten open ones (the iron and tide Push, and the music-only Last two miles) show the members' door. */
+(function(){
+  if(!window.APSplit||APSplit.tier()!=='free') return;
+  var HOLD=['push-iron-15.m4a','push-tide-15.m4a','music-last-two-miles.m4a'];
+  [].slice.call(document.querySelectorAll('.wk-card audio')).forEach(function(a){
+    var src=a.getAttribute('src')||''; if(!HOLD.some(function(h){ return src.slice(-h.length)===h; })) return;
+    var d=document.createElement('div'); d.className='wk-lock'; d.setAttribute('data-held',src.split('/').pop());
+    d.innerHTML='<p><b>For members.</b> This one opens with the membership.</p><p class="wk-lock-go"><a class="wk-btn" href="/join/">See the membership</a></p>';
+    try{ a.pause(); }catch(e){} a.parentNode.replaceChild(d,a);
+  });
+})();
+</script>
+
 <script>
 /* 12/12/2026 (Tony: "lets cut to 1/3rd for free for signup"): ten of the thirty open with a free sign-up. Five more (the thirty-five
    minutes and three music-only) open on any signed-in device: members, the friend and three-month invitations, the edition readers. */
@@ -517,6 +536,7 @@
   var BLOB2='+6II9C8k0lQu8EdDFkiPiWtw8UPEn/1SHi+LUmqu1woM4qmHBDXNAdh1TvxcMdHoBoyXj+qUIiFSPjXpZoAFRvYtAgySH+PgJkt6ARvLcdbVw9xMOQowSfJyW2fC8HtGbCAipghvaGaqf/8wWBFdIi6qdg3u2cBvyXfJxr5AezIT6QX/0qj8lUm+xYssGQK4Da2unXihT60RpYvsZbvDEn8sAs8AxzioQlT6/XQPwsZC5KvK7SWfCerAr9FOS8gJY6H5IDS/Z+nb6vsz5TvSTa7op77XO2ZieTkz9c403JG/R9qFLJiHzfVDhb37i43/J+80wrGLKi15YjJjnGQQjd2Et8U7XZJC/ZPLr13tQmmZ9ZX8MYsNiC+MAc5EqHUPXpdIkqZqMRzfvsHMXensj8qxZfblG2RrdIphWExHSx0ZErwwMPXmKE2OiTF1dBH93fY4Unuw8wLPdTjxex27vPq1if4K2AlxHRNfP0E4r+WNVoX35oY8AiA1uMmPDi7PfCZlTtYT2QwZLLKdmf43E0O+vpyQMEb22NOdoFwk8t3VWAkK53ln43oZsGmVn+ffXm/OgbAopSiBHylg1KJ5TbmOxeKVYGNoAZabZl0ooCRoyZgousF+ZbeSdTQbEWgsWcOjMQ+/QYaHUiEp4Gw5rlifhqFWwvYP5Vr0yrmHgnhFcrb0E4jt01wGfHsnJ40//aJz/1TQFrgDeiLlZnE1VXLSGY5snrqcVYdwVCGVG+zdP+CdjxDR';
   var PM=window.PeaksMembers, locks=[].slice.call(document.querySelectorAll('.wk-lock[data-wk2]'));
   if(!locks.length||!PM||!PM.on||!window.crypto||!crypto.subtle||!window.TextEncoder) return;   // the door stays
+  if(window.APSplit&&APSplit.tier()!=='paid') return;   // 12/21 (Tony: "1/3 only for my gifts.. 1/4 for signups"): these five are for members
   function bytes(s){ var b=atob(s), u=new Uint8Array(b.length); for(var i=0;i<b.length;i++) u[i]=b.charCodeAt(i); return u; }
   Promise.resolve(PM.get('workout-the-push')).then(function(u){
     var m=/\/a\/([0-9a-f]{16,64})\//.exec(String(u||'')); if(!m) throw new Error('no key');
