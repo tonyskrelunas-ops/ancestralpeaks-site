@@ -30,7 +30,10 @@ const MEM=window.PeaksMembers||null;
 const member=()=>!!(MEM&&MEM.on);
 // 12/21/2026 (Tony: "1/3 only for my gifts.. 1/4 for signups", "Paid is all open"): his gift (plan Third, the three-month and friend
 // links) hears about a third of the room: the free ones and these four. A free sign-up keeps the free quarter; members everything. TEST COPY.
-const GIFT=(MEM&&/^(Third|Half)$/.test(String(MEM.plan||'')))?['a-word-before-you-begin','before-we-start','note-18-you-have-to-be-in-state','move-the-steady-middle']:null;
+const THIRD=['a-word-before-you-begin','before-we-start','note-18-you-have-to-be-in-state','move-the-steady-middle'];
+// a half pass (plan Half): a half of each shelf
+const HALF=THIRD.concat(['week2-know-what-you-steer-by','week3-what-holds-in-a-storm','the-empty-quarter','note-21-he-knew-by-his-pelvic-bone','move-coming-down','drive-the-long-road','rest-the-stone-breath-at-night']);
+const GIFT=MEM&&String(MEM.plan||'')==='Third'?THIRD:MEM&&String(MEM.plan||'')==='Half'?HALF:null;
 const memFor=it=>member()&&(!GIFT||!!(it&&(it.free||GIFT.indexOf(it.id)>-1)));
 const memItem=it=>!!(it&&memFor(it)&&!(it.free&&it.full)&&MEM.has(it.id));
 const shortOne=it=>D.notes.indexOf(it)>-1||GUIDES.indexOf(it)>-1;

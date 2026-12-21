@@ -22,7 +22,7 @@
   // the review pass of the working copy: never on a real address
   var LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname), preview = false;
   if (LOCAL) { try { if (/[?&]preview\b/.test(location.search)) sessionStorage.setItem('jw.preview', '1'); preview = sessionStorage.getItem('jw.preview') === '1'; } catch (e) { preview = /[?&]preview\b/.test(location.search); } }
-  var member = JP.member = function () { return !!(window.PeaksMembers && window.PeaksMembers.on) || preview; };
+  var member = JP.member = function () { var m = stored('ap.member'); if (m && /^(Third|Half)$/.test(String(m.plan || ''))) return preview; return !!(window.PeaksMembers && window.PeaksMembers.on) || preview; };   // 12/21: a gift or half pass hears its share, not everything
   if (preview) document.documentElement.classList.add('is-member');
   // 12/4: the free sign-up, read from the device exactly as the site keeps it
   var stored = function (k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
