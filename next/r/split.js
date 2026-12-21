@@ -2,7 +2,7 @@
    Tony: "1/3 only for my gifts.. 1/4 for signups", "That applies to everything", "Paid is all open", "Every room".
    - a member (paid, his family, the investors' month): everything
    - his gift (plan Third: the three-month and friend links): about a third
-   - a free sign-up, or a visitor before the sign-up: about a quarter
+   - a free sign-up, a visitor before the sign-up, or a book's reader (the Immersive Editions are separate): about a quarter
    The open pieces are spread across the room's sections, first pieces first; the rest stay on the page, marked for members.
    Rooms of recordings (.sg-card): load this BEFORE the room's player. A reading room: <main data-split="sections"> (by its h2 parts;
    an h2 with data-open, the how-to and safety, stays open to everyone; a .care line always shows).
@@ -12,7 +12,13 @@
   var JOIN = '/next/r/join/';   // GO-LIVE: /join/
   function get(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
   function tier() {
-    var m = get('ap.member'); if (m && m.s) return (m.plan === 'Third' || m.plan === 'Half') ? 'gift' : 'paid';
+    var m = get('ap.member');
+    if (m && m.s) {
+      if (m.plan === 'Third' || m.plan === 'Half') return 'gift';
+      // a book's Immersive Edition is bought and gifted on its own (Tony: "completely separate"): in the rooms, a book reader is a sign-up
+      if (/edition|reader/i.test(String(m.plan || ''))) return 'free';
+      return 'paid';                                                    // members, his family, the investors' month (Guest), his owner links
+    }
     var f = get('ap.free'); if (f && f.pass) return 'paid';            // Tony's own pass (a page opened once with ?member)
     return 'free';
   }
