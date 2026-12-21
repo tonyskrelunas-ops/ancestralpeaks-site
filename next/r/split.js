@@ -27,7 +27,7 @@
   function allowed(n, t) {
     if (t === 'paid') return n;
     var q = Math.max(1, Math.floor(n / 4)), third = Math.min(n, Math.max(q + (n > 1 ? 1 : 0), Math.ceil(n / 3)));
-    if (t === 'half') return Math.min(n, Math.max(third + (n > 2 ? 1 : 0), Math.round(n / 2)));
+    if (t === 'half') return Math.min(n, Math.max(third, Math.round(n / 2)));
     return t === 'gift' ? third : q;
   }
   // first piece of each section, then the second of each, and so on
