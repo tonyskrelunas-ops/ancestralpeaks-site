@@ -13,7 +13,7 @@
   function day(d) { return DAYS[new Date(d + 'T12:00:00Z').getUTCDay()]; }
   function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
   var css = document.createElement('style');
-  css.textContent = '.ap-feat{position:fixed;z-index:9000;left:12px;right:12px;bottom:96px;display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px 10px 10px;border-radius:18px;background:rgba(20,17,15,.96);color:#fff;border:1px solid rgba(209,166,60,.35);box-shadow:0 22px 50px -18px rgba(0,0,0,.75);font-family:var(--text,Figtree,Arial,sans-serif);transform:translateY(24px);opacity:0;transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .6s}'
+  css.textContent = '.ap-feat{position:fixed;z-index:9000;left:12px;right:12px;bottom:96px;display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px 10px 10px;border-radius:18px;background:rgba(20,17,15,.96);color:#fff;border:1px solid rgba(209,166,60,.35);box-shadow:0 22px 50px -18px rgba(0,0,0,.75);font-family:var(--text,Figtree,Arial,sans-serif);transform:translateY(24px);opacity:0;transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .6s,bottom .3s}'
     + '.ap-feat.on{transform:none;opacity:1}.ap-feat img{width:64px;height:64px;border-radius:12px;object-fit:cover;display:block}'
     + '.ap-feat .k{margin:0;font-size:.74rem;font-weight:700;color:#F0D27F}.ap-feat b{display:block;font-family:var(--display,"Bricolage Grotesque",sans-serif);font-weight:800;font-size:1.08rem;line-height:1.1;margin-top:2px}'
     + '.ap-feat .u{display:block;font-size:.82rem;color:rgba(255,255,255,.72);margin-top:2px}'
@@ -47,7 +47,10 @@
     var t0 = 0; try { t0 = +sessionStorage.getItem('ap.feat.t0'); if (!t0) { t0 = Date.now(); sessionStorage.setItem('ap.feat.t0', String(t0)); } } catch (e) { t0 = Date.now(); }
     var at = q ? 4000 : Math.max(0, 45000 - (Date.now() - t0));   // the test link shows it after 4 s
     function blocked() { return document.querySelector('.ap-gate') || document.documentElement.classList.contains('gated'); }
-    function place(c) { var bar = document.querySelector('.ap-thumb'), b = 16; if (bar && innerWidth < 900) { var r = bar.getBoundingClientRect(), s = getComputedStyle(bar); if (s.display !== 'none' && r.height && r.top < innerHeight) b = innerHeight - r.top + 12; } if (innerWidth < 900) c.style.bottom = b + 'px'; }
+    // 12/21 Tony, "a little squashed on peaks macbook": on a laptop the card sat on the floating bar; it now rises above the bar whenever the bar is up and they would touch
+    function place(c) { var bar = document.querySelector('.ap-thumb'), wide = innerWidth >= 900, b = wide ? 24 : 16, st = bar && getComputedStyle(bar);   // the bar's resting place, so a bar still sliding in counts
+      if (st && st.display !== 'none' && bar.style.opacity !== '0' && bar.offsetHeight && (!wide || bar.getBoundingClientRect().right > innerWidth - 24 - c.offsetWidth - 12)) b = parseFloat(st.bottom) + bar.offsetHeight + 12;
+      c.style.bottom = b + 'px'; }
     function show() {
       if (blocked()) { setTimeout(show, 2000); return; }   // never at the same time as the sign-up box
       var c = document.createElement('aside'); c.className = 'ap-feat'; c.setAttribute('aria-label', "Today's featured room");

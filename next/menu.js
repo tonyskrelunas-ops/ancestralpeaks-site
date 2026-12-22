@@ -112,14 +112,15 @@
     var member = AP.who && AP.who().kind === 'member';
     // 12/20 Tony: "shud we also have a home button at bottom.. 6 is still not crowded", then "Im ok w the join button too": six, Home first, Join kept
     var items = [[DOORS.home, 'Home', I.home], [DOORS.story, 'The Story', I.journey], [DOORS.change, 'For You', I.mountain], [DOORS.practice, 'Start Free', I.practice, 'join'],
-                 [DOORS.tools, 'Tools for<br>the day', I.listen], [DOORS.join, 'Join', I.key, 'key']];   // 12/20 Tony: "we can do two lines.. far messenger tools for the day"
+                 [DOORS.tools, 'Tools for <br>the day', I.listen], [DOORS.join, 'Join', I.key, 'key']];   // 12/20 Tony: "we can do two lines.. far messenger tools for the day"
     var bar = document.createElement('nav'); bar.className = 'ap-thumb ap-doors-bar six'; bar.setAttribute('aria-label', 'Home and the four doors');
     bar.innerHTML = items.map(function(x){ return '<a href="' + AP.href(x[0]) + '"' + (x[0] === active ? ' aria-current="page"' : '') + (x[3] ? ' class="' + x[3] + '"' : '') + '>' + (x[2] || '') + '<span>' + x[1] + '</span></a>'; }).join('');
     bar.style.gridTemplateColumns = 'repeat(6,minmax(0,1fr))';
     if (!document.getElementById('ap-six')) { var sx = document.createElement('style'); sx.id = 'ap-six';   // the tabs: every label on one line, every tap at least 44px, down to 320px
       sx.textContent = '.ap-thumb.ap-doors-bar.six a{white-space:nowrap;min-width:0;justify-content:flex-start;padding-top:7px;padding-bottom:4px}'
         + '.ap-thumb.ap-doors-bar.six a span{display:block;min-height:2.3em;line-height:1.15;text-align:center}'   // every label room for two lines, all on one line under the icons
-        + '@media (min-width:981px){.ap-thumb.ap-doors-bar.six a{justify-content:center;padding-top:0;padding-bottom:0}.ap-thumb.ap-doors-bar.six a span{min-height:0}.ap-thumb.ap-doors-bar.six a span br{display:none}}'
+        + '@media (min-width:981px){.ap-thumb.ap-doors-bar.six a{justify-content:center;padding-top:0;padding-bottom:0}.ap-thumb.ap-doors-bar.six a span{min-height:0}.ap-thumb.ap-doors-bar.six a span br{display:none}'
+        + '.ap-thumb.ap-doors-bar.six{width:max-content;max-width:calc(100vw - 48px);grid-template-columns:repeat(6,auto)!important;padding:6px 8px}.ap-thumb.ap-doors-bar.six a{padding:0 13px}}'   // 12/21 Tony, "a little squashed on peaks macbook": on a laptop the six tabs sit side by side, so the bar is as wide as they are
         + '@media (max-width:420px){.ap-thumb.ap-doors-bar.six{padding:5px 4px;gap:0}.ap-thumb.ap-doors-bar.six a{font-size:.6rem;letter-spacing:-.01em;min-height:46px}.ap-thumb.ap-doors-bar.six svg{width:19px;height:19px}}'
         + '@media (max-width:350px){.ap-thumb.ap-doors-bar.six{width:calc(100vw - 12px)}.ap-thumb.ap-doors-bar.six a{font-size:.56rem;letter-spacing:-.02em}}';
       document.head.appendChild(sx); }
