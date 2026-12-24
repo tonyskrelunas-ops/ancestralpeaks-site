@@ -954,7 +954,7 @@ document.addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return
 function start(data){probeClips();load(data);shuffle();if(bank<5)bank=1000;G.seats=mkSeats();G.call='Place your bets';render();renderSetup();
   $('bios').innerHTML=['Ray','Mo','Kit'].map(n=>'<div class="bio"><span class="mug mugxl">'+mug(n,n==='Mo'?'happy':'','bio'+n)+'</span><div><b>'+n+'</b>'+BIO[n]+'</div></div>').join('');
   say('tip','Place your bet','Tap chips to build your bet, then tap Deal. Every move you make is checked against the book.')}
-const hot=window.claude&&window.claude.hot;
+const hot=null;
 try{hot&&hot.snapshot&&hot.snapshot(snap)}catch(e){}
 if(hot&&hot.ready)hot.ready(start);else start((hot&&hot.data)||{});
 })();
