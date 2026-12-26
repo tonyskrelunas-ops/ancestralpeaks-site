@@ -92,6 +92,8 @@
 <script src="../shared/site.js?v=1208p"></script>
 <script src="/js/doors-menu.js?v=1219"></script>
 <script>
+/* 12/25: one price story. Anyone new sees $24 a month and nothing else; the founding lines stay for current members. */
+if (!AP.yearly.open) { AP.founding.open = false; document.documentElement.classList.remove('founding-open'); }
 AP.init();
 document.querySelectorAll('[data-join]').forEach(function(a){ var u = AP.JOIN[a.dataset.join]; if (u) a.href = u; });
 </script>

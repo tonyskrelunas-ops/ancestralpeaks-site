@@ -859,8 +859,21 @@ html.founding-open .join .founding-block{display:block}
       <p class="bb-guide">You have already mastered the climb. Train to arrive whole.</p>
       <div class="bb-pages" id="bbPages"><div class="bb-page on"><p class="bb-h">Guided by all of nature, <span>and by the ones who came before.</span></p><p class="bb-s">Calm under pressure, deeper rest, and a good relationship with stress.</p></div><div class="bb-page" aria-hidden="true"><p class="bb-h">Calm is stored, <span>not summoned.</span></p><p class="bb-s">Trained before you need it.</p></div><div class="bb-page" aria-hidden="true"><p class="bb-h">Every tool, <span>in one coordinated day.</span></p><p class="bb-s">Morning to evening.</p></div></div>
       <div class="bb-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
-      <div class="bb-acts"><a class="btn gold" href="/begin/" data-offer="doors-top-start">Start at First Light <span class="arrow" aria-hidden="true">&rarr;</span></a></div>
-      <p class="bb-note">A two-minute morning letter. First name and email. Free.</p>
+      <div class="bb-acts"><button class="btn gold sf1-play" id="sf1Play" type="button" data-offer="doors-top-hear"><svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.8v14.4L18.8 12z"/></svg><svg class="pa" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4v15H6zm8 0h4v15h-4z"/></svg><span class="sf1-l">Hear this morning&rsquo;s First Light</span></button></div>
+      <div class="sf1-bar" id="sf1Bar" hidden><i></i></div>
+      <p class="bb-note" id="sf1Note"><span class="sf1-t">About ninety seconds. One tap. Nothing asked.</span> <a class="sf1-start" href="/begin/" data-offer="doors-top-start">Or start at First Light <span class="arrow" aria-hidden="true">&rarr;</span></a></p>
+      <form class="sf1-ask fl-form" id="sf1Ask" hidden novalidate aria-labelledby="sf1H">
+        <p class="was"></p>
+        <h2 id="sf1H">Shall we send tomorrow&rsquo;s?</h2>
+        <p class="sub">Your first name and email open First Light at 5:30 each weekday morning, and about a quarter of every room for three months.</p>
+        <label><span>First name</span><input name="name" autocomplete="given-name" required></label>
+        <label><span>Email</span><input name="email" type="email" inputmode="email" autocomplete="email" required></label>
+        <input class="hp" name="botcheck" type="checkbox" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="row"><button class="btn gold" type="submit">Yes, send it</button><button class="no" type="button">Not now</button></div>
+        <p class="err" aria-live="polite"></p>
+        <p class="fine">Free. No card. Your address stays with our team and is never shared or sold. Reply &ldquo;stop&rdquo; to any letter and it stops.</p>
+      </form>
+      <div class="sf1-done" id="sf1Done" hidden aria-live="polite"></div>
     </div>
   </div>
   </section>
@@ -1192,5 +1205,6 @@ setTimeout(function () {
 </script>
 <script>(function(){var m=document.querySelector('.mtn');if(!m||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;m.classList.add('go');var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target);}});},{threshold:.35});m.querySelectorAll('.mtn-f').forEach(function(f){io.observe(f);});})();</script>
 <script src="/next/featured.js?v=2" defer></script>
+<script src="/js/sound-first.js?v=1" defer></script>
 </body>
 </html>
